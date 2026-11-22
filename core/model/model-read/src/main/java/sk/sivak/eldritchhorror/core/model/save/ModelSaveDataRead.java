@@ -5,6 +5,8 @@ public interface ModelSaveDataRead {
 
     int getCurrentRound();
 
+    long getPlayTimeMillis();
+
     Difficulty getDifficulty();
 
     enum Difficulty {

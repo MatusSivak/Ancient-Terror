@@ -16,6 +16,11 @@ public class HallOfFameData {
     private List<String> defeatedInvestigators;
     private int doom;
     private int rounds;
+    // -1 distinguishes legacy records whose duration was never recorded.
+    private long playTimeMillis = -1;
+
+    public long getPlayTimeMillis() { return playTimeMillis; }
+    public void setPlayTimeMillis(long millis) { playTimeMillis = millis; }
     private List<String> solvedMysteries = new LinkedList<>();
 
     public String getName() {

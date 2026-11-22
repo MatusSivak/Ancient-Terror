@@ -1,0 +1,36 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-22",
+  "images": [
+    {
+      "id": "AZATHOTH",
+      "prompt": "Use case: stylized-concept. Asset type: landscape 16:9 victory epilogue background for Ancient Terror, a Lovecraftian board game. Victory against Azathoth: a vast chaotic cosmic rift closing over an abandoned 1920s observatory, the last black tendrils disintegrating into distant stars as a pale gold dawn returns. Painterly premium dark fantasy illustration, atmospheric environmental storytelling, intricate stone and natural textures. The mood is hard-earned human victory with lingering cosmic dread. Wide cinematic landscape, important visual details at the outer sides and upper third, quiet dark low-detail center and lower area behind readable UI text. No text, letters, logos, interface, borders or watermark. Generate a single full-bleed landscape image.",
+      "source": "C:\\Users\\Krtko\\.codex\\generated_images\\01a2029a-489c-70a0-99f1-0460b4061275\\exec-21e64bd9-eb0a-4d05-9233-c40ba809167b.png",
+      "asset": "assets/ancient_one/victory/AZATHOTH.png"
+    },
+    {
+      "id": "CTHULHU",
+      "prompt": "Use case: stylized-concept. Asset type: landscape 16:9 victory epilogue background for Ancient Terror, a Lovecraftian board game. Victory against Cthulhu: the impossible black stone city of R'lyeh sinking beneath a vast teal ocean, a colossal tentacled silhouette disappearing under the waves, morning sunlight breaking the storm. Painterly premium dark fantasy illustration, atmospheric environmental storytelling, intricate stone and natural textures. The mood is hard-earned human victory with lingering cosmic dread. Wide cinematic landscape, important visual details at the outer sides and upper third, quiet dark low-detail center and lower area behind readable UI text. No text, letters, logos, interface, borders or watermark. Generate a single full-bleed landscape image.",
+      "source": "C:\\Users\\Krtko\\.codex\\generated_images\\01a2029a-489c-70a0-99f1-0460b4061275\\exec-b0b98d4a-25cd-455b-846e-968ff9923043.png",
+      "asset": "assets/ancient_one/victory/CTHULHU.png"
+    },
+    {
+      "id": "SHUB_NIGGURATH",
+      "prompt": "Use case: stylized-concept. Asset type: landscape 16:9 victory epilogue background for Ancient Terror, a Lovecraftian board game. Victory against Shub-Niggurath: a blighted ancient forest healing after its monstrous black goat deity has been banished, colossal twisted roots crumbling, dark spores dissolving in dawn shafts through trees. Painterly premium dark fantasy illustration, atmospheric environmental storytelling, intricate stone and natural textures. The mood is hard-earned human victory with lingering cosmic dread. Wide cinematic landscape, important visual details at the outer sides and upper third, quiet dark low-detail center and lower area behind readable UI text. No text, letters, logos, interface, borders or watermark. Generate a single full-bleed landscape image.",
+      "source": "C:\\Users\\Krtko\\.codex\\generated_images\\01a2029a-489c-70a0-99f1-0460b4061275\\exec-a0e1bf72-d7e4-46d1-92eb-3b5a2fd2e8a3.png",
+      "asset": "assets/ancient_one/victory/SHUB_NIGGURATH.png"
+    },
+    {
+      "id": "YOG_SOTHOTH",
+      "prompt": "Use case: stylized-concept. Asset type: landscape 16:9 victory epilogue background for Ancient Terror, a Lovecraftian board game. Victory against Yog-Sothoth: an ancient stone gateway on a lonely hill closing, luminous cosmic spheres and fractured interdimensional rings dissolving into the clear predawn sky, the world restored. Painterly premium dark fantasy illustration, atmospheric environmental storytelling, intricate stone and natural textures. The mood is hard-earned human victory with lingering cosmic dread. Wide cinematic landscape, important visual details at the outer sides and upper third, quiet dark low-detail center and lower area behind readable UI text. No text, letters, logos, interface, borders or watermark. Generate a single full-bleed landscape image.",
+      "source": "C:\\Users\\Krtko\\.codex\\generated_images\\01a2029a-489c-70a0-99f1-0460b4061275\\exec-62f6cc87-6fc2-4ec8-a836-ceab35320f03.png",
+      "asset": "assets/ancient_one/victory/YOG_SOTHOTH.png"
+    },
+    {
+      "id": "YIG",
+      "prompt": "Use case: stylized-concept. Asset type: landscape 16:9 victory epilogue background for Ancient Terror, a Lovecraftian board game. Victory against Yig: a ruined serpent temple in the jungle, a shattered serpent idol and enormous retreating spectral coils fading beneath the stone steps, small snakes fleeing into shadows, dawn over the canopy. Painterly premium dark fantasy illustration, atmospheric environmental storytelling, intricate stone and natural textures. The mood is hard-earned human victory with lingering cosmic dread. Wide cinematic landscape, important visual details at the outer sides and upper third, quiet dark low-detail center and lower area behind readable UI text. No text, letters, logos, interface, borders or watermark. Generate a single full-bleed landscape image.",
+      "source": "C:\\Users\\Krtko\\.codex\\generated_images\\01a2029a-489c-70a0-99f1-0460b4061275\\exec-44905199-358a-4bc0-bd7a-2b19ad1b95aa.png",
+      "asset": "assets/ancient_one/victory/YIG.png"
+    }
+  ]
+}

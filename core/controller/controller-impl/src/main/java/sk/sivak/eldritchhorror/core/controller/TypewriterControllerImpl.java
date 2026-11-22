@@ -19,6 +19,11 @@ public class TypewriterControllerImpl implements TypewriterController{
     }
 
     @Override
+    public Completable showVictoryPaper(sk.sivak.eldritchhorror.core.constants.ancientone.AncientOneId ancientOne) {
+        return typewriterView.showVictoryPaper(ancientOne);
+    }
+
+    @Override
     public Completable showCardResolutionPaper(sk.sivak.eldritchhorror.core.constants.card.CardInfo card) {
         return typewriterView.showCardResolutionPaper(card);
     }

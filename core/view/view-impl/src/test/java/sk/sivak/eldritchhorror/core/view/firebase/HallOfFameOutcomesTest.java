@@ -7,6 +7,14 @@ import sk.sivak.eldritchhorror.core.constants.firebase.HallOfFameData;
 import static org.junit.Assert.*;
 
 public class HallOfFameOutcomesTest {
+    @Test public void durationSurvivesUploadAndLegacyRecordsRemainUnknown() {
+        HallOfFameData record = new HallOfFameData();
+        assertEquals(-1, record.getPlayTimeMillis());
+        record.setPlayTimeMillis(12345678L);
+        JsonValue json = new JsonReader().parse(new Json(JsonWriter.OutputType.json).toJson(record));
+        assertEquals(12345678L, json.getLong("playTimeMillis", -1L));
+        assertEquals(-1L, new JsonReader().parse("{}").getLong("playTimeMillis", -1L));
+    }
     @Test public void outcomesSurviveTheActualUploadJsonFormat() {
         HallOfFameData record = new HallOfFameData();
         record.setDefeatedInvestigators(new LinkedList<>(Arrays.asList("Priest", "Explorer")));

@@ -6,6 +6,12 @@ import static org.junit.Assert.assertEquals;
 import sk.sivak.eldritchhorror.core.constants.ancientone.AncientOneId;
 
 public class HallOfFameScreenTest {
+    @Test public void playTimeFormatsSecondsAndDoesNotWrapAfterOneDay() {
+        assertEquals("0:00:00", HallOfFameScreen.formatPlayTime(0));
+        assertEquals("2:03:04", HallOfFameScreen.formatPlayTime(7384999));
+        assertEquals("27:00:00", HallOfFameScreen.formatPlayTime(27L * 3600000));
+        assertEquals(UiText.get("hallOfFame.details.playTimeUnknown"), HallOfFameScreen.formatPlayTime(-1));
+    }
     @Test public void awakenedYigUsesRemainingTimeIncludingTheReportedRecord() {
         assertEquals("23:40", HallOfFameScreen.formatDoomClock(AncientOneId.YIG, -4));
         assertEquals("23:20", HallOfFameScreen.formatDoomClock(AncientOneId.YIG, -8));

@@ -30,6 +30,7 @@ public class SecondWaveInvestigatorAbilitiesTest {
     private final Map<InvestigatorId, List<AssetId>> assets = new HashMap<>();
     private final List<InvestigatorId> clues = new ArrayList<>();
     private final List<ConditionId> gainedConditions = new ArrayList<>();
+    private final List<ConditionId> gameplayConditions = new ArrayList<>();
     private final List<InvestigatorId> discardedConditionOwners = new ArrayList<>();
 
     @Before public void setup() {
@@ -73,6 +74,7 @@ public class SecondWaveInvestigatorAbilitiesTest {
             return null;
         }));
         ServicePlatform.get().setGameService(proxy(GameService.class, (method, args) -> {
+            if (method.equals("gainCondition")) gameplayConditions.add((ConditionId) args[0]);
             if (method.equals("ask")) {
                 questions++;
                 Question<?> question = (Question<?>) args[0];
@@ -128,7 +130,8 @@ public class SecondWaveInvestigatorAbilitiesTest {
         events.fireAfterEvent(BeforeAfterEvent.DISCARD_CONDITION_FROM_INVESTIGATOR, new DiscardConditionFromInvestigatorData(InvestigatorId.THE_REPORTER, curse));
         assertEquals(Collections.singletonList(InvestigatorId.THE_REPORTER), clues);
         assertEquals(1, improvements);
-        assertEquals(Collections.singletonList(ConditionId.CURSED), gainedConditions);
+        assertEquals(Collections.singletonList(ConditionId.CURSED), gameplayConditions);
+        assertTrue("Re-curse must not use the silent setup gain", gainedConditions.isEmpty());
         ConditionInfo otherCurse = conditions.gainCondition(ConditionId.CURSED, InvestigatorId.THE_PROFESSOR);
         conditions.discard(InvestigatorId.THE_PROFESSOR, otherCurse);
         events.fireAfterEvent(BeforeAfterEvent.DISCARD_CONDITION_FROM_INVESTIGATOR, new DiscardConditionFromInvestigatorData(InvestigatorId.THE_PROFESSOR, otherCurse));

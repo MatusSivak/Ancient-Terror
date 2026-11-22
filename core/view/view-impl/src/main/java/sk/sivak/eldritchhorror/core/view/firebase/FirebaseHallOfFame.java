@@ -70,6 +70,7 @@ public class FirebaseHallOfFame {
                         hallOfFameData.setTimestamp(record.getLong("timestamp"));
                         hallOfFameData.setInvestigatorsCount(record.getInt("investigatorsCount"));
                         hallOfFameData.setRounds(record.getInt("rounds"));
+                        hallOfFameData.setPlayTimeMillis(record.getLong("playTimeMillis", -1L));
                         if (record.has("doom")) {
                             hallOfFameData.setDoom(record.getInt("doom"));
                         } else {

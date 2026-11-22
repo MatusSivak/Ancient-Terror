@@ -153,6 +153,7 @@ public class Game extends com.badlogic.gdx.Game {
 
     @Override
     public void pause() {
+        if (playTimeTracker != null) ServiceLocator.getModelProvider().getModel().setPlayTimeRunning(false);
         super.pause();
         GoogleServicesHolder.getAnalyticsTracker().trackInteraction(AnalyticsCategory.GAME_STATE, "pause");
     }
@@ -161,6 +162,9 @@ public class Game extends com.badlogic.gdx.Game {
     public void resume() {
         CrashReports.retryPending();
         super.resume();
+        if (playTimeTracker != null && getScreen() instanceof sk.sivak.eldritchhorror.core.view.game.GameViewImpl) {
+            ServiceLocator.getModelProvider().getModel().setPlayTimeRunning(true);
+        }
         GoogleServicesHolder.getAnalyticsTracker().trackInteraction(AnalyticsCategory.GAME_STATE, "resume");
     }
 

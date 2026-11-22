@@ -1,0 +1,14 @@
+gradle.projectsEvaluated {
+    def desktop = gradle.rootProject.project(':desktop')
+    desktop.sourceSets.create('victoryPreview') {
+        java.srcDir new File(gradle.rootProject.projectDir, 'tools/victory-preview')
+        compileClasspath += desktop.sourceSets.main.runtimeClasspath
+        runtimeClasspath += desktop.sourceSets.main.runtimeClasspath
+    }
+    desktop.tasks.register('previewVictory', JavaExec) {
+        dependsOn desktop.tasks.named('victoryPreviewClasses')
+        classpath = desktop.sourceSets.victoryPreview.runtimeClasspath
+        mainClass.set('VictoryPreview')
+        workingDir = new File(gradle.rootProject.projectDir, 'assets')
+    }
+}

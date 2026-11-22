@@ -25,17 +25,20 @@ public class DisplayVictoryPaperAction implements Action<Object, Void> {
     @Override
     public Single<Void> execute() {
         return Single.create(onSub -> {
+            ServicePlatform.get().getModel().finishPlayTime();
+            final long playTimeMillis = ServicePlatform.get().getModel().getPlayTimeMillis();
+            AncientOneId ancientOne = ServicePlatform.get().getModel().getAncientOne().getAncientOneInfo().getAncientOneId();
             MysteryCardId mysteryCardId = ServicePlatform.get().getMysteryDeck().getCurrentMysteryCard().getMysteryCardId();
-                        Properties epilogue = loadEpilogue();
+            Properties epilogue = loadEpilogue();
             ServicePlatform.get().getService().hold();
-            ServicePlatform.get().getEncounterService().showTypewriterPaper(true);
+            showVictoryPaper(ancientOne);
             ServicePlatform.get().getEncounterService().typeHeader(epilogue.getProperty(mysteryCardId + ".title", toString(mysteryCardId) + " ending"));
             ServicePlatform.get().getEncounterService().typeFlavor(epilogue.getProperty(mysteryCardId.toString()));
             TypewriterUtils.confirmInfos(epilogue.getProperty("victory.congratulations", "[#GOOD]Congratulations!\nYou banished the Ancient One.[]")).subscribe(()-> {
                 ServicePlatform.get().getService().hold();
                 ServicePlatform.get().getEncounterService().finishTypewriterPaper();
 
-                ServicePlatform.get().getEncounterService().showTypewriterPaper(true);
+                showVictoryPaper(ancientOne);
                 ServicePlatform.get().getEncounterService().typeHeader(" \n" + epilogue.getProperty("victory.hallOfFame", "The Hall of Fame welcomes you!"));
                 ServicePlatform.get().getEncounterService().readInput(epilogue.getProperty("victory.yourName", "Your name:")).subscribe(name -> {
                     ServicePlatform.get().getService().hold();
@@ -46,6 +49,7 @@ public class DisplayVictoryPaperAction implements Action<Object, Void> {
                     hallOfFameData.setDoom(ServicePlatform.get().getDoomTrack().getCurrentDoom());
                     hallOfFameData.setName(name);
                     hallOfFameData.setRounds(ServicePlatform.get().getModel().getCurrentRound());
+                    hallOfFameData.setPlayTimeMillis(playTimeMillis);
                     hallOfFameData.setInvestigatorsCount(ServicePlatform.get().getModel().getReferenceCard().getPlayers());
                     recordInvestigators(hallOfFameData, ServicePlatform.get().getInvestigators());
                     AncientOneId ancientOneId = ServicePlatform.get().getModel().getAncientOne().getAncientOneInfo().getAncientOneId();
@@ -67,6 +71,12 @@ public class DisplayVictoryPaperAction implements Action<Object, Void> {
     @Override
     public void setInput(Object input) {
 
+    }
+
+    private static void showVictoryPaper(AncientOneId ancientOne) {
+        ServicePlatform.get().getService().addEventCommand(
+                (java8.features.function.Function<Object, Single<Object>>) input ->
+                        ServicePlatform.get().getTypewriterController().showVictoryPaper(ancientOne).toSingleDefault(input));
     }
 
     static void recordInvestigators(HallOfFameData record, InvestigatorsRead roster) {

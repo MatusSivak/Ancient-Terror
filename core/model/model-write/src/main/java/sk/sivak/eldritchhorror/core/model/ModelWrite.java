@@ -11,6 +11,10 @@ public interface ModelWrite extends ModelRead {
 
     void init();
 
+    void setPlayTimeRunning(boolean running);
+
+    void finishPlayTime();
+
     void setDiceRollSimulator(DiceRollSimulator diceRollSimulator);
 
     void initAvailableAncientOnes();

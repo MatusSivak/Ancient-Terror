@@ -75,6 +75,7 @@ public class ScreenHolder implements ChangeScreenHandler, StartGameHandler {
 
     @Override
     public void changeScreen(ScreenType screenType) {
+        ServiceLocator.getModelProvider().getModel().setPlayTimeRunning(screenType == ScreenType.GAME);
         switch (screenType) {
             case INIT_GAME:
                 toInitGameView();

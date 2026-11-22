@@ -197,6 +197,8 @@ public class HallOfFameScreen implements Screen {
             detailsTable.add(createDetailsLabel(get("hallOfFame.details.doom",
                     formatDoomClock(hallOfFameData.getAncientOneId(), hallOfFameData.getDoom())), TEXT)).width(300).padBottom(12).row();
             detailsTable.add(createDetailsLabel(get("hallOfFame.details.rounds", hallOfFameData.getRounds()), TEXT)).width(300).padBottom(12).row();
+            detailsTable.add(createDetailsLabel(get("hallOfFame.details.playTime",
+                    formatPlayTime(hallOfFameData.getPlayTimeMillis())), TEXT)).width(300).padBottom(12).row();
             String mysteriesString = "";
             for (String mystery : hallOfFameData.getSolvedMysteries()) {
                 mysteriesString += "\n - " + resolveMysteryName(mystery);
@@ -218,6 +220,12 @@ public class HallOfFameScreen implements Screen {
         long remaining = ancientOne == AncientOneId.YIG ? Math.abs((long) doom) : Math.max(0L, doom);
         long minutes = Math.floorMod(24 * 60L - remaining * 5L, 24 * 60L);
         return String.format(Locale.ROOT, "%02d:%02d", minutes / 60, minutes % 60);
+    }
+
+    static String formatPlayTime(long millis) {
+        if (millis < 0) return get("hallOfFame.details.playTimeUnknown");
+        long seconds = millis / 1000;
+        return String.format(Locale.ROOT, "%d:%02d:%02d", seconds / 3600, seconds / 60 % 60, seconds % 60);
     }
 
     private static ScrollPane scroll(com.badlogic.gdx.scenes.scene2d.Actor content) {

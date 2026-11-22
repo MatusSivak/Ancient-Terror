@@ -9,6 +9,8 @@ public interface TypewriterController {
 
     Completable showPaper(boolean newPaper);
 
+    Completable showVictoryPaper(sk.sivak.eldritchhorror.core.constants.ancientone.AncientOneId ancientOne);
+
     Completable showCardResolutionPaper(sk.sivak.eldritchhorror.core.constants.card.CardInfo card);
 
     Completable finishPaper();

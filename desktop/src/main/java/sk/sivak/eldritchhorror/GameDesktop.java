@@ -17,6 +17,10 @@ public class GameDesktop {
             }
         }
         LwjglApplicationConfiguration config = new LwjglApplicationConfiguration();
+        config.title = "Ancient Terror";
+        for (int size : new int[]{128, 32, 16}) {
+            config.addIcon("icon/app-" + size + ".png", com.badlogic.gdx.Files.FileType.Internal);
+        }
         // Volleys of long gunshots overlap; the default 16 sources would cut some of them off.
         config.audioDeviceSimultaneousSources = 32;
         // Simulate mobile screen on external monitor

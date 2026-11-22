@@ -304,7 +304,16 @@ public class TypewriterViewImpl implements TypewriterView  {
 
     @Override
     public Completable showCardResolutionPaper(sk.sivak.eldritchhorror.core.constants.card.CardInfo card) {
-        return Completable.defer(() -> CustomAssetManager.getTextureAsync(CardResolutionArtwork.textureName(card))
+        return showArtworkPaper(CardResolutionArtwork.textureName(card));
+    }
+
+    @Override
+    public Completable showVictoryPaper(sk.sivak.eldritchhorror.core.constants.ancientone.AncientOneId ancientOne) {
+        return showArtworkPaper(CardResolutionArtwork.victoryTextureName(ancientOne));
+    }
+
+    private Completable showArtworkPaper(String textureName) {
+        return Completable.defer(() -> CustomAssetManager.getTextureAsync(textureName)
                 .flatMapCompletable(texture -> {
                     com.badlogic.gdx.scenes.scene2d.ui.Image background = CardResolutionArtwork.create(texture);
                     Completable show = showPaper(true);

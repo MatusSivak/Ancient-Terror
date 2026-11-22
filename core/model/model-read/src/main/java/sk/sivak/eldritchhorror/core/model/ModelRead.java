@@ -18,6 +18,8 @@ public interface ModelRead {
 
     int getCurrentRound();
 
+    long getPlayTimeMillis();
+
     boolean isReckoningTriggered();
 
     int rollDie();

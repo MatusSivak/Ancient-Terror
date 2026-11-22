@@ -4,6 +4,10 @@ public class ModelSaveData implements SaveDataWrite.ModelSaveDataWrite {
     private int investigatorCount;
     private int currentRound;
     private Difficulty difficulty;
+    private long playTimeMillis;
+
+    @Override public long getPlayTimeMillis() { return playTimeMillis; }
+    public void setPlayTimeMillis(long millis) { playTimeMillis = millis; }
 
     public void setInvestigatorCount(int investigatorCount) {
         this.investigatorCount = investigatorCount;

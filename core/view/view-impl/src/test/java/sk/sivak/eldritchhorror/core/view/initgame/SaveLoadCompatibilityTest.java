@@ -11,6 +11,14 @@ import sk.sivak.eldritchhorror.core.model.save.InvestigatorsSaveData;
 import static org.junit.Assert.*;
 
 public class SaveLoadCompatibilityTest {
+    @Test public void savedDurationRoundTripsAndMissingLegacyDurationDefaultsToZero() {
+        com.badlogic.gdx.utils.Json json = new com.badlogic.gdx.utils.Json();
+        sk.sivak.eldritchhorror.core.model.save.ModelSaveData model =
+                new sk.sivak.eldritchhorror.core.model.save.ModelSaveData();
+        model.setPlayTimeMillis(86_400_123L);
+        assertEquals(86_400_123L, json.fromJson(model.getClass(), json.toJson(model)).getPlayTimeMillis());
+        assertEquals(0L, json.fromJson(model.getClass(), "{currentRound:5,investigatorCount:2}").getPlayTimeMillis());
+    }
     @Test public void olderSavesIgnoreRetiredFieldsAndRewriteOnlyCurrentState() {
         Files previous = Gdx.files;
         String[] contents = {null};

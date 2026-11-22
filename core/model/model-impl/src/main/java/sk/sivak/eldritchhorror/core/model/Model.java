@@ -28,10 +28,16 @@ public class Model implements ModelWrite {
     private boolean reckoningTriggered;
     private DiceRollSimulator diceRollSimulator;
     private boolean mythosCardTextEffect;
+    private final GamePlayTime playTime = new GamePlayTime();
+
+    @Override public long getPlayTimeMillis() { return playTime.millis(); }
+    @Override public void setPlayTimeRunning(boolean running) { playTime.setRunning(running); }
+    @Override public void finishPlayTime() { playTime.finish(); }
 
     @Override
     public void init() {
         currentRound = 1;
+        playTime.restore(0L);
         reckoningTriggered = false;
     }
 
@@ -105,6 +111,7 @@ public class Model implements ModelWrite {
     public ModelSaveData save() {
         ModelSaveData modelSaveData = new ModelSaveData();
         modelSaveData.setCurrentRound(getCurrentRound());
+        modelSaveData.setPlayTimeMillis(getPlayTimeMillis());
         modelSaveData.setInvestigatorCount(referenceCard.getPlayers());
         modelSaveData.setDifficulty(diceRollSimulator.getDifficulty());
         return modelSaveData;
@@ -114,6 +121,7 @@ public class Model implements ModelWrite {
     @Override
     public void load(ModelSaveDataRead saveData) {
         currentRound = saveData.getCurrentRound();
+        playTime.restore(saveData.getPlayTimeMillis());
         initReferenceCard(saveData.getInvestigatorCount());
         if (saveData.getDifficulty() != null) {
             switch (saveData.getDifficulty()) {

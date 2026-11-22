@@ -78,7 +78,8 @@ public class TheReporterInitListener extends AbstractInvestigatorInitListener {
             getService().hold();
             ServicePlatform.get().getTokenService().gainClueFromPool(getInvestigatorId());
             ServicePlatform.get().getInvestigatorService().improveSkill(null);
-            getService().gainConditionFromDeck(getInvestigatorId(), ConditionId.CURSED);
+            // Gameplay gains show the card and emit REGISTER_GAINED_CARD (including the Psychic).
+            ServicePlatform.get().getGameService().gainCondition(ConditionId.CURSED);
             getService().addEventCommand(in -> { resolving = false; });
             ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(previous);
             ServicePlatform.get().getInvestigatorService().showActiveInvestigator(true);
