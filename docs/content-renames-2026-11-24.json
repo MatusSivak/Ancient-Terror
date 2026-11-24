@@ -1,0 +1,670 @@
+{
+  "date": "2026-11-24",
+  "scope": "Original investigator identities and quotes; precautionary replacement of distinctive game-associated possession titles and mystery scenario titles. Generic equipment, conditions, and literary Mythos names are retained. Selection is editorial, not a determination of ownership or legal clearance.",
+  "compatibility": "Serialized enum IDs, implementation classes, resource filenames, abilities, and mechanics remain stable.",
+  "sources": [
+    "https://www.fantasyflightgames.com/en/news/2013/9/24/unlikely-heroes/",
+    "https://images-cdn.fantasyflightgames.com/filer_public/4f/34/4f34877d-f095-41d0-bd52-202a5b35d864/guardians_of_the_abyss_rules.pdf",
+    "https://www.fantasyflightgames.com/en/ffg_blog/23871/original_content"
+  ],
+  "investigators": [
+    {
+      "id": "THE_BUTLER",
+      "oldName": "Carson Sinclair",
+      "name": "Edmund Vale",
+      "oldShort": "Carson",
+      "shortName": "Edmund",
+      "quote": "The guests have vanished.\nTheir appointments have not."
+    },
+    {
+      "id": "THE_PRIEST",
+      "oldName": "Father Mateo",
+      "name": "Father Tomas Vela",
+      "oldShort": "Mateo",
+      "shortName": "Tomas",
+      "quote": "An impossible address\nstill deserves an answer."
+    },
+    {
+      "id": "THE_NUN",
+      "oldName": "Sister Mary",
+      "name": "Sister Beatrice",
+      "oldShort": "Mary",
+      "shortName": "Beatrice",
+      "quote": "Tell me your name.\nLet the thing inside you listen."
+    },
+    {
+      "id": "THE_EXPLORER",
+      "oldName": "Ursula Downs",
+      "name": "Ada Renshaw",
+      "oldShort": "Ursula",
+      "shortName": "Ada",
+      "quote": "If the road moves overnight,\nwe survey it again at dawn."
+    },
+    {
+      "id": "THE_REPORTER",
+      "oldName": "Rex Murphy",
+      "name": "Felix Mercer",
+      "oldShort": "Rex",
+      "shortName": "Felix",
+      "quote": "Tomorrow's paper is on my desk.\nWe have until midnight to change it."
+    },
+    {
+      "id": "THE_PROFESSOR",
+      "oldName": "Harvey Walters",
+      "name": "Professor Gideon Bell",
+      "oldShort": "Harvey",
+      "shortName": "Gideon",
+      "quote": "I called the tablet a forgery.\nI owe the dead a correction."
+    },
+    {
+      "id": "THE_DILETTANTE",
+      "oldName": "Jenny Barnes",
+      "name": "Vivienne Harcourt",
+      "oldShort": "Jenny",
+      "shortName": "Vivienne",
+      "quote": "These fares were paid in full.\nSomeone owes us a safe arrival."
+    },
+    {
+      "id": "THE_SALESMAN",
+      "oldName": "Bob Jenkins",
+      "name": "Arthur Fenwick",
+      "oldShort": "Bob",
+      "shortName": "Arthur",
+      "quote": "That is my signature on the receipt.\nI intend to find out who wrote it."
+    },
+    {
+      "id": "THE_EXPEDITION_LEADER",
+      "oldName": "Leo Anderson",
+      "name": "Rafael Serrano",
+      "oldShort": "Leo",
+      "shortName": "Rafael",
+      "quote": "Count the party at every crossing.\nUse names, never numbers."
+    },
+    {
+      "id": "THE_MUSICIAN",
+      "oldName": "Jim Culver",
+      "name": "Isaiah Reed",
+      "oldShort": "Jim",
+      "shortName": "Isaiah",
+      "quote": "Someone is missing from this song.\nI'll keep playing until I know who."
+    },
+    {
+      "id": "THE_MARTIAL_ARTIST",
+      "oldName": "Lily Chen",
+      "name": "Lin Meizhen",
+      "oldShort": "Lily",
+      "shortName": "Meizhen",
+      "quote": "Watch its feet.\nEven a nightmare must shift its weight."
+    },
+    {
+      "id": "THE_ROOKIE_COP",
+      "oldName": "Tommy Muldoon",
+      "name": "Owen Kessler",
+      "oldShort": "Tommy",
+      "shortName": "Owen",
+      "quote": "They lost my report twice.\nThis copy stays with me."
+    },
+    {
+      "id": "THE_BOOTLEGGER",
+      "oldName": "Finn Edwards",
+      "name": "Declan Rook",
+      "oldShort": "Finn",
+      "shortName": "Declan",
+      "quote": "I know every toll on this road.\nNone of them used to ask for years."
+    },
+    {
+      "id": "THE_HANDYMAN",
+      "oldName": "Wilson Richards",
+      "name": "Walter Briggs",
+      "oldShort": "Wilson",
+      "shortName": "Walter",
+      "quote": "That knocking isn't in the pipes.\nHand me the other wrench."
+    },
+    {
+      "id": "THE_VIOLINIST",
+      "oldName": "Patrice Hathaway",
+      "name": "Celia Voss",
+      "oldShort": "Patrice",
+      "shortName": "Celia",
+      "quote": "Leave the final bar unplayed.\nSomething is waiting for its cue."
+    },
+    {
+      "id": "THE_WAITRESS",
+      "oldName": "Agnes Baker",
+      "name": "Mabel Hensley",
+      "oldShort": "Agnes",
+      "shortName": "Mabel",
+      "quote": "Coffee first.\nThen tell me which year you came from."
+    },
+    {
+      "id": "THE_REDEEMED_CULTIST",
+      "oldName": "Diana Stanley",
+      "name": "Estelle Ward",
+      "oldShort": "Diana",
+      "shortName": "Estelle",
+      "quote": "I balanced their books.\nNow I'm here to settle the account."
+    },
+    {
+      "id": "THE_ACTRESS",
+      "oldName": "Lola Hayes",
+      "name": "Rosalind Keene",
+      "oldShort": "Lola",
+      "shortName": "Rosalind",
+      "quote": "I know this woman's lines.\nI need to find out where she lives."
+    },
+    {
+      "id": "THE_SHAMAN",
+      "oldName": "Akachi Onyele",
+      "name": "Nneka Okorie",
+      "oldShort": "Akachi",
+      "shortName": "Nneka",
+      "quote": "Let the well finish speaking.\nThen we will hear the living."
+    },
+    {
+      "id": "THE_SPY",
+      "oldName": "Trish Scarborough",
+      "name": "Vera Ashford",
+      "oldShort": "Trish",
+      "shortName": "Vera",
+      "quote": "An erased destination leaves a mark.\nThat is where we begin."
+    },
+    {
+      "id": "THE_ASTRONOMER",
+      "oldName": "Norman Withers",
+      "name": "Elias Venn",
+      "oldShort": "Norman",
+      "shortName": "Elias",
+      "quote": "Eleven seconds are missing.\nSomewhere, someone has spent them."
+    },
+    {
+      "id": "THE_ENTERTAINER",
+      "oldName": "Marie Lambeau",
+      "name": "Odette Baptiste",
+      "oldShort": "Marie",
+      "shortName": "Odette",
+      "quote": "I stopped singing a minute ago.\nWho taught the audience that verse?"
+    },
+    {
+      "id": "THE_SOLDIER",
+      "oldName": "Mark Harrigan",
+      "name": "Victor Hale",
+      "oldShort": "Mark",
+      "shortName": "Victor",
+      "quote": "The names on these uniforms\nbelong to people I can still warn."
+    },
+    {
+      "id": "THE_SAILOR",
+      "oldName": "Silas Marsh",
+      "name": "Jonas Beckett",
+      "oldShort": "Silas",
+      "shortName": "Jonas",
+      "quote": "A logbook doesn't bury my crew.\nBring her about."
+    },
+    {
+      "id": "THE_POLITICIAN",
+      "oldName": "Charlie Kane",
+      "name": "Alderman Roland Price",
+      "oldShort": "Charlie",
+      "shortName": "Roland",
+      "quote": "Before we approve the demolition,\nI want every resident accounted for."
+    },
+    {
+      "id": "THE_PSYCHIC",
+      "oldName": "Jacqueline Fine",
+      "name": "Lenora Wren",
+      "oldShort": "Jacqueline",
+      "shortName": "Lenora",
+      "quote": "This glove remembers a door.\nIts owner must never open it."
+    },
+    {
+      "id": "THE_EX_CONVICT",
+      "oldName": "\"Skids\" O' Toole",
+      "name": "Ned \"Latch\" Doran",
+      "oldShort": "Skids",
+      "shortName": "Ned",
+      "quote": "I've worked on both sides of a lock.\nThis one is holding something in."
+    },
+    {
+      "id": "THE_BOUNTY_HUNTER",
+      "oldName": "Tony Morgan",
+      "name": "Caleb Stroud",
+      "oldShort": "Tony",
+      "shortName": "Caleb",
+      "quote": "The contract said bring him back.\nIt didn't say hand him over."
+    }
+  ],
+  "cards": [
+    {
+      "type": "asset",
+      "id": "SILVER_TWILIGHT_RITUAL",
+      "oldName": "Silver Twilight Ritual",
+      "name": "Rite of the Hollow Bell"
+    },
+    {
+      "type": "asset",
+      "id": "LODGE_RESEARCHER",
+      "oldName": "Lodge Researcher",
+      "name": "Sealed Archive Fellow"
+    },
+    {
+      "type": "asset",
+      "id": "OPUS_ARCANA",
+      "oldName": "Opus Arcana",
+      "name": "The Ninth Concordance"
+    },
+    {
+      "type": "asset",
+      "id": "AGENT_OF_SECRETS",
+      "oldName": "Agent of Secrets",
+      "name": "Cipher Bureau Contact"
+    },
+    {
+      "type": "asset",
+      "id": "APPEAL_TO_THE_COUNCIL",
+      "oldName": "Appeal to the Council",
+      "name": "Emergency Petition"
+    },
+    {
+      "type": "asset",
+      "id": "MYSTIC_BOUNTY_HUNTER",
+      "oldName": "Mystic Bounty Hunter",
+      "name": "Uncanny Tracker"
+    },
+    {
+      "type": "asset",
+      "id": "GRUESOME_TALISMAN",
+      "oldName": "Gruesome Talisman",
+      "name": "Knotted Bone Charm"
+    },
+    {
+      "type": "asset",
+      "id": "SPIRIT_DAGGER",
+      "oldName": "Spirit Dagger",
+      "name": "Echo Steel Dagger"
+    },
+    {
+      "type": "artifact",
+      "id": "FLUTE_OF_THE_OUTER_GODS",
+      "oldName": "Flute of the Outer Gods",
+      "name": "The Last Breath Flute"
+    },
+    {
+      "type": "artifact",
+      "id": "GATE_BOX",
+      "oldName": "Gate Box",
+      "name": "Threshold Casket"
+    },
+    {
+      "type": "artifact",
+      "id": "GLASS_OF_MORTLAN",
+      "oldName": "Glass of Mortlan",
+      "name": "Mirror of Spent Hours"
+    },
+    {
+      "type": "artifact",
+      "id": "KHOPESH_OF_THE_ABYSS",
+      "oldName": "Khopesh of the Abyss",
+      "name": "The Hollow Crescent"
+    },
+    {
+      "type": "artifact",
+      "id": "MASK_OF_THE_WATCHER",
+      "oldName": "Mask of the Watcher",
+      "name": "Face of Still Waters"
+    },
+    {
+      "type": "artifact",
+      "id": "REQUIEM_PER_SHUGGAY",
+      "oldName": "Requiem per Shuggay",
+      "name": "The Unfinished Lament"
+    },
+    {
+      "type": "artifact",
+      "id": "MILK_OF_SHUB_NIGGURATH",
+      "oldName": "Milk of Shub-Niggurath",
+      "name": "Sap of the Black Orchard"
+    },
+    {
+      "type": "artifact",
+      "id": "RUBY_OF_RLYEH",
+      "oldName": "Ruby of R'lyeh",
+      "name": "Ember of the Drowned City"
+    },
+    {
+      "type": "artifact",
+      "id": "SATCHEL_OF_THE_VOID",
+      "oldName": "Satchel of the Void",
+      "name": "The Bottomless Dispatch Bag"
+    },
+    {
+      "type": "artifact",
+      "id": "SERPENT_CROWN",
+      "oldName": "Serpent Crown",
+      "name": "Diadem of Coiled Wills"
+    },
+    {
+      "type": "artifact",
+      "id": "SWORD_OF_SAINT_JEROME",
+      "oldName": "Sword of Saint Jerome",
+      "name": "Oathkeeper's Edge"
+    },
+    {
+      "type": "artifact",
+      "id": "SWORD_OF_YHA_TALLA",
+      "oldName": "Sword of Y'ha-Talla",
+      "name": "The Undertow Blade"
+    },
+    {
+      "type": "artifact",
+      "id": "TTKA_HALOT",
+      "oldName": "T'tka Halot",
+      "name": "The Ashen Palimpsest"
+    },
+    {
+      "type": "artifact",
+      "id": "CRYSTAL_OF_THE_ELDER_THINGS",
+      "oldName": "Crystal of the Elder Things",
+      "name": "Prism of Buried Winters"
+    },
+    {
+      "type": "spell",
+      "id": "VOICE_OF_RA",
+      "oldName": "Voice of Ra",
+      "name": "Borrowed Radiance"
+    },
+    {
+      "type": "spell",
+      "id": "FEED_THE_MIND",
+      "oldName": "Feed the Mind",
+      "name": "Kindle Recollection"
+    },
+    {
+      "type": "spell",
+      "id": "PLUMB_THE_VOID",
+      "oldName": "Plumb the Void",
+      "name": "Fold the Distance"
+    },
+    {
+      "type": "spell",
+      "id": "MISTS_OF_RELEH",
+      "oldName": "Mists of Releh",
+      "name": "Veil of Unseen Steps"
+    },
+    {
+      "type": "spell",
+      "id": "FLESH_WARD",
+      "oldName": "Flesh Ward",
+      "name": "Mantle of Quiet Iron"
+    },
+    {
+      "type": "spell",
+      "id": "INSTILL_BRAVERY",
+      "oldName": "Instill Bravery",
+      "name": "Steady the Heart"
+    },
+    {
+      "type": "spell",
+      "id": "BLESSING_OF_ISIS",
+      "oldName": "Blessing of Isis",
+      "name": "Dawnkeeper's Grace"
+    },
+    {
+      "type": "spell",
+      "id": "STORM_OF_SPIRITS",
+      "oldName": "Storm of Spirits",
+      "name": "Chorus of the Unburied"
+    },
+    {
+      "type": "spell",
+      "id": "ARCANE_INSIGHT",
+      "oldName": "Arcane Insight",
+      "name": "Read the Hidden Pattern"
+    },
+    {
+      "type": "spell",
+      "id": "HEALING_WORDS",
+      "oldName": "Healing Words",
+      "name": "Litany of Mending"
+    }
+  ],
+  "mysteries": [
+    {
+      "key": "mystery.azathoth.seed.name",
+      "name": "The Stone That Dreams",
+      "slovakName": "Kameň, ktorý sníva",
+      "oldName": "Seed of the Daemon Sultan",
+      "oldSlovakName": "Semeno démonického sultána"
+    },
+    {
+      "key": "mystery.azathoth.omen.name",
+      "name": "A Sky Without Bearings",
+      "slovakName": "Obloha bez smeru",
+      "oldName": "Omen of Devastation",
+      "oldSlovakName": "Znamenie skazy"
+    },
+    {
+      "key": "mystery.azathoth.occult.name",
+      "name": "The Last Margin Note",
+      "slovakName": "Posledná poznámka na okraji",
+      "oldName": "Occult Research",
+      "oldSlovakName": "Okultný výskum"
+    },
+    {
+      "key": "mystery.azathoth.trueName.name",
+      "name": "A Name Beneath the Noise",
+      "slovakName": "Meno pod vrstvou hluku",
+      "oldName": "The True Name",
+      "oldSlovakName": "Pravé meno"
+    },
+    {
+      "key": "mystery.azathoth.greenFlame.name",
+      "name": "The Emerald Pyre",
+      "slovakName": "Smaragdová hranica",
+      "oldName": "The Green Flame",
+      "oldSlovakName": "Zelený plameň"
+    },
+    {
+      "key": "mystery.azathoth.voice.name",
+      "name": "The Silence After the Score",
+      "slovakName": "Ticho po poslednom takte",
+      "oldName": "Voice of Azathoth",
+      "oldSlovakName": "Hlas Azathotha"
+    },
+    {
+      "key": "mystery.cthulhu.queen.name",
+      "name": "The Matriarch Below",
+      "slovakName": "Pramatka v hlbinách",
+      "oldName": "Queen of the Deep Ones",
+      "oldSlovakName": "Kráľovná Hlbiných"
+    },
+    {
+      "key": "mystery.cthulhu.threateningSeas.name",
+      "name": "Soundings of Disaster",
+      "slovakName": "Meranie hlbín skazy",
+      "oldName": "Threatening Seas",
+      "oldSlovakName": "Hroziace moria"
+    },
+    {
+      "key": "mystery.cthulhu.deepOnesAttack.name",
+      "name": "Footprints Above the Tide",
+      "slovakName": "Stopy nad prílivom",
+      "oldName": "The Deep Ones Attack!",
+      "oldSlovakName": "Útok Hlbiných!"
+    },
+    {
+      "key": "mystery.cthulhu.starsRight.name",
+      "name": "The Sleeper's Meridian",
+      "slovakName": "Poludník spiaceho",
+      "oldName": "The Stars Are Right!",
+      "oldSlovakName": "Hviezdy sú priaznivé!"
+    },
+    {
+      "key": "mystery.cthulhu.watchingStars.name",
+      "name": "The Vigil of Lenses",
+      "slovakName": "Hliadka ďalekohľadov",
+      "oldName": "Watching The Stars",
+      "oldSlovakName": "Pozorovanie hviezd"
+    },
+    {
+      "key": "mystery.cthulhu.rlyehRisen.name",
+      "name": "Streets Beneath the Wake",
+      "slovakName": "Ulice pod lodnou brázdou",
+      "oldName": "R'lyeh Risen",
+      "oldSlovakName": "R'lyeh povstáva"
+    },
+    {
+      "key": "mystery.cthulhu.risenSea.name",
+      "name": "When the Ocean Stands",
+      "slovakName": "Keď sa oceán postaví",
+      "oldName": "Risen From the Sea",
+      "oldSlovakName": "Povstalý z mora"
+    },
+    {
+      "key": "mystery.shub.blasphemy.name",
+      "name": "The Orchard That Hungers",
+      "slovakName": "Sad, ktorý hladuje",
+      "oldName": "Blasphemy of the Black Goat",
+      "oldSlovakName": "Rúhanie čiernej kozy"
+    },
+    {
+      "key": "mystery.shub.hourLens.name",
+      "name": "Moonlight Through Bone",
+      "slovakName": "Mesačný svit cez kosť",
+      "oldName": "Hour of the Moon Lens",
+      "oldSlovakName": "Hodina mesačnej šošovky"
+    },
+    {
+      "key": "mystery.shub.spawn.name",
+      "name": "Tracks in the Root Cellar",
+      "slovakName": "Stopy v pivnici",
+      "oldName": "Spawn of the Black Goat",
+      "oldSlovakName": "Plod čiernej kozy"
+    },
+    {
+      "key": "mystery.shub.nature.name",
+      "name": "Anatomy of the Endless Brood",
+      "slovakName": "Anatómia nekonečného potomstva",
+      "oldName": "Nature of the All-Mother",
+      "oldSlovakName": "Povaha Všematky"
+    },
+    {
+      "key": "mystery.shub.hunting.name",
+      "name": "The Thousandfold Trail",
+      "slovakName": "Tisícnásobná stopa",
+      "oldName": "Hunting the Thousand",
+      "oldSlovakName": "Lov na tisícku"
+    },
+    {
+      "key": "mystery.shub.rituals.name",
+      "name": "Altars Under the Brambles",
+      "slovakName": "Oltáre pod tŕním",
+      "oldName": "Rituals in the Wild",
+      "oldSlovakName": "Rituály v divočine"
+    },
+    {
+      "key": "mystery.shub.battleWoods.name",
+      "name": "The Forest Closes In",
+      "slovakName": "Les sa zviera",
+      "oldName": "Battle in the Woods",
+      "oldSlovakName": "Bitka v lesoch"
+    },
+    {
+      "key": "mystery.yog.spawn.name",
+      "name": "The Heir Behind the Wall",
+      "slovakName": "Dedič za stenou",
+      "oldName": "Spawn of Yog-Sothoth",
+      "oldSlovakName": "Plod Yog-Sothotha"
+    },
+    {
+      "key": "mystery.yog.whereBrokeThrough.name",
+      "name": "Scars Across the Threshold",
+      "slovakName": "Jazvy naprieč prahom",
+      "oldName": "Where the Old Ones Broke Through",
+      "oldSlovakName": "Kde sa prerazili Starí"
+    },
+    {
+      "key": "mystery.yog.beyondOne.name",
+      "name": "A Visitor Without Distance",
+      "slovakName": "Návštevník bez vzdialenosti",
+      "oldName": "The Beyond One",
+      "oldSlovakName": "Ten z beyondu"
+    },
+    {
+      "key": "mystery.yog.stoneCircles.name",
+      "name": "The Standing Stone Circuit",
+      "slovakName": "Okruh vztýčených kameňov",
+      "oldName": "The Stone Circles",
+      "oldSlovakName": "Kamenné kruhy"
+    },
+    {
+      "key": "mystery.yog.void.name",
+      "name": "The Country Between Doors",
+      "slovakName": "Krajina medzi dverami",
+      "oldName": "Void Between Worlds",
+      "oldSlovakName": "Prázdnota medzi svetmi"
+    },
+    {
+      "key": "mystery.yog.arcane.name",
+      "name": "An Equation for Elsewhere",
+      "slovakName": "Rovnica pre iné miesto",
+      "oldName": "Arcane Understanding",
+      "oldSlovakName": "Arkánne porozumenie"
+    },
+    {
+      "key": "mystery.yog.keyGate.name",
+      "name": "The Lock That Learned Your Name",
+      "slovakName": "Zámok, ktorý pozná tvoje meno",
+      "oldName": "The Key and the Gate",
+      "oldSlovakName": "Kľúč a brána"
+    },
+    {
+      "key": "mystery.yig.CROWN_OF_THE_SERPENT.name",
+      "name": "The Will Beneath the Diadem",
+      "slovakName": "Vôľa pod diadémom",
+      "oldName": "Crown of the Serpent",
+      "oldSlovakName": "Hadia koruna"
+    },
+    {
+      "key": "mystery.yig.DESCENDANTS_OF_YIG.name",
+      "name": "A Bloodline Under Scales",
+      "slovakName": "Rodokmeň pod šupinami",
+      "oldName": "Descendants of Yig",
+      "oldSlovakName": "Potomkovia Yiga"
+    },
+    {
+      "key": "mystery.yig.KN_YAN_UNEARTHED.name",
+      "name": "The Vault Beneath the Hills",
+      "slovakName": "Klenba pod kopcami",
+      "oldName": "K'n-yan Unearthed",
+      "oldSlovakName": "Odhalený K'n-yan"
+    },
+    {
+      "key": "mystery.yig.MIGRATION_OF_SERPENTS.name",
+      "name": "Roads of Living Coils",
+      "slovakName": "Cesty živých závitov",
+      "oldName": "Migration of Serpents",
+      "oldSlovakName": "Sťahovanie hadov"
+    },
+    {
+      "key": "mystery.yig.RISE_OF_THE_SERPENT_PEOPLE.name",
+      "name": "The Molting of Cities",
+      "slovakName": "Mestá zvliekajú kožu",
+      "oldName": "Rise of the Serpent People",
+      "oldSlovakName": "Vzostup hadích ľudí"
+    },
+    {
+      "key": "mystery.yig.THE_WINGED_SERPENT.name",
+      "name": "A Shadow Across the Canopy",
+      "slovakName": "Tieň nad korunami stromov",
+      "oldName": "The Winged Serpent",
+      "oldSlovakName": "Okrídlený had"
+    },
+    {
+      "key": "mystery.yig.SERPENTS_NEST.name",
+      "name": "The Burrow Without End",
+      "slovakName": "Nora bez konca",
+      "oldName": "Serpent's Nest",
+      "oldSlovakName": "Hadie hniezdo"
+    }
+  ]
+}

@@ -112,7 +112,7 @@ public class AbstractCardReckoningListenerTest {
         events.fireDirectEvent(DirectEvent.RECKONING_CARDS_2, ReckoningFireType.CHARGE);
         events.fireDirectEvent(DirectEvent.RECKONING_CARDS_2, ReckoningFireType.FIRE);
         assertEquals(1, pending.size());
-        // Serpent Crown's earlier queued effect discards this Ally before its effect runs.
+        // Diadem of Coiled Wills's earlier queued effect discards this Ally before its effect runs.
         ally.unregister();
         pending.remove(0).accept(null);
         assertEquals(0, triggered);

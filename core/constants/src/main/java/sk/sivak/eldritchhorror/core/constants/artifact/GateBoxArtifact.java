@@ -16,7 +16,7 @@ public class GateBoxArtifact extends AbstractArtifactInfo {
 
     @Override
     public String getName() {
-        return "Gate Box";
+        return getId().asString();
     }
 
     @Override

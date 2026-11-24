@@ -137,7 +137,7 @@ public class CardDestructionPreview extends ApplicationAdapter {
                 new sk.sivak.eldritchhorror.core.view.components.combat.MonsterCombatTable();
         sk.sivak.eldritchhorror.core.view.components.combat.CombatInterruption.start(table, InvestigatorId.values()[0]);
         // Live crash 2d9ee869: SHOW_ACTIVE_INVESTIGATOR refreshes the HUD, then
-        // CONFIRM_TEST for Flesh Ward suspends the existing combat panel.
+        // CONFIRM_TEST for Mantle of Quiet Iron suspends the existing combat panel.
         sk.sivak.eldritchhorror.core.view.test.TestViewImpl testView =
                 new sk.sivak.eldritchhorror.core.view.test.TestViewImpl();
         @SuppressWarnings("unchecked")
@@ -150,7 +150,7 @@ public class CardDestructionPreview extends ApplicationAdapter {
                 0, 3, 0, java.util.Collections.emptyList(), 0, false)
                 .subscribe(ignored -> confirmed.incrementAndGet(), error -> { throw new RuntimeException(error); });
         require(confirmed.get() == 1 && bar.getCurrentValue() == 4 && table.isInterrupted() && table.isLocked(),
-                "Flesh Ward test failed after a four-token HUD refresh");
+                "Mantle of Quiet Iron test failed after a four-token HUD refresh");
         sk.sivak.eldritchhorror.core.view.components.combat.CombatInterruption.finish();
         // confirmTest also fades the map curtain. Drive its real stage through
         // both fades so this scenario leaves no actions for subsequent checks.

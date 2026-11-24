@@ -71,7 +71,7 @@ public class TheReporterInitListener extends AbstractInvestigatorInitListener {
         ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(getInvestigatorId());
         ServicePlatform.get().getInvestigatorService().showActiveInvestigator(true);
         Question<Object> question = new Question<>();
-        question.setTitle("Rex is no longer Cursed: gain 1 Clue, improve 1 skill and gain a Cursed Condition.");
+        question.setTitle("Felix is no longer Cursed: gain 1 Clue, improve 1 skill and gain a Cursed Condition.");
         question.setPortraitBeforeTitle(getInvestigatorId());
         question.setOptions(Question.Option.okOption);
         ServicePlatform.get().getGameService().ask(question).subscribe(answer -> {

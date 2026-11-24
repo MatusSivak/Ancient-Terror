@@ -66,7 +66,7 @@ public class HealingWordsListener extends AbstractSpellListener<HealingWordsSpel
             ShowCardRequest showCardRequest = new ShowCardRequest();
             showCardRequest.setSpellInfo(spellInfo);
             showCardRequest.setHideType(HideType.RETURN);
-            showCardRequest.setTitle("Cast Healing Words?");
+            showCardRequest.setTitle("Cast Litany of Mending?");
             showCardRequest.setDisplayAssetResponseType(DisplayAssetResponseType.YES_NO);
             Single<ShowCardResponse> displaySpell = ServicePlatform.get().getGameService().showCard(showCardRequest);
             displaySpell.subscribe(response -> {

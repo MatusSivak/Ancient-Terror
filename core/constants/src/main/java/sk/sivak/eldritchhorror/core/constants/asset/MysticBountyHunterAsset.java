@@ -16,7 +16,7 @@ public class MysticBountyHunterAsset extends AbstractAssetInfo {
 
     @Override
     public String getName() {
-        return "Mystic Bounty Hunter";
+        return getId().asString();
     }
 
     @Override

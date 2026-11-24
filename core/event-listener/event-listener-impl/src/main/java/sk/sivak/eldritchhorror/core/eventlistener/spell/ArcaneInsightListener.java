@@ -127,7 +127,7 @@ public class ArcaneInsightListener extends AbstractSpellListener<ArcaneInsightSp
             ShowCardRequest showCardRequest = new ShowCardRequest();
             showCardRequest.setSpellInfo(spellInfo);
             showCardRequest.setHideType(HideType.DISABLE_ALWAYS);
-            showCardRequest.setTitle("Cast Arcane Insight.");
+            showCardRequest.setTitle("Cast Read the Hidden Pattern.");
             showCardRequest.setDisplayAssetResponseType(DisplayAssetResponseType.OK);
             Single<ShowCardResponse> displaySpell = ServicePlatform.get().getGameService().showCard(showCardRequest);
             displaySpell.subscribe(response -> {

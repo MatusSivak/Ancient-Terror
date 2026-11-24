@@ -16,7 +16,7 @@ public class LodgeResearcherAsset extends AbstractAssetInfo {
 
     @Override
     public String getName() {
-        return "Lodge Researcher";
+        return getId().asString();
     }
 
     @Override

@@ -267,7 +267,7 @@ public class PromptPreview extends ApplicationAdapter {
         tick(90);
         require(card.localToStageCoordinates(new Vector2()).y >= button.getTop() + 9.9f, "Standalone button overlaps card");
         InfoStage.setBottomHeight(button.getTop() + 5);
-        LabelTable prompt = LabelTable.createAndShowTable(0, "Gain 'Requiem per Shuggay' Artifact instead?");
+        LabelTable prompt = LabelTable.createAndShowTable(0, "Gain 'The Unfinished Lament' Artifact instead?");
         InfoStage.addBigActor(null, prompt, null, null);
         tick(100);
         require(card.localToStageCoordinates(new Vector2()).y >= prompt.getTop() + 9.9f, "Prompt overlaps card");
@@ -714,7 +714,7 @@ public class PromptPreview extends ApplicationAdapter {
         System.out.println("PASS: monster fireballs hit the on-screen copy of the investigator stand");
     }
     /**
-     * Flesh Ward style interruption: the monster fades away (and torn tokens go back on the bar),
+     * Mantle of Quiet Iron style interruption: the monster fades away (and torn tokens go back on the bar),
      * then returns with the darkened world when the fight continues.
      */
     @SuppressWarnings("unchecked")

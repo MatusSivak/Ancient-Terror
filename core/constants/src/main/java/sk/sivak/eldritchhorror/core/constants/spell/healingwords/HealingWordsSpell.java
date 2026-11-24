@@ -17,7 +17,7 @@ public class HealingWordsSpell extends AbstractSpellInfo {
 
     @Override
     public String getName() {
-        return "Healing Words";
+        return getId().asString();
     }
 
     @Override

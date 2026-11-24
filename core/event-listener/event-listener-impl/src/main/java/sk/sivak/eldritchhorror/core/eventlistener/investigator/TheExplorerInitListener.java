@@ -92,7 +92,7 @@ public class TheExplorerInitListener extends AbstractInvestigatorInitListener {
             return;
         }
         Question<Boolean> question = new Question<>();
-        question.setTitle("Use Ursula's once-per-round ability to spend 1 less Focus?");
+        question.setTitle("Use Ada's once-per-round ability to spend 1 less Focus?");
         question.setPortraitBeforeTitle(getInvestigatorId());
         question.setOptions(Question.Option.noYesOptions);
         ServicePlatform.get().getGameService().ask(question).subscribe(answer -> {

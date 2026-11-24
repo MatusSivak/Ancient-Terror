@@ -36,7 +36,7 @@ public class TheButlerInitListener extends AbstractInvestigatorInitListener {
                 if (!preparedForTravel) return;
                 preparedForTravel = false;
                 Question<PathType> question = new Question<>();
-                question.setTitle("Carson: gain one additional travel ticket");
+                question.setTitle("Edmund: gain one additional travel ticket");
                 question.setPortraitBeforeTitle(getInvestigatorId());
                 question.setOptions(java.util.Arrays.asList(new Question.Option<>("Ship", PathType.SHIP), new Question.Option<>("Train", PathType.TRAIN)));
                 ServicePlatform.get().getGameService().ask(question).subscribe(answer ->

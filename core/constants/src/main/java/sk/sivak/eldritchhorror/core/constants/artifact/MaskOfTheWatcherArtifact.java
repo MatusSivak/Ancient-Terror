@@ -16,7 +16,7 @@ public class MaskOfTheWatcherArtifact extends AbstractArtifactInfo {
 
     @Override
     public String getName() {
-        return "Mask of the Watcher";
+        return getId().asString();
     }
 
     @Override

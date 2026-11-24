@@ -475,7 +475,6 @@ public class CustomAssetManager extends AssetManager {
         // load("ancient_one/AZATHOTH.png", Texture.class);
 //        load("ancient_one_label.png", Texture.class);
         load("valuelabel.png", Texture.class);
-//        load("monster_sheet.png", Texture.class);
         load("discard_label.png", Texture.class);
         load("mystery_background.png", Texture.class);
         load("map/redpin.png", Texture.class);
@@ -562,7 +561,6 @@ public class CustomAssetManager extends AssetManager {
     public final static String ANCIENT_ONE_AZATHOTH_LABEL = "ancient_one/label_azathoth.png";
     public final static String ANCIENT_ONE_LABEL_SK = "ancient_one_label_sk.png";
     public final static String VALUE_LABEL = "valuelabel.png";
-    public final static String MONSTER_SHEET = "monster_sheet.png";
     public final static String ANCIENT_ONE_AZATHOTH = "ancient_one/AZATHOTH.png";
 
     public final static String HOURGLASS = "hourglass.png";

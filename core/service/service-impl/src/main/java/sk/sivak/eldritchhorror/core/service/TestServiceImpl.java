@@ -341,7 +341,7 @@ public class TestServiceImpl extends AbstractCommonService implements TestServic
                 execute(new ActionCommand<>(testActionProvider.destroyDamage(testResult.getDiceRolls()), "DESTROY_DAMAGE"));
                 convertTo(CombatData.class, () -> combatData);
                 executeHookable(testActionProvider.destroyHealth());
-                this.<CombatData>addEventCommand(cd -> { // flesh ward triggers here
+                this.<CombatData>addEventCommand(cd -> { // Mantle of Quiet Iron triggers here
                     tokenService.loseHealth(cd.getHealthLost());
                 });
 

@@ -17,7 +17,7 @@ public class BlessingOfIsisSpell extends AbstractSpellInfo {
 
     @Override
     public String getName() {
-        return "Blessing of Isis";
+        return getId().asString();
     }
 
     @Override

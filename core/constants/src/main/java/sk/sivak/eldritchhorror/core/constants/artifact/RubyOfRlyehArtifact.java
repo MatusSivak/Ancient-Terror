@@ -16,7 +16,7 @@ public class RubyOfRlyehArtifact extends AbstractArtifactInfo {
 
     @Override
     public String getName() {
-        return "Ruby of R'lyeh";
+        return getId().asString();
     }
 
     @Override

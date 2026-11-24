@@ -8,8 +8,8 @@ import sk.sivak.eldritchhorror.core.constants.card.CardIdUtils;
  */
 public enum AssetId implements CardId {
     AGENCY_QUARANTINE,
-    AGENT_OF_SECRETS,
-    APPEAL_TO_THE_COUNCIL,
+    AGENT_OF_SECRETS("Cipher Bureau Contact"),
+    APPEAL_TO_THE_COUNCIL("Emergency Petition"),
     ARCANE_BLADE,
     ARCANE_MANUSCRIPTS,
     ARCANE_TOME, // YES
@@ -38,7 +38,7 @@ public enum AssetId implements CardId {
     FINE_CLOTHES,
     FISHING_NET,
     FRESH_FRUIT,
-    GRUESOME_TALISMAN,
+    GRUESOME_TALISMAN("Knotted Bone Charm"),
     HANDCUFFS, // YES
     HIRED_MUSCLE,
     HOLY_CROSS, // YES
@@ -49,15 +49,15 @@ public enum AssetId implements CardId {
     KING_JAMES_BIBLE,
     LANTERN,
     LAVISH_FEAST,
-    LODGE_RESEARCHER, // YES
+    LODGE_RESEARCHER("Sealed Archive Fellow"), // YES
     LUCKY_CIGARETTE_CASE,
     LUCKY_RABBITS_FOOT,
     LUCKY_RING,
     MEDICAL_JOURNAL,
     MUSEUM_CURATOR, // TODO LATER gain relic unique asset
     MYSTERIOUS_TOME,
-    MYSTIC_BOUNTY_HUNTER,
-    OPUS_ARCANA,
+    MYSTIC_BOUNTY_HUNTER("Uncanny Tracker"),
+    OPUS_ARCANA("The Ninth Concordance"),
     PERSONAL_ASSISTANT,
     POCKET_WATCH, // YES
     POLICE_ASSISTANCE,
@@ -69,9 +69,9 @@ public enum AssetId implements CardId {
     RESEARCH_STUDENT,
     RITUAL_DAGGER,
     SANCTUARY, // YES
-    SILVER_TWILIGHT_RITUAL,
+    SILVER_TWILIGHT_RITUAL("Rite of the Hollow Bell"),
     SPECIALIZED_TRAINING,
-    SPIRIT_DAGGER,
+    SPIRIT_DAGGER("Echo Steel Dagger"),
     SYNDICATE_AGENT,
     TEAR_GAS,
     TOME_OF_SECRETS,
@@ -101,9 +101,20 @@ public enum AssetId implements CardId {
     WINCHESTER_RIFLE,
     ;
 
+    // Keep enum identifiers stable for saved games and reflective class lookup.
+    private final String displayName;
+
+    AssetId() {
+        this(null);
+    }
+
+    AssetId(String displayName) {
+        this.displayName = displayName;
+    }
+
     @Override
     public String asString() {
-        return CardIdUtils.asString(this);
+        return displayName != null ? displayName : CardIdUtils.asString(this);
     }
 
     public static void main(String[] args) throws ClassNotFoundException, IllegalAccessException, InstantiationException {

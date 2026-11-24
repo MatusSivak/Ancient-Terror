@@ -1,0 +1,639 @@
+{
+  "date": "2026-11-24",
+  "file": "core/event-listener/event-listener-impl/src/main/resources/encounter/otherworld.properties",
+  "status": "complete",
+  "approach": "Replace all 30 premises, titles, and narrative branches with original scenes. Verify against OtherWorld1Encounter through OtherWorld30Encounter and shared choice templates. Preserve keys, tests, costs, rewards, conditions, and gameplay code.",
+  "reviewRules": [
+    "Every gate-closing branch explicitly seals or disables the crossing.",
+    "A failed check does not grant an unimplemented reward or close a gate.",
+    "Clue and Spell rewards come from actionable evidence or a learned practice.",
+    "Random Artifact and Ally rewards do not promise a particular object or named person.",
+    "Declined, unaffordable, already-Delayed, no-Item, and no-Ally branches remain distinct.",
+    "Already-Delayed reward choices give neither a second delay nor a reward."
+  ],
+  "entries": [
+    {
+      "encounter": 1,
+      "title": "The Constellation Nursery",
+      "status": "rewritten_and_branch_reviewed",
+      "premise": "A nursery grows constellations on suspended wires; a misplaced stellar thread feeds the Gate.",
+      "mechanics": "Observation -1: pass closes Gate, then Lore gives choice of 1 Clue or 1 Spell; failed Lore loses 2 Sanity. Failed Observation: lose 3 Sanity unless spending 1 Clue.",
+      "edgeCases": "Unavailable Clue has its own failed calibration narration; neither initial failure branch closes the Gate.",
+      "changedKeys": [
+        "1.title",
+        "1.flavor",
+        "1.pass.flavor",
+        "1.pass.flavor.2",
+        "1.pass.pass.flavor",
+        "1.pass.pass.option.1.flavor",
+        "1.pass.pass.option.2.flavor",
+        "1.pass.fail.flavor",
+        "1.fail.flavor",
+        "1.fail.option.1.flavor",
+        "1.fail.option.1.flavor.2",
+        "1.fail.option.2.flavor"
+      ]
+    },
+    {
+      "encounter": 2,
+      "title": "The Museum of Unlived Days",
+      "status": "rewritten_and_branch_reviewed",
+      "premise": "An exhibition of unrealized futures treats the investigator's arrival as an exhibit to be catalogued.",
+      "mechanics": "Lore -1: close Gate, then Observation gains 2 Clues or nothing. Failed opening Lore leads to Lore: no effect on pass, lose 6 Sanity on fail.",
+      "edgeCases": "The final failed Lore is a severe mental collapse, not a curse or physical wound; neutral outcomes grant nothing.",
+      "changedKeys": [
+        "2.title",
+        "2.flavor",
+        "2.pass.flavor",
+        "2.pass.flavor.2",
+        "2.pass.pass.flavor",
+        "2.pass.fail.flavor",
+        "2.fail.flavor",
+        "2.fail.pass.flavor",
+        "2.fail.fail.flavor"
+      ]
+    },
+    {
+      "encounter": 3,
+      "title": "The Orchard of Borrowed Memories",
+      "status": "rewritten_and_branch_reviewed",
+      "premise": "A root network stores memories; the investigator must untie the graft linking it to Earth.",
+      "mechanics": "Lore -1: close Gate, then Will gains 1 Clue or nothing. Initial fail: lose 2 Sanity and gain Paranoia unless spending 1 Clue.",
+      "edgeCases": "Passing the final Will yields actionable evidence; spending a Clue prevents both mental penalties without closing the Gate.",
+      "changedKeys": [
+        "3.title",
+        "3.flavor",
+        "3.pass.flavor",
+        "3.pass.flavor.2",
+        "3.pass.pass.flavor",
+        "3.pass.fail.flavor",
+        "3.fail.flavor",
+        "3.fail.option.1.flavor",
+        "3.fail.option.1.flavor.2",
+        "3.fail.option.2.flavor"
+      ]
+    },
+    {
+      "encounter": 4,
+      "title": "The Reservoir Above the Sky",
+      "status": "rewritten_and_branch_reviewed",
+      "premise": "An inverted reservoir's sluice script governs a leak from outside reality; a failed repair can release catastrophe.",
+      "mechanics": "Lore -1: close Gate; optional Delay for 2 Clues. Failed Lore: Influence prevents a disaster, or Doom advances.",
+      "edgeCases": "Already-Delayed acceptance gives no new reward; refusal is neutral. Doom comes from opening the reservoir, not personal injury.",
+      "changedKeys": [
+        "4.title",
+        "4.flavor",
+        "4.pass.flavor",
+        "4.pass.flavor.2",
+        "4.pass.pass.flavor",
+        "4.pass.pass.flavor.2",
+        "4.pass.fail.flavor",
+        "4.fail.flavor",
+        "4.fail.pass.flavor",
+        "4.fail.fail.flavor"
+      ]
+    },
+    {
+      "encounter": 5,
+      "title": "The Unbuilt Station",
+      "status": "rewritten_and_branch_reviewed",
+      "premise": "Railway workers assemble a station ahead of its own history; a runaway construction gantry threatens the investigator.",
+      "mechanics": "Influence -1: close Gate; optional Delay for 2 Clues. Failed Influence: Strength prevents harm or lose 6 Health.",
+      "edgeCases": "Already Delayed earns no ledgers; failed Strength is a major crushing accident with no additional Injury card promised.",
+      "changedKeys": [
+        "5.title",
+        "5.flavor",
+        "5.pass.flavor",
+        "5.pass.flavor.2",
+        "5.pass.pass.flavor",
+        "5.pass.pass.flavor.2",
+        "5.pass.fail.flavor",
+        "5.fail.flavor",
+        "5.fail.pass.flavor",
+        "5.fail.fail.flavor"
+      ]
+    },
+    {
+      "encounter": 6,
+      "title": "The Kiln of Small Worlds",
+      "status": "rewritten_and_branch_reviewed",
+      "premise": "A ceramic workshop fires miniature worlds; the Gate is a fault in a ritual kiln.",
+      "mechanics": "Lore: close Gate and optionally become Delayed for 1 Spell. Initial fail: Will avoids loss or lose 3 Sanity.",
+      "edgeCases": "Declining study and already-Delayed acceptance grant no Spell. Failed Will causes mental distress only.",
+      "changedKeys": [
+        "6.title",
+        "6.flavor",
+        "6.pass.flavor",
+        "6.pass.flavor.2",
+        "6.pass.pass.flavor",
+        "6.pass.pass.flavor.2",
+        "6.pass.fail.flavor",
+        "6.fail.flavor",
+        "6.fail.pass.flavor",
+        "6.fail.fail.flavor"
+      ]
+    },
+    {
+      "encounter": 7,
+      "title": "The Valley of Repeated Thunder",
+      "status": "rewritten_and_branch_reviewed",
+      "premise": "A storm repeats and falsifies the traveler's experiences; verified discoveries help resist it, then a stone resonator must be moved.",
+      "mechanics": "Will -1 with +1 die per Clue: pass leads to Strength, closing Gate on pass or losing 2 Health and becoming Delayed on fail. Initial fail causes Delay and Hallucinations.",
+      "edgeCases": "Clues support the initial test without being spent. The first failure does not run a Strength test or close the Gate.",
+      "changedKeys": [
+        "7.title",
+        "7.flavor",
+        "7.pass.flavor",
+        "7.pass.pass.flavor",
+        "7.pass.fail.flavor",
+        "7.fail.flavor"
+      ]
+    },
+    {
+      "encounter": 8,
+      "title": "The House of Unmeasured Rooms",
+      "status": "rewritten_and_branch_reviewed",
+      "premise": "An expanding house bends rooms into impossible angles; a folding plan controls the Gate, while memory-absorbing wallpaper threatens those who panic.",
+      "mechanics": "Will: pass leads to Lore, close Gate or lose 2 Health. Fail leads to Strength, no effect or Amnesia.",
+      "edgeCases": "The Strength escape avoids the memory loss but does not seal the Gate; no Delay is awarded for the neutral branch.",
+      "changedKeys": [
+        "8.title",
+        "8.flavor",
+        "8.pass.flavor",
+        "8.pass.pass.flavor",
+        "8.pass.fail.flavor",
+        "8.fail.flavor",
+        "8.fail.pass.flavor",
+        "8.fail.fail.flavor"
+      ]
+    },
+    {
+      "encounter": 9,
+      "title": "The Shore Without Names",
+      "status": "rewritten_and_branch_reviewed",
+      "premise": "A shore washes identities out of visitors; tidal knots can interrupt its connection to Earth.",
+      "mechanics": "Will: pass leads to Lore, close Gate or lose 2 Health. Initial failure gives Hallucinations unless 1 Clue is spent.",
+      "edgeCases": "The sacrificed Clue redirects the tide but grants no closing or reward. Hallucinations are persistent false sounds and sights, not Amnesia.",
+      "changedKeys": [
+        "9.title",
+        "9.flavor",
+        "9.pass.flavor",
+        "9.pass.pass.flavor",
+        "9.pass.fail.flavor",
+        "9.fail.flavor",
+        "9.fail.option.1.flavor",
+        "9.fail.option.1.flavor.2",
+        "9.fail.option.2.flavor"
+      ]
+    },
+    {
+      "encounter": 10,
+      "title": "The Furnace Choir",
+      "status": "rewritten_and_branch_reviewed",
+      "premise": "A furnace-powered settlement communicates through clay chimes; negotiation grants access to a harmonic seal.",
+      "mechanics": "Influence: pass leads to Lore, close Gate or lose 1 Sanity. Initial failure loses 2 Sanity unless spending 1 Clue.",
+      "edgeCases": "All mental costs arise from forced harmonic patterns; no physical burns or Spell rewards are implied.",
+      "changedKeys": [
+        "10.title",
+        "10.flavor",
+        "10.pass.flavor",
+        "10.pass.pass.flavor",
+        "10.pass.fail.flavor",
+        "10.fail.flavor",
+        "10.fail.option.1.flavor",
+        "10.fail.option.1.flavor.2",
+        "10.fail.option.2.flavor"
+      ]
+    },
+    {
+      "encounter": 11,
+      "title": "The Snowfield of Unfinished Hours",
+      "status": "rewritten_and_branch_reviewed",
+      "premise": "Snow preserves interrupted moments; crossing a stationary storm requires understanding and holding a temporal cadence.",
+      "mechanics": "Lore: pass leads to Will, close Gate or Delay. Initial fail causes Amnesia unless 1 Clue is spent.",
+      "edgeCases": "Failed Will costs time only; Clue payment preserves memory without completing the temporal seal.",
+      "changedKeys": [
+        "11.title",
+        "11.flavor",
+        "11.pass.flavor",
+        "11.pass.pass.flavor",
+        "11.pass.fail.flavor",
+        "11.fail.flavor",
+        "11.fail.option.1.flavor",
+        "11.fail.option.1.flavor.2",
+        "11.fail.option.2.flavor"
+      ]
+    },
+    {
+      "encounter": 12,
+      "title": "The Exchange of Detached Shadows",
+      "status": "rewritten_and_branch_reviewed",
+      "premise": "A trading hall auctions detached shadows; recognizing the investigator's tether allows a ritual repair.",
+      "mechanics": "Observation: pass leads to Lore, close Gate or Paranoia. Initial failure: lose 2 Sanity unless becoming Delayed.",
+      "edgeCases": "Already-Delayed fallback imposes Sanity loss rather than granting another delay; no money, Item, or Ally is exchanged.",
+      "changedKeys": [
+        "12.title",
+        "12.flavor",
+        "12.pass.flavor",
+        "12.pass.pass.flavor",
+        "12.pass.fail.flavor",
+        "12.fail.flavor",
+        "12.fail.option.1.flavor",
+        "12.fail.option.1.flavor.2",
+        "12.fail.option.2.flavor"
+      ]
+    },
+    {
+      "encounter": 13,
+      "title": "The Mountain with Borrowed Lungs",
+      "status": "rewritten_and_branch_reviewed",
+      "premise": "A mountain repeats the traveler's breathing, and its stone lungs sustain the crossing.",
+      "mechanics": "Will: pass leads to Lore, close Gate or Delay; fail leads to Lore -1, close Gate or lose 3 Sanity.",
+      "edgeCases": "Both successful secondary tests explicitly close the same Gate; the harder recovery branch uses fragmented evidence, not a free Clue.",
+      "changedKeys": [
+        "13.title",
+        "13.flavor",
+        "13.pass.flavor",
+        "13.pass.pass.flavor",
+        "13.pass.fail.flavor",
+        "13.fail.flavor",
+        "13.fail.pass.flavor",
+        "13.fail.fail.flavor"
+      ]
+    },
+    {
+      "encounter": 14,
+      "title": "The Cradle of Extinguished Suns",
+      "status": "rewritten_and_branch_reviewed",
+      "premise": "An observatory balances dead suns in a rotating cradle; research enables a controlled shutdown, otherwise force is required.",
+      "mechanics": "Spend 1 Clue: Will closes Gate or loses 1 Sanity. Decline/unavailable Clue: Strength closes Gate or loses 1 Health and 1 Sanity.",
+      "edgeCases": "Declining and being unable to spend have distinct approaches to the same manual shutdown; no polyp or combat reward remains.",
+      "changedKeys": [
+        "14.title",
+        "14.flavor",
+        "14.question",
+        "14.pass.flavor",
+        "14.pass.pass.flavor",
+        "14.pass.fail.flavor",
+        "14.fail.flavor",
+        "14.fail.flavor.2",
+        "14.fail.pass.flavor",
+        "14.fail.fail.flavor"
+      ]
+    },
+    {
+      "encounter": 15,
+      "title": "The Rain Above the Empty Sea",
+      "status": "rewritten_and_branch_reviewed",
+      "premise": "Rain above a dry sea responds to thought; a researched condensation rite or disciplined breathing can seal the Gate.",
+      "mechanics": "Spend 1 Clue: Lore closes Gate or Hallucinations. Decline/unavailable Clue: Will closes Gate or lose 1 Health.",
+      "edgeCases": "Clue payment supplies a ritual diagram rather than a Spell reward; the no-payment route uses composure, not physical combat.",
+      "changedKeys": [
+        "15.title",
+        "15.flavor",
+        "15.question",
+        "15.pass.flavor",
+        "15.pass.pass.flavor",
+        "15.pass.fail.flavor",
+        "15.fail.flavor",
+        "15.fail.flavor.2",
+        "15.fail.pass.flavor",
+        "15.fail.fail.flavor"
+      ]
+    },
+    {
+      "encounter": 16,
+      "title": "The Bell That Has Not Rung",
+      "status": "rewritten_and_branch_reviewed",
+      "premise": "An imminent bell stroke suspends time; the investigator can solve its silencing rite or consume research to bypass it.",
+      "mechanics": "Will: pass leads to Lore, close Gate or lose 1 Sanity. Initial fail: spend 1 Clue to close Gate, otherwise Delay.",
+      "edgeCases": "Refusal and missing Clue explain the same wait separately; failed secondary Lore causes distress without a forced delay.",
+      "changedKeys": [
+        "16.title",
+        "16.flavor",
+        "16.pass.flavor",
+        "16.pass.pass.flavor",
+        "16.pass.fail.flavor",
+        "16.fail.flavor",
+        "16.fail.question",
+        "16.fail.pass.flavor",
+        "16.fail.fail.flavor",
+        "16.fail.fail.flavor.2"
+      ]
+    },
+    {
+      "encounter": 17,
+      "title": "The Stair of Falling Embers",
+      "status": "rewritten_and_branch_reviewed",
+      "premise": "Ash from destroyed worlds gathers on a stairway; composure determines whether its sealing rite is attempted safely or while burning.",
+      "mechanics": "Will: pass leads to Lore, close Gate or lose 1 Sanity; fail leads to Lore -1, close Gate or lose 2 Health.",
+      "edgeCases": "Failed initial Will establishes danger without immediate Health loss; successful recovery extinguishes the fire and seals the Gate.",
+      "changedKeys": [
+        "17.title",
+        "17.flavor",
+        "17.pass.flavor",
+        "17.pass.pass.flavor",
+        "17.pass.fail.flavor",
+        "17.fail.flavor",
+        "17.fail.pass.flavor",
+        "17.fail.fail.flavor"
+      ]
+    },
+    {
+      "encounter": 18,
+      "title": "The Ferry Beneath the Foundation",
+      "status": "rewritten_and_branch_reviewed",
+      "premise": "A ferry crossing an underground gulf needs either trust or physical ballast to disengage from Earth's Gate.",
+      "mechanics": "Influence: pass leads to Will, close Gate or lose 1 Sanity. Initial fail: discard 1 Item to close Gate; decline/no Item loses 1 Health and gains random Injury.",
+      "edgeCases": "Payment can be any eligible Item. Injury text stays nonspecific because the condition is drawn by trait, and inability to pay does not pretend an Item was discarded.",
+      "changedKeys": [
+        "18.title",
+        "18.flavor",
+        "18.pass.flavor",
+        "18.pass.pass.flavor",
+        "18.pass.fail.flavor",
+        "18.fail.flavor",
+        "18.fail.question",
+        "18.fail.pass.flavor",
+        "18.fail.fail.flavor",
+        "18.fail.fail.flavor.2"
+      ]
+    },
+    {
+      "encounter": 19,
+      "title": "The Signalmen of the Hollow Horizon",
+      "status": "rewritten_and_branch_reviewed",
+      "premise": "Remote signal stations exchange observations across a hollow horizon; persuading their operators yields evidence of intrusions.",
+      "mechanics": "Influence: gain 2 Clues, then Lore -1 closes Gate or loses 1 Sanity. Initial fail: Paranoia and lose 1 Sanity unless becoming Delayed.",
+      "edgeCases": "The 2 Clues remain earned even if the seal fails. Already-Delayed fallback inflicts both mental penalties without claiming a new wait.",
+      "changedKeys": [
+        "19.title",
+        "19.flavor",
+        "19.pass.flavor",
+        "19.pass.flavor.2",
+        "19.pass.pass.flavor",
+        "19.pass.fail.flavor",
+        "19.fail.flavor",
+        "19.fail.option.1.flavor",
+        "19.fail.option.1.flavor.2",
+        "19.fail.option.2.flavor"
+      ]
+    },
+    {
+      "encounter": 20,
+      "title": "The Loom of Unfastened Things",
+      "status": "rewritten_and_branch_reviewed",
+      "premise": "A workshop weaves changes into reality; understanding a knot teaches a spell, while an incorrect reading causes false patterns.",
+      "mechanics": "Lore: gain 1 Spell, then Influence -1 closes Gate or Delay. Initial fail: Hallucinations, then Will avoids further harm or lose 2 Health.",
+      "edgeCases": "A failed negotiation does not remove the learned Spell. Passing Will does not cure Hallucinations; it only avoids the collision.",
+      "changedKeys": [
+        "20.title",
+        "20.flavor",
+        "20.pass.flavor",
+        "20.pass.flavor.2",
+        "20.pass.pass.flavor",
+        "20.pass.fail.flavor",
+        "20.fail.flavor",
+        "20.fail.flavor.2",
+        "20.fail.pass.flavor",
+        "20.fail.fail.flavor"
+      ]
+    },
+    {
+      "encounter": 21,
+      "title": "The Estuary of Red Glass",
+      "status": "rewritten_and_branch_reviewed",
+      "premise": "Glass channels refract evidence from Earth; interpreting them reveals two conspiracies, but closing the Gate requires exhausting manual work.",
+      "mechanics": "Lore: gain 2 Clues; spend 1 Health to close Gate or become Delayed. Initial fail: lose 1 Health, then Observation prevents Item loss or discard 1 Item.",
+      "edgeCases": "Insufficient Health gives Delay without closure. Failed Observation with no Items narrates no additional loss. The Clues remain gained whichever later choice is made.",
+      "changedKeys": [
+        "21.title",
+        "21.flavor",
+        "21.pass.flavor",
+        "21.pass.flavor.2",
+        "21.pass.option.1.flavor",
+        "21.pass.option.1.flavor.2",
+        "21.pass.option.2.flavor",
+        "21.fail.flavor",
+        "21.fail.flavor.2",
+        "21.fail.pass.flavor",
+        "21.fail.fail.flavor",
+        "21.fail.fail.flavor.2"
+      ]
+    },
+    {
+      "encounter": 22,
+      "title": "The Banquet of Empty Places",
+      "status": "rewritten_and_branch_reviewed",
+      "premise": "An impossible banquet offers an unclaimed relic, but the seating ritual can erase the guest's memories.",
+      "mechanics": "Will: gain 1 Artifact, then Observation -1 closes Gate or Amnesia. Initial fail: Strength avoids further effects or lose 1 Health and 1 Sanity.",
+      "edgeCases": "The gift is an unspecified Artifact and remains owned after Amnesia. Initial failure grants no Artifact; successful escape from the closing doors does not close the Gate.",
+      "changedKeys": [
+        "22.title",
+        "22.flavor",
+        "22.pass.flavor",
+        "22.pass.flavor.2",
+        "22.pass.pass.flavor",
+        "22.pass.fail.flavor",
+        "22.fail.flavor",
+        "22.fail.pass.flavor",
+        "22.fail.fail.flavor"
+      ]
+    },
+    {
+      "encounter": 23,
+      "title": "The Mill of Manufactured Dread",
+      "status": "rewritten_and_branch_reviewed",
+      "premise": "A mill manufactures fear through timed motion; noticing its method teaches resolve, while its machinery threatens specific injuries.",
+      "mechanics": "Observation: improve Will, then Strength -1 closes Gate or Back Injury. Initial fail: Leg Injury, then Will avoids extra effects or lose 1 Health and 1 Sanity.",
+      "edgeCases": "The skill improvement persists after Back Injury. Initial failure injures the leg before the Will test, whose success does not heal it.",
+      "changedKeys": [
+        "23.title",
+        "23.flavor",
+        "23.pass.flavor",
+        "23.pass.flavor.2",
+        "23.pass.pass.flavor",
+        "23.pass.fail.flavor",
+        "23.fail.flavor",
+        "23.fail.flavor.2",
+        "23.fail.pass.flavor",
+        "23.fail.fail.flavor"
+      ]
+    },
+    {
+      "encounter": 24,
+      "title": "The Infirmary of Fallen Stars",
+      "status": "rewritten_and_branch_reviewed",
+      "premise": "An infirmary treats fallen stars; gaining its cooperation yields a relic, while a precise repair needs surrendered research.",
+      "mechanics": "Influence: gain 1 Artifact; spend 2 Clues to close Gate or become Delayed. Initial fail: lose 1 Sanity, then Will avoids Paranoia or gains it.",
+      "edgeCases": "The Artifact is generic and retained after either follow-up. Declining or lacking 2 Clues means waiting without a Gate closure. Failed opening Influence never grants a relic.",
+      "changedKeys": [
+        "24.title",
+        "24.flavor",
+        "24.pass.flavor",
+        "24.pass.flavor.2",
+        "24.pass.option.1.flavor",
+        "24.pass.option.1.flavor.2",
+        "24.pass.option.2.flavor",
+        "24.fail.flavor",
+        "24.fail.flavor.2",
+        "24.fail.pass.flavor",
+        "24.fail.fail.flavor"
+      ]
+    },
+    {
+      "encounter": 25,
+      "title": "The Migration of the Hills",
+      "status": "rewritten_and_branch_reviewed",
+      "premise": "A moving landscape is caught in the Gate; freeing it permits optional study, while failure requires negotiating with its boundary markers.",
+      "mechanics": "Strength -2: close Gate; optional Delay improves Lore. Initial failure: Influence closes Gate or Lost in Time and Space.",
+      "edgeCases": "Already-Delayed acceptance earns no Lore improvement. A failed negotiation actually dislocates the investigator, matching Lost in Time and Space rather than ordinary detention.",
+      "changedKeys": [
+        "25.title",
+        "25.flavor",
+        "25.pass.flavor",
+        "25.pass.flavor.2",
+        "25.pass.question",
+        "25.pass.pass.flavor",
+        "25.pass.pass.flavor.2",
+        "25.pass.fail.flavor",
+        "25.fail.flavor",
+        "25.fail.pass.flavor",
+        "25.fail.fail.flavor"
+      ]
+    },
+    {
+      "encounter": 26,
+      "title": "The Quarry of Unchosen Roads",
+      "status": "rewritten_and_branch_reviewed",
+      "premise": "A quarry extracts possible roads; identifying the true seam enables a sealing rite, while disorientation exposes discarded futures.",
+      "mechanics": "Observation: pass leads to Lore -1, close Gate or Cursed. Initial fail: Will -1 gains an Artifact or loses 2 Health and gains Hallucinations.",
+      "edgeCases": "The Artifact remains unspecified and does not also close the Gate. The failed recovery branch explains both physical damage and persistent sensory distortion.",
+      "changedKeys": [
+        "26.title",
+        "26.flavor",
+        "26.pass.flavor",
+        "26.pass.pass.flavor",
+        "26.pass.fail.flavor",
+        "26.fail.flavor",
+        "26.fail.pass.flavor",
+        "26.fail.fail.flavor"
+      ]
+    },
+    {
+      "encounter": 27,
+      "title": "The Foundry Hanging Sideways",
+      "status": "rewritten_and_branch_reviewed",
+      "premise": "A foundry casts moving architecture; bracing a mold creates a chance to request a seal, or an injured investigator can study its casting chants.",
+      "mechanics": "Strength -1: pass leads to Influence -1, close Gate or Amnesia. Initial fail: Back Injury, then Lore -1 gains 1 Spell or nothing.",
+      "edgeCases": "The Back Injury is retained on both later outcomes. Passing Lore teaches an unspecified Spell; no equipment, money, or travel benefit is implied.",
+      "changedKeys": [
+        "27.title",
+        "27.flavor",
+        "27.pass.flavor",
+        "27.pass.pass.flavor",
+        "27.pass.fail.flavor",
+        "27.fail.flavor",
+        "27.fail.flavor.2",
+        "27.fail.pass.flavor",
+        "27.fail.fail.flavor"
+      ]
+    },
+    {
+      "encounter": 28,
+      "title": "The School of Listening Stone",
+      "status": "rewritten_and_branch_reviewed",
+      "premise": "Stone tutors teach persuasive speech using surrendered evidence, then turn their lesson into a test of independence; refusal leaves an invitation that can lure away Allies.",
+      "mechanics": "Spend 1 Clue: improve Influence, then Will -1 closes Gate or Paranoia. Decline/unavailable Clue: Influence -1 avoids effects or lose 1 Sanity and discard all Allies.",
+      "edgeCases": "The Influence improvement persists after Paranoia. No-Ally failure narrates only mental distress, not nonexistent companions leaving. Spending the Clue supports a lesson rather than restoring reputation.",
+      "changedKeys": [
+        "28.title",
+        "28.flavor",
+        "28.question",
+        "28.pass.flavor",
+        "28.pass.flavor.2",
+        "28.pass.pass.flavor",
+        "28.pass.fail.flavor",
+        "28.fail.flavor",
+        "28.fail.flavor.2",
+        "28.fail.pass.flavor",
+        "28.fail.fail.flavor",
+        "28.fail.fail.flavor.2"
+      ]
+    },
+    {
+      "encounter": 29,
+      "title": "The Reef Suspended in Air",
+      "status": "rewritten_and_branch_reviewed",
+      "premise": "A suspended reef routes currents between moments; tracking its circulation exposes either a closing sequence or a dislocating undertow.",
+      "mechanics": "Observation -1: pass leads to Lore, close Gate or Poisoned. Initial fail: Will -1 gains 1 Clue or Lost in Time and Space.",
+      "edgeCases": "Poisoning carries no extra immediate Health loss. Successful resistance reveals evidence without sealing the Gate; failed resistance causes real temporal displacement.",
+      "changedKeys": [
+        "29.title",
+        "29.flavor",
+        "29.pass.flavor",
+        "29.pass.pass.flavor",
+        "29.pass.fail.flavor",
+        "29.fail.flavor",
+        "29.fail.pass.flavor",
+        "29.fail.fail.flavor"
+      ]
+    },
+    {
+      "encounter": 30,
+      "title": "The Marsh of False Causeways",
+      "status": "rewritten_and_branch_reviewed",
+      "premise": "A marsh disguises paths as predatory reeds; avoiding them permits a ritual seal, while fighting them can free another stranded traveler.",
+      "mechanics": "Observation -1: pass leads to Lore, close Gate or Lost in Time and Space. Initial fail: Strength -1 gains a random Ally or loses 1 Health and gains Poisoned.",
+      "edgeCases": "The rescued traveler is unnamed to fit any Ally draw. Rescue does not close the Gate. Failed combat explains both a wound and persistent poisoning.",
+      "changedKeys": [
+        "30.title",
+        "30.flavor",
+        "30.pass.flavor",
+        "30.pass.pass.flavor",
+        "30.pass.fail.flavor",
+        "30.fail.flavor",
+        "30.fail.pass.flavor",
+        "30.fail.fail.flavor"
+      ]
+    }
+  ],
+  "validation": [
+    {
+      "check": "Java branch review",
+      "result": "All 30 encounter implementations and shared choice templates reviewed; effects and fallback narration recorded per encounter."
+    },
+    {
+      "check": "Resource integrity",
+      "result": {
+        "encounters": 30,
+        "rewrittenNarrativeProperties": 279,
+        "preservedMechanicalProperties": 137,
+        "rewordedQuestions": 3,
+        "explicitGateClosures": 37,
+        "tests": 238,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "check": "OtherWorldNarrationTest",
+      "result": "Passed, including both nested test outcomes, chosen rewards, unaffordable costs, declined choices, already-Delayed choices, empty Item inventory, and no Allies."
+    },
+    {
+      "check": "Gradle encounter module suite",
+      "result": "BUILD SUCCESSFUL; see build/otherworld-rewrite-tests.log locally."
+    },
+    {
+      "check": "Scope",
+      "result": "Encounter gameplay Java is unchanged; all changes are narrative resource values and this audit log."
+    }
+  ],
+  "publication": {
+    "requested": true,
+    "branch": "main",
+    "remote": "origin",
+    "note": "Publish with the preceding investigator/card naming cleanup. The commit containing this log and origin/main identify the published revision; unrelated artwork and pre-existing deletions are excluded."
+  }
+}

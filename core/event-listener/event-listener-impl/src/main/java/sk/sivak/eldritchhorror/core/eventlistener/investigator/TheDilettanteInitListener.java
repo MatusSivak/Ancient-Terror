@@ -82,7 +82,7 @@ public class TheDilettanteInitListener extends AbstractInvestigatorInitListener 
         String ownerName = ServicePlatform.get().getInvestigators().getInvestigator(owner).getInfo().getInvestigatorName();
         getService().hold();
         Question<Boolean> question = new Question<>();
-        question.setTitle("Jenny Barnes: " + ownerName + " may discard the Debt Condition. (Once per round)");
+        question.setTitle("Vivienne Harcourt: " + ownerName + " may discard the Debt Condition. (Once per round)");
         question.setPortraitBeforeTitle(getInvestigatorId());
         question.setOptions(Question.Option.noYesOptions);
         ServicePlatform.get().getGameService().ask(question).subscribe(answer -> {

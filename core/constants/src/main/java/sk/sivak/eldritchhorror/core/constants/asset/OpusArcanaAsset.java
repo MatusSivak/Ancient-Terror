@@ -17,7 +17,7 @@ public class OpusArcanaAsset extends AbstractAssetInfo {
 
     @Override
     public String getName() {
-        return "Opus Arcana";
+        return getId().asString();
     }
 
     @Override

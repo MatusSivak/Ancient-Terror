@@ -118,7 +118,7 @@ public class FeedTheMindListener extends AbstractSpellListener<FeedTheMindSpell>
             ShowCardRequest showCardRequest = new ShowCardRequest();
             showCardRequest.setSpellInfo(spellInfo);
             showCardRequest.setHideType(HideType.DISABLE_ALWAYS);
-            showCardRequest.setTitle("Cast Feed the Mind.");
+            showCardRequest.setTitle("Cast Kindle Recollection.");
             showCardRequest.setDisplayAssetResponseType(DisplayAssetResponseType.OK);
             Single<ShowCardResponse> displaySpell = ServicePlatform.get().getGameService().showCard(showCardRequest);
             displaySpell.subscribe(response -> {

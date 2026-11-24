@@ -17,7 +17,7 @@ public class ArcaneInsightSpell extends AbstractSpellInfo {
 
     @Override
     public String getName() {
-        return "Arcane Insight";
+        return getId().asString();
     }
 
     @Override

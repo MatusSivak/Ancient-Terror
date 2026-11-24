@@ -24,7 +24,7 @@ public abstract class AbstractTheKeyAndTheGateEncounter {
     public void executeWhole() {
         ServicePlatform.get().getService().hold();
         ServicePlatform.get().getEncounterService().showTypewriterPaper(true);
-        ServicePlatform.get().getEncounterService().typeHeader("The Key and the Gate");
+        ServicePlatform.get().getEncounterService().typeHeader("The Lock That Learned Your Name");
         ServicePlatform.get().getEncounterService().typeFlavor(theKeyAndTheGateEncounterTextBuilder.withFlavor().build());
         execute();
         ServicePlatform.get().getService().convertToNull();

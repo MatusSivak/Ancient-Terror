@@ -1239,8 +1239,8 @@ public class ReportFixesPreview extends ApplicationAdapter {
     }
     private void investigatorChoices() throws Exception {
         Question<InvestigatorId> q=new Question<>(); q.setTitle("Discard a Madness Condition (2 remaining)");
-        q.addOption(new Question.Option<>("Sister Mary",InvestigatorId.THE_NUN));
-        q.addOption(new Question.Option<>("Father Mateo",InvestigatorId.THE_PRIEST));
+        q.addOption(new Question.Option<>("Sister Beatrice",InvestigatorId.THE_NUN));
+        q.addOption(new Question.Option<>("Father Tomas Vela",InvestigatorId.THE_PRIEST));
         q.addOption(new Question.Option<>("Done",null));
         int[] calls={0};
         new QuestionChoiceView(null).ask(q).subscribe(a -> { require(a.getResponseData()==null,"Done must preserve null response"); calls[0]++; });

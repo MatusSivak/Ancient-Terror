@@ -17,7 +17,7 @@ public class FleshWardSpell extends AbstractSpellInfo {
 
     @Override
     public String getName() {
-        return "Flesh Ward";
+        return getId().asString();
     }
 
     @Override

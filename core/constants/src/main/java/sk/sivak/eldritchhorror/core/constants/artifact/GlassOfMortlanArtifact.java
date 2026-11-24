@@ -16,7 +16,7 @@ public class GlassOfMortlanArtifact extends AbstractArtifactInfo {
 
     @Override
     public String getName() {
-        return "Glass of Mortlan";
+        return getId().asString();
     }
 
     @Override

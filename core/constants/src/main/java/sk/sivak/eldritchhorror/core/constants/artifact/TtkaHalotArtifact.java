@@ -16,7 +16,7 @@ public class TtkaHalotArtifact extends AbstractArtifactInfo {
 
     @Override
     public String getName() {
-        return "T'tka Halot";
+        return getId().asString();
     }
 
     @Override

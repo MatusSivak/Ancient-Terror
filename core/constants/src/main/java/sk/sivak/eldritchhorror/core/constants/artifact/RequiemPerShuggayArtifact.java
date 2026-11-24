@@ -16,7 +16,7 @@ public class RequiemPerShuggayArtifact extends AbstractArtifactInfo {
 
     @Override
     public String getName() {
-        return "Requiem per Shuggay";
+        return getId().asString();
     }
 
     @Override

@@ -16,7 +16,7 @@ public class SerpentCrownArtifact extends AbstractArtifactInfo {
 
     @Override
     public String getName() {
-        return "Serpent Crown";
+        return getId().asString();
     }
 
     @Override

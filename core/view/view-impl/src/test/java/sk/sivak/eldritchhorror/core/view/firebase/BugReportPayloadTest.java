@@ -10,7 +10,7 @@ import static org.junit.Assert.*;
 
 public class BugReportPayloadTest {
     @Test public void preservesSaveBytesAndEscapesDescription() {
-        byte[] save = "{name:Akachi, note:\"Žltý znak\"}".getBytes(StandardCharsets.UTF_8);
+        byte[] save = "{name:Nneka, note:\"Žltý znak\"}".getBytes(StandardCharsets.UTF_8);
         byte[] screenshot = new byte[]{0, 1, -1, 42};
         JsonValue fields = new JsonReader().parse(BugReportPayload.document("  Broken \"card\"\nŽ  ", save,
                 screenshot, Collections.singletonMap("platform", "Android"), "player", 123)).get("fields");

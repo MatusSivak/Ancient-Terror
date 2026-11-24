@@ -16,7 +16,7 @@ public class GruesomeTalismanAsset extends AbstractAssetInfo {
 
     @Override
     public String getName() {
-        return "Gruesome Talisman";
+        return getId().asString();
     }
 
     @Override

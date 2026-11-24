@@ -132,7 +132,7 @@ public class TestViewImpl implements TestView {
                 CardResolutionArtwork.retainDuringDiceCheck(InfoStage.getCardResolutionBackgrounds());
                 InfoStage.displayText(get("test.testPrefix", stat.prettyString()));
                 if (!monsterCombatTableStack.isEmpty()) {
-                    // A test inside the combat (e.g. casting Flesh Ward) - the monster steps away meanwhile.
+                    // A test inside the combat (e.g. casting Mantle of Quiet Iron) - the monster steps away meanwhile.
                     CombatInterruption.suspend();
                     monsterCombatTableStack.peek().moveRight().subscribe();
                     monsterCombatTableStack.peek().setLocked(true);

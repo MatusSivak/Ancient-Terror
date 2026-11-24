@@ -62,7 +62,7 @@ public class FleshWardListener extends AbstractSpellListener<FleshWardSpell> {
 
                 ServicePlatform.get().getService().hold();
                 Question<Boolean> question = new Question<>();
-                question.setTitle("Cast Flesh Ward?");
+                question.setTitle("Cast Mantle of Quiet Iron?");
                 question.setPortraitBeforeTitle(spellOwnerId);
                 question.setHideTestUi(true);
                 question.setOptions(Question.Option.noYesOptions);

@@ -16,7 +16,7 @@ public class SatchelOfTheVoidArtifact extends AbstractArtifactInfo {
 
     @Override
     public String getName() {
-        return "Satchel of the Void";
+        return getId().asString();
     }
 
     @Override

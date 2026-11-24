@@ -31,7 +31,7 @@ public class QuestionChoiceViewTest {
     @Test public void butlerTicketQuestionUsesPickerAndWaitsForSelectedTicket() {
         for (PathType selected : new PathType[]{PathType.SHIP, PathType.TRAIN}) {
             Question<Object> question = question(PathType.SHIP, PathType.TRAIN);
-            question.setTitle("Carson: gain one additional travel ticket");
+            question.setTitle("Edmund: gain one additional travel ticket");
             question.setPortraitBeforeTitle(InvestigatorId.THE_BUTLER);
             assertEquals(PathType.class, QuestionChoiceView.choiceType(question));
             CapturingTicketPicker picker = new CapturingTicketPicker();

@@ -112,8 +112,8 @@ public class EncounterPreview extends ApplicationAdapter {
             List<EncounterButtonData> longest = new ArrayList<>();
             longest.add(typed(option("arkham", "encounter/big_city.png", "San Francisco", "Gain Incantation Spells"), EncounterType.LOCATION));
             longest.add(typed(option("sf", "encounter/big_city.png", "San Francisco", "Improve Observation"), EncounterType.LOCATION));
-            longest.add(typed(option("mystery", "encounter/redpin.png", "Active Mystery", "Seed of the Daemon Sultan"), EncounterType.MYSTERY));
-            longest.add(typed(option("mystery2", "encounter/redpin.png", "Active Mystery", "Hour of the Moon Lens"), EncounterType.MYSTERY));
+            longest.add(typed(option("mystery", "encounter/redpin.png", "Active Mystery", "The Stone That Dreams"), EncounterType.MYSTERY));
+            longest.add(typed(option("mystery2", "encounter/redpin.png", "Active Mystery", "Moonlight Through Bone"), EncounterType.MYSTERY));
             longest.add(typed(option("title", "encounter/CITY.png", "Arkham Asylum Gate", null), EncounterType.GENERAL));
             CombatEncounterButtonData shambler = new CombatEncounterButtonData("shambler", new ElderThingMonster());
             shambler.setButtonIcon("monster/ElderThing.png"); shambler.setFirstLine("Dimensional Shambler");

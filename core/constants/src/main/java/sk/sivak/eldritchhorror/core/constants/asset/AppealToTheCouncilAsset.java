@@ -16,7 +16,7 @@ public class AppealToTheCouncilAsset extends AbstractAssetInfo {
 
     @Override
     public String getName() {
-        return "Appeal to the Council";
+        return getId().asString();
     }
 
     @Override
