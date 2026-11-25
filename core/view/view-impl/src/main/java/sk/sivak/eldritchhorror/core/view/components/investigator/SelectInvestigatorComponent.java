@@ -141,7 +141,7 @@ public class SelectInvestigatorComponent extends Table {
             slot.setBackground(SelectionPanelStyle.panel("0D1915",
                     i < selected.size() ? "B49A60" : i == selected.size() ? "79704C" : "344237"));
             if (i < selected.size()) {
-                Image icon = new Image(getTexture("investigator/" + selected.get(i).getInvestigatorId().name() + ".png"));
+                Image icon = new Image(getInvestigatorPortraitDrawable(selected.get(i).getInvestigatorId()));
                 icon.setScaling(Scaling.fit);
                 slot.add(icon).size(28f);
             } else {

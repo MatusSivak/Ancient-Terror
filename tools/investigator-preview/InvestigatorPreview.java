@@ -2,7 +2,10 @@ import com.badlogic.gdx.*;
 import com.badlogic.gdx.backends.lwjgl.*;
 import com.badlogic.gdx.graphics.*;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.ui.*;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.*;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.kotcrab.vis.ui.VisUI;
@@ -10,6 +13,12 @@ import sk.sivak.eldritchhorror.core.constants.investigator.*;
 import sk.sivak.eldritchhorror.core.view.components.investigator.InvestigatorSketch;
 import sk.sivak.eldritchhorror.core.view.initgame.FullGamePurchaseDialog;
 import sk.sivak.eldritchhorror.core.view.utils.UiText;
+import sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager;
+import sk.sivak.eldritchhorror.core.view.game.InfoStage;
+import sk.sivak.eldritchhorror.core.view.question.QuestionView;
+import sk.sivak.eldritchhorror.core.constants.question.Question;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /** Production widgets rendered offscreen; never loads a save or buys anything. */
 public class InvestigatorPreview extends ApplicationAdapter {
@@ -23,6 +32,19 @@ public class InvestigatorPreview extends ApplicationAdapter {
     @Override public void create() {
         try {
             VisUI.load();stage=new Stage(new FitViewport(960,540));
+            for (InvestigatorId id : InvestigatorId.values()) {
+                InvestigatorSketch sketch = new InvestigatorSketch(id);
+                Image image = (Image) sketch.getCells().get(0).getActor();
+                TextureRegionDrawable portrait = (TextureRegionDrawable) image.getDrawable();
+                require(portrait.getRegion().getRegionWidth() == 320 && portrait.getRegion().getRegionHeight() == 340,
+                        "Selection must use the rounded portrait crop: " + id);
+                require(portrait.getRegion().getTexture() != CustomAssetManager.getInvestigatorTexture(id),
+                        "Selection still uses the full image: " + id);
+                require(portrait.getRegion().getTexture().getTextureData().isManaged(),
+                        "Portrait cannot reload after context loss: " + id);
+                require(portrait.getRegion().getTexture() == CustomAssetManager.getInvestigatorPortraitDrawable(id).getRegion().getTexture(),
+                        "Repeated selections must reuse their portrait: " + id);
+            }
             Table row=new Table();row.setFillParent(true);
             for(InvestigatorId id:new InvestigatorId[]{InvestigatorId.THE_BUTLER,InvestigatorId.THE_PRIEST,InvestigatorId.THE_NUN,InvestigatorId.THE_EXPLORER}){
                 Table column=new Table();
@@ -38,9 +60,62 @@ public class InvestigatorPreview extends ApplicationAdapter {
             stage.clear();FullGamePurchaseDialog.show(stage,()->{});
             for(int i=0;i<60;i++)stage.act(1f/60f);
             draw("full-game-offer");
-            System.out.println("PASS: production portraits, lock overlays, labels and eight-investigator offer rendered.");
+            stage.dispose();
+            stage = InfoStage.getStageSafe();
+            new sk.sivak.eldritchhorror.core.view.game.HudButtons(null);
+            previewQuestion("Cast Flesh Ward?", InvestigatorId.THE_BUTLER, "flesh-ward");
+            previewQuestion("Cast Instill Bravery?", InvestigatorId.THE_NUN, "instill-bravery");
+            previewQuestion("Gate closed: the Priest gains a Boon.\nRecover 1 Sanity before continuing.",
+                    InvestigatorId.THE_PRIEST, "multiline-effect");
+            String spell = "card/spell/FLESH_WARD.jpg";
+            require(CustomAssetManager.getPromptPortraitDrawable(spell).getRegion().getTexture()
+                    == CustomAssetManager.getTexture(spell), "Non-investigator prompt artwork changed");
+            Texture previous = CustomAssetManager.getInvestigatorPortraitDrawable(InvestigatorId.THE_BUTLER).getRegion().getTexture();
+            CustomAssetManager.nullifyInstance();
+            require(previous != CustomAssetManager.getInvestigatorPortraitDrawable(InvestigatorId.THE_BUTLER).getRegion().getTexture(),
+                    "Asset reset retained a disposed portrait");
+            System.out.println("PASS: all 28 investigator cutouts, shared prompt portraits, cache reset, lock badges and question responses.");
         } catch(Throwable failure){failure.printStackTrace();System.exit(1);}
         finally{Gdx.app.exit();}
+    }
+    private void previewQuestion(String title, InvestigatorId id, String name) throws Exception {
+        InfoStage.setBottomHeight(5);
+        Question<Boolean> question = new Question<>();
+        question.setTitle(title);
+        question.setPortraitBeforeTitle(id);
+        question.setHideTestUi(true);
+        question.setOptions(Question.Option.noYesOptions);
+        QuestionView view = new QuestionView();
+        AtomicInteger answered = new AtomicInteger();
+        view.ask(question).subscribe(answer -> answered.incrementAndGet());
+        for (int i=0;i<120;i++) stage.act(1f/60f);
+        java.lang.reflect.Field panelField = QuestionView.class.getDeclaredField("labelTable");
+        panelField.setAccessible(true);
+        Table panel = (Table) panelField.get(view);
+        Image portrait = (Image) panel.getCells().get(0).getActor();
+        require(((TextureRegionDrawable) portrait.getDrawable()).getRegion().getTexture()
+                        == CustomAssetManager.getInvestigatorPortraitDrawable(id).getRegion().getTexture(),
+                "Question does not share the selection cutout: " + title);
+        for (Actor child : panel.getChildren()) {
+            require(child.getX() >= 0 && child.getRight() <= panel.getWidth()+.1f
+                    && child.getY() >= 0 && child.getTop() <= panel.getHeight()+.1f, "Prompt content clipped");
+        }
+        draw(name);
+        java.lang.reflect.Field buttonsField = QuestionView.class.getDeclaredField("buttons");
+        buttonsField.setAccessible(true);
+        Button button = ((List<Button>) buttonsField.get(view)).get(0);
+        require(panel.getY() >= button.getTop()+4.9f, "Portrait overlaps the answers");
+        Vector2 point = button.localToStageCoordinates(new Vector2(button.getWidth()/2,button.getHeight()/2));
+        stage.stageToScreenCoordinates(point);
+        stage.touchDown((int)point.x,(int)point.y,0,0);
+        stage.touchUp((int)point.x,(int)point.y,0,0);
+        for (int i=0;i<120;i++) stage.act(1f/60f);
+        require(answered.get()==1 && panel.getParent()==null && InfoStage.getBottomHeight()==5,
+                "Question failed to answer, dismiss or restore layout: answers=" + answered.get()
+                        + ", parent=" + panel.getParent() + ", bottom=" + InfoStage.getBottomHeight());
+    }
+    private static void require(boolean value, String message) {
+        if (!value) throw new AssertionError(message);
     }
     private void draw(String name)throws Exception{
         Gdx.gl.glClearColor(.06f,.09f,.07f,1);Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);stage.draw();

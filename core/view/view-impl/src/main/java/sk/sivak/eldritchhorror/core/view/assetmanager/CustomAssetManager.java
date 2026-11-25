@@ -9,6 +9,7 @@ import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.glutils.FileTextureData;
+import com.badlogic.gdx.graphics.glutils.PixmapTextureData;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.NinePatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
@@ -23,6 +24,7 @@ import rx.schedulers.Schedulers;
 import rx.subjects.PublishSubject;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
 import sk.sivak.eldritchhorror.core.view.font.FontGlyphEnricher;
+import sk.sivak.eldritchhorror.core.view.components.card.CardMaskedImageBuilder;
 import sk.sivak.eldritchhorror.core.view.font.BitmapFontSizing;
 import sk.sivak.eldritchhorror.core.view.map.monster.MonsterFootsteps;
 import sk.sivak.eldritchhorror.core.view.utils.UiText;
@@ -53,6 +55,7 @@ public class CustomAssetManager extends AssetManager {
     private Consumer<String> cardSpellLoadedCallback;
     private Consumer<String> cardArtifactLoadedCallback;
     private final Map<String, BitmapFont> sizedFonts = new ConcurrentHashMap<>();
+    private final Map<InvestigatorId, Texture> investigatorPortraits = new HashMap<>();
 
     public CustomAssetManager() {
 
@@ -730,6 +733,11 @@ public class CustomAssetManager extends AssetManager {
         if (instance != null) {
             instance.cancelDecoding();
             instance.disposeSizedFonts();
+            for (Texture portrait : instance.investigatorPortraits.values()) {
+                portrait.getTextureData().consumePixmap().dispose();
+                portrait.dispose();
+            }
+            instance.investigatorPortraits.clear();
             for (String path : instance.soundPaths) {
                 if (instance.isLoaded(path)) instance.unload(path);
             }
@@ -968,6 +976,30 @@ public class CustomAssetManager extends AssetManager {
 
     public static TextureRegionDrawable getInvestigatorDrawable(InvestigatorId investigatorId) {
         return getTextureRegionDrawable("investigator/" + investigatorId.name() + ".png");
+    }
+
+    /** Shared rounded upper-body cutout for selection tiles and small investigator prompts. */
+    public static TextureRegionDrawable getInvestigatorPortraitDrawable(InvestigatorId investigatorId) {
+        CustomAssetManager manager = get();
+        Texture portrait = manager.investigatorPortraits.get(investigatorId);
+        if (portrait == null) {
+            Pixmap pixels = CardMaskedImageBuilder.buildInvestigatorPortraitPixmap(getInvestigatorTexture(investigatorId));
+            portrait = new Texture(new PixmapTextureData(pixels, null, false, false, true));
+            portrait.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+            manager.investigatorPortraits.put(investigatorId, portrait);
+        }
+        TextureRegion region = new TextureRegion(portrait);
+        region.flip(false, true);
+        return new TextureRegionDrawable(region);
+    }
+
+    public static TextureRegionDrawable getPromptPortraitDrawable(String path) {
+        for (InvestigatorId id : InvestigatorId.values()) {
+            if (path.equals("investigator/" + id.name() + ".png")) {
+                return getInvestigatorPortraitDrawable(id);
+            }
+        }
+        return getTextureRegionDrawable(path);
     }
 
     public static TextureRegionDrawable[] getFireballFrames() {

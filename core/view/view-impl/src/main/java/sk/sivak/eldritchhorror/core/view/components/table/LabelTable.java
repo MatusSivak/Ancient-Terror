@@ -16,7 +16,7 @@ import java.util.Collections;
 import java.util.List;
 
 import static sk.sivak.eldritchhorror.core.constants.ViewProperties.VIEWPORT_WIDTH;
-import static sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager.getTexture;
+import static sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager.getPromptPortraitDrawable;
 
 public class LabelTable extends VisTable {
     private static final float PORTRAIT_SIZE = 54f;
@@ -54,7 +54,9 @@ public class LabelTable extends VisTable {
         table.setBackground(PromptStyle.panel());
         float artworkWidth = 0;
         if (portrait != null) {
-            table.add(image(getTexture(portrait))).size(PORTRAIT_SIZE).padRight(GAP);
+            Image portraitImage = new Image(getPromptPortraitDrawable(portrait));
+            portraitImage.setScaling(Scaling.fit);
+            table.add(portraitImage).size(PORTRAIT_SIZE).padRight(GAP);
             artworkWidth += PORTRAIT_SIZE + GAP;
         }
         for (Texture texture : textures) {

@@ -46,7 +46,7 @@ public class InvestigatorSketch extends VisTable implements SelectComponent<Inve
         scaling = false;
         currentScale = 1f;
         this.investigatorId = investigatorId;
-        Image image = new Image(CustomAssetManager.getInvestigatorTexture(investigatorId)) {
+        Image image = new Image(CustomAssetManager.getInvestigatorPortraitDrawable(investigatorId)) {
             @Override
             public void draw(Batch batch, float parentAlpha) {
                 super.draw(batch, parentAlpha);

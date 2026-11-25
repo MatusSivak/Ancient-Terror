@@ -27,6 +27,25 @@ public class CardMaskedImageBuilder {
     }
 
     private static TextureRegion buildMaskedTextureRegion(Texture cardTexture, boolean investigatorPortrait, boolean circular) {
+        FrameBuffer frameBuffer = buildMaskedFrameBuffer(cardTexture, investigatorPortrait, circular);
+        TextureRegion textureRegion = new TextureRegion(frameBuffer.getColorBufferTexture());
+        textureRegion.flip(false, true);
+        return textureRegion;
+    }
+
+    /** Retain pixels for a managed texture that can reload after Android GL context loss. */
+    public static Pixmap buildInvestigatorPortraitPixmap(Texture portraitTexture) {
+        FrameBuffer buffer = buildMaskedFrameBuffer(portraitTexture, true, false);
+        buffer.begin();
+        try {
+            return com.badlogic.gdx.utils.ScreenUtils.getFrameBufferPixmap(0, 0, buffer.getWidth(), buffer.getHeight());
+        } finally {
+            buffer.end();
+            buffer.dispose();
+        }
+    }
+
+    private static FrameBuffer buildMaskedFrameBuffer(Texture cardTexture, boolean investigatorPortrait, boolean circular) {
         Texture shadowTexture = getTexture(ACTION_BUTTON_CARD_MASK_SHADOW);
 
         int imageWidth = 320;
@@ -71,9 +90,7 @@ public class CardMaskedImageBuilder {
         frameBuffer.end();
         spriteBatch.dispose();
         if (circular) maskTexture.dispose();
-        TextureRegion textureRegion = new TextureRegion(frameBuffer.getColorBufferTexture());
-        textureRegion.flip(false, true);
-        return textureRegion;
+        return frameBuffer;
     }
     private static Texture createCircleMask(int size) {
         Pixmap mask = new Pixmap(size, size, Pixmap.Format.RGBA8888);
