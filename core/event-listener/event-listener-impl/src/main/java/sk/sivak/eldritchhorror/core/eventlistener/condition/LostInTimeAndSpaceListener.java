@@ -84,5 +84,3 @@ public class LostInTimeAndSpaceListener extends AbstractConditionListener<LostIn
     }
 
 }
-
-

@@ -93,4 +93,3 @@ public class LostActionPhaseTest {
         return (T) Proxy.newProxyInstance(type.getClassLoader(), new Class[]{type}, (p,m,a) -> fn.apply(m.getName(),a));
     }
 }
-

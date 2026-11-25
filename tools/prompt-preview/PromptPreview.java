@@ -1329,5 +1329,3 @@ public class PromptPreview extends ApplicationAdapter {
         png.dispose(); pixels.dispose();
     }
 }
-
-

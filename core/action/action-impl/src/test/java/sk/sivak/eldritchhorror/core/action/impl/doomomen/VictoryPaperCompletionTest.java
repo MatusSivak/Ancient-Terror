@@ -51,4 +51,3 @@ public class VictoryPaperCompletionTest {
         result.assertCompleted();
     }
 }
-

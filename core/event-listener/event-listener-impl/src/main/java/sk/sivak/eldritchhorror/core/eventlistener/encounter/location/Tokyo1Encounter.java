@@ -23,6 +23,7 @@ public class Tokyo1Encounter extends AbstractTokyoEncounter{
         }
         TypewriterUtils.confirmInfos(getTextBuilder().withInfo().build()).subscribe(() -> {
             ServicePlatform.get().getEncounterService().hold();
+            ServicePlatform.get().getEncounterService().hideTypewriterPaper();
             selectSingleMonster();
             ServicePlatform.get().getEncounterService().release();
         });
@@ -37,13 +38,17 @@ public class Tokyo1Encounter extends AbstractTokyoEncounter{
     }
 
     private void onMonsterSelect(MonsterInfo monsterInfo) {
+        ServicePlatform.get().getService().hold();
+        ServicePlatform.get().getEncounterService().showTypewriterPaper(false);
         if (monsterInfo == null) {
             finishAfterFlavor(getTextBuilder().withPass().withFlavor(2).build());
+            ServicePlatform.get().getService().release();
             return;
         }
         finishAfterFlavor(getTextBuilder().withPass().withFlavor().build(), () -> {
             ServicePlatform.get().getMonsterService().moveMonster(monsterInfo, ServicePlatform.get().getInvestigators().getActiveInvestigator().getCurrentLocationId());
             ServicePlatform.get().getTestService().combat(monsterInfo);
         });
+        ServicePlatform.get().getService().release();
     }
 }

@@ -1,5 +1,5 @@
 {
-  "status": "in_progress",
+  "status": "complete",
   "features": [
     {
       "id": "portraits",
@@ -36,10 +36,17 @@
       "status": "complete",
       "scope": "Inspect current crash reports and fix the confirmed cause.",
       "validation": "Crash 86c6f4f2: null-safe victory paper completion plus deferred event callback evaluation. Action and service test suites passed, including null input, paper completion ordering and queued input regression tests."
+    },
+    {
+      "id": "tokyo_selection_paper",
+      "status": "complete",
+      "scope": "Fix new report c64fea46: Tokyo 1 paper obscures monster chooser.",
+      "validation": "Hide paper before selection, restore it before outcome narration, close before combat. Real command-queue tests passed for successful and cancelled selections; event-listener suite and desktop compilation passed."
     }
   ],
-  "publication": "Commit each completed feature separately.",
+  "publication": "One commit per feature. All changes verified; push to origin/main requested by user.",
   "notes": [
-    "Preserve unrelated existing download/save deletions and artwork files."
+    "Preserve unrelated existing download/save deletions and artwork files.",
+    "Reports 86c6f4f2-9509-429e-b709-346af2969d5a and c64fea46-11f7-4169-b801-e30939651140 marked fixed and read back successfully."
   ]
 }
