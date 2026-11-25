@@ -587,8 +587,9 @@ public class MonsterCombatTable extends VisTable {
                 return;
             }
             holdStill = true;
-            int hits = Math.min(hearts, successes);
-            float tokenWidth = Math.min(110f, 650f / Math.max(1, hits - 1));
+            int hits = successes;
+            int lostHearts = Math.min(hearts, successes);
+            float tokenWidth = Math.min(110f, 650f / Math.max(1, lostHearts - 1));
             int[] pendingShots = {hits};
             Runnable finishShot = () -> {
                 if (--pendingShots[0] == 0) {
@@ -602,9 +603,12 @@ public class MonsterCombatTable extends VisTable {
                     // The previous shot's flight time already counts toward the gap.
                     volley.addAction(Actions.delay(MathUtils.random(DICE_SHOT_GAP_MIN, DICE_SHOT_GAP_MAX) - BulletTracer.FLIGHT));
                 }
-                Actor heart = toughnessBar.getChildren().get(hearts - 1 - i);
-                float offsetX = ((hits - 1) / 2f - i) * tokenWidth;
-                boolean killingShot = i == hearts - 1;
+                boolean killingShot = successes >= hearts && i == hits - 1;
+                // Keep the last heart and living portrait until the final round of an overkill volley.
+                int heartIndex = killingShot ? 0 : hearts - 1 - i;
+                Actor heart = killingShot || i < hearts - 1 || successes < hearts
+                        ? toughnessBar.getChildren().get(heartIndex) : null;
+                float offsetX = ((lostHearts - 1) / 2f - (killingShot ? hearts - 1 : i)) * tokenWidth;
                 Vector2 impact = new Vector2();
                 volley.addAction(Actions.run(() -> {
                     impact.set(randomBodyPoint(getMonsterBodyCenter()));
@@ -615,6 +619,10 @@ public class MonsterCombatTable extends VisTable {
                 volley.addAction(Actions.delay(BulletTracer.FLIGHT));
                 volley.addAction(Actions.run(() -> {
                     playHitReaction(investigator, impact);
+                    if (heart == null) {
+                        finishShot.run();
+                        return;
+                    }
                     if (!killingShot) {
                         toughnessBar.loseToughnessNew(heart, offsetX).subscribe(finishShot::run);
                         return;
@@ -630,7 +638,7 @@ public class MonsterCombatTable extends VisTable {
                     statusPlate.remove();
                     groundShadow.remove();
                     MonsterUtils.recordCombatDefeat(data.getMonsterInfo());
-                    BreakApartAnimation.shatterOnHit(monsterImage, new CompletableSubscriber() {
+                    BreakApartAnimation.shatterOnHit(monsterImage, Math.max(0, successes - hearts), new CompletableSubscriber() {
                         @Override public void onCompleted() { finishPart.run(); }
                         @Override public void onError(Throwable e) { finishPart.run(); }
                         @Override public void onSubscribe(Subscription d) { }

@@ -771,19 +771,25 @@ public class PromptPreview extends ApplicationAdapter {
 
     /** Defense is capped by incoming fireballs and the killing shot ends the offensive volley. */
     private void previewSurplusSuccesses() throws Exception {
+        previewSurplusSuccesses(1, 6);
+        previewSurplusSuccesses(2, 4);
+        previewSurplusSuccesses(3, 3);
+    }
+
+    private void previewSurplusSuccesses(int health, int successes) throws Exception {
         MonsterCombatTable table = new MonsterCombatTable();
         InfoStage.addSmallActorToInfoStage(table);
         MonsterCombatTableData data = new MonsterCombatTableData();
         data.setMonsterClassName("SkeletonMonster"); data.setMonsterName("Skeleton");
         SkeletonMonster monster = new SkeletonMonster();
         data.setMonsterInfo(monster);
-        data.setHorror(1); data.setDamage(1); data.setToughness(3); data.setCurrentHealth(2);
+        data.setHorror(1); data.setDamage(1); data.setToughness(3); data.setCurrentHealth(health);
         MonsterUtils.MonsterIdLayerResolver resolver = new MonsterUtils.MonsterIdLayerResolver(monster);
         MapStage.addToLayer(new Actor(), resolver);
         table.init(data);
         table.highlightHorror();
         tick(150);
-        int successes = 4;
+
         Vector2 portrait = new Vector2(130, 80);
         InvestigatorImage fighter = new InvestigatorImage(InvestigatorId.THE_BOUNTY_HUNTER, null);
         fighter.setPosition(portrait.x, portrait.y, Align.center);
@@ -791,21 +797,26 @@ public class PromptPreview extends ApplicationAdapter {
         String[] phases = {"horror", "damage", "health"};
         for (String phase : phases) {
             AtomicInteger completed = new AtomicInteger();
+            AtomicInteger shots = new AtomicInteger();
             Completable attack = phase.equals("horror") ? table.destroyHorror(successes, portrait, null)
-                    : phase.equals("damage") ? table.destroyDamage(successes, portrait, null) : table.destroyMonsterHealth(successes, portrait, null);
+                    : phase.equals("damage") ? table.destroyDamage(successes, portrait, null) : table.destroyMonsterHealth(successes, portrait, shots::incrementAndGet);
             attack.subscribe(completed::incrementAndGet);
             Set<Actor> bullets = new HashSet<>();
             int killingFrame = -1;
             for (int i = 0; i < 900 && completed.get() == 0; i++) {
                 stage.act(1f / 60);
                 for (Actor effect : descendants(stage.getRoot())) {
-                    if ("combat-bullet-tracer".equals(effect.getName()) && bullets.add(effect) && phase.equals("health")) {
-                        if (bullets.size() == 1) {
-                            require(table.getMonsterImage().isVisible() && stage.getRoot().findActor("combat-hit-burst") != null, "first hit should stagger the living monster");
-                            continue;
-                        }
+                    if ("combat-bullet-tracer".equals(effect.getName())) bullets.add(effect);
+                }
+                if (phase.equals("health")) {
+                    if (shots.get() < successes) {
+                        require(table.getMonsterImage().isVisible(), "monster shattered before the final round");
+                        require(MapStage.getActor(resolver).size() > 0, "monster removed before the final round");
+                    }
+                    if (killingFrame < 0 && stage.getRoot().findActor("defeat-fragment-0") != null) {
                         killingFrame = i;
-                        require(stage.getRoot().findActor("defeat-fragment-0") != null, "lethal shot did not shatter on impact");
+                        require(shots.get() == successes, "defeat did not wait for all rounds");
+                        require(stage.getRoot().findActor(successes > health ? "overkill-blood" : "defeat-blood") != null, "wrong defeat intensity");
                         require(table.getStage() == stage && table.getStatusPlate().getStage() == null, "defeat waited for combat teardown");
                         require(!table.getMonsterImage().isVisible() && MapStage.getActor(resolver).isEmpty(), "defeated monster still visible");
                     }
@@ -813,7 +824,8 @@ public class PromptPreview extends ApplicationAdapter {
                 if (killingFrame >= 0 && i == killingFrame + 8) draw("combat-killing-hit");
             }
             require(completed.get() == 1, phase + " with surplus successes did not complete");
-            require(bullets.size() == (phase.equals("health") ? 2 : 1), phase + ": unexpected bullet count " + bullets.size());
+            if (phase.equals("health")) require(killingFrame >= 0 && shots.get() == successes, "missing final impact");
+            require(bullets.size() == (phase.equals("health") ? successes : 1), phase + ": unexpected bullet count " + bullets.size());
             tick(60);
         }
         AtomicInteger confirmed = new AtomicInteger();
@@ -823,7 +835,7 @@ public class PromptPreview extends ApplicationAdapter {
         fighter.remove();
         table.remove();
         tick(60);
-        System.out.println("PASS: surplus successes respect incoming fireball and monster health counts");
+        System.out.println("PASS: full damage volleys shatter on the last shot with overkill blood");
     }
 
     /** Epic monster: bigger portrait, gold plate and bigger fireballs. */
@@ -1256,3 +1268,5 @@ public class PromptPreview extends ApplicationAdapter {
         png.dispose(); pixels.dispose();
     }
 }
+
+

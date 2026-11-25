@@ -34,15 +34,19 @@ public final class BreakApartAnimation extends Group {
     private final DefeatBloodEffect blood;
 
     public static void start(Actor subject, Drawable flashDrawable, Color accent, String name, CompletableSubscriber subscriber) {
-        start(subject, flashDrawable, accent, name, subscriber, false);
+        start(subject, flashDrawable, accent, name, subscriber, false, 0);
     }
 
     public static void shatterOnHit(Image subject, CompletableSubscriber subscriber) {
-        start(subject, subject.getDrawable(), new Color(1f, 0.78f, 0.48f, 1f), "monster-defeat", subscriber, true);
+        shatterOnHit(subject, 0, subscriber);
+    }
+
+    public static void shatterOnHit(Image subject, int overkill, CompletableSubscriber subscriber) {
+        start(subject, subject.getDrawable(), new Color(1f, 0.78f, 0.48f, 1f), "monster-defeat", subscriber, true, overkill);
     }
 
     private static void start(Actor subject, Drawable flashDrawable, Color accent, String name,
-                              CompletableSubscriber subscriber, boolean onHit) {
+                              CompletableSubscriber subscriber, boolean onHit, int overkill) {
         Stage stage = subject.getStage();
         Vector2 center = subject.localToStageCoordinates(new Vector2(subject.getWidth() / 2, subject.getHeight() / 2));
         subject.clearActions();
@@ -50,7 +54,7 @@ public final class BreakApartAnimation extends Group {
         subject.setTouchable(Touchable.disabled);
         subject.setOrigin(subject.getWidth() / 2, subject.getHeight() / 2);
         subject.setPosition(center.x - subject.getWidth() / 2, center.y - subject.getHeight() / 2);
-        BreakApartAnimation animation = new BreakApartAnimation(subject, flashDrawable, accent, name, onHit);
+        BreakApartAnimation animation = new BreakApartAnimation(subject, flashDrawable, accent, name, onHit, overkill);
         // The small-actor layer fades during other UI transitions; defeat owns its visibility.
         stage.addActor(animation);
         float startTime = onHit ? ZOOM_TIME + HOLD_TIME : 0f;
@@ -75,7 +79,7 @@ public final class BreakApartAnimation extends Group {
         }));
     }
 
-    private BreakApartAnimation(Actor subject, Drawable flashDrawable, Color accent, String name, boolean onHit) {
+    private BreakApartAnimation(Actor subject, Drawable flashDrawable, Color accent, String name, boolean onHit, int overkill) {
         this.subject = subject;
         setName(name);
         setTransform(false);
@@ -96,7 +100,7 @@ public final class BreakApartAnimation extends Group {
         burst = new BurstLight(accent, extent);
         burst.setPosition(centerX, centerY);
         addActor(burst);
-        blood = new DefeatBloodEffect(extent);
+        blood = new DefeatBloodEffect(extent, overkill);
         blood.setPosition(centerX, centerY);
         addActor(blood);
         flash = flashDrawable == null ? null : new SilhouetteImage(flashDrawable);

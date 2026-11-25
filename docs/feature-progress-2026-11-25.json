@@ -15,8 +15,9 @@
     },
     {
       "id": "overkill",
-      "status": "pending",
-      "scope": "Fire every damage round, explode on the last hit, add an overkill effect."
+      "status": "complete",
+      "scope": "Fire every damage round, explode on the last hit, add an overkill effect.",
+      "validation": "Combat preview passed for 1 HP / 6 shots, 2 HP / 4 shots, exact lethal and nonlethal damage. Every round fires; final impact alone removes the monster, triggers the shatter and enhanced overkill spray. Ordinary/epic combat cleanup also passed."
     },
     {
       "id": "omen",

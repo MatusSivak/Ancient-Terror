@@ -11,10 +11,12 @@ import sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager;
 final class DefeatBloodEffect extends Actor {
     private final float extent;
     private float progress;
+    private final float intensity;
 
-    DefeatBloodEffect(float extent) {
-        this.extent = extent;
-        setName("defeat-blood");
+    DefeatBloodEffect(float extent, int overkill) {
+        intensity = 1f + Math.min(6, Math.max(0, overkill)) * .15f;
+        this.extent = extent * (1f + (intensity - 1f) * .45f);
+        setName(overkill > 0 ? "overkill-blood" : "defeat-blood");
         setTouchable(Touchable.disabled);
         setVisible(false);
     }
@@ -31,7 +33,7 @@ final class DefeatBloodEffect extends Actor {
         batch.setColor(.38f, .01f, .03f, parentAlpha * .55f * (1f - p) * (1f - p));
         batch.draw(drop, getX() - mist / 2, getY() - mist / 2, mist, mist);
 
-        for (int i = 0; i < 120; i++) {
+        for (int i = 0; i < (int) (120 * intensity); i++) {
             float angle = i * 137.508f;
             float speed = extent * (.30f + (i % 9) * .075f);
             float x = getX() + MathUtils.cosDeg(angle) * speed * p;
@@ -43,8 +45,9 @@ final class DefeatBloodEffect extends Actor {
                     length, width, 1, 1, angle, 0, 0, drop.getWidth(), drop.getHeight(), false, false);
         }
         // Heavy gobbets: thrown slower, falling harder.
-        for (int i = 0; i < 16; i++) {
-            float angle = i * 360f / 16 + (i % 3) * 11f;
+        int heavyDrops = (int) (16 * intensity);
+        for (int i = 0; i < heavyDrops; i++) {
+            float angle = i * 360f / heavyDrops + (i % 3) * 11f;
             float speed = extent * (.22f + (i % 4) * .08f);
             float x = getX() + MathUtils.cosDeg(angle) * speed * p;
             float y = getY() + MathUtils.sinDeg(angle) * speed * p + extent * .12f * p - extent * .8f * p * p;
