@@ -73,10 +73,11 @@ public class DisplayVictoryPaperAction implements Action<Object, Void> {
 
     }
 
-    private static void showVictoryPaper(AncientOneId ancientOne) {
+    static void showVictoryPaper(AncientOneId ancientOne) {
         ServicePlatform.get().getService().addEventCommand(
                 (java8.features.function.Function<Object, Single<Object>>) input ->
-                        ServicePlatform.get().getTypewriterController().showVictoryPaper(ancientOne).toSingleDefault(input));
+                        ServicePlatform.get().getTypewriterController().showVictoryPaper(ancientOne)
+                                .andThen(Single.just(input)));
     }
 
     static void recordInvestigators(HallOfFameData record, InvestigatorsRead roster) {

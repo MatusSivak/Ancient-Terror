@@ -29,8 +29,9 @@
     },
     {
       "id": "crash",
-      "status": "pending",
-      "scope": "Inspect current crash reports and fix the confirmed cause."
+      "status": "complete",
+      "scope": "Inspect current crash reports and fix the confirmed cause.",
+      "validation": "Crash 86c6f4f2: null-safe victory paper completion plus deferred event callback evaluation. Action and service test suites passed, including null input, paper completion ordering and queued input regression tests."
     }
   ],
   "publication": "Commit each completed feature separately.",

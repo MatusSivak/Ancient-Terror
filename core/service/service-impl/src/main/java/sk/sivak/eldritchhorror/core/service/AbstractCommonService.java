@@ -184,7 +184,8 @@ public abstract class AbstractCommonService implements CommonService {
 
             @Override
             public Single<InOut> execute() {
-                return fn.apply(input);
+                // ActionCommand prepares the Single before the queue supplies its input.
+                return Single.defer(() -> fn.apply(input));
             }
 
             @Override
