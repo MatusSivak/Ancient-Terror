@@ -32,8 +32,13 @@ public class InvestigatorPreview extends ApplicationAdapter {
     @Override public void create() {
         try {
             VisUI.load();stage=new Stage(new FitViewport(960,540));
+            Gdx.gl.glViewport(43, 7, 874, 526);
             for (InvestigatorId id : InvestigatorId.values()) {
                 InvestigatorSketch sketch = new InvestigatorSketch(id);
+                java.nio.IntBuffer viewport = BufferUtils.newIntBuffer(16);
+                Gdx.gl.glGetIntegerv(GL20.GL_VIEWPORT, viewport);
+                require(viewport.get(0)==43 && viewport.get(1)==7 && viewport.get(2)==874 && viewport.get(3)==526,
+                        "First portrait generation changed the letterboxed viewport: " + id);
                 Image image = (Image) sketch.getCells().get(0).getActor();
                 TextureRegionDrawable portrait = (TextureRegionDrawable) image.getDrawable();
                 require(portrait.getRegion().getRegionWidth() == 320 && portrait.getRegion().getRegionHeight() == 340,
@@ -45,6 +50,7 @@ public class InvestigatorPreview extends ApplicationAdapter {
                 require(portrait.getRegion().getTexture() == CustomAssetManager.getInvestigatorPortraitDrawable(id).getRegion().getTexture(),
                         "Repeated selections must reuse their portrait: " + id);
             }
+            stage.getViewport().apply();
             Table row=new Table();row.setFillParent(true);
             for(InvestigatorId id:new InvestigatorId[]{InvestigatorId.THE_BUTLER,InvestigatorId.THE_PRIEST,InvestigatorId.THE_NUN,InvestigatorId.THE_EXPLORER}){
                 Table column=new Table();

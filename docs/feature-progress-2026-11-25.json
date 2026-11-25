@@ -1,0 +1,40 @@
+{
+  "status": "in_progress",
+  "features": [
+    {
+      "id": "portraits",
+      "status": "complete",
+      "scope": "Closer face crops at unchanged output size; fix first portrait clipping and compact the selection screen.",
+      "validation": "All 28 cutouts, letterboxed viewport preservation, prompts, cache reset and dismissal passed in the offscreen preview. Face crop uses half the source width; output dimensions unchanged. Smaller captions/padding and less shrink enlarge portraits."
+    },
+    {
+      "id": "lost_action",
+      "status": "pending",
+      "scope": "Skip investigators Lost in Time and Space during the action phase without a presentation or notice."
+    },
+    {
+      "id": "overkill",
+      "status": "pending",
+      "scope": "Fire every damage round, explode on the last hit, add an overkill effect."
+    },
+    {
+      "id": "omen",
+      "status": "pending",
+      "scope": "Interpolate foreground colors when the omen changes."
+    },
+    {
+      "id": "gate_audio",
+      "status": "pending",
+      "scope": "Download a licensed bass thump and play it on gate pulses with camera distance and zoom attenuation."
+    },
+    {
+      "id": "crash",
+      "status": "pending",
+      "scope": "Inspect current crash reports and fix the confirmed cause."
+    }
+  ],
+  "publication": "Commit each completed feature separately.",
+  "notes": [
+    "Preserve unrelated existing download/save deletions and artwork files."
+  ]
+}

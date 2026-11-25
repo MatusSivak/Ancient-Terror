@@ -44,13 +44,14 @@ public class SelectInvestigatorComponent extends Table {
         sketches = new InvestigatorSketches();
         titleLabel = createLabel(get("investigator.select"), new Color(0.91f, 0.85f, 0.69f, 1f));
         titleLabel.setFontScale(0.38f);
-        add(titleLabel).height(38f).growX();
+        add(titleLabel).height(30f).growX();
         row();
         teamCell = add(teamStrip).height(0f);
         row();
 
         sketchesTable = new Table();
-        sketchesTable.add(sketches);
+        sketchesTable.left().top();
+        sketchesTable.add(sketches).left().top();
         ScrollPane.ScrollPaneStyle scrollStyle = new ScrollPane.ScrollPaneStyle();
         scrollStyle.hScroll = getTextureRegionDrawable(PURE_WHITE_BACKGROUND).tint(new Color(0.12f, 0.16f, 0.14f, 1f));
         scrollStyle.hScrollKnob = getTextureRegionDrawable(PURE_WHITE_BACKGROUND).tint(new Color(0.65f, 0.55f, 0.32f, 1f));
@@ -61,7 +62,7 @@ public class SelectInvestigatorComponent extends Table {
         scrollPane.setScrollingDisabled(false, true);
         scrollPane.setOverscroll(false, false);
         scrollPane.setFadeScrollBars(false);
-        add(scrollPane).width(VIEWPORT_WIDTH * widthPercentage).height(382f).padTop(5f).padBottom(5f);
+        add(scrollPane).width(VIEWPORT_WIDTH * widthPercentage).height(374f).padTop(2f).padBottom(2f);
         row();
         previousButton = browseButton("<", -1);
         nextButton = browseButton(">", 1);
@@ -179,7 +180,11 @@ public class SelectInvestigatorComponent extends Table {
 
     public void init(InvestigatorId... investigatorIds) {
         sketches.init(investigatorIds);
+        sketchesTable.invalidateHierarchy();
         pack();
+        scrollPane.validate();
+        scrollPane.setScrollX(0);
+        scrollPane.updateVisualScroll();
     }
 
     public void setUpdateAvailableInvestigatorsAction(Runnable updateAvailableInvestigatorsAction) {

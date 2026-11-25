@@ -35,13 +35,24 @@ public class CardMaskedImageBuilder {
 
     /** Retain pixels for a managed texture that can reload after Android GL context loss. */
     public static Pixmap buildInvestigatorPortraitPixmap(Texture portraitTexture) {
-        FrameBuffer buffer = buildMaskedFrameBuffer(portraitTexture, true, false);
-        buffer.begin();
+        java.nio.IntBuffer viewport = com.badlogic.gdx.utils.BufferUtils.newIntBuffer(16);
+        java.nio.IntBuffer binding = com.badlogic.gdx.utils.BufferUtils.newIntBuffer(16);
+        Gdx.gl.glGetIntegerv(GL20.GL_VIEWPORT, viewport);
+        Gdx.gl.glGetIntegerv(GL20.GL_FRAMEBUFFER_BINDING, binding);
+        FrameBuffer buffer = null;
         try {
+            buffer = buildMaskedFrameBuffer(portraitTexture, true, false);
+            buffer.begin();
             return com.badlogic.gdx.utils.ScreenUtils.getFrameBufferPixmap(0, 0, buffer.getWidth(), buffer.getHeight());
         } finally {
-            buffer.end();
-            buffer.dispose();
+            if (buffer != null) {
+                buffer.end();
+                buffer.dispose();
+            }
+            // FrameBuffer.end() resets to the full screen, which breaks the selection
+            // pane's scissor coordinates on letterboxed phones until the next resize.
+            Gdx.gl.glBindFramebuffer(GL20.GL_FRAMEBUFFER, binding.get(0));
+            Gdx.gl.glViewport(viewport.get(0), viewport.get(1), viewport.get(2), viewport.get(3));
         }
     }
 
@@ -63,9 +74,8 @@ public class CardMaskedImageBuilder {
 
         spriteBatch.begin();
         if (investigatorPortrait) {
-            // Crop the top of the full-length portrait to show the face and upper body.
-            // Small encounter badges need a closer head-and-shoulders crop.
-            int sourceWidth = circular ? Math.round(cardTexture.getWidth() * 0.6f) : cardTexture.getWidth();
+            // Keep the output size, but frame the face and shoulders more closely.
+            int sourceWidth = Math.round(cardTexture.getWidth() * 0.5f);
             int cropHeight = Math.min(cardTexture.getHeight(), sourceWidth * imageHeight / imageWidth);
             int cropWidth = cropHeight * imageWidth / imageHeight;
             TextureRegion portrait = new TextureRegion(cardTexture,

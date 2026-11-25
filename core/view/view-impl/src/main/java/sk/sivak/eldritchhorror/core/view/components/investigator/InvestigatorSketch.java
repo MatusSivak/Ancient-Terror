@@ -26,8 +26,8 @@ import static sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager.
 
 public class InvestigatorSketch extends VisTable implements SelectComponent<InvestigatorId> {
 
-    public static final float PADDING = 5;
-    public static final float DESELECT_SCALE = 0.88f;
+    public static final float PADDING = 3;
+    public static final float DESELECT_SCALE = 0.96f;
     public static final int SCALE_SPEED = 2;
     private final Cell<Image> imageCell;
     private final Label nameLabel;
@@ -84,7 +84,7 @@ public class InvestigatorSketch extends VisTable implements SelectComponent<Inve
         add(divider).growX().height(1f).row();
         Table caption = new Table();
         caption.add(nameLabel).growX().minWidth(0f);
-        add(caption).growX().height(52f).pad(PADDING);
+        add(caption).growX().height(32f).pad(PADDING);
 
         pack();
 
