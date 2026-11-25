@@ -793,7 +793,7 @@ public class MonsterCombatTable extends VisTable {
     }
 
     private boolean locked = false;
-    /** While interrupted (e.g. Mantle of Quiet Iron, another investigator stepping in) the monster fades away. */
+    /** While interrupted (e.g. Flesh Ward, another investigator stepping in) the monster fades away. */
     public void setInterrupted(boolean interrupted) {
         this.interrupted = interrupted;
     }

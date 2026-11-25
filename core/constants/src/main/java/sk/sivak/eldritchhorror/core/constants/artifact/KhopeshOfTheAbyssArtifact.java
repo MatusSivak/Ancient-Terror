@@ -18,7 +18,7 @@ public class KhopeshOfTheAbyssArtifact extends AbstractArtifactInfo {
 
     @Override
     public String getName() {
-        return getId().asString();
+        return "Khopesh of the Abyss";
     }
 
     @Override

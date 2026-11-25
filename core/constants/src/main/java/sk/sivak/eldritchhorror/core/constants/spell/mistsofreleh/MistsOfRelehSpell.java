@@ -17,7 +17,7 @@ public class MistsOfRelehSpell extends AbstractSpellInfo {
 
     @Override
     public String getName() {
-        return getId().asString();
+        return "Mists of Releh";
     }
 
     @Override

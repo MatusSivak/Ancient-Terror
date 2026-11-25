@@ -4,38 +4,27 @@ import sk.sivak.eldritchhorror.core.constants.card.CardId;
 import sk.sivak.eldritchhorror.core.constants.card.CardIdUtils;
 
 public enum SpellId implements CardId {
-    VOICE_OF_RA("Borrowed Radiance"),
-    FEED_THE_MIND("Kindle Recollection"),
-    PLUMB_THE_VOID("Fold the Distance"),
+    VOICE_OF_RA,
+    FEED_THE_MIND,
+    PLUMB_THE_VOID,
     WITHER,
     SHRIVELING,
-    MISTS_OF_RELEH("Veil of Unseen Steps"),
+    MISTS_OF_RELEH,
     POISON_MIST,
-    HEALING_WORDS("Litany of Mending"),
-    FLESH_WARD("Mantle of Quiet Iron"),
+    HEALING_WORDS,
+    FLESH_WARD,
     CONJURATION,
-    INSTILL_BRAVERY("Steady the Heart"),
-    BLESSING_OF_ISIS("Dawnkeeper's Grace"),
+    INSTILL_BRAVERY,
+    BLESSING_OF_ISIS,
     CLAIRVOYANCE,
     BANISHMENT,
-    STORM_OF_SPIRITS("Chorus of the Unburied"),
-    ARCANE_INSIGHT("Read the Hidden Pattern"),
+    STORM_OF_SPIRITS,
+    ARCANE_INSIGHT,
     INTERVENE;
-
-    // Keep enum identifiers stable for saved games and reflective class lookup.
-    private final String displayName;
-
-    SpellId() {
-        this(null);
-    }
-
-    SpellId(String displayName) {
-        this.displayName = displayName;
-    }
 
     @Override
     public String asString() {
-        return displayName != null ? displayName : CardIdUtils.asString(this);
+        return CardIdUtils.asString(this);
     }
 
     public static void main(String[] args) throws ClassNotFoundException, IllegalAccessException, InstantiationException {

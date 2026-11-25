@@ -16,7 +16,7 @@ public class FluteOfTheOuterGodsArtifact extends AbstractArtifactInfo {
 
     @Override
     public String getName() {
-        return getId().asString();
+        return "Flute of the Outer Gods";
     }
 
     @Override

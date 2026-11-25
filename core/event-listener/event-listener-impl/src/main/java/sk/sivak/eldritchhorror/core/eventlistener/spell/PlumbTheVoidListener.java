@@ -121,7 +121,7 @@ public class PlumbTheVoidListener extends AbstractSpellListener<PlumbTheVoidSpel
             ShowCardRequest showCardRequest = new ShowCardRequest();
             showCardRequest.setSpellInfo(spellInfo);
             showCardRequest.setHideType(HideType.DISABLE_ALWAYS);
-            showCardRequest.setTitle("Cast Fold the Distance.");
+            showCardRequest.setTitle("Cast Plumb the Void.");
             showCardRequest.setDisplayAssetResponseType(DisplayAssetResponseType.OK);
             Single<ShowCardResponse> displaySpell = ServicePlatform.get().getGameService().showCard(showCardRequest);
             displaySpell.subscribe(response -> {

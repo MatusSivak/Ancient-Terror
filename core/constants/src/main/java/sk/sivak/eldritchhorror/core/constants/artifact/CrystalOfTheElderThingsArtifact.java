@@ -15,7 +15,7 @@ public class CrystalOfTheElderThingsArtifact extends AbstractArtifactInfo {
 
     @Override
     public String getName() {
-        return getId().asString();
+        return "Elder Things Crystal";
     }
 
     @Override

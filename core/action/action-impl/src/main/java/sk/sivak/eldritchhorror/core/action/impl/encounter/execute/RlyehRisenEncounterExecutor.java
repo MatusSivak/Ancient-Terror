@@ -10,7 +10,7 @@ import static sk.sivak.eldritchhorror.core.constants.tracker.AnalyticsCategory.E
 public class RlyehRisenEncounterExecutor {
     public static void execute(MysteryEncounter input) {
         Integer page = ServicePlatform.get().getVortexes().drawRlyehRisenEncounter();
-        GoogleServicesHolder.getAnalyticsTracker().trackInteraction(ENCOUNTER, "Streets Beneath the Wake");
+        GoogleServicesHolder.getAnalyticsTracker().trackInteraction(ENCOUNTER, "R'lyeh Risen");
 
         ServicePlatform.get().getService().hold();
         ServicePlatform.get().getService().hideSelectEncounterTable();

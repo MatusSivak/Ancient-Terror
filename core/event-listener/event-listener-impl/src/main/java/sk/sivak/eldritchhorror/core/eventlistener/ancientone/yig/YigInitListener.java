@@ -39,7 +39,7 @@ public class YigInitListener extends AncientOneInitListener {
                     if (monster.getMonsterId() == NonEpicMonsterId.CULTIST)
                         sk.sivak.eldritchhorror.core.eventlistener.monster.YigCultistMonsterListener.configure(monster, true, true);
                 }
-                // Space 7 is Yig's lair, also used by the final The Burrow Without End mystery.
+                // Space 7 is Yig's lair, also used by the final Serpent's Nest mystery.
                 // Keep this in awakening setup: restoring listeners must not spawn another Cultist.
                 spawn(NonEpicMonsterId.CULTIST, LocationId.SPACE_7);
             } else {

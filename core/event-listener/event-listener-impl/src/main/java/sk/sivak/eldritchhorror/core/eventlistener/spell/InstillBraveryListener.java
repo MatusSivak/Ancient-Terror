@@ -62,7 +62,7 @@ public class InstillBraveryListener extends AbstractSpellListener<InstillBravery
 
                 ServicePlatform.get().getService().hold();
                 Question<Boolean> question = new Question<>();
-                question.setTitle("Cast Steady the Heart?");
+                question.setTitle("Cast Instill Bravery?");
                 question.setPortraitBeforeTitle(spellOwnerId);
                 question.setHideTestUi(true);
                 question.setOptions(Question.Option.noYesOptions);

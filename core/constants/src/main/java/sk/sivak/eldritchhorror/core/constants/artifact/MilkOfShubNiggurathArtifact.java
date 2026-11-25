@@ -16,7 +16,7 @@ public class MilkOfShubNiggurathArtifact extends AbstractArtifactInfo {
 
     @Override
     public String getName() {
-        return getId().asString();
+        return "Milk of Shub-Niggurath";
     }
 
     @Override

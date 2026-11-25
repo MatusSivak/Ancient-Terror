@@ -9,7 +9,7 @@ import static sk.sivak.eldritchhorror.core.constants.tracker.AnalyticsCategory.E
 public class VoidBetweenWorldsEncounterExecutor {
     public static void execute(MysteryEncounter input) {
         Integer page = ServicePlatform.get().getVortexes().drawVoidBetweenWorldsEncounter();
-        GoogleServicesHolder.getAnalyticsTracker().trackInteraction(ENCOUNTER, "The Country Between Doors");
+        GoogleServicesHolder.getAnalyticsTracker().trackInteraction(ENCOUNTER, "Void Between Worlds");
 
         ServicePlatform.get().getService().hold();
         ServicePlatform.get().getService().hideSelectEncounterTable();

@@ -1,0 +1,116 @@
+{
+  "date": "2026-11-24",
+  "completedDate": "2026-11-25",
+  "status": "complete",
+  "tasks": {
+    "cardNames": {
+      "status": "complete",
+      "restored": {
+        "possessions": 32,
+        "mysteries": 34,
+        "files": 78
+      },
+      "scope": "Original card names restored; new investigator identities and Other World stories retained."
+    },
+    "expeditions": {
+      "status": "complete",
+      "rewrittenFlavors": 196
+    },
+    "icon": {
+      "status": "complete",
+      "scope": "Supplied green Cthulhu and gold dice artwork, source plus Android, desktop and legacy iOS sizes.",
+      "attachmentSha256": "fd6e4070a70cb39f84a4dc73eb6d95f4f4bd3938344e0708d434f0c2a4169257",
+      "pngSha256": "7c9f728fd8bdac05e854feb84f73db224ea6766900218b653e2532823b2d452b"
+    },
+    "reports": {
+      "status": "complete",
+      "results": [
+        {
+          "id": "352957cb-49a5-49d9-af39-fed7120efc15",
+          "result": "Larger test-selection cards; horizontal scrolling instead of shrinking multiple cards below touch-friendly dimensions."
+        },
+        {
+          "id": "f782dbe5-c36e-4f43-8e72-7cc80c7f3a45",
+          "result": "Preserve modal Will in prose, including Will you; keep glyphs for the actual Will skill and apply word boundaries to card markup."
+        },
+        {
+          "id": "d6acf288-bcc8-47e1-99a7-5434c710814c",
+          "result": "Batch location-ending narration and acknowledgement together. The San Francisco 10 selection callback previously inserted OK before flavor, closing the paper before the queued text ran."
+        },
+        {
+          "id": "594f8159-442f-424a-849b-742c5b51a3fc",
+          "result": "Already resolved: unused float WAV removed in 7a19955c; current Strength cue uses dice_success_will.wav. All 130 packaged WAV files decode as mono/stereo 8/16-bit PCM."
+        }
+      ],
+      "statusUpdates": [
+        {
+          "id": "352957cb-49a5-49d9-af39-fed7120efc15",
+          "collection": "bugReports",
+          "status": "fixed",
+          "updateTime": "2026-11-25T12:51:16.848542Z"
+        },
+        {
+          "id": "f782dbe5-c36e-4f43-8e72-7cc80c7f3a45",
+          "collection": "bugReports",
+          "status": "fixed",
+          "updateTime": "2026-11-25T12:51:17.708036Z"
+        },
+        {
+          "id": "594f8159-442f-424a-849b-742c5b51a3fc",
+          "collection": "crashReports",
+          "status": "fixed",
+          "updateTime": "2026-11-25T12:51:18.653460Z"
+        },
+        {
+          "id": "d6acf288-bcc8-47e1-99a7-5434c710814c",
+          "collection": "crashReports",
+          "status": "fixed",
+          "updateTime": "2026-11-25T12:51:19.319542Z"
+        }
+      ]
+    },
+    "validation": {
+      "status": "passed",
+      "totalTests": 507,
+      "suites": [
+        {
+          "module": "core/constants",
+          "tests": 5
+        },
+        {
+          "module": "core/model/model-impl",
+          "tests": 31
+        },
+        {
+          "module": "core/event-listener/event-listener-impl",
+          "tests": 240
+        },
+        {
+          "module": "core/action/action-impl",
+          "tests": 40
+        },
+        {
+          "module": "core/view/view-impl",
+          "tests": 191
+        }
+      ],
+      "checks": [
+        "All five affected test modules passed; event-listener and action tests rerun after recovering damaged local build outputs.",
+        "Desktop compilation passed.",
+        "Offscreen production UI preview passed for 1, 2, 3 and 8 cards in combat and ordinary tests; checked minimum touch dimensions, scrolling and HUD bounds.",
+        "196 expedition flavor properties rewritten; all 115 mechanics/choice properties, keys and test comments unchanged.",
+        "Restored 32 possession and 34 mystery names while retaining investigator changes and Other World rewrites.",
+        "All 9 derived icon sizes verified as PNG; supplied artwork preserved.",
+        "All 130 packaged WAV files use supported PCM formats."
+      ]
+    },
+    "publication": {
+      "remote": "origin",
+      "branch": "main",
+      "commit": "The commit containing this log."
+    }
+  },
+  "notes": [
+    "Unrelated pre-existing save/download deletions and artwork files remain outside this commit."
+  ]
+}

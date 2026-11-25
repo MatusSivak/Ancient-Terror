@@ -25,7 +25,7 @@ public abstract class AbstractVoidBetweenWorldsEncounter {
     public void executeWhole() {
         ServicePlatform.get().getService().hold();
         ServicePlatform.get().getEncounterService().showTypewriterPaper(true);
-        ServicePlatform.get().getEncounterService().typeHeader("The Country Between Doors");
+        ServicePlatform.get().getEncounterService().typeHeader("Void Between Worlds");
         ServicePlatform.get().getEncounterService().typeFlavor(voidBetweenWorldsEncounterTextBuilder.withFlavor().build());
         execute();
         ServicePlatform.get().getService().convertToNull();

@@ -8,6 +8,18 @@ import static sk.sivak.eldritchhorror.core.view.font.FontGlyphEnricher.getGlyph;
 
 public class MarkupTextTest {
 
+    @Test public void questionsKeepModalWillWhileSkillNamesUseGlyphs() {
+        String prose = "Will you search the cultist's cabin? Will\nyou pay? Will they return? William waits.";
+        assertEquals(prose, MarkupText.replaceGlyphKeywords(prose));
+        assertEquals(prose, MarkupText.replaceColoredGlyphKeywords(prose));
+        assertEquals("[#30251F]" + prose, MarkupText.markupWithKeywords(prose, "30251F"));
+        String will = "[#FFFFFFFF]" + getGlyph("Will") + "[]";
+        assertEquals("Will you test " + will + "?", MarkupText.replaceColoredGlyphKeywords("Will you test Will?"));
+        assertEquals("[#30251F]" + will + " test; improve " + will + ".",
+                MarkupText.markupWithKeywords("Will test; improve Will.", "30251F"));
+        assertEquals(getGlyph("Will") + " (-1)", MarkupText.replaceGlyphKeywords("Will (-1)"));
+    }
+
     @Test public void ticketsWorkInRulesCardsAndAbilitiesWithWordBoundaries() {
         String train = "[#FFFFFFFF]" + getGlyph("Train Ticket") + "[]";
         String ship = "[#FFFFFFFF]" + getGlyph("Ship Ticket") + "[]";

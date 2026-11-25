@@ -17,7 +17,7 @@ public class SwordOfSaintJeromeArtifact extends AbstractArtifactInfo {
 
     @Override
     public String getName() {
-        return getId().asString();
+        return "Sword of Saint Jerome";
     }
 
     @Override

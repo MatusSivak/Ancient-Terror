@@ -11,7 +11,7 @@ public class VoiceOfRaSpell extends AbstractSpellInfo {
 
     @Override
     public String getName() {
-        return getId().asString();
+        return "Voice of Ra";
     }
 
     @Override

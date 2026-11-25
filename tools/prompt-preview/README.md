@@ -1,5 +1,10 @@
 # Mystery prompt and dice regression preview
 
+Use `--args="--test-setup"` for the phone drag-and-drop regression: 1, 2, 3 and 8
+cards in combat and ordinary tests, minimum card size, access to the last card
+through horizontal scrolling, and panel/HUD overlap checks. Screenshots are
+written to `build/prompt-preview/test-setup-*`.
+
 Run from the repository root with the JDK configured as described in `BUILDING.md`:
 
 ```powershell

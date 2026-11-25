@@ -17,7 +17,7 @@ public class FeedTheMindSpell extends AbstractSpellInfo {
 
     @Override
     public String getName() {
-        return getId().asString();
+        return "Feed the Mind";
     }
 
     @Override

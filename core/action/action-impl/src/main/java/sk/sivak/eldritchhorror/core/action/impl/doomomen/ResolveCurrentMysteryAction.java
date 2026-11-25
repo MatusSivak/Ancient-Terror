@@ -92,7 +92,7 @@ public class ResolveCurrentMysteryAction extends AbstractHookableAction<Object, 
                 ServicePlatform.get().getService().hold();
                 ServicePlatform.get().getEncounterService().finishTypewriterPaper();
                 ServicePlatform.get().getDoomOmenService().ancientOneAwakens();
-                // Yig's fourth card is The Burrow Without End, the final confrontation.
+                // Yig's fourth card is Serpent's Nest, the final confrontation.
                 drawNewMysteryCard();
                 ServicePlatform.get().getService().release();
                 return;

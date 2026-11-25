@@ -352,7 +352,7 @@ public class YigRulesTest {
                 platform.setGameService(mock(GameService.class, (n,a) -> {
                     if (n.equals("showCurrentMysteryCard")) return null;
                     assertEquals("ask", n);
-                    assertEquals("Gain the Diadem of Coiled Wills Artifact instead?", ((Question<?>) a[0]).getTitle());
+                    assertEquals("Gain the Serpent Crown Artifact instead?", ((Question<?>) a[0]).getTitle());
                     return Single.create(sub -> queue(() -> {
                         effects.add("ask");
                         Answer<Boolean,Object> answer = new Answer<>(); answer.setResponseData(accept);

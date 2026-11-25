@@ -18,7 +18,7 @@ public class SpiritDaggerAsset extends AbstractAssetInfo {
 
     @Override
     public String getName() {
-        return getId().asString();
+        return "Spirit Dagger";
     }
 
     @Override

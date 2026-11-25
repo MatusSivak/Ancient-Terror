@@ -96,7 +96,7 @@ public class VoiceOfAzathothListener extends AbstractMysteryListener {
                     new Question.Option<>("No", false, 0x800000ff),
                     new Question.Option<>("Yes", true, 0x008000ff)
             ));
-            question.setTitle("Gain 'The Unfinished Lament' Artifact instead?");
+            question.setTitle("Gain 'Requiem per Shuggay' Artifact instead?");
             question.displayCurrentMysteryCard();
             ServicePlatform.get().getGameService().ask(question).subscribe(answer -> onAnswer(answer, eventData));
         }

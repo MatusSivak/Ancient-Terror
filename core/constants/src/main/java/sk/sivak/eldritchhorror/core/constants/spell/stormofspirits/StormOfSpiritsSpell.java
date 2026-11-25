@@ -17,7 +17,7 @@ public class StormOfSpiritsSpell extends AbstractSpellInfo {
 
     @Override
     public String getName() {
-        return getId().asString();
+        return "Storm of Spirits";
     }
 
     @Override

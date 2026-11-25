@@ -5,7 +5,7 @@ import sk.sivak.eldritchhorror.core.view.action.PrePlayedTokenLoss;
 import sk.sivak.eldritchhorror.core.view.game.MapStage;
 
 /**
- * Something steps into a running combat (a card prompt such as Mantle of Quiet Iron, another investigator taking over,
+ * Something steps into a running combat (a card prompt such as Flesh Ward, another investigator taking over,
  * a spell test): the monster fades away until the fight itself continues.
  */
 public final class CombatInterruption {

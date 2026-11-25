@@ -16,7 +16,7 @@ public class SilverTwilightRitualAsset extends AbstractAssetInfo {
 
     @Override
     public String getName() {
-        return getId().asString();
+        return "Silver Twilight Ritual";
     }
 
     @Override

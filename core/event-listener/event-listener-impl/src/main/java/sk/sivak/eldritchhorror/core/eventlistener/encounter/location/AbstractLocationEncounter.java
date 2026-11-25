@@ -37,6 +37,9 @@ public abstract class AbstractLocationEncounter {
     }
 
     protected void finishAfterFlavor(String flavor, Runnable action) {
+        // A selection callback inserts each batch at the queue head. Keep the
+        // narration and its acknowledgement together so OK cannot close it first.
+        ServicePlatform.get().getService().hold();
         ServicePlatform.get().getEncounterService().typeFlavor(flavor);
         ServicePlatform.get().getEncounterService().displayButtons("OK").subscribe(button -> {
             ServicePlatform.get().getService().hold();
@@ -44,6 +47,7 @@ public abstract class AbstractLocationEncounter {
             action.run();
             ServicePlatform.get().getService().release();
         });
+        ServicePlatform.get().getService().release();
     }
 
 

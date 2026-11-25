@@ -23,7 +23,7 @@ public abstract class AbstractRlyehRisenEncounter {
     public void executeWhole() {
         ServicePlatform.get().getService().hold();
         ServicePlatform.get().getEncounterService().showTypewriterPaper(true);
-        ServicePlatform.get().getEncounterService().typeHeader("Streets Beneath the Wake");
+        ServicePlatform.get().getEncounterService().typeHeader("R'lyeh Risen");
         ServicePlatform.get().getEncounterService().typeFlavor(rlyehRisenEncounterTextBuilder.withFlavor().build());
         execute();
         ServicePlatform.get().getService().convertToNull();

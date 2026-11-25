@@ -22,7 +22,7 @@ public class MysteryEncounterExecutorTest {
     @Test public void closesChooserBeforeMysteryContentAndPreservesEncounterCompletion() {
         ServicePlatform.nullifyInstance();
         ServicePlatform platform = ServicePlatform.get();
-        MysteryEncounter encounter = new MysteryEncounter("The Vault Beneath the Hills");
+        MysteryEncounter encounter = new MysteryEncounter("K'n-yan Unearthed");
         List<Runnable> commands = new ArrayList<>();
         List<String> displayed = new ArrayList<>();
         boolean[] chooserVisible = {true};

@@ -17,7 +17,7 @@ public class InstillBraverySpell extends AbstractSpellInfo {
 
     @Override
     public String getName() {
-        return getId().asString();
+        return "Instill Bravery";
     }
 
     @Override

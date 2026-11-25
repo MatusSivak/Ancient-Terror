@@ -65,12 +65,14 @@ public class PromptPreview extends ApplicationAdapter {
     private static boolean mapReportsOnly;
     private static boolean noticesOnly;
     private static boolean combatResultsOnly;
+    private static boolean testSetupOnly;
 
     public static void main(String[] args) {
         combatDisplayOnly = Arrays.asList(args).contains("--combat-display");
         mapReportsOnly = Arrays.asList(args).contains("--map-reports");
         combatResultsOnly = Arrays.asList(args).contains("--combat-results");
         noticesOnly = Arrays.asList(args).contains("--notices");
+        testSetupOnly = Arrays.asList(args).contains("--test-setup");
         LwjglApplicationConfiguration.disableAudio = true;
         LwjglApplicationConfiguration config = new LwjglApplicationConfiguration();
         config.width = 960; config.height = 540; config.x = -10000; config.y = -10000;
@@ -90,6 +92,11 @@ public class PromptPreview extends ApplicationAdapter {
                     new Class<?>[]{Audio.class}, (proxy, method, args) -> silent);
             VisUI.load();
             stage = InfoStage.getStageSafe();
+            if (testSetupOnly) {
+                previewTestSetup();
+                System.out.println("PASS: readable test cards, scroll access and HUD bounds");
+                return;
+            }
             if (combatResultsOnly) {
                 Stage backdropStage = new Stage(stage.getViewport(), stage.getBatch());
                 Actor backdrop = new BackgroundUtils(backdropStage, null).toBackground(CustomAssetManager.ENCOUNTER_COMBAT);
@@ -267,7 +274,7 @@ public class PromptPreview extends ApplicationAdapter {
         tick(90);
         require(card.localToStageCoordinates(new Vector2()).y >= button.getTop() + 9.9f, "Standalone button overlaps card");
         InfoStage.setBottomHeight(button.getTop() + 5);
-        LabelTable prompt = LabelTable.createAndShowTable(0, "Gain 'The Unfinished Lament' Artifact instead?");
+        LabelTable prompt = LabelTable.createAndShowTable(0, "Gain 'Requiem per Shuggay' Artifact instead?");
         InfoStage.addBigActor(null, prompt, null, null);
         tick(100);
         require(card.localToStageCoordinates(new Vector2()).y >= prompt.getTop() + 9.9f, "Prompt overlaps card");
@@ -714,7 +721,7 @@ public class PromptPreview extends ApplicationAdapter {
         System.out.println("PASS: monster fireballs hit the on-screen copy of the investigator stand");
     }
     /**
-     * Mantle of Quiet Iron style interruption: the monster fades away (and torn tokens go back on the bar),
+     * Flesh Ward style interruption: the monster fades away (and torn tokens go back on the bar),
      * then returns with the darkened world when the fight continues.
      */
     @SuppressWarnings("unchecked")
@@ -1105,6 +1112,26 @@ public class PromptPreview extends ApplicationAdapter {
                 actors.put("test info", (Actor) field(view, "testInfoTable"));
                 actors.put("test button", (Actor) field(view, "testButton"));
                 String name = "test-setup-" + (combat ? "combat-" : "plain-") + cards;
+                for (Actor actor : descendants((Group) actors.get("cards"))) {
+                    if (actor instanceof sk.sivak.eldritchhorror.core.view.components.card.CardTemplate) {
+                        sk.sivak.eldritchhorror.core.view.components.card.CardTemplate card =
+                                (sk.sivak.eldritchhorror.core.view.components.card.CardTemplate) actor;
+                        require(card.getPrefWidth() >= 170f && card.getPrefHeight() >= 180f,
+                                name + ": card too small to drag on a phone");
+                    }
+                    if (actor instanceof com.badlogic.gdx.scenes.scene2d.ui.ScrollPane) {
+                        com.badlogic.gdx.scenes.scene2d.ui.ScrollPane scroll =
+                                (com.badlogic.gdx.scenes.scene2d.ui.ScrollPane) actor;
+                        if (scroll.getWidget().getWidth() > scroll.getWidth()) {
+                            require(scroll.getMaxX() > 0, name + ": overflow cards cannot scroll");
+                            scroll.setScrollPercentX(1f);
+                            scroll.updateVisualScroll();
+                            require(scroll.getScrollX() == scroll.getMaxX(), name + ": final card unreachable");
+                            scroll.setScrollPercentX(0f);
+                            scroll.updateVisualScroll();
+                        }
+                    }
+                }
                 if (combat) {
                     require(actors.get("cards").getRight() <= 481f, name + ": cards extend onto the monster side");
                     require(actors.get("test button").getY() > 220f, name + ": Test button crowds the investigator");

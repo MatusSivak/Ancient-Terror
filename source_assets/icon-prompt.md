@@ -1,7 +1,7 @@
 # Ancient Terror launcher icon
 
-Updated on 2026-11-22 from the image supplied by the user: Cthulhu above moonlit ruins and bloodstained dice.
+Updated on 2026-11-24 using the user-supplied green Cthulhu with glowing golden eyes, a golden moon and two gold dice on stone.
 
-`icon.png` is the original 1254 × 1254 PNG, copied without alteration. `icon.jpg` is a full-size JPEG preview. Android's five existing density icons (48, 72, 96, 144 and 192 pixels), the legacy iOS 57-pixel icon, and desktop's 16-, 32- and 128-pixel icons are high-quality bicubic resizes of the full image. Desktop icons live in `assets/icon/app-{size}.png`.
+`icon.png` preserves the supplied 1280 x 1280 artwork, encoded as PNG (the attachment contained JPEG data despite its .png filename). `icon.jpg` is a full-size JPEG preview. Android icons are 48, 72, 96, 144 and 192 pixels; desktop icons are 16, 32 and 128 pixels; the legacy iOS icon is 57 pixels. All use high-quality bicubic resizes of the full image.
 
-Original PNG SHA-256: `06dee07b3029cdf171e17b7c9da2cc1e61d37b713a32c6e00e8390b9a9b92bea`.
+Original attachment SHA-256: `fd6e4070a70cb39f84a4dc73eb6d95f4f4bd3938344e0708d434f0c2a4169257`.

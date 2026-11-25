@@ -16,7 +16,7 @@ public class AgentOfSecretsAsset extends AbstractAssetInfo {
 
     @Override
     public String getName() {
-        return getId().asString();
+        return "Agent of Secrets";
     }
 
     @Override

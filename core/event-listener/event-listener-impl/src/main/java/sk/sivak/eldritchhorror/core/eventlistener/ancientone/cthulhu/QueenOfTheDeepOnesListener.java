@@ -99,7 +99,7 @@ public class QueenOfTheDeepOnesListener extends AbstractMysteryListener {
                     new Question.Option<>("No", false, 0x800000ff),
                     new Question.Option<>("Yes", true, 0x008000ff)
             ));
-            question.setTitle("Gain 'The Undertow Blade' Artifact instead?");
+            question.setTitle("Gain 'Sword of Y'ha-Talla' Artifact instead?");
             question.displayCurrentMysteryCard();
             ServicePlatform.get().getGameService().ask(question).subscribe(answer -> onAnswer(answer, eventData));
         }

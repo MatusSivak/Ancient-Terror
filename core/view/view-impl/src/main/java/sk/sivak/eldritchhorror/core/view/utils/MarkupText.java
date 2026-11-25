@@ -74,14 +74,22 @@ public class MarkupText {
             String word = cardKeywords.getWord();
             if (FontGlyphEnricher.containsGlyph(word)) {
                 // Match keywords, not fragments of names such as William or Focused.
-                String pattern = "→".equals(word) ? Pattern.quote(word)
-                        : "(?<![\\p{L}\\p{N}_])" + Pattern.quote(word) + "(?![\\p{L}\\p{N}_])";
-                if (cardKeywords == CardKeywords.RECKONING) pattern = "(?i)" + pattern;
-                text = text.replaceAll(pattern, Matcher.quoteReplacement(
+                text = text.replaceAll(glyphKeywordPattern(cardKeywords), Matcher.quoteReplacement(
                         glyphPrefix + FontGlyphEnricher.getGlyph(word) + glyphSuffix));
             }
         }
         return text;
+    }
+
+    private static String glyphKeywordPattern(CardKeywords keyword) {
+        String word = keyword.getWord();
+        String pattern = "→".equals(word) ? Pattern.quote(word)
+                : "(?<![\\p{L}\\p{N}_])" + Pattern.quote(word) + "(?![\\p{L}\\p{N}_])";
+        // Sentence-opening modal verbs are prose, not the Will skill.
+        if (keyword == CardKeywords.WILL) {
+            pattern += "(?!\\s+(?i:you|we|they|he|she|it|I|there)\\b)";
+        }
+        return keyword == CardKeywords.RECKONING ? "(?i)" + pattern : pattern;
     }
 
     public static String replaceImproveSkillKeywords(String text) {
@@ -108,7 +116,8 @@ public class MarkupText {
             String word = cardKeywords.getWord();
 
             if (FontGlyphEnricher.containsGlyph(word)) {
-                description = description.replace(word, "[#FFFFFFFF]" + FontGlyphEnricher.getGlyph(word) + "[]");
+                description = description.replaceAll(glyphKeywordPattern(cardKeywords),
+                        Matcher.quoteReplacement("[#FFFFFFFF]" + FontGlyphEnricher.getGlyph(word) + "[]"));
                 continue;
             }
             int fromIndex = 0;

@@ -17,7 +17,7 @@ public class SwordOfYhaTallaArtifact extends AbstractArtifactInfo {
 
     @Override
     public String getName() {
-        return getId().asString();
+        return "Sword of Y'ha-Talla";
     }
 
     @Override

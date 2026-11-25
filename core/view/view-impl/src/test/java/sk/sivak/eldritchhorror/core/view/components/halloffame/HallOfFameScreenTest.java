@@ -30,7 +30,7 @@ public class HallOfFameScreenTest {
         String language = UiText.getLanguage();
         try {
             UiText.setLanguage("en");
-            assertEquals("The Stone That Dreams", HallOfFameScreen.resolveMysteryName("mystery.azathoth.seed.name"));
+            assertEquals("Seed of the Daemon Sultan", HallOfFameScreen.resolveMysteryName("mystery.azathoth.seed.name"));
             UiText.setLanguage("sk");
             assertEquals(UiText.get("mystery.azathoth.seed.name"), HallOfFameScreen.resolveMysteryName("mystery.azathoth.seed.name"));
         } finally {
@@ -39,6 +39,6 @@ public class HallOfFameScreenTest {
     }
 
     @Test public void preservesLegacyNames() {
-        assertEquals("The Stone That Dreams", HallOfFameScreen.resolveMysteryName("The Stone That Dreams"));
+        assertEquals("Seed of the Daemon Sultan", HallOfFameScreen.resolveMysteryName("Seed of the Daemon Sultan"));
     }
 }

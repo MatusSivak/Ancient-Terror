@@ -1,0 +1,684 @@
+{
+  "date": "2026-11-24",
+  "status": "complete",
+  "file": "core/event-listener/event-listener-impl/src/main/resources/encounter/expedition.properties",
+  "approach": "All 24 premises and flavor branches replaced. Keys, tests and mechanical labels unchanged. Reviewed all Java outcomes, random artifacts, the Himalayas monster encounter, optional Dark Pact, no-Item and no-ailment branches.",
+  "entries": [
+    {
+      "id": "1.africa",
+      "status": "rewritten_and_reviewed",
+      "premise": "An abandoned telegraph station is transmitting a summons through living roots.",
+      "review": "Disabling either the transmitter or its concealed return circuit retreats Doom. The first failure wounds the back; the later Lore failure removes memories, not knowledge rewards.",
+      "tests": [
+        "#Test Strength",
+        "#Test Lore",
+        "#Test Observation-1"
+      ],
+      "effects": {
+        "1.africa.pass.info": "[#GOOD]Retreat Doom[]",
+        "1.africa.pass.fail.info": "[#BAD]Gain an Amnesia Condition[]",
+        "1.africa.fail.info.1": "[#BAD]Lose one Health[]",
+        "1.africa.fail.info.2": "[#BAD]Gain a Back Injury Condition[]",
+        "1.africa.fail.pass.info": "[#GOOD]Retreat Doom[]"
+      },
+      "rewrittenKeys": [
+        "1.africa.flavor",
+        "1.africa.pass.flavor",
+        "1.africa.pass.flavor.2",
+        "1.africa.pass.pass.flavor",
+        "1.africa.pass.fail.flavor",
+        "1.africa.fail.flavor",
+        "1.africa.fail.flavor.2",
+        "1.africa.fail.pass.flavor",
+        "1.africa.fail.fail.flavor"
+      ]
+    },
+    {
+      "id": "2.africa",
+      "status": "rewritten_and_reviewed",
+      "premise": "A flooded survey depot hides a ritual measuring instrument and evidence of illicit shipments.",
+      "review": "A random Artifact is recovered without specifying its form. The failed Observation route has a Strength escape yielding two documents, or detention; no combat damage is invented.",
+      "tests": [
+        "#Test Observation",
+        "#Test Lore",
+        "#Test Strength-1"
+      ],
+      "effects": {
+        "2.africa.pass.pass.info": "[#GOOD]Gain one Artifact[]",
+        "2.africa.pass.fail.info": "[#BAD]Gain a Hallucinations Condition[]",
+        "2.africa.fail.pass.info": "[#GOOD]Gain two Clues[]",
+        "2.africa.fail.fail.info": "[#BAD]Gain a Detained Condition[]"
+      },
+      "rewrittenKeys": [
+        "2.africa.flavor",
+        "2.africa.pass.flavor",
+        "2.africa.pass.pass.flavor",
+        "2.africa.pass.fail.flavor",
+        "2.africa.fail.flavor",
+        "2.africa.fail.pass.flavor",
+        "2.africa.fail.fail.flavor"
+      ]
+    },
+    {
+      "id": "3.africa",
+      "status": "rewritten_and_reviewed",
+      "premise": "A broken river hoist suspends a relic above a waterfall whose reflections behave unnaturally.",
+      "review": "Both successful recovery routes grant a generic Artifact. Leg Injury persists after assistance; the secondary Observation failure is only a small Sanity loss.",
+      "tests": [
+        "#Test Strength",
+        "#Test Observation-1",
+        "#Test Influence"
+      ],
+      "effects": {
+        "3.africa.pass.info": "[#GOOD]Gain one Artifact[]",
+        "3.africa.pass.fail.info": "[#BAD]Lose one Sanity[]",
+        "3.africa.fail.info": "[#BAD]Gain a Leg Injury Condition[]",
+        "3.africa.fail.pass.info": "[#GOOD]Gain one Artifact[]",
+        "3.africa.fail.fail.info": "[#BAD]Lose two Health[]"
+      },
+      "rewrittenKeys": [
+        "3.africa.flavor",
+        "3.africa.pass.flavor",
+        "3.africa.pass.flavor.2",
+        "3.africa.pass.pass.flavor",
+        "3.africa.pass.fail.flavor",
+        "3.africa.fail.flavor",
+        "3.africa.fail.flavor.2",
+        "3.africa.fail.pass.flavor",
+        "3.africa.fail.fail.flavor"
+      ]
+    },
+    {
+      "id": "4.africa",
+      "status": "rewritten_and_reviewed",
+      "premise": "A field phonograph repeats voices belonging to vanished expeditions; its indexing rite controls a hidden cache.",
+      "review": "A wrong interpretation drains learned confidence, matching loss of Influence improvements. The subsequent struggle yields two records or physical harm, without restoring the lost improvements.",
+      "tests": [
+        "#Test Lore-1",
+        "#Test Observation-1",
+        "#Test Strength"
+      ],
+      "effects": {
+        "4.africa.pass.pass.info": "[#GOOD]Gain one Artifact[]",
+        "4.africa.fail.info": "[#BAD]Lose all improvements to Influence[]",
+        "4.africa.fail.pass.info": "[#GOOD]Gain two Clues[]",
+        "4.africa.fail.fail.info": "[#BAD]Lose two Health[]"
+      },
+      "rewrittenKeys": [
+        "4.africa.flavor",
+        "4.africa.pass.flavor",
+        "4.africa.pass.pass.flavor",
+        "4.africa.pass.fail.flavor",
+        "4.africa.fail.flavor",
+        "4.africa.fail.flavor.2",
+        "4.africa.fail.pass.flavor",
+        "4.africa.fail.fail.flavor"
+      ]
+    },
+    {
+      "id": "1.pyramids",
+      "status": "rewritten_and_reviewed",
+      "premise": "A buried water clock is counting down toward an awakening; its weighted feeder must be stopped.",
+      "review": "Retreat Doom is caused by interrupting the countdown, never by closing a Gate. Failed lifting causes Health loss and Internal Injury; failed Lore causes Amnesia.",
+      "tests": [
+        "#Test Strength",
+        "#Test Lore",
+        "#Test Observation-1"
+      ],
+      "effects": {
+        "1.pyramids.pass.info": "[#GOOD]Retreat Doom[]",
+        "1.pyramids.pass.fail.info": "[#BAD]Gain an Amnesia Condition[]",
+        "1.pyramids.fail.info.1": "[#BAD]Lose one Health[]",
+        "1.pyramids.fail.info.2": "[#BAD]Gain an Internal Injury Condition[]",
+        "1.pyramids.fail.pass.info": "[#GOOD]Retreat Doom[]"
+      },
+      "rewrittenKeys": [
+        "1.pyramids.flavor",
+        "1.pyramids.pass.flavor",
+        "1.pyramids.pass.flavor.2",
+        "1.pyramids.pass.pass.flavor",
+        "1.pyramids.pass.fail.flavor",
+        "1.pyramids.fail.flavor",
+        "1.pyramids.fail.flavor.2",
+        "1.pyramids.fail.pass.flavor",
+        "1.pyramids.fail.fail.flavor"
+      ]
+    },
+    {
+      "id": "2.pyramids",
+      "status": "rewritten_and_reviewed",
+      "premise": "An acoustic survey finds a chamber tuned to absent voices and a hidden relic.",
+      "review": "The strong escape returns two usable rubbings; the failed escape causes both immediate Health loss and Internal Injury. Successful Lore unlocks a random relic.",
+      "tests": [
+        "#Test Observation",
+        "#Test Lore",
+        "#Test Strength-1"
+      ],
+      "effects": {
+        "2.pyramids.pass.pass.info": "[#GOOD]Gain one Artifact[]",
+        "2.pyramids.pass.fail.info": "[#BAD]Lose two Sanity[]",
+        "2.pyramids.fail.pass.info": "[#GOOD]Gain two Clues[]",
+        "2.pyramids.fail.fail.info.1": "[#BAD]Lose one Health[]",
+        "2.pyramids.fail.fail.info.2": "[#BAD]Gain an Internal Injury Condition[]"
+      },
+      "rewrittenKeys": [
+        "2.pyramids.flavor",
+        "2.pyramids.pass.flavor",
+        "2.pyramids.pass.pass.flavor",
+        "2.pyramids.pass.fail.flavor",
+        "2.pyramids.fail.flavor",
+        "2.pyramids.fail.pass.flavor",
+        "2.pyramids.fail.fail.flavor"
+      ]
+    },
+    {
+      "id": "3.pyramids",
+      "status": "rewritten_and_reviewed",
+      "premise": "A suspended relic case forms part of a self-resetting counterweight trap.",
+      "review": "The mechanism can be forced twice with Strength. An ordinary edge cut causes exactly 1 Health loss, without claiming Poisoned. Leg Injury remains after recovering the Artifact.",
+      "tests": [
+        "#Test Strength",
+        "#Test Observation-1, TODO What about poisoned ?",
+        "#Test Strength"
+      ],
+      "effects": {
+        "3.pyramids.pass.info": "[#GOOD]Gain one Artifact[]",
+        "3.pyramids.pass.fail.info": "[#BAD]Lose one Health[]",
+        "3.pyramids.fail.info": "[#BAD]Gain a Leg Injury Condition[]",
+        "3.pyramids.fail.pass.info": "[#GOOD]Gain one Artifact[]",
+        "3.pyramids.fail.fail.info": "[#BAD]Lose two Health[]"
+      },
+      "rewrittenKeys": [
+        "3.pyramids.flavor",
+        "3.pyramids.pass.flavor",
+        "3.pyramids.pass.flavor.2",
+        "3.pyramids.pass.pass.flavor",
+        "3.pyramids.pass.fail.flavor",
+        "3.pyramids.fail.flavor",
+        "3.pyramids.fail.flavor.2",
+        "3.pyramids.fail.pass.flavor",
+        "3.pyramids.fail.fail.flavor"
+      ]
+    },
+    {
+      "id": "4.pyramids",
+      "status": "rewritten_and_reviewed",
+      "premise": "A buried conservation room contains both a sealed relic and a contract offering borrowed mastery.",
+      "review": "The Dark Pact offer improves any chosen Skill only when the condition is newly gained. Refusal and an existing Pact have separate no-reward narration.",
+      "tests": [
+        "#Test Strength-1",
+        "#Test Lore"
+      ],
+      "effects": {
+        "4.pyramids.pass.pass.info": "[#GOOD]Gain one Artifact[]",
+        "4.pyramids.pass.fail.info": "[#BAD]Become Delayed[]",
+        "4.pyramids.fail.info": "[#BAD]Lose one Health[]",
+        "4.pyramids.fail.question": "[#BAD]Gain a Dark Pact Condition[] to\\n[#GOOD]improve one Skill of your choice[]?"
+      },
+      "rewrittenKeys": [
+        "4.pyramids.flavor",
+        "4.pyramids.pass.flavor",
+        "4.pyramids.pass.pass.flavor",
+        "4.pyramids.pass.fail.flavor",
+        "4.pyramids.fail.flavor",
+        "4.pyramids.fail.flavor.2",
+        "4.pyramids.fail.pass.flavor",
+        "4.pyramids.fail.pass.flavor.2",
+        "4.pyramids.fail.fail.flavor"
+      ]
+    },
+    {
+      "id": "1.antarctica",
+      "status": "rewritten_and_reviewed",
+      "premise": "A buoy array beneath the ice is pumping warmth toward an imprisoned presence.",
+      "review": "Both Doom retreats interrupt the warming array. Failed Strength wounds the back; failed Will produces memory gaps without canceling the earlier retreat.",
+      "tests": [
+        "#Test Strength",
+        "#Test Will",
+        "#Test Observation-1"
+      ],
+      "effects": {
+        "1.antarctica.pass.info": "[#GOOD]Retreat Doom[]",
+        "1.antarctica.pass.fail.info": "[#BAD]Gain an Amnesia Condition[]",
+        "1.antarctica.fail.info.1": "[#BAD]Lose one Health[]",
+        "1.antarctica.fail.info.2": "[#BAD]Gain a Back Injury Condition[]",
+        "1.antarctica.fail.pass.info": "[#GOOD]Retreat Doom[]"
+      },
+      "rewrittenKeys": [
+        "1.antarctica.flavor",
+        "1.antarctica.pass.flavor",
+        "1.antarctica.pass.flavor.2",
+        "1.antarctica.pass.pass.flavor",
+        "1.antarctica.pass.fail.flavor",
+        "1.antarctica.fail.flavor",
+        "1.antarctica.fail.flavor.2",
+        "1.antarctica.fail.pass.flavor",
+        "1.antarctica.fail.fail.flavor"
+      ]
+    },
+    {
+      "id": "2.antarctica",
+      "status": "rewritten_and_reviewed",
+      "premise": "An abandoned atmospheric experiment has caught a second sky inside its balloon envelope.",
+      "review": "The Artifact can be any draw. Failed Will causes ongoing false perceptions; failed Strength injures a leg without extra Health loss.",
+      "tests": [
+        "#Test Observation",
+        "#Test Will",
+        "#Test Strength-1"
+      ],
+      "effects": {
+        "2.antarctica.pass.pass.info": "[#GOOD]Gain one Artifact[]",
+        "2.antarctica.pass.fail.info": "[#BAD]Gain a Hallucinations Condition[]",
+        "2.antarctica.fail.pass.info": "[#GOOD]Gain two Clues[]",
+        "2.antarctica.fail.fail.info": "[#BAD]Gain a Leg Injury Condition[]"
+      },
+      "rewrittenKeys": [
+        "2.antarctica.flavor",
+        "2.antarctica.pass.flavor",
+        "2.antarctica.pass.pass.flavor",
+        "2.antarctica.pass.fail.flavor",
+        "2.antarctica.fail.flavor",
+        "2.antarctica.fail.pass.flavor",
+        "2.antarctica.fail.fail.flavor"
+      ]
+    },
+    {
+      "id": "3.antarctica",
+      "status": "rewritten_and_reviewed",
+      "premise": "A frozen freight sled carries a relic whose packaging records impossible temperatures.",
+      "review": "A generic relic is retained after the later Sanity loss. The injured branch negotiates practical assistance, and failed assistance causes exposure damage.",
+      "tests": [
+        "#Test Strength",
+        "#Test Observation-1",
+        "#Test Influence"
+      ],
+      "effects": {
+        "3.antarctica.pass.info": "[#GOOD]Gain one Artifact[]",
+        "3.antarctica.pass.fail.info": "[#BAD]Lose one Sanity[]",
+        "3.antarctica.fail.info": "[#BAD]Gain a Leg Injury Condition[]",
+        "3.antarctica.fail.pass.info": "[#GOOD]Gain one Artifact[]",
+        "3.antarctica.fail.fail.info": "[#BAD]Lose two Health[]"
+      },
+      "rewrittenKeys": [
+        "3.antarctica.flavor",
+        "3.antarctica.pass.flavor",
+        "3.antarctica.pass.flavor.2",
+        "3.antarctica.pass.pass.flavor",
+        "3.antarctica.pass.fail.flavor",
+        "3.antarctica.fail.flavor",
+        "3.antarctica.fail.flavor.2",
+        "3.antarctica.fail.pass.flavor",
+        "3.antarctica.fail.fail.flavor"
+      ]
+    },
+    {
+      "id": "4.antarctica",
+      "status": "rewritten_and_reviewed",
+      "premise": "An aurora writes instructions on camp fabric, mixing a real summoning signal with invasive images.",
+      "review": "Lore success interrupts a real signal and retreats Doom. Will failure causes both Sanity loss and Hallucinations before Observation can extract one Spell; that reward does not cure the condition.",
+      "tests": [
+        "#Test Will",
+        "#Test Lore",
+        "#Test Observation-1"
+      ],
+      "effects": {
+        "4.antarctica.pass.pass.info": "[#GOOD]Retreat Doom[]",
+        "4.antarctica.pass.fail.info.1": "[#BAD]Lose one Sanity[]",
+        "4.antarctica.pass.fail.info.2": "[#BAD]Gain a Paranoia Condition[]",
+        "4.antarctica.fail.info.1": "[#BAD]Lose one Sanity[]",
+        "4.antarctica.fail.info.2": "[#BAD]Gain a Hallucinations Condition[]",
+        "4.antarctica.fail.pass.info": "[#GOOD]Gain one Spell[]"
+      },
+      "rewrittenKeys": [
+        "4.antarctica.flavor",
+        "4.antarctica.pass.flavor",
+        "4.antarctica.pass.pass.flavor",
+        "4.antarctica.pass.fail.flavor",
+        "4.antarctica.fail.flavor",
+        "4.antarctica.fail.flavor.2",
+        "4.antarctica.fail.pass.flavor",
+        "4.antarctica.fail.fail.flavor"
+      ]
+    },
+    {
+      "id": "1.amazon",
+      "status": "rewritten_and_reviewed",
+      "premise": "A deserted extraction barge is pumping river water into a hidden awakening chamber.",
+      "review": "Damage is blunt internal trauma rather than poison, matching the existing condition. Either disabled pump or severed return line retreats Doom; Lore failure costs memory only.",
+      "tests": [
+        "#Test Strength-1",
+        "#Test Lore",
+        "#Test Observation-1"
+      ],
+      "effects": {
+        "1.amazon.pass.info": "[#GOOD]Retreat Doom[]",
+        "1.amazon.pass.fail.info": "[#BAD]Gain an Amnesia Condition[]",
+        "1.amazon.fail.info.1": "[#BAD]Lose one Health[]",
+        "1.amazon.fail.info.2": "[#BAD]Gain an Internal Injury Condition[]",
+        "1.amazon.fail.pass.info": "[#GOOD]Retreat Doom[]"
+      },
+      "rewrittenKeys": [
+        "1.amazon.flavor",
+        "1.amazon.pass.flavor",
+        "1.amazon.pass.flavor.2",
+        "1.amazon.pass.pass.flavor",
+        "1.amazon.pass.fail.flavor",
+        "1.amazon.fail.flavor",
+        "1.amazon.fail.flavor.2",
+        "1.amazon.fail.pass.flavor",
+        "1.amazon.fail.fail.flavor"
+      ]
+    },
+    {
+      "id": "2.amazon",
+      "status": "rewritten_and_reviewed",
+      "premise": "A plantation's living timber enclosure conceals a ritual seed vault and evidence of an illicit experiment.",
+      "review": "The recovered Artifact is not fixed to an object type. Failed Lore gives acute Sanity loss, not Hallucinations; failed physical escape injures the back.",
+      "tests": [
+        "#Test Observation",
+        "#Test Lore",
+        "#Test Strength-1"
+      ],
+      "effects": {
+        "2.amazon.pass.pass.info": "[#GOOD]Gain one Artifact[]",
+        "2.amazon.pass.fail.info": "[#BAD]Lose two Sanity[]",
+        "2.amazon.fail.pass.info": "[#GOOD]Gain two Clues[]",
+        "2.amazon.fail.fail.info": "[#BAD]Gain a Back Injury Condition[]"
+      },
+      "rewrittenKeys": [
+        "2.amazon.flavor",
+        "2.amazon.pass.flavor",
+        "2.amazon.pass.pass.flavor",
+        "2.amazon.pass.fail.flavor",
+        "2.amazon.fail.flavor",
+        "2.amazon.fail.pass.flavor",
+        "2.amazon.fail.fail.flavor"
+      ]
+    },
+    {
+      "id": "3.amazon",
+      "status": "rewritten_and_reviewed",
+      "premise": "A root bridge supports an old equipment locker and a network of concealed river diversions.",
+      "review": "Artifact recovery precedes the optional Clue or Sanity loss. A failed lift injures the leg; assistance can recover the same generic Artifact without healing it.",
+      "tests": [
+        "#Test Strength",
+        "#Test Observation-1",
+        "#Test Influence"
+      ],
+      "effects": {
+        "3.amazon.pass.info": "[#GOOD]Gain one Artifact[]",
+        "3.amazon.pass.pass.info": "[#GOOD]Gain one Clue[]",
+        "3.amazon.pass.fail.info": "[#BAD]Lose one Sanity[]",
+        "3.amazon.fail.info": "[#BAD]Gain a Leg Injury Condition[]",
+        "3.amazon.fail.pass.info": "[#GOOD]Gain one Artifact[]",
+        "3.amazon.fail.fail.info": "[#BAD]Lose two Health[]"
+      },
+      "rewrittenKeys": [
+        "3.amazon.flavor",
+        "3.amazon.pass.flavor",
+        "3.amazon.pass.flavor.2",
+        "3.amazon.pass.pass.flavor",
+        "3.amazon.pass.fail.flavor",
+        "3.amazon.fail.flavor",
+        "3.amazon.fail.flavor.2",
+        "3.amazon.fail.pass.flavor",
+        "3.amazon.fail.fail.flavor"
+      ]
+    },
+    {
+      "id": "4.amazon",
+      "status": "rewritten_and_reviewed",
+      "premise": "A botanical field clinic holds records of altered waterways and treats exposure to an experimental plant.",
+      "review": "No-Item and no-ailment variants stay distinct. The removal reward can treat any Injury or Illness, not a specific diagnosis, and does not grant Health restoration.",
+      "tests": [
+        "#Test Observation-1",
+        "#Test Influence",
+        "#Test Strength-1"
+      ],
+      "effects": {
+        "4.amazon.pass.pass.info": "[#GOOD]Gain two Clues[]",
+        "4.amazon.pass.fail.info": "[#BAD]Discard one Item possession[]",
+        "4.amazon.fail.pass.info": "[#GOOD]Discard one Illness or Injury Condition[]",
+        "4.amazon.fail.fail.info.1": "[#BAD]Lose one Health[]",
+        "4.amazon.fail.fail.info.2": "[#BAD]Gain a Poisoned Condition[]"
+      },
+      "rewrittenKeys": [
+        "4.amazon.flavor",
+        "4.amazon.pass.flavor",
+        "4.amazon.pass.pass.flavor",
+        "4.amazon.pass.fail.flavor",
+        "4.amazon.pass.fail.flavor.2",
+        "4.amazon.fail.flavor",
+        "4.amazon.fail.pass.flavor",
+        "4.amazon.fail.pass.flavor.2",
+        "4.amazon.fail.fail.flavor"
+      ]
+    },
+    {
+      "id": "1.himalayas",
+      "status": "rewritten_and_reviewed",
+      "premise": "A survey mirror gives a summoned monster a foothold in the mountain pass.",
+      "review": "The monster remains unspecified because it is drawn randomly. Combat victory retreats Doom; successful Observation after an unsuccessful fight discards that monster and retreats Doom, without claiming a Gate token is closed.",
+      "tests": [
+        "#Spawn a Monster on your space and immediately encounter it",
+        "#Test Lore",
+        "#Test Observation"
+      ],
+      "effects": {
+        "1.himalayas.pass.info": "[#GOOD]Retreat Doom[]",
+        "1.himalayas.pass.fail.info": "[#BAD]Lose two Sanity[]",
+        "1.himalayas.fail.pass.info.1": "[#GOOD]Discard the Monster[]",
+        "1.himalayas.fail.pass.info.2": "[#GOOD]Retreat Doom[]",
+        "1.himalayas.fail.fail.info": "[#BAD]Lose one Sanity[]"
+      },
+      "rewrittenKeys": [
+        "1.himalayas.flavor",
+        "1.himalayas.pass.flavor",
+        "1.himalayas.pass.flavor.2",
+        "1.himalayas.pass.pass.flavor",
+        "1.himalayas.pass.fail.flavor",
+        "1.himalayas.fail.flavor",
+        "1.himalayas.fail.pass.flavor",
+        "1.himalayas.fail.fail.flavor"
+      ]
+    },
+    {
+      "id": "2.himalayas",
+      "status": "rewritten_and_reviewed",
+      "premise": "A forgotten pressure observatory contains a relic chamber whose changing proportions unsettle its visitors.",
+      "review": "Both alternate investigation rewards are concrete. Failed Strength causes an Internal Injury only; Will failure creates lasting suspicion rather than physical harm.",
+      "tests": [
+        "#Test Observation",
+        "#Test Will",
+        "#Test Strength-1"
+      ],
+      "effects": {
+        "2.himalayas.pass.pass.info": "[#GOOD]Gain one Artifact[]",
+        "2.himalayas.pass.fail.info": "[#BAD]Gain a Paranoia Condition[]",
+        "2.himalayas.fail.pass.info": "[#GOOD]Gain two Clues[]",
+        "2.himalayas.fail.fail.info": "[#BAD]Gain an Internal Injury Condition[]"
+      },
+      "rewrittenKeys": [
+        "2.himalayas.flavor",
+        "2.himalayas.pass.flavor",
+        "2.himalayas.pass.pass.flavor",
+        "2.himalayas.pass.fail.flavor",
+        "2.himalayas.fail.flavor",
+        "2.himalayas.fail.pass.flavor",
+        "2.himalayas.fail.fail.flavor"
+      ]
+    },
+    {
+      "id": "3.himalayas",
+      "status": "rewritten_and_reviewed",
+      "premise": "An abandoned ropeway carries a sealed consignment over a ravine; its load speaks through the cable.",
+      "review": "The first failure has no automatic damage. A successful secondary Influence check recovers an Artifact; failure breeds Paranoia. The initial Artifact is retained after failed Lore.",
+      "tests": [
+        "#Test Strength",
+        "#Test Lore-1",
+        "#Test Influence"
+      ],
+      "effects": {
+        "3.himalayas.pass.info": "[#GOOD]Gain one Artifact[]",
+        "3.himalayas.pass.fail.info": "[#BAD]Lose two Sanity[]",
+        "3.himalayas.fail.pass.info": "[#GOOD]Gain one Artifact[]",
+        "3.himalayas.fail.fail.info": "[#BAD]Gain a Paranoia Condition[]"
+      },
+      "rewrittenKeys": [
+        "3.himalayas.flavor",
+        "3.himalayas.pass.flavor",
+        "3.himalayas.pass.flavor.2",
+        "3.himalayas.pass.pass.flavor",
+        "3.himalayas.pass.fail.flavor",
+        "3.himalayas.fail.flavor",
+        "3.himalayas.fail.pass.flavor",
+        "3.himalayas.fail.fail.flavor"
+      ]
+    },
+    {
+      "id": "4.himalayas",
+      "status": "rewritten_and_reviewed",
+      "premise": "A rotating observatory instrument traps its own light; the investigator can study two working formulae or endure its accusatory script.",
+      "review": "The successful Lore reward is exactly two Spells, not Doom retreat. Leg Injury precedes the recovery test; two Clues come from distinct records, while failure binds a curse.",
+      "tests": [
+        "#Test Strength",
+        "#Test Lore-1",
+        "#Test Will-1"
+      ],
+      "effects": {
+        "4.himalayas.pass.pass.info": "[#GOOD]Gain two Spells[]",
+        "4.himalayas.pass.fail.info": "[#BAD]Gain a Hallucinations Condition[]",
+        "4.himalayas.fail.info": "[#BAD]Gain a Leg Injury Condition[]",
+        "4.himalayas.fail.pass.info": "[#GOOD]Gain two Clues[]",
+        "4.himalayas.fail.fail.info": "[#BAD]Gain a Cursed Condition[]"
+      },
+      "rewrittenKeys": [
+        "4.himalayas.flavor",
+        "4.himalayas.pass.flavor",
+        "4.himalayas.pass.pass.flavor",
+        "4.himalayas.pass.fail.flavor",
+        "4.himalayas.fail.flavor",
+        "4.himalayas.fail.flavor.2",
+        "4.himalayas.fail.pass.flavor",
+        "4.himalayas.fail.fail.flavor"
+      ]
+    },
+    {
+      "id": "1.tunguska",
+      "status": "rewritten_and_reviewed",
+      "premise": "A seismic survey rig is completing a buried signal through vibrating rods.",
+      "review": "Initial Strength success only grants access to a Lore test; Doom retreats only on the successful second test. Failed Strength costs Health and Leg Injury before the alternate Observation route.",
+      "tests": [
+        "#Test Strength",
+        "#Test LORE",
+        "#Test Observation-1"
+      ],
+      "effects": {
+        "1.tunguska.pass.pass.info": "[#GOOD]Retreat Doom[]",
+        "1.tunguska.pass.fail.info": "[#BAD]Gain an Amnesia Condition[]",
+        "1.tunguska.fail.info.1": "[#BAD]Lose one Health[]",
+        "1.tunguska.fail.info.2": "[#BAD]Gain a Leg Injury Condition[]",
+        "1.tunguska.fail.pass.info": "[#GOOD]Retreat Doom[]"
+      },
+      "rewrittenKeys": [
+        "1.tunguska.flavor",
+        "1.tunguska.pass.flavor",
+        "1.tunguska.pass.pass.flavor",
+        "1.tunguska.pass.fail.flavor",
+        "1.tunguska.fail.flavor",
+        "1.tunguska.fail.flavor.2",
+        "1.tunguska.fail.pass.flavor",
+        "1.tunguska.fail.fail.flavor"
+      ]
+    },
+    {
+      "id": "2.tunguska",
+      "status": "rewritten_and_reviewed",
+      "premise": "A magnetic survey camp distorts distance and hides a cache behind an unsettling responsive screen.",
+      "review": "The Artifact is unspecified. Paranoia follows the belief that the camp is observing the investigator; the alternate route yields two research records or a Back Injury.",
+      "tests": [
+        "#Test Observation",
+        "#Test Will",
+        "#Test Strength-1"
+      ],
+      "effects": {
+        "2.tunguska.pass.pass.info": "[#GOOD]Gain one Artifact[]",
+        "2.tunguska.pass.fail.info": "[#BAD]Gain a Paranoia Condition[]",
+        "2.tunguska.fail.pass.info": "[#GOOD]Gain two Clues[]",
+        "2.tunguska.fail.fail.info": "[#BAD]Gain a Back Injury Condition[]"
+      },
+      "rewrittenKeys": [
+        "2.tunguska.flavor",
+        "2.tunguska.pass.flavor",
+        "2.tunguska.pass.pass.flavor",
+        "2.tunguska.pass.fail.flavor",
+        "2.tunguska.fail.flavor",
+        "2.tunguska.fail.pass.flavor",
+        "2.tunguska.fail.fail.flavor"
+      ]
+    },
+    {
+      "id": "3.tunguska",
+      "status": "rewritten_and_reviewed",
+      "premise": "A logging camp's steam hoist is repeatedly lifting a sealed consignment from an impossible shaft.",
+      "review": "Initial failure burns the lungs, matching Internal Injury rather than Poisoned. Artifact and later Clue are separate rewards; unsuccessful assistance adds 2 Health loss.",
+      "tests": [
+        "#Test Strength",
+        "#Test Observation-1",
+        "#Test Influence"
+      ],
+      "effects": {
+        "3.tunguska.pass.info": "[#GOOD]Gain one Artifact[]",
+        "3.tunguska.pass.pass.info": "[#GOOD]Gain one Clue[]",
+        "3.tunguska.pass.fail.info": "[#BAD]Lose one Sanity[]",
+        "3.tunguska.fail.info": "[#BAD]Gain an Internal Injury Condition[]",
+        "3.tunguska.fail.pass.info": "[#GOOD]Gain one Artifact[]",
+        "3.tunguska.fail.fail.info": "[#BAD]Lose two Health[]"
+      },
+      "rewrittenKeys": [
+        "3.tunguska.flavor",
+        "3.tunguska.pass.flavor",
+        "3.tunguska.pass.flavor.2",
+        "3.tunguska.pass.pass.flavor",
+        "3.tunguska.pass.fail.flavor",
+        "3.tunguska.fail.flavor",
+        "3.tunguska.fail.flavor.2",
+        "3.tunguska.fail.pass.flavor",
+        "3.tunguska.fail.fail.flavor"
+      ]
+    },
+    {
+      "id": "4.tunguska",
+      "status": "rewritten_and_reviewed",
+      "premise": "A field of displaced tree shadows forms a feeding network whose hub can be removed despite psychic resistance or toxic resin.",
+      "review": "Both successful secondary tests interrupt the same threat and retreat Doom. Failed Will loses only 1 Sanity; the toxin branch gives Poisoned and 2 Sanity loss without inventing Health loss.",
+      "tests": [
+        "#Test Observation",
+        "#Test Will-1",
+        "#Test Strength-1"
+      ],
+      "effects": {
+        "4.tunguska.pass.pass.info": "[#GOOD]Retreat Doom[]",
+        "4.tunguska.pass.fail.info": "[#BAD]Lose one Sanity[]",
+        "4.tunguska.fail.pass.info": "[#GOOD]Retreat Doom[]",
+        "4.tunguska.fail.fail.info.1": "[#BAD]Lose two Sanity[]",
+        "4.tunguska.fail.fail.info.2": "[#BAD]Gain a Poisoned Condition[]"
+      },
+      "rewrittenKeys": [
+        "4.tunguska.flavor",
+        "4.tunguska.pass.flavor",
+        "4.tunguska.pass.pass.flavor",
+        "4.tunguska.pass.fail.flavor",
+        "4.tunguska.fail.flavor",
+        "4.tunguska.fail.pass.flavor",
+        "4.tunguska.fail.fail.flavor"
+      ]
+    }
+  ],
+  "validation": [
+    "196 flavor properties rewritten across 24 encounters; 115 mechanical/choice properties unchanged.",
+    "Property keys, ordering, test comments and all non-narrative lines match the baseline.",
+    "Each reward and penalty reviewed against the Java implementation, including fallback branches.",
+    "Event-listener tests passed, including ExpeditionNarrationTest coverage of all test paths and exceptional choices."
+  ]
+}

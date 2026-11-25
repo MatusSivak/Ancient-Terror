@@ -102,7 +102,7 @@ public class PresentationPreview extends ApplicationAdapter {
         FastForwardAction.turnOff();InfoStage.setBottomHeight(5);
         DiceImage die=new DiceImage(getTexture("dice_sheet.png"));die.setDiceValue(3);die.setPosition(440,190);stage.addActor(die);
         TestResultTable result=TestResultTable.createFailedTable();result.setPosition(360,80);stage.addActor(result);
-        Question<Boolean> q=new Question<>();q.setTitle("Cast Mantle of Quiet Iron?");q.setPortraitBeforeTitle(InvestigatorId.THE_PSYCHIC);
+        Question<Boolean> q=new Question<>();q.setTitle("Cast Flesh Ward?");q.setPortraitBeforeTitle(InvestigatorId.THE_PSYCHIC);
         q.setHideTestUi(true);q.setOptions(Arrays.asList(new Question.Option<>("Yes",true),new Question.Option<>("No",false)));
         QuestionView view=new QuestionView();AtomicInteger answered=new AtomicInteger();
         view.ask(q).subscribe(a->{require(Boolean.valueOf(yes).equals(a.getResponseData()),"Wrong answer");answered.incrementAndGet();});

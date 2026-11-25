@@ -90,12 +90,12 @@ public class TestViewImpl implements TestView {
     static final float SAFE_TOP = VIEWPORT_HEIGHT - 8f;
     static final float LAYOUT_GAP = 12f;
     private static final float MAX_CARD_SCALE = 0.155f;
-    private static final float MIN_CARD_SCALE = 0.11f;
+    private static final float MIN_CARD_SCALE = 0.145f;
     private static final float CARD_PANEL_PAD = 6f;
     private static final float COMBAT_CONTROLS_LEFT = 88f;
     private static final float COMBAT_CONTROLS_RIGHT = VIEWPORT_WIDTH / 2f;
     private static final float COMBAT_BUTTON_Y = VIEWPORT_HEIGHT * 0.46f;
-    private static final float COMBAT_CARD_SCALE = 0.125f;
+    private static final float COMBAT_CARD_SCALE = 0.145f;
 
     private TestController controller;
     private TestInfoTable testInfoTable;
@@ -132,7 +132,7 @@ public class TestViewImpl implements TestView {
                 CardResolutionArtwork.retainDuringDiceCheck(InfoStage.getCardResolutionBackgrounds());
                 InfoStage.displayText(get("test.testPrefix", stat.prettyString()));
                 if (!monsterCombatTableStack.isEmpty()) {
-                    // A test inside the combat (e.g. casting Mantle of Quiet Iron) - the monster steps away meanwhile.
+                    // A test inside the combat (e.g. casting Flesh Ward) - the monster steps away meanwhile.
                     CombatInterruption.suspend();
                     monsterCombatTableStack.peek().moveRight().subscribe();
                     monsterCombatTableStack.peek().setLocked(true);
@@ -179,16 +179,18 @@ public class TestViewImpl implements TestView {
     private VisTable createDragAndDrop(List<UsableAsset> usableAssets, TestInfoTable testInfoTable, float maxWidth,
                                       boolean isCombat, Runnable confirm) {
 
-        // Largest card size that fits every card side by side and both rows (use / available) vertically.
+        // Keep cards large enough to drag on a phone; overflow scrolls horizontally.
         float maxInnerWidth = maxWidth - CARD_PANEL_PAD * 2;
         float hintHeight = 24f;
         float maxGroupHeight = SAFE_TOP - getHudTop() - CARD_PANEL_PAD * 3 - hintHeight;
         float scaleForHeight = (maxGroupHeight - VIEWPORT_HEIGHT * 0.1f) / 2f / CardTemplate.CARD_HEIGHT;
-        int visibleCards = isCombat ? Math.min(2, usableAssets.size()) : usableAssets.size();
+        int visibleCards = usableAssets.size();
         float scaleForWidth = maxInnerWidth / (visibleCards * (float) CardTemplate.CARD_WIDTH);
         float fitScale = Math.min(scaleForHeight, scaleForWidth);
-        float cardScale = isCombat ? Math.min(COMBAT_CARD_SCALE, fitScale)
+        float preferredScale = isCombat ? COMBAT_CARD_SCALE
                 : Math.max(MIN_CARD_SCALE, Math.min(MAX_CARD_SCALE, fitScale));
+        float cardScale = Math.min(preferredScale, Math.min(scaleForHeight,
+                maxInnerWidth / CardTemplate.CARD_WIDTH));
         CardTemplate[] cardTemplates = collectToList(map(usableAssets, it -> {
             CardTemplate cardTemplate = CardTemplate.buildCard(it.getCardInfo());
             cardTemplate.setDisabledBadgeVisible(false);

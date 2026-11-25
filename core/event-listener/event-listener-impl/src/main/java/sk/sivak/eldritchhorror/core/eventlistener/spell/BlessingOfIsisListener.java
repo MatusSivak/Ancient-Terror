@@ -131,7 +131,7 @@ public class BlessingOfIsisListener extends AbstractSpellListener<BlessingOfIsis
             ShowCardRequest showCardRequest = new ShowCardRequest();
             showCardRequest.setSpellInfo(spellInfo);
             showCardRequest.setHideType(HideType.DISABLE_ALWAYS);
-            showCardRequest.setTitle("Cast Dawnkeeper's Grace.");
+            showCardRequest.setTitle("Cast Blessing of Isis.");
             showCardRequest.setDisplayAssetResponseType(DisplayAssetResponseType.OK);
             Single<ShowCardResponse> displaySpell = ServicePlatform.get().getGameService().showCard(showCardRequest);
             displaySpell.subscribe(response -> {
