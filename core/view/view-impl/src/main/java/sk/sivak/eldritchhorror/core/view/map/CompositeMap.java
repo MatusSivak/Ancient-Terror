@@ -16,6 +16,7 @@ import sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager;
 import sk.sivak.eldritchhorror.core.view.game.MapStage;
 import sk.sivak.eldritchhorror.core.view.map.helper.DistanceHelper;
 import sk.sivak.eldritchhorror.core.view.utils.MarkupText;
+import sk.sivak.eldritchhorror.core.view.utils.RgbTintAction;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -49,7 +50,7 @@ public class CompositeMap {
     public void setOmenTint(Color tint) {
         mapTint.set(Color.WHITE).lerp(tint, OMEN_TINT_STRENGTH);
         for (SingleMap tile : tiles) {
-            tile.setColor(mapTint);
+            RgbTintAction.transition(tile, mapTint, RgbTintAction.OMEN_DURATION);
         }
     }
 

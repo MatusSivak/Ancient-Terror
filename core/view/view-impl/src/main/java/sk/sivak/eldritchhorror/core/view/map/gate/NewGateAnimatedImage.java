@@ -17,6 +17,7 @@ import sk.sivak.eldritchhorror.core.constants.gate.GateColor;
 import sk.sivak.eldritchhorror.core.constants.omen.OmenColor;
 import sk.sivak.eldritchhorror.core.view.animation.AnimatedImage;
 import sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager;
+import sk.sivak.eldritchhorror.core.view.utils.RgbTintAction;
 
 public class NewGateAnimatedImage extends Group {
 
@@ -130,13 +131,11 @@ public class NewGateAnimatedImage extends Group {
 
     public void setVortexHighlighted(boolean highlighted) {
         active = highlighted;
-        if (highlighted) {
-            gateAnimatedImage.setColor(tint.r, tint.g, tint.b, 1.0f);
-            gateAnimatedImage.setFrameDuration(0.04f);
-        } else {
-            gateAnimatedImage.setColor(tint.r * 0.6f, tint.g * 0.6f, tint.b * 0.6f, 1.0f);
-            gateAnimatedImage.setFrameDuration(0.08f);
-        }
+        float brightness = highlighted ? 1f : .6f;
+        Color target = new Color(tint.r * brightness, tint.g * brightness, tint.b * brightness, 1f);
+        if (getStage() == null) gateAnimatedImage.setColor(target);
+        else RgbTintAction.transition(gateAnimatedImage, target, RgbTintAction.OMEN_DURATION);
+        gateAnimatedImage.setFrameDuration(highlighted ? .04f : .08f);
     }
 
     public Color getLightColor() {

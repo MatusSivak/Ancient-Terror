@@ -8,6 +8,7 @@ import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.scenes.scene2d.actions.RepeatAction;
 import sk.sivak.eldritchhorror.core.view.animation.AnimatedImage;
 import sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager;
+import sk.sivak.eldritchhorror.core.view.utils.RgbTintAction;
 
 import static sk.sivak.eldritchhorror.core.constants.ViewProperties.VIEWPORT_HEIGHT;
 import static sk.sivak.eldritchhorror.core.constants.ViewProperties.VIEWPORT_WIDTH;
@@ -35,7 +36,7 @@ public class NoiseEffect extends AnimatedImage {
     }
 
     public void setTint(Color tint) {
-        setColor(tint.r, tint.g, tint.b, getColor().a);
+        RgbTintAction.transition(this, tint, RgbTintAction.OMEN_DURATION);
     }
 
     public void updateDoom(int doom) {

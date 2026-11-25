@@ -21,8 +21,9 @@
     },
     {
       "id": "omen",
-      "status": "pending",
-      "scope": "Interpolate foreground colors when the omen changes."
+      "status": "complete",
+      "scope": "Interpolate foreground colors when the omen changes.",
+      "validation": "View suite passed. RGB transitions run for 0.8 seconds on foreground noise, map tint and gate vortex. Tests verify intermediate colors, smooth interruption, no action buildup and independent opacity animation."
     },
     {
       "id": "gate_audio",
