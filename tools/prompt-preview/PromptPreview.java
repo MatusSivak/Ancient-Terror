@@ -66,6 +66,8 @@ public class PromptPreview extends ApplicationAdapter {
     private static boolean noticesOnly;
     private static boolean combatResultsOnly;
     private static boolean testSetupOnly;
+    private static boolean gatePulseOnly;
+    private final List<Float> gatePulseVolumes = new ArrayList<>();
 
     public static void main(String[] args) {
         combatDisplayOnly = Arrays.asList(args).contains("--combat-display");
@@ -73,6 +75,7 @@ public class PromptPreview extends ApplicationAdapter {
         combatResultsOnly = Arrays.asList(args).contains("--combat-results");
         noticesOnly = Arrays.asList(args).contains("--notices");
         testSetupOnly = Arrays.asList(args).contains("--test-setup");
+        gatePulseOnly = Arrays.asList(args).contains("--gate-pulse");
         LwjglApplicationConfiguration.disableAudio = true;
         LwjglApplicationConfiguration config = new LwjglApplicationConfiguration();
         config.width = 960; config.height = 540; config.x = -10000; config.y = -10000;
@@ -89,9 +92,18 @@ public class PromptPreview extends ApplicationAdapter {
                         return method.getReturnType() == long.class ? 0L : null;
                     });
             Gdx.audio = (Audio) Proxy.newProxyInstance(Audio.class.getClassLoader(),
-                    new Class<?>[]{Audio.class}, (proxy, method, args) -> silent);
+                    new Class<?>[]{Audio.class}, (proxy, method, args) -> {
+                        if (gatePulseOnly && method.getName().equals("newSound") && args[0].toString().endsWith("gate_pulse.wav")) {
+                            return Proxy.newProxyInstance(Sound.class.getClassLoader(), new Class[]{Sound.class}, (p,m,a) -> {
+                                if (m.getName().equals("play")) gatePulseVolumes.add((Float) a[0]);
+                                return m.getReturnType() == long.class ? 0L : null;
+                            });
+                        }
+                        return silent;
+                    });
             VisUI.load();
             stage = InfoStage.getStageSafe();
+            if (gatePulseOnly) { previewGatePulse(); return; }
             if (testSetupOnly) {
                 previewTestSetup();
                 System.out.println("PASS: readable test cards, scroll access and HUD bounds");
@@ -158,6 +170,55 @@ public class PromptPreview extends ApplicationAdapter {
         } finally {
             Gdx.app.exit();
         }
+    }
+
+    private void previewGatePulse() throws Exception {
+        CustomAssetManager.getSound("sounds/gate_pulse.wav");
+        OrthographicCamera camera = (OrthographicCamera) stage.getCamera();
+        camera.position.set(0, 0, 0);
+        camera.zoom = 1f;
+        sk.sivak.eldritchhorror.core.view.map.gate.NewGateAnimatedImage gate =
+                new sk.sivak.eldritchhorror.core.view.map.gate.NewGateAnimatedImage(
+                        sk.sivak.eldritchhorror.core.constants.gate.GateColor.BLUE,
+                        sk.sivak.eldritchhorror.core.constants.omen.OmenColor.BLUE);
+        gate.setSize(135, 135);
+        gate.setPosition(-67.5f, -67.5f);
+        gate.setPulseSoundEnabled(true);
+        stage.addActor(gate);
+        gate.act(1f / 60);
+        require(gatePulseVolumes.size() == 1, "pulse onset did not play once");
+        float near = gatePulseVolumes.get(0);
+        for (int i = 0; i < 45; i++) gate.act(1f / 60);
+        require(gatePulseVolumes.size() == 1, "sound repeated during the same pulse");
+        camera.zoom = 2f;
+        for (int i = 0; i < 50; i++) gate.act(1f / 60);
+        require(gatePulseVolumes.size() == 2 && gatePulseVolumes.get(1) < near, "next pulse ignored camera zoom");
+        camera.zoom = 1f;
+        camera.position.x = 700;
+        for (int i = 0; i < 85; i++) gate.act(1f / 60);
+        require(gatePulseVolumes.size() == 3 && gatePulseVolumes.get(2) < near, "pulse ignored XY distance");
+        int count = gatePulseVolumes.size();
+        camera.position.x = 2955;
+        for (int i = 0; i < 85; i++) gate.act(1f / 60);
+        require(gatePulseVolumes.size() == count, "wrapped distant gate emitted audio");
+        camera.position.x = 0;
+        gate.setVisible(false);
+        for (int i = 0; i < 85; i++) gate.act(1f / 60);
+        require(gatePulseVolumes.size() == count, "hidden gate emitted audio");
+        gate.setVisible(true);
+        gate.setPulseSoundEnabled(false);
+        for (int i = 0; i < 85; i++) gate.act(1f / 60);
+        require(gatePulseVolumes.size() == count, "gate icon emitted audio");
+        gate.setPulseSoundEnabled(true);
+        FastForwardAction.turnOn();
+        for (int i = 0; i < 85; i++) gate.act(1f / 60);
+        require(gatePulseVolumes.size() == count, "fast-forward emitted pulse audio");
+        FastForwardAction.turnOff();
+        gate.updateOmen(sk.sivak.eldritchhorror.core.constants.omen.OmenColor.RED);
+        for (int i = 0; i < 85; i++) gate.act(1f / 60);
+        require(gatePulseVolumes.size() == count, "nonmatching gate continued pulsing");
+        gate.remove();
+        System.out.println("PASS: sound synchronized to pulse, camera attenuation, silent wrapped/hidden/icon/inactive gates and fast-forward");
     }
 
     private void previewNotices() throws Exception {

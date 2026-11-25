@@ -9,6 +9,7 @@ public final class GameplaySounds {
         TOKEN_IMPACT("map_token_impact", .85f),
         INVESTIGATOR_IMPACT("map_investigator_impact", 1f),
         GATE_IMPACT("gate_resonance", 1f),
+        GATE_PULSE("gate_pulse", .85f),
         TRAVEL_SEA("travel_sea", .90f),
         TRAVEL_RAIL("travel_rail", .90f),
         TRAVEL_WALK("travel_walk", .90f),

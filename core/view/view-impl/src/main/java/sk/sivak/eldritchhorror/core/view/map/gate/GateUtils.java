@@ -48,6 +48,7 @@ public class GateUtils {
         Spawner.ActorSpawner actorSpawner = (boolean isCenter) -> {
             NewGateAnimatedImage gateAnimatedImage = new NewGateAnimatedImage(gateInfo.getGateColor(), omenColor);
             gateAnimatedImage.setSize(135, 135);
+            gateAnimatedImage.setPulseSoundEnabled(true);
             gateAnimatedImage.setOrigin(gateAnimatedImage.getWidth()/2f, gateAnimatedImage.getHeight()/2);
             return gateAnimatedImage;
         };

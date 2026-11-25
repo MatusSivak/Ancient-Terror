@@ -27,8 +27,9 @@
     },
     {
       "id": "gate_audio",
-      "status": "pending",
-      "scope": "Download a licensed bass thump and play it on gate pulses with camera distance and zoom attenuation."
+      "status": "complete",
+      "scope": "Download a licensed bass thump and play it on gate pulses with camera distance and zoom attenuation.",
+      "validation": "Downloaded Kenney CC0 impact, retained source/license and reproducible preparation script. Mono 44.1kHz PCM16 bass thump. View tests and real gate preview passed: pulse onset/cadence, XY/Z/zoom attenuation, silent hidden/wrapped/icon/nonmatching gates and fast-forward."
     },
     {
       "id": "crash",

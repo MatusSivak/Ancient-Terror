@@ -33,6 +33,10 @@ public class NewGateAnimatedImage extends Group {
     private Image omenPulse;
     private boolean active;
     private float activity;
+    private boolean pulseSoundEnabled;
+
+    /** Only placed map gates emit sound; gate icons and selection previews stay silent. */
+    public void setPulseSoundEnabled(boolean enabled) { pulseSoundEnabled = enabled; }
 
     /** A separate halo leaves the idle vortex animation and the gate's map layer intact. */
     private void setOmenPulse(boolean enabled) {
@@ -56,6 +60,7 @@ public class NewGateAnimatedImage extends Group {
         omenPulse.setOrigin(getWidth() / 2f, getHeight() / 2f);
         omenPulse.getColor().set(tint).lerp(Color.WHITE, .45f);
         omenPulse.addAction(Actions.forever(Actions.sequence(
+                Actions.run(() -> { if (pulseSoundEnabled) GatePulseAudio.play(this); }),
                 Actions.scaleTo(1.1f, 1.1f), Actions.alpha(.95f),
                 Actions.parallel(Actions.scaleTo(3.2f, 3.2f, 1.15f, Interpolation.pow2Out),
                         Actions.fadeOut(1.15f, Interpolation.sineIn)), Actions.delay(.15f))));
