@@ -9,8 +9,9 @@
     },
     {
       "id": "lost_action",
-      "status": "pending",
-      "scope": "Skip investigators Lost in Time and Space during the action phase without a presentation or notice."
+      "status": "complete",
+      "scope": "Skip investigators Lost in Time and Space during the action phase without a presentation or notice.",
+      "validation": "Action, condition-listener and controller suites passed. Regression coverage: lost first/next/last and all investigators lost; no action presentation, delayed status clears and encounter turn order survives."
     },
     {
       "id": "overkill",

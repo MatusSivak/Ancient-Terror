@@ -11,6 +11,7 @@ import sk.sivak.eldritchhorror.core.eventtype.BeforeAfterEvent;
 import sk.sivak.eldritchhorror.core.model.PerformedActionsRead;
 
 import java.util.List;
+import java.util.ArrayList;
 
 /**
  * @author msivak
@@ -31,9 +32,15 @@ public class WithAfterActionPerformedData extends AbstractHookableAction<AfterAc
             return;
         }
         List<InvestigatorId> turnOrder = ServicePlatform.get().getInvestigators().getInvestigatorIdsInTurnOrder();
+        List<InvestigatorId> available = new ArrayList<>();
+        for (InvestigatorId id : turnOrder) {
+            if (!ServicePlatform.get().getInvestigators().getInvestigator(id).isLostInTimeAndSpace()) {
+                available.add(id);
+            }
+        }
         InvestigatorId activeInvestigatorId = ServicePlatform.get().getInvestigators().getActiveInvestigatorId();
         InvestigatorId next = activeInvestigatorId == null ? null
-                : findNextWithActions(ServicePlatform.get().getInvestigators().getInvestigatorOrder(), turnOrder,
+                : findNextWithActions(ServicePlatform.get().getInvestigators().getInvestigatorOrder(), available,
                 activeInvestigatorId, ServicePlatform.get().getPerformedActions());
         if (next != null) {
             ServicePlatform.get().getGameService().hold();

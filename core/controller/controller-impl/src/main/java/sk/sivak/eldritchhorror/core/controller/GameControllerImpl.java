@@ -721,6 +721,7 @@ public class GameControllerImpl implements GameController {
         InvestigatorId activeInvestigatorId = investigators.getActiveInvestigatorId();
         if (activeInvestigatorId == null || investigatorId == null || investigatorId == activeInvestigatorId
                 || !investigators.getInvestigatorIdsInTurnOrder().contains(investigatorId)
+                || investigators.getInvestigator(investigatorId).isLostInTimeAndSpace()
                 || !performedActions.canPerformAction(investigatorId)
                 || !performedActions.wantsToPerformAction(investigatorId)) {
             return false;
