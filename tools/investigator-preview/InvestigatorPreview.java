@@ -51,6 +51,21 @@ public class InvestigatorPreview extends ApplicationAdapter {
                         "Repeated selections must reuse their portrait: " + id);
             }
             stage.getViewport().apply();
+            for (int page = 0; page < 4; page++) {
+                stage.clear();
+                Table grid = new Table(); grid.setFillParent(true);
+                for (int i = page * 8; i < Math.min(InvestigatorId.values().length, page * 8 + 8); i++) {
+                    grid.add(new InvestigatorSketch(InvestigatorId.values()[i])).size(148, 180).pad(6);
+                    if (i % 4 == 3) grid.row();
+                }
+                stage.addActor(grid); stage.act(0); draw("centered-roster-" + (page + 1));
+            }
+            stage.clear();
+            com.badlogic.gdx.graphics.g2d.TextureRegion circular =
+                    sk.sivak.eldritchhorror.core.view.components.card.CardMaskedImageBuilder
+                            .buildMaskedInvestigatorTextureRegion("investigator/THE_ASTRONOMER.png", true);
+            require(circular.getRegionWidth() == 320 && circular.getRegionHeight() == 320,
+                    "Circular investigator action portrait size changed");
             Table row=new Table();row.setFillParent(true);
             for(InvestigatorId id:new InvestigatorId[]{InvestigatorId.THE_BUTLER,InvestigatorId.THE_PRIEST,InvestigatorId.THE_NUN,InvestigatorId.THE_EXPLORER}){
                 Table column=new Table();
@@ -71,6 +86,8 @@ public class InvestigatorPreview extends ApplicationAdapter {
             new sk.sivak.eldritchhorror.core.view.game.HudButtons(null);
             previewQuestion("Cast Flesh Ward?", InvestigatorId.THE_BUTLER, "flesh-ward");
             previewQuestion("Cast Instill Bravery?", InvestigatorId.THE_NUN, "instill-bravery");
+            previewQuestion("Cast Flesh Ward?", InvestigatorId.THE_PROFESSOR, "centered-professor-question");
+            previewQuestion("Cast Instill Bravery?", InvestigatorId.THE_ASTRONOMER, "centered-astronomer-question");
             previewQuestion("Gate closed: the Priest gains a Boon.\nRecover 1 Sanity before continuing.",
                     InvestigatorId.THE_PRIEST, "multiline-effect");
             String spell = "card/spell/FLESH_WARD.jpg";

@@ -983,7 +983,7 @@ public class CustomAssetManager extends AssetManager {
         CustomAssetManager manager = get();
         Texture portrait = manager.investigatorPortraits.get(investigatorId);
         if (portrait == null) {
-            Pixmap pixels = CardMaskedImageBuilder.buildInvestigatorPortraitPixmap(getInvestigatorTexture(investigatorId));
+            Pixmap pixels = CardMaskedImageBuilder.buildInvestigatorPortraitPixmap(getInvestigatorTexture(investigatorId), investigatorId);
             portrait = new Texture(new PixmapTextureData(pixels, null, false, false, true));
             portrait.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
             manager.investigatorPortraits.put(investigatorId, portrait);

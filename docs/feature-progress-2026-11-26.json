@@ -7,5 +7,10 @@
     "Replace the old Kenney source and processing recipe.",
     "Preserve pulse timing and camera-distance volume behavior."
   ],
-  "validation": "Original source retained byte-for-byte. All 54,838 output frames equal the stereo channel average; duration 1.243492 seconds. Existing GameplaySoundsTest and GatePulseAudioTest passed (packaging, preloading, distance and zoom attenuation)."
+  "validation": "Original source retained byte-for-byte. All 54,838 output frames equal the stereo channel average; duration 1.243492 seconds. Existing GameplaySoundsTest and GatePulseAudioTest passed (packaging, preloading, distance and zoom attenuation).",
+  "portrait_offsets": {
+    "status": "complete",
+    "scope": "Center investigator portrait faces using individual source-art offsets; keep current crop/output sizes and zoom.",
+    "validation": "Rendered and visually reviewed all 28 investigator cutouts. Preview passed unchanged 320x340 rounded and 320x320 circular sizes, letterboxed viewport preservation, shared Professor/Astronomer question crops, prompt dismissal and cache reset. Crop width/height and widget sizes are unchanged; only per-investigator source offsets changed."
+  }
 }
