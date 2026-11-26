@@ -1,30 +1,25 @@
-"""Prepare the downloaded Kenney CC0 impact as a short bass thump (numpy, soundfile)."""
+"""Package the user-supplied metallic thump as mono PCM16, preserving pitch and duration."""
 from pathlib import Path
-import numpy as np
-import soundfile as sf
+import struct
+import wave
 
 ROOT = Path(__file__).resolve().parents[1]
-RATE = 44100
-source = ROOT / "source_assets/sounds/gate_pulse/impactSoft_heavy_000.ogg"
-samples, rate = sf.read(source, always_2d=True)
-samples = samples.mean(axis=1)
-active = np.flatnonzero(np.abs(samples) > .002)
-samples = samples[max(0, active[0] - int(rate * .002)):active[-1] + 1]
-# Pitch down the recorded impact; soften the click with a two-pole low-pass.
-speed = .55
-count = min(round(len(samples) * RATE / (rate * speed)), int(RATE * .7))
-samples = np.interp(np.arange(count) * rate * speed / RATE, np.arange(len(samples)), samples)
-alpha = 1 - np.exp(-2 * np.pi * 420 / RATE)
-for _ in range(2):
-    previous = 0.
-    for i in range(len(samples)):
-        previous += alpha * (samples[i] - previous)
-        samples[i] = previous
-samples -= samples.mean()
-samples[:int(.003 * RATE)] *= np.linspace(0, 1, int(.003 * RATE))
-tail = min(int(.08 * RATE), len(samples))
-samples[-tail:] *= np.linspace(1, 0, tail)
-samples *= .85 / max(np.max(np.abs(samples)), 1e-9)
+source = ROOT / "source_assets/sounds/gate_pulse/400584__zurfr__metallic-thump.wav"
 output = ROOT / "assets/sounds/gate_pulse.wav"
-sf.write(output, samples, RATE, subtype="PCM_16")
-print(f"{output.name}: {len(samples) / RATE:.3f}s, peak {np.max(np.abs(samples)):.3f}")
+
+with wave.open(str(source), "rb") as recording:
+    if recording.getsampwidth() != 2 or recording.getframerate() != 44100:
+        raise ValueError("Expected the supplied 44.1 kHz PCM16 recording")
+    channels = recording.getnchannels()
+    frames = recording.getnframes()
+    raw = recording.readframes(frames)
+
+samples = struct.unpack("<" + "h" * (len(raw) // 2), raw)
+mono = [round(sum(samples[i:i + channels]) / channels)
+        for i in range(0, len(samples), channels)]
+with wave.open(str(output), "wb") as packaged:
+    packaged.setnchannels(1)
+    packaged.setsampwidth(2)
+    packaged.setframerate(44100)
+    packaged.writeframes(struct.pack("<" + "h" * len(mono), *mono))
+print(f"{output.name}: {frames / 44100:.3f}s, mono PCM16, original pitch and gain")

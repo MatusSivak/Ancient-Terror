@@ -1,23 +1,8 @@
+Metallic Thump by ZurfR
+https://freesound.org/people/ZurfR/sounds/400584/
 
+Licensed under Creative Commons Attribution-NonCommercial 3.0 Unported:
+https://creativecommons.org/licenses/by-nc/3.0/
 
-	Impact Sounds (1.0)
-
-	Created/distributed by Kenney (www.kenney.nl)
-	Creation date: 19-12-2019
-
-			------------------------------
-
-	License: (Creative Commons Zero, CC0)
-	http://creativecommons.org/publicdomain/zero/1.0/
-
-	This content is free to use in personal, educational and commercial projects.
-	Support us by crediting Kenney or www.kenney.nl (this is not mandatory)
-
-			------------------------------
-
-	Donate:   http://support.kenney.nl
-	Request:  http://request.kenney.nl
-	Patreon:  http://patreon.com/kenney/
-
-	Follow on Twitter for updates:
-	http://twitter.com/KenneyNL
+Provided by the user on 2026-11-26. Original WAV retained in source_assets/sounds/gate_pulse.
+The game asset averages the stereo channels into mono; pitch, duration and gain are preserved.

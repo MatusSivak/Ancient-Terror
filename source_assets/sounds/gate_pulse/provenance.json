@@ -1,12 +1,12 @@
 {
-  "author": "Kenney",
-  "pack": "Impact Sounds 1.0",
-  "source_page": "https://kenney.nl/assets/impact-sounds",
-  "download_endpoint": "https://kenney.nl/download-link/6173736574732f696d706163742d736f756e6473",
-  "retrieved": "2026-11-25",
-  "license": "CC0-1.0",
-  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "original": "Audio/impactSoft_heavy_000.ogg",
+  "title": "Metallic Thump",
+  "author": "ZurfR",
+  "source_page": "https://freesound.org/people/ZurfR/sounds/400584/",
+  "provided_by": "User",
+  "provided_on": "2026-11-26",
+  "license": "CC-BY-NC-3.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc/3.0/",
+  "original": "400584__zurfr__metallic-thump.wav",
   "output": "assets/sounds/gate_pulse.wav",
-  "processing": "tools/prepare_gate_pulse.py: trim, pitch to 55%, two-pole 420 Hz low-pass, short edge fades, peak-normalize to 0.85; mono PCM16 at 44100 Hz."
+  "processing": "tools/prepare_gate_pulse.py: average stereo channels into mono PCM16 at 44100 Hz. Preserve all frames, original pitch and gain; no filtering or trimming."
 }

@@ -1,5 +1,9 @@
 # Gameplay sound effects
 
+The 26 November gate pulse uses the user-supplied **Metallic Thump** by ZurfR,
+licensed CC BY-NC 3.0. See [gate pulse attribution](GATE_PULSE_AUDIO.txt).
+Rebuild it with `python tools/prepare_gate_pulse.py`; only stereo-to-mono conversion is applied.
+
 The latest walking and phase replacements are documented in
 [walking and phase recordings](RELEASE_AUDIO.md), superseding those cues below.
 

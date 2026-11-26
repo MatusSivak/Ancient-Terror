@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "feature": "Replace gate pulse with the user-supplied 400584__zurfr__metallic-thump.wav",
+  "changes": [
+    "Retain original WAV and verified CC-BY-NC-3.0 attribution.",
+    "Convert stereo to mono without changing pitch, duration or gain.",
+    "Replace the old Kenney source and processing recipe.",
+    "Preserve pulse timing and camera-distance volume behavior."
+  ],
+  "validation": "Original source retained byte-for-byte. All 54,838 output frames equal the stereo channel average; duration 1.243492 seconds. Existing GameplaySoundsTest and GatePulseAudioTest passed (packaging, preloading, distance and zoom attenuation)."
+}

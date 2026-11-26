@@ -1,0 +1,8 @@
+Metallic Thump by ZurfR
+https://freesound.org/people/ZurfR/sounds/400584/
+
+Licensed under Creative Commons Attribution-NonCommercial 3.0 Unported:
+https://creativecommons.org/licenses/by-nc/3.0/
+
+Provided by the user on 2026-11-26. Original WAV retained in source_assets/sounds/gate_pulse.
+The game asset averages the stereo channels into mono; pitch, duration and gain are preserved.
