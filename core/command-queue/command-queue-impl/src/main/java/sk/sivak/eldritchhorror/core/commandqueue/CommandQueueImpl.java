@@ -62,14 +62,16 @@ public class CommandQueueImpl implements CommandQueue {
 
     @Override
     public void startInsertingAtCommand(String commandName) {
+        int foundIndex = 0;
         for (Command command : queue) {
             if (!commandName.equals(command.getName())) {
-                insertingPoint++;
+                foundIndex++;
                 continue;
             }
-            insertingPoint--;
+            insertingPoint = foundIndex - 1;
             return;
         }
+        insertingPoint = 0;
     }
 
     @Override
@@ -117,7 +119,7 @@ public class CommandQueueImpl implements CommandQueue {
                 iterator.remove();
                 continue;
             }
-            if (commandName.startsWith("BEFORE_")) {
+            if (commandName.startsWith("BEFORE_") && lastRemovedCommand != null) {
                 queue.add(0, lastRemovedCommand);
             }
             return;
@@ -232,7 +234,10 @@ public class CommandQueueImpl implements CommandQueue {
     @Override
     public void clearQueue() {
         queue.clear();
-        subscription.unsubscribe();
+        if (subscription != null) {
+            subscription.unsubscribe();
+            subscription = null;
+        }
         currentIndex = 0;
         insertingPoint = 0;
         instance=new CommandQueueImpl();

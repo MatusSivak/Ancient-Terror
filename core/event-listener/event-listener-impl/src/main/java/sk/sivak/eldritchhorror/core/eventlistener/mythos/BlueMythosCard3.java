@@ -112,6 +112,9 @@ public class BlueMythosCard3 implements MythosCardEventListener{
             if (!eventData.getSecondLine().equals("rumor.card.fracturedReality.title")) {
                 return;
             }
+            if (beforeCloseGateListener != null) {
+                ServicePlatform.get().getEventQueue().unregisterListener(beforeCloseGateListener);
+            }
             beforeCloseGateListener = new BeforeCloseGateListener();
             ServicePlatform.get().getEventQueue().addBeforeEventListener(beforeCloseGateListener, BeforeAfterEvent.CLOSE_GATE);
             Question<Boolean> question = new Question<>();
@@ -155,6 +158,10 @@ public class BlueMythosCard3 implements MythosCardEventListener{
         ServicePlatform.get().getEventQueue().unregisterListener(reckoningListener);
         ServicePlatform.get().getEventQueue().unregisterListener(collectCommonEncountersListener);
         ServicePlatform.get().getEventQueue().unregisterListener(encounterOngoingRumorListener);
+        if (beforeCloseGateListener != null) {
+            ServicePlatform.get().getEventQueue().unregisterListener(beforeCloseGateListener);
+            beforeCloseGateListener = null;
+        }
     }
 
     private class BeforeCloseGateListener extends EventListenerImpl<Object>{

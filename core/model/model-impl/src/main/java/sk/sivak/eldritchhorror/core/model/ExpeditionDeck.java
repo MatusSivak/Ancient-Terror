@@ -45,22 +45,31 @@ public class ExpeditionDeck implements ExpeditionDeckWrite {
 
     @Override
     public LocationId getExpeditionTokenLocation() {
-        return expeditionDeck.get(0).getLocationId();
+        return expeditionDeck.isEmpty() ? null : expeditionDeck.get(0).getLocationId();
     }
 
     @Override
     public int getExpeditionPage() {
-        return expeditionDeck.get(0).getPage();
+        return expeditionDeck.isEmpty() ? 0 : expeditionDeck.get(0).getPage();
     }
 
     @Override
     public void discardTopCard() {
-        expeditionDeck.remove(0);
+        if (expeditionDeck.isEmpty()) {
+            return;
+        }
+        ExpeditionInfo discarded = expeditionDeck.remove(0);
+        if (expeditionDeck.isEmpty()) {
+            expeditionDeck.add(discarded);
+        }
         logger.info("New expedition location: " + getExpeditionTokenLocation());
     }
 
     @Override
     public void destroyCurrentExpeditionLocation() {
+        if (expeditionDeck.isEmpty()) {
+            return;
+        }
         LocationId expeditionLocation = expeditionDeck.get(0).getLocationId();
         IterableUtils.removeIf(expeditionDeck, expeditionInfo -> expeditionInfo.getLocationId() == expeditionLocation);
     }

@@ -49,7 +49,10 @@ public class LostInTimeAndSpaceBackListener1 extends AbstractConditionBackListen
             ServicePlatform.get().getInvestigatorService().hideLostInTimeAndSpace(getActiveInvestigatorId());
             ServicePlatform.get().getGameService().spawnGates(1, 1 + ServicePlatform.get().getModel().getReferenceCard().getMonsterSurge()).subscribe(gateSpawnData -> {
                 ServicePlatform.get().getService().hold();
-                ServicePlatform.get().getInvestigatorService().spawnInvestigator(getActiveInvestigatorId(), gateSpawnData.get(0).getGate().getLocationId());
+                LocationId targetLocation = (!gateSpawnData.isEmpty() && gateSpawnData.get(0).getGate() != null)
+                        ? gateSpawnData.get(0).getGate().getLocationId()
+                        : LocationId.getRandomLocations(1).get(0);
+                ServicePlatform.get().getInvestigatorService().spawnInvestigator(getActiveInvestigatorId(), targetLocation);
                 ServicePlatform.get().getInvestigatorService().becomeDelayed(new DelayedData(getActiveInvestigatorId(), true));
                 discardThisCard();
                 ServicePlatform.get().getService().release();

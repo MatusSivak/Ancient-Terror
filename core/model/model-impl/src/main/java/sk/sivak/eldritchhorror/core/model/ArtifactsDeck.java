@@ -74,7 +74,12 @@ public class ArtifactsDeck implements ArtifactsDeckWrite {
 
     @Override
     public ArtifactInfo gainRandomArtifact() {
-        return deck.remove(0);
+        if (deck.isEmpty() && !discard.isEmpty()) {
+            deck.addAll(discard);
+            discard.clear();
+            java.util.Collections.shuffle(deck);
+        }
+        return deck.isEmpty() ? null : deck.remove(0);
     }
 
     @Override

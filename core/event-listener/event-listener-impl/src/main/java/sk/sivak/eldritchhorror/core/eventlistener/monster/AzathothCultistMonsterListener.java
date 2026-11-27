@@ -15,12 +15,22 @@ public class AzathothCultistMonsterListener extends AbstractMonsterListener {
     @Override
     public void register(MonsterInfo monsterInfo) {
         super.register(monsterInfo);
+        commonRegister(monsterInfo);
+        ((AbstractMonsterInfo) monsterInfo).setCurrentHealth(monsterInfo.getToughness());
+    }
+
+    @Override
+    public void justRegisterListeners(MonsterInfo monsterInfo) {
+        this.monsterInfo = monsterInfo;
+        commonRegister(monsterInfo);
+    }
+
+    private void commonRegister(MonsterInfo monsterInfo) {
         AbstractMonsterInfo editableMonsterInfo = (AbstractMonsterInfo) monsterInfo;
         editableMonsterInfo.setDamage(null);
         editableMonsterInfo.setDamageTestType(null);
         editableMonsterInfo.setHorror(1);
         editableMonsterInfo.setToughness(1);
-        editableMonsterInfo.setCurrentHealth(monsterInfo.getToughness());
         editableMonsterInfo.setSpecialText("After Will: lose 1 Health and defeat this Monster.");
 
         afterHorrorCheckListener = new AfterHorrorCheckListener();

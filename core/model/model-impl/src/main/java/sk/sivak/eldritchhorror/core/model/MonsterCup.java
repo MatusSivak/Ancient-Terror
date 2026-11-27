@@ -261,7 +261,9 @@ public class MonsterCup implements MonsterCupWrite {
                 monsterInfo = placeLockedPremiumMonster((NonEpicMonsterId) monsterSaveDataRead.getMonsterId(),
                         monsterSaveDataRead.getCurrentLocationId());
             }
-            ((AbstractMonsterInfo)monsterInfo).setCurrentHealth(monsterSaveDataRead.getCurrentHealth());
+            if (monsterInfo != null) {
+                ((AbstractMonsterInfo) monsterInfo).setCurrentHealth(monsterSaveDataRead.getCurrentHealth());
+            }
         }
     }
 

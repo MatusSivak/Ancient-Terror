@@ -74,7 +74,8 @@ public class RestartGameAction {
     }
 
     private void cleanUpGame() {
-        TutorialNarrationPlayer.stop();
+        sk.sivak.eldritchhorror.core.view.utils.FastForwardAction.turnOff();
+        TutorialNarrationPlayer.stopAndClear();
         cleanMapStage();
         BigActorsManager.reset();
         InfoStage.reset();

@@ -23,6 +23,7 @@ public class TravelToLocationAction extends AbstractHookableAction<LocationInfo.
     protected void onExecute(SingleSubscriber<? super InvestigatorId> ss) {
         if (input == null) {
             ss.onSuccess(null);
+            return;
         }
         InvestigatorWrite activeInvestigator = ServicePlatform.get().getInvestigators().getActiveInvestigator();
         if (input instanceof TeleportConnection) {

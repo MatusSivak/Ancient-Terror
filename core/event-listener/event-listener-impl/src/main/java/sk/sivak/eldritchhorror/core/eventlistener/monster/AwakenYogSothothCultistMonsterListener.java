@@ -24,13 +24,23 @@ public class AwakenYogSothothCultistMonsterListener extends AbstractMonsterListe
     @Override
     public void register(MonsterInfo monsterInfo) {
         super.register(monsterInfo);
+        commonRegister(monsterInfo);
+        ((AbstractMonsterInfo) monsterInfo).setCurrentHealth(monsterInfo.getToughness());
+    }
+
+    @Override
+    public void justRegisterListeners(MonsterInfo monsterInfo) {
+        this.monsterInfo = monsterInfo;
+        commonRegister(monsterInfo);
+    }
+
+    private void commonRegister(MonsterInfo monsterInfo) {
         AbstractMonsterInfo editableMonsterInfo = (AbstractMonsterInfo) monsterInfo;
         editableMonsterInfo.setDamage(1);
         editableMonsterInfo.setDamageTestModifier(-1);
         editableMonsterInfo.setDamageTestType(Stat.STRENGTH);
         editableMonsterInfo.setHorror(null);
         editableMonsterInfo.setToughness(1);
-        editableMonsterInfo.setCurrentHealth(monsterInfo.getToughness());
         editableMonsterInfo.setSpecialText("Before Strength: lose 1 Sanity per Spell you have.");
 
         beforeDamageTestListener = new BeforeDamageTestListener();

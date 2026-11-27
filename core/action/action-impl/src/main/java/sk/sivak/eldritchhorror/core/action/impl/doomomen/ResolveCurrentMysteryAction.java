@@ -91,6 +91,9 @@ public class ResolveCurrentMysteryAction extends AbstractHookableAction<Object, 
                     && solvedMysteries == ancient.getMysteriesRequired()) {
                 ServicePlatform.get().getService().hold();
                 ServicePlatform.get().getEncounterService().finishTypewriterPaper();
+                if (isMythosPhase()) {
+                    checkIfGameIsNotOver();
+                }
                 ServicePlatform.get().getDoomOmenService().ancientOneAwakens();
                 // Yig's fourth card is Serpent's Nest, the final confrontation.
                 drawNewMysteryCard();

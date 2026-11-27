@@ -39,6 +39,8 @@ public class FastForwardButton extends ImageButton {
     public void act(float delta) {
         super.act(delta);
         if (!isAnythingToFastForward()) {
+            setChecked(false);
+            FastForwardAction.turnOff();
             return;
         }
         onEnoughEnergy(delta);
@@ -88,6 +90,8 @@ public class FastForwardButton extends ImageButton {
         }
 
         if (!isAnythingToFastForward()) {
+            setChecked(false);
+            FastForwardAction.turnOff();
             addAction(Actions.alpha(0.0f, 0.25f));
         }
     }

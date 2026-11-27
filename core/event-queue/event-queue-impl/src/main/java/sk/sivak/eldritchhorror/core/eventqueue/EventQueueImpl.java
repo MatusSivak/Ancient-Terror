@@ -128,7 +128,7 @@ public class EventQueueImpl implements EventQueueWrite {
             logger.debug("No event listeners found.");
             return;
         }
-        for (EventListener eventListener : eventListeners) {
+        for (EventListener eventListener : new java.util.ArrayList<>(eventListeners)) {
             logger.info("Invoking event listener '" + eventListener + "' with data '" + data + "'");
             eventListener.onNotify(data);
         }

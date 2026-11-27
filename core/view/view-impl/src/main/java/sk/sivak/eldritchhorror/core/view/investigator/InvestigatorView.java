@@ -303,7 +303,12 @@ public class InvestigatorView {
 
             selectMultipleInvestigators = new SelectMultipleInvestigators(availableInvestigators, sub, 1, InfoStage.getStageSafe());
             selectMultipleInvestigators.setUpdateAvailableInvestigatorsAction(updateAvailableInvestigatorsAction);
-            selectMultipleInvestigators.setTitle("Select replacement for the " + investigatorToReplace.toString());
+            String professionKey = "investigator.profession." + investigatorToReplace.name().toLowerCase(java.util.Locale.ROOT);
+            String replacedName = get(professionKey);
+            if (("!" + professionKey + "!").equals(replacedName)) {
+                replacedName = investigatorToReplace.name().replace('_', ' ');
+            }
+            selectMultipleInvestigators.setTitle(get("investigator.selectReplacement", replacedName));
             selectMultipleInvestigators.show();
         });
     }

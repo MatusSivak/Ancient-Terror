@@ -24,7 +24,7 @@ public class DebtConditionBackListener1 extends AbstractConditionBackListener{
     protected void execute() {
         ServicePlatform.get().getTokenService().canSpend(1,0,0,0).subscribe(canSpendData -> {
             if (canSpendData.hasEnough()) {
-                TypewriterUtils.noYesQuestion("[#BAD]Spend one Clue?", this::notSpendingClue, this::spendingClue);
+                TypewriterUtils.noYesQuestion("[#BAD]Spend one Clue?[]", this::notSpendingClue, this::spendingClue);
             } else {
                 ServicePlatform.get().getService().hold();
                 ServicePlatform.get().getEncounterService().typeInfo("You don't have a Clue.\n ");

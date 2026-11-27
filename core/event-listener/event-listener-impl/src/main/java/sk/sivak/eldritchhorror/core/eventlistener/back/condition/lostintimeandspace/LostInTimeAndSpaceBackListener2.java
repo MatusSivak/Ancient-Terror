@@ -51,14 +51,18 @@ public class LostInTimeAndSpaceBackListener2 extends AbstractConditionBackListen
             ServicePlatform.get().getInvestigatorService().hideLostInTimeAndSpace(getActiveInvestigatorId());
             ServicePlatform.get().getGameService().spawnGates(1, 1).subscribe(gateSpawnData -> {
                 ServicePlatform.get().getService().hold();
-                GateInfo gate = gateSpawnData.get(0).getGate();
-                ServicePlatform.get().getInvestigatorService().spawnInvestigator(getActiveInvestigatorId(), gate.getLocationId());
-                ServicePlatform.get().getService().convertTo(Encounter.class, () -> {
-                    OtherWorldEncounter otherWorldEncounter = new OtherWorldEncounter(gate.getGateColor(), gate.getLocationId());
-                    otherWorldEncounter.setHideEncounterTable(false);
-                    return otherWorldEncounter;
-                });
-                ServicePlatform.get().getEncounterService().executeEncounter();
+                GateInfo gate = gateSpawnData.isEmpty() ? null : gateSpawnData.get(0).getGate();
+                if (gate != null) {
+                    ServicePlatform.get().getInvestigatorService().spawnInvestigator(getActiveInvestigatorId(), gate.getLocationId());
+                    ServicePlatform.get().getService().convertTo(Encounter.class, () -> {
+                        OtherWorldEncounter otherWorldEncounter = new OtherWorldEncounter(gate.getGateColor(), gate.getLocationId());
+                        otherWorldEncounter.setHideEncounterTable(false);
+                        return otherWorldEncounter;
+                    });
+                    ServicePlatform.get().getEncounterService().executeEncounter();
+                } else {
+                    ServicePlatform.get().getInvestigatorService().spawnInvestigator(getActiveInvestigatorId(), LocationId.getRandomLocations(1).get(0));
+                }
                 discardThisCard();
                 ServicePlatform.get().getService().release();
             });

@@ -43,6 +43,8 @@ public class CommandQueueFacadeImpl implements CommandQueueFacade {
 
     @Override
     public void clearQueue() {
+        holdingCount = 0;
+        holdedCommands.clear();
         CommandQueueImpl.get().clearQueue();
     }
 

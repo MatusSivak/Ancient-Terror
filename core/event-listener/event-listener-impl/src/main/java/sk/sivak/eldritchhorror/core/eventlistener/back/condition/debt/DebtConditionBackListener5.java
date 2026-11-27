@@ -59,7 +59,7 @@ public class DebtConditionBackListener5 extends AbstractConditionBackListener{
                                 ServicePlatform.get().getService().hold();
                                 EncounterUtils.onSelectCardToDiscardByChoice(selectedAlly);
                                 ServicePlatform.get().getEncounterService().showTypewriterPaper(false);
-                                TypewriterUtils.confirmInfos("[#GOOD]Discard this card.").subscribe(() -> {
+                                TypewriterUtils.confirmInfos("[#GOOD]Discard this card.[]").subscribe(() -> {
                                     ServicePlatform.get().getService().hold();
                                     ServicePlatform.get().getEncounterService().finishTypewriterPaper();
                                     discardThisCard();

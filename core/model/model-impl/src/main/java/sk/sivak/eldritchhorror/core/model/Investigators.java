@@ -62,6 +62,7 @@ public class Investigators implements InvestigatorsWrite {
         defeatedInvestigators = new LinkedList<>();
         investigatorOrder = new LinkedList<>();
         playedInvestigators = new ArrayList<>();
+        defeatedOrDevouredCount = 0;
 
         availableInvestigators = InvestigatorsHelper.initAvailableInvestigators(bonusInvestigatorsPurchased);
     }
@@ -387,6 +388,13 @@ public class Investigators implements InvestigatorsWrite {
             investigator.setShipTickets(defeatedInvestigator.getShipTickets());
             investigator.setTrainTickets(defeatedInvestigator.getTrainTickets());
             investigator.setCurrentLocationId(defeatedInvestigator.getLocationId());
+            if (defeatedInvestigator.getDefeatedByHealth()) {
+                investigator.setCurrentHealth(0);
+                investigator.setCurrentSanity(1);
+            } else {
+                investigator.setCurrentHealth(1);
+                investigator.setCurrentSanity(0);
+            }
             InvestigatorInfo savedInvestigatorInfo = Stream.findFirstOrException(availableInvestigators,
                     ai -> ai.getInvestigatorId().equals(defeatedInvestigator.getInvestigatorId()));
             investigator.setInfo(savedInvestigatorInfo);

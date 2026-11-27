@@ -56,7 +56,7 @@ public class StatsTable extends VisTable {
 
     protected void fillStatValue(Label value, int base, int bonus) {
         if (bonus > 0) {
-            value.setText("[BLACK]" + base + "[#229B3C] +" + bonus + "[]");
+            value.setText("[BLACK]" + base + "[] [#229B3C]+" + bonus + "[]");
         } else {
             value.setText("[BLACK]" + base + "[]");
         }

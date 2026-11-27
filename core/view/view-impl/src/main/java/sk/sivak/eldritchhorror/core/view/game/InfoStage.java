@@ -115,9 +115,7 @@ public class InfoStage {
         stage.addActor(chalkboardLayer);
         stage.addActor(noiseEffectLayer);
 
-        if (!GoogleServicesHolder.isTutorialPassed()) {
-            supressTextOnLabel = true;
-        }
+        supressTextOnLabel = !GoogleServicesHolder.isTutorialPassed();
     }
 
     public static void displayFastForwardButton() {

@@ -54,7 +54,7 @@ public class ParanoiaConditionBackListener3 extends AbstractConditionBackListene
 
             ServicePlatform.get().getService().hold();
             ServicePlatform.get().getEncounterService().typeFlavor("The presence of other people erodes your reason.");
-            TypewriterUtils.confirmInfos("[#BAD]Lose two Sanity").subscribe(() -> {
+            TypewriterUtils.confirmInfos("[#BAD]Lose two Sanity[]").subscribe(() -> {
                 ServicePlatform.get().getService().hold();
                 ServicePlatform.get().getEncounterService().finishTypewriterPaper();
                 ServicePlatform.get().getTokenService().loseSanity(2);

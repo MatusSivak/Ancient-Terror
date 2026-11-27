@@ -31,13 +31,23 @@ public class ShubNiggurathCultistMonsterListener extends AbstractMonsterListener
     @Override
     public void register(MonsterInfo monsterInfo) {
         super.register(monsterInfo);
+        commonRegister(monsterInfo);
+        ((AbstractMonsterInfo) monsterInfo).setCurrentHealth(monsterInfo.getToughness());
+    }
+
+    @Override
+    public void justRegisterListeners(MonsterInfo monsterInfo) {
+        this.monsterInfo = monsterInfo;
+        commonRegister(monsterInfo);
+    }
+
+    private void commonRegister(MonsterInfo monsterInfo) {
         AbstractMonsterInfo editableMonsterInfo = (AbstractMonsterInfo) monsterInfo;
         editableMonsterInfo.setDamage(1);
         editableMonsterInfo.setDamageTestModifier(-1);
         editableMonsterInfo.setDamageTestType(Stat.STRENGTH);
         editableMonsterInfo.setHorror(null);
         editableMonsterInfo.setToughness(1);
-        editableMonsterInfo.setCurrentHealth(monsterInfo.getToughness());
         editableMonsterInfo.setReckoning(true);
         editableMonsterInfo.setReckoningText("If possible, transform into a Goat Spawn or Dark Young.");
 

@@ -36,9 +36,11 @@ public class BanishmentSpellBackListener4 extends AbstractSpellBackListener{
             ServicePlatform.get().getService().hold();
             ServicePlatform.get().getEncounterService().finishTypewriterPaper();
             List<MonsterInfo> regularMonsters = Stream.collectToList(ServicePlatform.get().getMonsterCup().getMonsters(), monsterInfo -> !monsterInfo.isEpic());
-            Collections.shuffle(regularMonsters);
-            ServicePlatform.get().getMonsterService().moveMonster(regularMonsters.get(0), ServicePlatform.get().getInvestigators().getActiveInvestigator().getCurrentLocationId());
-            ServicePlatform.get().getTestService().combat(regularMonsters.get(0));
+            if (!regularMonsters.isEmpty()) {
+                Collections.shuffle(regularMonsters);
+                ServicePlatform.get().getMonsterService().moveMonster(regularMonsters.get(0), ServicePlatform.get().getInvestigators().getActiveInvestigator().getCurrentLocationId());
+                ServicePlatform.get().getTestService().combat(regularMonsters.get(0));
+            }
             ServicePlatform.get().getService().release();
         });
     }

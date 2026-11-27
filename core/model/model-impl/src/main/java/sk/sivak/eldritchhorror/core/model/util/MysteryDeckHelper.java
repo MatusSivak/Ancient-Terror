@@ -332,7 +332,7 @@ public class MysteryDeckHelper {
 
     // Final Mystery
     private MysteryCardInfo buildBattleInTheWoodsMystery(Integer nrOfInvestigators) {
-        MysteryCardInfoImpl mysteryCard = createCthulhuCard();
+        MysteryCardInfoImpl mysteryCard = createShubNiggurathCard();
         mysteryCard.setMysteryCardId(BATTLE_IN_THE_WOODS);
         mysteryCard.setPinLocationsSupplier(() -> Collections.singletonList(LocationId.THE_HEART_OF_AFRICA));
         mysteryCard.setMysteryText("mystery.shub.battleWoods.text");

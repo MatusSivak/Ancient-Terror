@@ -66,6 +66,9 @@ public class ResearchSea8Encounter extends AbstractYogSothothResearchEncounter {
         }
         FindNearestData nearestGate = ServicePlatform.get().getLocationMap().findNearest(ServicePlatform.get().getInvestigators().getActiveInvestigator().getCurrentLocationId(),
                 locationInfo -> ServicePlatform.get().getGateStackRead().isGateAtLocation(locationInfo.getLocationId()));
+        if (nearestGate == null || nearestGate.getPreviousLocations().isEmpty()) {
+            return;
+        }
 
 
         ServicePlatform.get().getBasicActionService().travelToLocation(new LocationInfo.Connection() {

@@ -11,7 +11,7 @@ public class DarkPactConditionBack2 extends AbstractConditionBack {
                 "Suddenly, you awake in a cold sweat.";
         effectText = "[#BAD]Each other investigator\n" +
                 "gains a Cursed Condition\n" +
-                "unless he gains a Dark Pact Condition.\n" +
+                "unless he gains a Dark Pact Condition.[]\n" +
                 "[#GOOD]Then discard this card.[]";
     }
 }

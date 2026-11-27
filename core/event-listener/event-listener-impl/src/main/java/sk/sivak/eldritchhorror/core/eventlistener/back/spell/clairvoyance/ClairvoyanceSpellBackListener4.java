@@ -86,7 +86,7 @@ public class ClairvoyanceSpellBackListener4 extends AbstractSpellBackListener {
     }
 
     private void on2() {
-        TypewriterUtils.confirmInfos("[#GOOD]Spawn one Clue.").subscribe(() -> {
+        TypewriterUtils.confirmInfos("[#GOOD]Spawn one Clue.[]").subscribe(() -> {
             ServicePlatform.get().getService().hold();
             ServicePlatform.get().getEncounterService().finishTypewriterPaper();
             ServicePlatform.get().getTokenService().spawnClues(1).subscribe();

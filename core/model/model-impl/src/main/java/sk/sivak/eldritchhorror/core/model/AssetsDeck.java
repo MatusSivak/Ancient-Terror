@@ -230,9 +230,18 @@ public class AssetsDeck implements AssetsDeckWrite {
         }
     }
 
+    private AssetInfo findInDeck(AssetId assetId) {
+        for (AssetInfo assetInfo : deck) {
+            if (assetInfo.getId().equals(assetId)) {
+                return assetInfo;
+            }
+        }
+        return null;
+    }
+
     @Override
     public AssetInfo findFirst() {
-        return deck.get(0);
+        return deck.isEmpty() ? null : deck.get(0);
     }
 
     @Override
@@ -280,15 +289,19 @@ public class AssetsDeck implements AssetsDeckWrite {
     @Override
     public void load(AssetsDeckSaveDataRead saveData) {
         createDeck();
-        for (AssetId assetId : new HashSet<>(saveData.getReserve())) {
-            AssetInfo assetInfo = Stream.findFirstOrException(deck, ai -> ai.getId().equals(assetId));
-            reserve.add(assetInfo);
-            deck.remove(assetInfo);
+        for (AssetId assetId : saveData.getReserve()) {
+            AssetInfo assetInfo = findInDeck(assetId);
+            if (assetInfo != null) {
+                reserve.add(assetInfo);
+                deck.remove(assetInfo);
+            }
         }
-        for (AssetId assetId : new HashSet<>(saveData.getDiscarded())) {
-            AssetInfo assetInfo = Stream.findFirstOrException(deck, ai -> ai.getId().equals(assetId));
-            discard.add(assetInfo);
-            deck.remove(assetInfo);
+        for (AssetId assetId : saveData.getDiscarded()) {
+            AssetInfo assetInfo = findInDeck(assetId);
+            if (assetInfo != null) {
+                discard.add(assetInfo);
+                deck.remove(assetInfo);
+            }
         }
         for (Map.Entry<String, List<? extends AssetsDeckSaveDataRead.OwnedAssetSaveDataRead>> entry : saveData.getInvestigatorAssetsMap().entrySet()) {
             for (AssetsDeckSaveDataRead.OwnedAssetSaveDataRead ownedAsset : entry.getValue()) {

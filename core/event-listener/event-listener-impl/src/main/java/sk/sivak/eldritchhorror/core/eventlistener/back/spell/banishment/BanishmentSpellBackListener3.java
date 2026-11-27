@@ -32,10 +32,12 @@ public class BanishmentSpellBackListener3 extends AbstractSpellBackListener{
             ServicePlatform.get().getEncounterService().finishTypewriterPaper();
             FindNearestData nearestGate = ServicePlatform.get().getLocationMap().findNearest(ServicePlatform.get().getInvestigators().getActiveInvestigator().getCurrentLocationId(),
                     locationInfo -> ServicePlatform.get().getGateStackRead().isGateAtLocation(locationInfo.getLocationId()));
-            for (int i = 0; i < ServicePlatform.get().getModel().getReferenceCard().getMonsterSurge(); i++) {
-                SpawnMonsterData spawnMonsterData = new SpawnMonsterData();
-                spawnMonsterData.setLocationId(nearestGate.getLocationId());
-                ServicePlatform.get().getGameService().spawnMonster(spawnMonsterData);
+            if (nearestGate != null) {
+                for (int i = 0; i < ServicePlatform.get().getModel().getReferenceCard().getMonsterSurge(); i++) {
+                    SpawnMonsterData spawnMonsterData = new SpawnMonsterData();
+                    spawnMonsterData.setLocationId(nearestGate.getLocationId());
+                    ServicePlatform.get().getGameService().spawnMonster(spawnMonsterData);
+                }
             }
             ServicePlatform.get().getService().release();
         });
@@ -79,7 +81,7 @@ public class BanishmentSpellBackListener3 extends AbstractSpellBackListener{
     private void oneMoreTime(int powerRemaining) {
         List<MonsterInfo> monstersAtLocation = ServicePlatform.get().getMonsterCup().getMonstersAtLocation(getData("locationId"));
         List<MonsterInfo> filteredMonsters = Stream.collectToList(monstersAtLocation,
-                monsterInfo -> !monsterInfo.isEpic() && monsterInfo.getToughness() <= powerRemaining);
+                monsterInfo -> !monsterInfo.isEpic() && monsterInfo.getToughness() != null && monsterInfo.getToughness() <= powerRemaining);
         if (!filteredMonsters.isEmpty()) {
             SelectMonsterData selectMonsterData = new SelectMonsterData();
             selectMonsterData.setAvailableMonsters(filteredMonsters);

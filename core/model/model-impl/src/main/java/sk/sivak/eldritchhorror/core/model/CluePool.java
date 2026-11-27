@@ -92,6 +92,9 @@ public class CluePool implements CluePoolWrite {
 
     @Override
     public ClueInfo spawnClue(LocationId locationId) {
+        if (cluePool.isEmpty()) {
+            return null;
+        }
         Clue clue = cluePool.remove(0);
         clue.setCurrentLocationId(locationId);
         spawnedClues.add(clue);

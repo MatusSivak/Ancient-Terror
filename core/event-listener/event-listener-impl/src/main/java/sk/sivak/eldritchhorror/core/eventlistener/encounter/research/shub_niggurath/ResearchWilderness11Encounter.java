@@ -69,7 +69,7 @@ public class ResearchWilderness11Encounter extends AbstractShubNiggurathResearch
             LinkedList<? extends InvestigatorRead> defeatedInvestigators = new LinkedList<>(ServicePlatform.get().getInvestigators().getDefeatedInvestigators());
             Collections.shuffle(defeatedInvestigators);
             ServicePlatform.get().getInvestigatorService().discardDefeatedInvestigator(defeatedInvestigators.get(0).getInfo().getInvestigatorId());
-            ServicePlatform.get().getService().showResearchBackground(LocationType.SEA);
+            ServicePlatform.get().getService().showResearchBackground(LocationType.WILDERNESS);
         }
     }
 }

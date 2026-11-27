@@ -87,6 +87,11 @@ public class DefeatInvestigatorAction extends AbstractHookableAction<Object, Voi
         if (ServicePlatform.get().getLocationMap().getLocationInfo(investigator.getCurrentLocationId()).getLocationType() == LocationType.CITY) {
             return;
         }
+        InvestigatorId previousActive = ServicePlatform.get().getInvestigators().getActiveInvestigatorId();
+        boolean switched = previousActive != investigatorId;
+        if (switched) {
+            ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(investigatorId);
+        }
         ServicePlatform.get().getBasicActionService().travelToLocation(new LocationInfo.Connection() {
             @Override
             public LocationId getLocationId() {
@@ -98,6 +103,9 @@ public class DefeatInvestigatorAction extends AbstractHookableAction<Object, Voi
                 return null;
             }
         });
+        if (switched && previousActive != null) {
+            ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(previousActive);
+        }
     }
 
     private void discardConditions(InvestigatorId activeInvestigatorId) {

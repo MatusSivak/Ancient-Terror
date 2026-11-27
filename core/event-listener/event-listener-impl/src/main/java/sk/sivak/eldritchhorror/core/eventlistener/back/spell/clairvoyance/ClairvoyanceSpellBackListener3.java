@@ -38,7 +38,7 @@ public class ClairvoyanceSpellBackListener3 extends AbstractSpellBackListener {
 
     private void on0() {
         if (getTestData().hasRolledAny1()) {
-            TypewriterUtils.confirmInfos("[#BAD]Discard the nearest Clue").subscribe(() -> {
+            TypewriterUtils.confirmInfos("[#BAD]Discard the nearest Clue[]").subscribe(() -> {
 
                 LocationId currentLocationId = ServicePlatform.get().getInvestigators().getActiveInvestigator().getCurrentLocationId();
                 Predicate<LocationInfo> predicate = locationInfo -> ServicePlatform.get().getCluePool().isClueAt(locationInfo.getLocationId());
@@ -46,8 +46,10 @@ public class ClairvoyanceSpellBackListener3 extends AbstractSpellBackListener {
 
                 ServicePlatform.get().getService().hold();
                 ServicePlatform.get().getEncounterService().finishTypewriterPaper();
-                ServicePlatform.get().getTokenService().discardClue(nearestClue.getLocationId());
-                ServicePlatform.get().getInvestigatorService().showActiveInvestigator(false);
+                if (nearestClue != null) {
+                    ServicePlatform.get().getTokenService().discardClue(nearestClue.getLocationId());
+                    ServicePlatform.get().getInvestigatorService().showActiveInvestigator(false);
+                }
                 ServicePlatform.get().getService().release();
             });
         } else {

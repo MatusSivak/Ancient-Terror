@@ -125,9 +125,13 @@ public class CthulhuInitListener extends AncientOneInitListener {
             question.setOptions(Question.Option.okOption);
             question.setTitle("Vortex is spawned under each investigator on a Sea.");
             question.setPortraitBeforeTitle(AncientOneId.CTHULHU);
+            java.util.Set<LocationId> vortexLocations = new java.util.LinkedHashSet<>();
+            for (InvestigatorRead withoutVortex : withoutVortexes) {
+                vortexLocations.add(withoutVortex.getCurrentLocationId());
+            }
             ServicePlatform.get().getGameService().ask(question).subscribe(ok -> {
-                for (InvestigatorRead withoutVortex : withoutVortexes) {
-                    ServicePlatform.get().getGameService().spawnVortex(withoutVortex.getCurrentLocationId());
+                for (LocationId locationId : vortexLocations) {
+                    ServicePlatform.get().getGameService().spawnVortex(locationId);
                 }
             });
             ServicePlatform.get().getService().release();
@@ -157,13 +161,21 @@ public class CthulhuInitListener extends AncientOneInitListener {
             }
             Question<Object> confirmation = new Question<>();
             confirmation.setPortraitBeforeTitle(AncientOneId.CTHULHU);
-            confirmation.setTitle("The " + getActiveInvestigatorId().toString() + " becomes Delayed and loses one Sanity.");
+            confirmation.setTitle("The " + eventData.toString() + " becomes Delayed and loses one Sanity.");
             confirmation.setOptions(Question.Option.okOption);
             ServicePlatform.get().getGameService().ask(confirmation).subscribe(ok -> {
                 ServicePlatform.get().getService().hold();
-                DelayedData delayedData = new DelayedData(getActiveInvestigatorId(), true);
+                InvestigatorId previousActive = getActiveInvestigatorId();
+                boolean switched = previousActive != eventData;
+                if (switched) {
+                    ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(eventData);
+                }
+                DelayedData delayedData = new DelayedData(eventData, true);
                 ServicePlatform.get().getInvestigatorService().becomeDelayed(delayedData);
                 ServicePlatform.get().getTokenService().loseSanity(1);
+                if (switched && previousActive != null) {
+                    ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(previousActive);
+                }
                 ServicePlatform.get().getService().convertTo(Void.class, () -> null);
                 ServicePlatform.get().getService().release();
             });

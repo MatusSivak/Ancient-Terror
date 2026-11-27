@@ -252,8 +252,8 @@ public class LoseImprovementComponent extends VisTable {
 
     private void renderValue(Label value) {
         int[] numbers = statValues.get(value);
-        value.setText("[#EEE6D5]" + numbers[0]
-                + (numbers[1] > 0 ? "[#A8D6A0] +" + numbers[1] : "") + "[]");
+        value.setText("[#EEE6D5]" + numbers[0] + "[]"
+                + (numbers[1] > 0 ? " [#A8D6A0]+" + numbers[1] + "[]" : ""));
     }
 
     private static class MinusGlyph extends BaseDrawable {

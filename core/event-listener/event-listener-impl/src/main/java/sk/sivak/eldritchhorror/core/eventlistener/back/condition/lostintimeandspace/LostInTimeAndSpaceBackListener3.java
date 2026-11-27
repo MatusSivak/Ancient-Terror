@@ -52,12 +52,13 @@ public class LostInTimeAndSpaceBackListener3 extends AbstractConditionBackListen
             ServicePlatform.get().getInvestigatorService().hideLostInTimeAndSpace(getActiveInvestigatorId());
             ServicePlatform.get().getGameService().spawnGates(1, 1).subscribe(gateSpawnData -> {
                 ServicePlatform.get().getService().hold();
-                GateInfo gate = gateSpawnData.get(0).getGate();
-
-                SpawnMonsterData spawnMonsterData = new SpawnMonsterData();
-                spawnMonsterData.setLocationId(gate.getLocationId());
-                spawnMonsterData.setMonsterId(EpicMonsterId.DOPPELGANGER);
-                ServicePlatform.get().getGameService().spawnMonster(spawnMonsterData);
+                GateInfo gate = gateSpawnData.isEmpty() ? null : gateSpawnData.get(0).getGate();
+                if (gate != null) {
+                    SpawnMonsterData spawnMonsterData = new SpawnMonsterData();
+                    spawnMonsterData.setLocationId(gate.getLocationId());
+                    spawnMonsterData.setMonsterId(EpicMonsterId.DOPPELGANGER);
+                    ServicePlatform.get().getGameService().spawnMonster(spawnMonsterData);
+                }
 
                 onSelectLocation(LocationId.getRandomLocations(1).get(0));
                 ServicePlatform.get().getService().release();

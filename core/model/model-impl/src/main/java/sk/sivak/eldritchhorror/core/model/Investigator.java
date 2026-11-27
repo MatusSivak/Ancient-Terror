@@ -122,8 +122,8 @@ public class Investigator implements InvestigatorWrite {
 
     @Override
     public void loseImprovement(Stat stat, int amount) {
-        Integer amountBefore = statBonusMap.get(stat);
-        statBonusMap.put(stat, Math.max(0, amountBefore-amount));
+        int amountBefore = getStatBonus(stat);
+        statBonusMap.put(stat, Math.max(0, amountBefore - amount));
     }
 
     @Override

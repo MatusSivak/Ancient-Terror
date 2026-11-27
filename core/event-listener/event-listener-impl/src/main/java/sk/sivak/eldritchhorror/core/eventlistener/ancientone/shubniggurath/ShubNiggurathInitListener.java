@@ -138,7 +138,9 @@ public class ShubNiggurathInitListener extends AncientOneInitListener {
                 SpawnMonsterData spawnMonsterData = new SpawnMonsterData();
                 spawnMonsterData.setLocationId(LocationId.getRandomLocations(1).get(0));
                 ServicePlatform.get().getGameService().spawnMonster(spawnMonsterData);
-                checkIfThereAre10orMoreMonsters();
+                ServicePlatform.get().getService().addEventCommand(in -> {
+                    checkIfThereAre10orMoreMonsters();
+                });
                 ServicePlatform.get().getService().release();
             });
             ServicePlatform.get().getService().release();

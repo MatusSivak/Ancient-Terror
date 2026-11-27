@@ -231,6 +231,9 @@ public class BanishmentListener extends AbstractSpellListener<BanishmentSpell> {
             gatesMap.get(nearest.getDistance()).add(gateWithMonster);
         }
 
+        if (gatesMap.isEmpty()) {
+            return java.util.Collections.emptyList();
+        }
         return gatesMap.firstEntry().getValue();
     }
 
