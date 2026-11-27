@@ -677,7 +677,7 @@ public class InitGameViewImpl implements Screen, InitGameView {
         chalkboard.setPosition(x, y);
         InfoStage.getChalkboardLayer().addActor(chalkboard);
         TutorialNarrationPlayer.play(text);
-        return chalkboard.display(resolveLocalizedText(text), waitOnClick)
+        return chalkboard.display(resolveLocalizedText(text), waitOnClick, text)
                 .doOnCompleted(TutorialNarrationPlayer::stop);
     }
 

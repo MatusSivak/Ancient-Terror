@@ -17,6 +17,7 @@ import sk.sivak.eldritchhorror.core.view.CardView;
 import sk.sivak.eldritchhorror.core.view.components.card.CardTemplate;
 import sk.sivak.eldritchhorror.core.view.components.select.SelectSingleComponent;
 import sk.sivak.eldritchhorror.core.view.components.table.LabelTable;
+import sk.sivak.eldritchhorror.core.view.components.tutorial.TutorialDragHint;
 import sk.sivak.eldritchhorror.core.view.components.tutorial.TutorialPointer;
 import sk.sivak.eldritchhorror.core.view.draganddrop.impl.SourceTargetGroup;
 import sk.sivak.eldritchhorror.core.view.draganddrop.impl.reserve.ReserveDragAndDropBinder;
@@ -85,8 +86,9 @@ public class CardViewImpl implements CardView {
         if (!GoogleServicesHolder.isTutorialPassed() && reserveCardTemplates != null) {
             CardTemplate mandatoryCard = findReserveCard(mandatoryAssetId);
             if (mandatoryCard != null) {
-                TutorialPointer.follow(dragAndDropBinder.getSourceTargetGroup(),
-                        () -> okButton.isDisabled() ? mandatoryCard : okButton);
+                SourceTargetGroup group = dragAndDropBinder.getSourceTargetGroup();
+                TutorialPointer.follow(group, () -> okButton.isDisabled() ? mandatoryCard : okButton);
+                TutorialDragHint.show(group, () -> mandatoryCard, group::getTargetActor, okButton::isDisabled);
             }
         }
     }

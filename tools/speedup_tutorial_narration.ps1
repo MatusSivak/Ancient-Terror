@@ -10,7 +10,10 @@
 param(
     [double]$Speed = 1.24,
     [int]$MaxPauseMs = 200,
-    [double]$TargetSpeechRmsDb = -12.5
+    [double]$TargetSpeechRmsDb = -12.5,
+    [ValidateSet("ogg", "wav")]
+    [string]$Format = "ogg",
+    [double]$OggQuality = 3.0
 )
 
 $ErrorActionPreference = "Stop"
@@ -289,15 +292,39 @@ public static class WsolaSpeechProcessor {
 }
 "@
 
+$ffmpegExe = $null
+if ($Format -eq "ogg") {
+    $cmd = Get-Command ffmpeg -ErrorAction SilentlyContinue
+    if ($cmd) { $ffmpegExe = $cmd.Source }
+    if (-not $ffmpegExe) {
+        $ffmpegExe = Get-ChildItem -Recurse "$env:LOCALAPPDATA\Microsoft\WinGet\Packages" -Filter "ffmpeg.exe" -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName
+    }
+    if (-not $ffmpegExe) {
+        throw "ffmpeg not found on PATH or WinGet packages; pass -Format wav or install ffmpeg."
+    }
+}
+
 $totalBefore = 0.0
 $totalAfter = 0.0
 $files = Get-ChildItem $BackupDir -Filter "*.wav" | Sort-Object Name
 foreach ($f in $files) {
     $beforeDur = ($f.Length - 44) / 48000.0
-    $outPath = Join-Path $AssetDir $f.Name
-    $afterDur = [WsolaSpeechProcessor]::ProcessFile($f.FullName, $outPath, $Speed, $MaxPauseMs, $TargetSpeechRmsDb)
+    if ($Format -eq "ogg") {
+        $tmpWav = Join-Path $AssetDir ($f.BaseName + ".tmp.wav")
+        $outOgg = Join-Path $AssetDir ($f.BaseName + ".ogg")
+        $afterDur = [WsolaSpeechProcessor]::ProcessFile($f.FullName, $tmpWav, $Speed, $MaxPauseMs, $TargetSpeechRmsDb)
+        & $ffmpegExe -y -loglevel error -i $tmpWav -c:a libvorbis -q:a $OggQuality $outOgg
+        if ($LASTEXITCODE -ne 0) { throw "ffmpeg failed encoding $outOgg" }
+        Remove-Item $tmpWav -Force
+        $oldWav = Join-Path $AssetDir $f.Name
+        if (Test-Path $oldWav) { Remove-Item $oldWav -Force }
+    } else {
+        $outPath = Join-Path $AssetDir $f.Name
+        $afterDur = [WsolaSpeechProcessor]::ProcessFile($f.FullName, $outPath, $Speed, $MaxPauseMs, $TargetSpeechRmsDb)
+    }
     $totalBefore += $beforeDur
     $totalAfter += $afterDur
 }
-$mb = ((Get-ChildItem $AssetDir -Filter "*.wav" | Measure-Object Length -Sum).Sum) / 1MB
-Write-Host ("Processed {0} clips at {1:N2}x (max pause {2}ms, target {3:N1} dBFS RMS): {4:N1}s -> {5:N1}s ({6:N2} MB)" -f $files.Count, $Speed, $MaxPauseMs, $TargetSpeechRmsDb, $totalBefore, $totalAfter, $mb)
+$ext = "*.$Format"
+$mb = ((Get-ChildItem $AssetDir -Filter $ext | Measure-Object Length -Sum).Sum) / 1MB
+Write-Host ("Processed {0} clips as {1} at {2:N2}x (max pause {3}ms, target {4:N1} dBFS RMS): {5:N1}s -> {6:N1}s ({7:N2} MB)" -f $files.Count, $Format.ToUpper(), $Speed, $MaxPauseMs, $TargetSpeechRmsDb, $totalBefore, $totalAfter, $mb)

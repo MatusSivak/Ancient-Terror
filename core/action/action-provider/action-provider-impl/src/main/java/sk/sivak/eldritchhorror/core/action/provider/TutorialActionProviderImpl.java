@@ -14,6 +14,7 @@ import sk.sivak.eldritchhorror.core.action.impl.tutorial.DisplayChalkboardAction
 import sk.sivak.eldritchhorror.core.action.impl.tutorial.DisplayTouchBlockersAction;
 import sk.sivak.eldritchhorror.core.action.impl.tutorial.EnableOnlyThisActionAction;
 import sk.sivak.eldritchhorror.core.action.impl.tutorial.EndTutorialAction;
+import sk.sivak.eldritchhorror.core.action.impl.tutorial.EnsureTutorialReckoningSuccessAction;
 import sk.sivak.eldritchhorror.core.action.impl.tutorial.HideChalkboardAction;
 import sk.sivak.eldritchhorror.core.action.impl.tutorial.NotifyPhaseStartedAction;
 import sk.sivak.eldritchhorror.core.action.impl.tutorial.ResetPerformedActionsAction;
@@ -154,5 +155,10 @@ public class TutorialActionProviderImpl implements TutorialActionProvider {
     @Override
     public Action<Object, Object> adjustCharterFlight() {
         return new AdjustCharterFlightAction();
+    }
+
+    @Override
+    public Action<Object, Object> ensureReckoningSuccess() {
+        return new EnsureTutorialReckoningSuccessAction();
     }
 }

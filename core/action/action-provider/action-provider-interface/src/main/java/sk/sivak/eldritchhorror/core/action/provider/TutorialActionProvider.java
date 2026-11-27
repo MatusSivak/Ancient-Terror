@@ -54,4 +54,6 @@ public interface TutorialActionProvider {
     Action<Object, Object> endTutorial(long startTime);
 
     Action<Object, Object> notifyPhaseStarted(String phaseName);
+
+    Action<Object, Object> ensureReckoningSuccess();
 }

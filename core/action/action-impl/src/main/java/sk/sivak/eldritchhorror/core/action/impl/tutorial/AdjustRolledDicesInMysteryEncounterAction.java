@@ -112,7 +112,7 @@ public class AdjustRolledDicesInMysteryEncounterAction implements Action<Object,
             ServicePlatform.get().getTutorialService().displayChalkboard("tutorial.mysteryEncounter.veryUnsuccessfulRoll",
                     ViewProperties.VIEWPORT_WIDTH/2, ViewProperties.VIEWPORT_HEIGHT/2, true);
             ServicePlatform.get().getTutorialService().displayChalkboard("tutorial.mysteryEncounter.checkInvestigatorPassive",
-                    ViewProperties.VIEWPORT_WIDTH/2, ViewProperties.VIEWPORT_HEIGHT/2, false);
+                    ViewProperties.VIEWPORT_WIDTH/2 + 160, ViewProperties.VIEWPORT_HEIGHT/2 + 80, false);
 
             ServicePlatform.get().getTutorialService().displayActorWindowOnInfoStage("tutorial.hud.investigator", true, false);
             ServicePlatform.get().getTutorialService().waitForInvestigatorClick();

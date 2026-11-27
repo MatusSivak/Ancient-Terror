@@ -78,9 +78,9 @@ public class TutorialServiceImpl extends AbstractCommonService implements Tutori
 
     @Override
     public void startTutorial() {
-        // TODO add listener -> reckonings must be successful
         long tutorialStartTime = System.currentTimeMillis();
         hold();
+        ensureReckoningSuccess();
 
         notifyPhaseStarted("Welcome");
         displayBlockerOnInfoStage();
@@ -89,7 +89,7 @@ public class TutorialServiceImpl extends AbstractCommonService implements Tutori
         displayChalkboard("tutorial.intro.preventAncientOne", CENTER_X, CENTER_Y, true);
         showHudButtons();
         displayActorWindowOnInfoStage("tutorial.hud.ancientOne", true, false);
-        displayChalkboard("tutorial.intro.openAncientOneInfo", CENTER_X, CENTER_Y, false);
+        displayChalkboard("tutorial.intro.openAncientOneInfo", CENTER_X + 160, CENTER_Y + 40, false);
         waitForAncientOneClick();
         notifyPhaseStarted("Ancient One");
         hideChalkboard();
@@ -99,7 +99,7 @@ public class TutorialServiceImpl extends AbstractCommonService implements Tutori
         displayChalkboard("tutorial.ancientOne.azathothIntro", CENTER_X, CENTER_Y, true);
         displayChalkboard("tutorial.ancientOne.solveMysteries", CENTER_X, CENTER_Y, true);
         displayActorWindowOnInfoStage("tutorial.hud.mystery", true, false);
-        displayChalkboard("tutorial.ancientOne.viewMystery", CENTER_X, CENTER_Y, false);
+        displayChalkboard("tutorial.ancientOne.viewMystery", CENTER_X + 160, CENTER_Y, false);
         waitForMysteryClick();
         notifyPhaseStarted("Mystery");
         hideChalkboard();
@@ -156,6 +156,7 @@ public class TutorialServiceImpl extends AbstractCommonService implements Tutori
         notifyPhaseStarted("Encounter Phase (1)");
         displayChalkboard("tutorial.encounterPhase.fightMonsters", CENTER_X + 270, CENTER_Y, true);
         displayChalkboard("tutorial.encounterPhase.prepareManiac", CENTER_X + 270, CENTER_Y, true);
+        displayChalkboard("tutorial.encounterPhase.monsterHorrorDamage", CENTER_X + 270, CENTER_Y, true);
         hideChalkboard();
         adjustRolledDicesInCombat();
         encounterService.justExecuteEncounter();
@@ -171,7 +172,9 @@ public class TutorialServiceImpl extends AbstractCommonService implements Tutori
         gameService.changeAndShowPhase();
         notifyPhaseStarted("Mythos Phase (1)");
         doomOmenService.resolveMythosPhase();
-        displayChalkboard("tutorial.mythosPhase.survivedGateOpened", CENTER_X, CENTER_Y, true);
+        displayActorWindowOnInfoStage("tutorial.hud.tracks", true, true);
+        displayChalkboard("tutorial.mythosPhase.survivedGateOpened", CENTER_X + 80, CENTER_Y - 40, true);
+        displayBlockerOnInfoStage();
         displayChalkboard("tutorial.mythosPhase.newRound", CENTER_X, CENTER_Y, true);
         hideChalkboard();
         gameService.changeAndShowPhase();
@@ -217,7 +220,7 @@ public class TutorialServiceImpl extends AbstractCommonService implements Tutori
         gameService.justPerformAction();
         displayWindowOnMapStage(-MAP_WIDTH, 0, MAP_WIDTH * 3, MAP_HEIGHT, false);
 
-        displayChalkboard("tutorial.actionPhase3.clickReserve", CENTER_X, CENTER_Y, false);
+        displayChalkboard("tutorial.actionPhase3.clickReserve", CENTER_X + 160, CENTER_Y - 30, false);
         displayActorWindowOnInfoStage("tutorial.hud.reserve", true, false);
         displayBlockerOnMapStage();
         waitForReserveClick();
@@ -264,6 +267,10 @@ public class TutorialServiceImpl extends AbstractCommonService implements Tutori
 
     private void notifyPhaseStarted(String phaseName) {
         execute(new ActionCommand<>(tutorialActionProvider.notifyPhaseStarted(phaseName), "NOTIFY_PHASE_STARTED"));
+    }
+
+    private void ensureReckoningSuccess() {
+        execute(new ActionCommand<>(tutorialActionProvider.ensureReckoningSuccess(), "ENSURE_RECKONING_SUCCESS"));
     }
     private void changeCluePool() {
         execute(new ActionCommand<>(tutorialActionProvider.changeCluePool(), "CHANGE_CLUE_POOL"));

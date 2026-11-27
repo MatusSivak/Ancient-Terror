@@ -95,6 +95,19 @@ public final class TutorialNarrationPlayer {
         }
     }
 
+    /** Returns true while a narration voice clip is actively playing. */
+    public static boolean isPlaying() {
+        Music clip = currentClip;
+        if (clip == null) {
+            return false;
+        }
+        try {
+            return clip.isPlaying();
+        } catch (RuntimeException ignored) {
+            return false;
+        }
+    }
+
     /** Stops and disposes the active narration clip, restoring background music volume. */
     public static void stop() {
         Music clip = currentClip;

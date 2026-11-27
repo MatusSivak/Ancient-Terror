@@ -67,6 +67,7 @@ $StyleByKey = @{
     "tutorial.actionPhase.encounterIncoming"          = "rising tension, hushed anticipation"
     "tutorial.encounterPhase.fightMonsters"           = "serious, tense, cautionary"
     "tutorial.encounterPhase.prepareManiac"           = "tense, focused, quietly urgent"
+    "tutorial.encounterPhase.monsterHorrorDamage"     = "steady, grave, sharp tactical briefing"
     "tutorial.encounterPhase.goodJob"                 = "approving, warm gravelly relief"
     "tutorial.encounterPhase.finished"                = "ominous anticipation, lowering voice"
     "tutorial.mythosPhase.survivedGateOpened"         = "relieved yet wary, cautionary warning"
@@ -405,7 +406,7 @@ foreach ($rawLine in [IO.File]::ReadAllLines($UiPropsPath, [System.Text.Encoding
     if ($rawLine -match '^(tutorial\.[A-Za-z0-9_.]+)=(.+)$') {
         $k = $Matches[1]
         $v = $Matches[2]
-        if ($k.StartsWith("tutorial.hint.") -or $k -eq "tutorial.disabled.notAvailable") {
+        if ($k.StartsWith("tutorial.hint.") -or $k.StartsWith("tutorial.chapter.") -or $k -eq "tutorial.disabled.notAvailable") {
             continue
         }
         $lines[$k] = $v

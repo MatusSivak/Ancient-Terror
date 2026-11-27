@@ -25,6 +25,7 @@ public class EndTutorialAction implements Action<Object, Object> {
 
             GoogleServicesHolder.getAnalyticsTracker().trackInteraction(AnalyticsCategory.TUTORIAL, "duration",
                     minutes+"m"+seconds+"s");
+            EnsureTutorialReckoningSuccessAction.unregister();
             GoogleServicesHolder.executeTutorialPassedAction();
             ServicePlatform.get().getService().hold();
             ServicePlatform.get().getTutorialService().waitFewMilliseconds(1000);

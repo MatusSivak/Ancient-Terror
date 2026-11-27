@@ -34,10 +34,13 @@ public class TrackHud extends Group {
     private boolean moving = false;
 
     public TrackHud() {
+        setName("tutorial.hud.tracks");
         omenTrack = new OmenTrack();
+        omenTrack.setName("tutorial.hud.omenTrack");
         omenTrack.setPosition(5, 5);
 
         doomTrackWidget = new DoomTrackWidget();
+        doomTrackWidget.setName("tutorial.hud.doomTrack");
         doomTrackWidget.setPosition(omenTrack.getX() + omenTrack.getWidth() + 5, 5);
 
         ClickListener omenTrackClickListener = addClickListener(omenTrack, () -> {
