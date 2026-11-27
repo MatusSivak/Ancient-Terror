@@ -327,4 +327,13 @@ foreach ($f in $files) {
 }
 $ext = "*.$Format"
 $mb = ((Get-ChildItem $AssetDir -Filter $ext | Measure-Object Length -Sum).Sum) / 1MB
+$ffprobeExe = if ($ffmpegExe) { Join-Path (Split-Path $ffmpegExe -Parent) "ffprobe.exe" } else { $null }
+if ($ffprobeExe -and (Test-Path $ffprobeExe)) {
+    $durLines = @()
+    foreach ($clip in Get-ChildItem $AssetDir -Filter $ext | Sort-Object Name) {
+        $d = [double](& $ffprobeExe -v error -show_entries format=duration -of default=nw=1:nk=1 $clip.FullName)
+        $durLines += ("{0}={1}" -f $clip.BaseName, [string]::Format([Globalization.CultureInfo]::InvariantCulture, "{0:F2}", $d))
+    }
+    [IO.File]::WriteAllLines((Join-Path $AssetDir "durations.properties"), $durLines, [Text.Encoding]::UTF8)
+}
 Write-Host ("Processed {0} clips as {1} at {2:N2}x (max pause {3}ms, target {4:N1} dBFS RMS): {5:N1}s -> {6:N1}s ({7:N2} MB)" -f $files.Count, $Format.ToUpper(), $Speed, $MaxPauseMs, $TargetSpeechRmsDb, $totalBefore, $totalAfter, $mb)

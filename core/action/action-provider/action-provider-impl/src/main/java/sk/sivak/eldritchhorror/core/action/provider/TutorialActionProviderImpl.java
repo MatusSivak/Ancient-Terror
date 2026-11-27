@@ -8,6 +8,7 @@ import sk.sivak.eldritchhorror.core.action.impl.tutorial.AdjustRolledDicesInMyst
 import sk.sivak.eldritchhorror.core.action.impl.tutorial.AdjustRolledDicesInResearchAction;
 import sk.sivak.eldritchhorror.core.action.impl.tutorial.ChangeCluePoolAction;
 import sk.sivak.eldritchhorror.core.action.impl.tutorial.ChangeMonsterCupAction;
+import sk.sivak.eldritchhorror.core.action.impl.tutorial.CommentIstanbulEncounterAction;
 import sk.sivak.eldritchhorror.core.action.impl.tutorial.DisableWildernessEncounterAction;
 import sk.sivak.eldritchhorror.core.action.impl.tutorial.DiscardManiacAction;
 import sk.sivak.eldritchhorror.core.action.impl.tutorial.DisplayChalkboardAction;
@@ -160,5 +161,10 @@ public class TutorialActionProviderImpl implements TutorialActionProvider {
     @Override
     public Action<Object, Object> ensureReckoningSuccess() {
         return new EnsureTutorialReckoningSuccessAction();
+    }
+
+    @Override
+    public Action<Object, Object> commentIstanbulEncounter() {
+        return new CommentIstanbulEncounterAction();
     }
 }

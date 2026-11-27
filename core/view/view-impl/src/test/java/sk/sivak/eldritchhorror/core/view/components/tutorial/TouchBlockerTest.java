@@ -1,5 +1,6 @@
 package sk.sivak.eldritchhorror.core.view.components.tutorial;
 
+import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Group;
@@ -87,6 +88,48 @@ public class TouchBlockerTest {
         sheet.setVisible(true);
         root.act(0);
         assertSame(card, root.hit(280, 235, true));
+    }
+
+    @Test public void followWindowTracksWrappedLocationAcrossMapCopies() {
+        Group root = new Group();
+        Actor middleButton = new Actor();
+        middleButton.setBounds(1759 - 41.5f, 1246 - 41.5f, 83f, 83f);
+        Actor rightButton = new Actor();
+        rightButton.setBounds(1759 + 2955 - 41.5f, 1246 - 41.5f, 83f, 83f);
+        root.addActor(middleButton);
+        root.addActor(rightButton);
+
+        TouchBlocker blocker = new TouchBlocker(2955 * 3, 1774, new BaseDrawable());
+        blocker.setX(-2955);
+        root.addActor(blocker);
+
+        float[] cameraX = {1759f};
+        Rectangle window = new Rectangle();
+        blocker.followWindow(() -> {
+            float copyX = Math.abs((1759f + 2955f) - cameraX[0]) < Math.abs(1759f - cameraX[0])
+                    ? 1759f + 2955f : 1759f;
+            return window.set(copyX - blocker.getX() - 52f, 1246f - blocker.getY() - 52f, 104f, 104f);
+        });
+
+        assertClickableWithMargin(root, middleButton, 12f);
+        assertNotSame(rightButton, root.hit(1759f + 2955f, 1246f, true));
+
+        cameraX[0] = 1759f + 2955f;
+        root.act(0);
+        assertClickableWithMargin(root, rightButton, 12f);
+        assertNotSame(middleButton, root.hit(1759f, 1246f, true));
+    }
+
+    private static void assertClickableWithMargin(Group root, Actor target, float outsideOffset) {
+        for (float x : new float[]{1, target.getWidth() / 2f, target.getWidth() - 1}) {
+            for (float y : new float[]{1, target.getHeight() / 2f, target.getHeight() - 1}) {
+                Vector2 point = target.localToStageCoordinates(new Vector2(x, y));
+                assertSame(target, root.hit(point.x, point.y, true));
+            }
+        }
+        Vector2 farOutside = target.localToStageCoordinates(new Vector2(-outsideOffset, target.getHeight() / 2f));
+        assertNotNull(root.hit(farOutside.x, farOutside.y, true));
+        assertNotSame(target, root.hit(farOutside.x, farOutside.y, true));
     }
 
     private static void assertPortraitIsClickable(Group root, Actor portrait) {

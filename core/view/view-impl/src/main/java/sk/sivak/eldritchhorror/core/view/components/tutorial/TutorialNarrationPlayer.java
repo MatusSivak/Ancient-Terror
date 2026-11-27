@@ -6,7 +6,9 @@ import com.badlogic.gdx.files.FileHandle;
 import sk.sivak.eldritchhorror.core.view.music.NewMusicBox;
 import sk.sivak.eldritchhorror.core.view.utils.UiText;
 
+import java.util.HashMap;
 import java.util.Locale;
+import java.util.Map;
 
 /**
  * Streams tutorial voice-over clips one line at a time, cancelling cleanly on advance/hide
@@ -15,6 +17,7 @@ import java.util.Locale;
 public final class TutorialNarrationPlayer {
 
     static final String ROOT_PATH = "sounds/tutorial/";
+    static final String DURATIONS_FILE = "durations.properties";
     static final String[] EXTENSIONS = {".ogg", ".mp3", ".wav"};
     static final float VOICE_VOLUME = 1.0f;
     static final float MUSIC_DUCK_MULTIPLIER = 0.22f;
@@ -24,6 +27,7 @@ public final class TutorialNarrationPlayer {
         boolean assetExists(String path);
         Music createMusic(String path);
         void setMusicDuckMultiplier(float multiplier);
+        default String readAssetText(String path) { return null; }
     }
 
     private static final Backend DEFAULT_BACKEND = new Backend() {
@@ -52,17 +56,65 @@ public final class TutorialNarrationPlayer {
                 NewMusicBox.getInstance().setDuckMultiplier(multiplier);
             }
         }
+
+        @Override
+        public String readAssetText(String path) {
+            if (Gdx.files == null) return null;
+            FileHandle file = Gdx.files.internal(path);
+            return file.exists() ? file.readString("UTF-8") : null;
+        }
     };
 
     private static Backend backend = DEFAULT_BACKEND;
     private static Music currentClip;
+    private static final Map<String, Map<String, Float>> durationCache = new HashMap<>();
 
     private TutorialNarrationPlayer() {
     }
 
     static void setBackendForTesting(Backend testBackend) {
         stop();
+        durationCache.clear();
         backend = testBackend == null ? DEFAULT_BACKEND : testBackend;
+    }
+
+    /** Returns the spoken clip duration in seconds for {@code textKey} in the active language, or {@code -1f} if absent. */
+    public static float getClipDurationSeconds(String textKey) {
+        if (textKey == null || !textKey.startsWith("tutorial.")) {
+            return -1f;
+        }
+        String language = normalizeLanguage(backend.getLanguage());
+        Map<String, Float> map = durationCache.get(language);
+        if (map == null) {
+            map = loadDurations(language);
+            durationCache.put(language, map);
+        }
+        Float duration = map.get(textKey);
+        return duration != null && duration > 0f ? duration : -1f;
+    }
+
+    private static Map<String, Float> loadDurations(String language) {
+        Map<String, Float> map = new HashMap<>();
+        String content = backend.readAssetText(ROOT_PATH + language + "/" + DURATIONS_FILE);
+        if (content == null || content.isEmpty()) {
+            return map;
+        }
+        for (String rawLine : content.split("\\r?\\n")) {
+            String line = rawLine.trim();
+            if (line.isEmpty() || line.startsWith("#")) continue;
+            int eq = line.indexOf('=');
+            if (eq <= 0 || eq >= line.length() - 1) continue;
+            String key = line.substring(0, eq).trim();
+            try {
+                float seconds = Float.parseFloat(line.substring(eq + 1).trim());
+                if (seconds > 0f) {
+                    map.put(key, seconds);
+                }
+            } catch (NumberFormatException ignored) {
+                // Skip malformed entry.
+            }
+        }
+        return map;
     }
 
     /** Plays the localized narration clip for a {@code tutorial.*} key if one is bundled. */

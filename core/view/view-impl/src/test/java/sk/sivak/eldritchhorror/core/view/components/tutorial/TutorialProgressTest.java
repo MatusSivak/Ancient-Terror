@@ -35,7 +35,7 @@ public class TutorialProgressTest {
             assertTrue("Missing title property " + step.titleKey, props.containsKey(step.titleKey));
             mappedCount++;
         }
-        assertEquals(44, mappedCount);
+        assertEquals(48, mappedCount);
     }
 
     @Test

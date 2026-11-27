@@ -83,6 +83,7 @@ import sk.sivak.eldritchhorror.core.view.map.vortex.VortexImageUtils;
 import sk.sivak.eldritchhorror.core.view.music.NewMusicBox;
 import sk.sivak.eldritchhorror.core.view.question.QuestionView;
 import sk.sivak.eldritchhorror.core.view.utils.BackKeyHandler;
+import sk.sivak.eldritchhorror.core.view.utils.AncientTerrorMenuStyles;
 import sk.sivak.eldritchhorror.core.view.utils.BackgroundUtils;
 import sk.sivak.eldritchhorror.core.view.utils.FastForwardAction;
 import sk.sivak.eldritchhorror.core.view.utils.LostInTimeAndSpaceHelper;
@@ -222,7 +223,8 @@ public class GameViewImpl implements Screen, GameView {
                 GoogleServicesHolder.executeTutorialPassedAction();
                 restartGameAction.justRestartGame();
             });
-            skipTutorial.setPosition(VIEWPORT_WIDTH-skipTutorial.getWidth(), VIEWPORT_HEIGHT - skipTutorial.getHeight());
+            skipTutorial.setPosition(VIEWPORT_WIDTH - skipTutorial.getWidth() - 8f,
+                    VIEWPORT_HEIGHT - skipTutorial.getHeight() - 8f);
             InfoStage.getStageSafe().addActor(skipTutorial);
         }
     }
@@ -1170,10 +1172,13 @@ public class GameViewImpl implements Screen, GameView {
     }
 
     private TextButton createNiceButton(String text) {
-        TextButton niceButton = new TextButton(text, skin);
-        niceButton.getLabel().setFontScale(0.38f);
-        niceButton.getLabel().setStyle(new Label.LabelStyle(CustomAssetManager.getBitmapFontNew(NEW_FONT_SPECIAL_ELITE, 42), Color.WHITE));
-        niceButton.getLabel().setColor(Color.WHITE);
-        return niceButton;
+        TextButton button = new TextButton(text, AncientTerrorMenuStyles.button());
+        AncientTerrorMenuStyles.makeMomentary(button);
+        AncientTerrorMenuStyles.addFocusHighlight(button);
+        button.getLabel().setFontScale(0.36f);
+        button.pad(6f, 18f, 6f, 18f);
+        button.pack();
+        button.setHeight(Math.max(40f, button.getHeight()));
+        return button;
     }
 }

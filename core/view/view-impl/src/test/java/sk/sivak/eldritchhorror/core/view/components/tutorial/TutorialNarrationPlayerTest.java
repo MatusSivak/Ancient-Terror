@@ -115,6 +115,32 @@ public class TutorialNarrationPlayerTest {
         assertEquals(1f, duckMultiplier, 0.001f);
     }
 
+    @Test
+    public void readsClipDurationsAndMatchesTypingSpeedToNarrator() {
+        TutorialNarrationPlayer.setBackendForTesting(new TutorialNarrationPlayer.Backend() {
+            @Override public String getLanguage() { return "en"; }
+            @Override public boolean assetExists(String path) { return false; }
+            @Override public Music createMusic(String path) { return null; }
+            @Override public void setMusicDuckMultiplier(float multiplier) { }
+            @Override public String readAssetText(String path) {
+                return "sounds/tutorial/en/durations.properties".equals(path)
+                        ? "tutorial.intro.welcome=5.10\ntutorial.ancientOne.azathothIntro=6.80\n"
+                        : null;
+            }
+        });
+
+        assertEquals(5.10f, TutorialNarrationPlayer.getClipDurationSeconds("tutorial.intro.welcome"), 0.001f);
+        assertEquals(-1f, TutorialNarrationPlayer.getClipDurationSeconds("tutorial.missing"), 0.001f);
+
+        String welcome = "Welcome to Ancient Terror! Follow the gold arrows and highlights to learn the basics.";
+        float welcomeSpeed = Chalkboard.computeSpeedModifier(welcome, 5.10f, true);
+        assertTrue("Expected slower reveal (~0.55-0.70), got " + welcomeSpeed,
+                welcomeSpeed > 0.50f && welcomeSpeed < 0.72f);
+
+        float silentSpeed = Chalkboard.computeSpeedModifier(welcome, -1f, false);
+        assertEquals(0.85f, silentSpeed, 0.001f);
+    }
+
     private static final class FakeMusic {
         final String path;
         final Music proxy;

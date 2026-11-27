@@ -4,8 +4,6 @@ Retrieved 27 November 2026. Offered under [CC0 1.0](https://creativecommons.org/
 
 | Output (under `sounds/`) | Event | Original | Author / source |
 | --- | --- | --- | --- |
-| `fireball_hit_investigator.wav` | Monster fireball hits the investigator (non-intercepted combat impact) | `105016__julien-matthey__jm-fx-fireball-01.wav` | Julien Matthey, [Fireball on OpenGameArt](https://opengameart.org/content/fireball-1) ([Freesound source](https://freesound.org/people/Julien%20Matthey/sounds/105016/)), [download](https://opengameart.org/sites/default/files/105016__julien-matthey__jm-fx-fireball-01.wav) |
+| `fireball_hit_investigator.wav` | Monster fireball hits the investigator (non-intercepted combat impact) | `LEGIT_FIR_Fire_Staff_9-Audio.wav` (`LEGIT_FIR_Fire_Staff 9-Audio.wav` from pack) | LEGIT Audio, [Fire Staff Sound Effects on OpenGameArt](https://opengameart.org/content/fire-staff-sound-effects), [download](https://opengameart.org/sites/default/files/legit_audio_fire_staff_-_free_0.zip) |
 
-The unmodified original is stored in `source_assets/sounds/fireball_hit/`. Rebuild with
-`python tools/prepare_fireball_hit_sound.py` (requires `numpy` and `soundfile`):
-stereo-to-mono mix-down, silence trim, 4 ms attack / 150 ms squared tail fade, normalized toward -14 dBFS RMS with a 0.90 peak ceiling, 44.1 kHz mono PCM16.
+The unmodified original is stored in `source_assets/sounds/fireball_hit/`. Prepared as a short, punchy 0.59 s 44.1 kHz mono PCM16 impact (`assets/sounds/fireball_hit_investigator.wav`) with tight leading/trailing silence trim, 2 ms attack / 60 ms tail fade, and soft-limited peak ceiling at 0.92.

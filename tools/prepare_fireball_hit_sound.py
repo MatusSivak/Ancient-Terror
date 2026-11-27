@@ -7,7 +7,7 @@ import numpy as np
 import soundfile as sf
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "source_assets/sounds/fireball_hit/105016__julien-matthey__jm-fx-fireball-01.wav"
+SOURCE = ROOT / "source_assets/sounds/fireball_hit/LEGIT_FIR_Fire_Staff_9-Audio.wav"
 OUTPUT = ROOT / "assets/sounds/fireball_hit_investigator.wav"
 RATE = 44100
 

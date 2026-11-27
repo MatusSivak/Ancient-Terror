@@ -69,6 +69,10 @@ $StyleByKey = @{
     "tutorial.encounterPhase.prepareManiac"           = "tense, focused, quietly urgent"
     "tutorial.encounterPhase.monsterHorrorDamage"     = "steady, grave, sharp tactical briefing"
     "tutorial.encounterPhase.goodJob"                 = "approving, warm gravelly relief"
+    "tutorial.encounterPhase.istanbulGate"            = "amused, dry 1920s noir wit, impressed chuckle"
+    "tutorial.encounterPhase.istanbulCity"            = "dry, deadpan 1920s noir humor, wry sympathy"
+    "tutorial.encounterPhase.istanbulLocation"        = "knowing, wry 1920s noir approval, amused"
+    "tutorial.encounterPhase.istanbulSkip"            = "amused, dry 1920s noir approval, wry smile"
     "tutorial.encounterPhase.finished"                = "ominous anticipation, lowering voice"
     "tutorial.mythosPhase.survivedGateOpened"         = "relieved yet wary, cautionary warning"
     "tutorial.mythosPhase.newRound"                   = "steady, renewed resolve"
@@ -425,7 +429,8 @@ $pendingKeys = @()
 $skipped = 0
 foreach ($key in $targetKeys) {
     $finalOut = Join-Path $AssetDir "$key.wav"
-    if ((Test-Path $finalOut) -and (-not $Force) -and (-not $OnlyKey)) {
+    $finalOgg = Join-Path $AssetDir "$key.ogg"
+    if (((Test-Path $finalOut) -or (Test-Path $finalOgg)) -and (-not $Force) -and (-not $OnlyKey)) {
         $skipped++
         continue
     }

@@ -10,6 +10,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import rx.CompletableSubscriber;
 import sk.sivak.eldritchhorror.core.constants.location.LocationId;
+import sk.sivak.eldritchhorror.core.view.utils.AncientTerrorMenuStyles;
 
 import static sk.sivak.eldritchhorror.core.view.utils.UiText.get;
 
@@ -28,7 +29,10 @@ public class ConfirmLocationDialog extends SoundDialog {
     public void init(LocationId locationId) {
         getContentTable().clear();
         Label label = new Label(locationId.name(), getSkin());
-        TextButton button = new TextButton(get("dialog.ok"), getSkin());
+        TextButton button = new TextButton(get("dialog.ok"), AncientTerrorMenuStyles.button());
+        AncientTerrorMenuStyles.makeMomentary(button);
+        AncientTerrorMenuStyles.addFocusHighlight(button);
+        button.getLabel().setFontScale(0.38f);
         button.addListener(new ButtonListener());
         getContentTable().add(label).row();
         getContentTable().add(button).row();

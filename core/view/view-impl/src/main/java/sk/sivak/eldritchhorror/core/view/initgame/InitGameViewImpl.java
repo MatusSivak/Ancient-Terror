@@ -571,14 +571,6 @@ public class InitGameViewImpl implements Screen, InitGameView {
         this.replayTutorialAction = replayTutorialAction;
     }
 
-    private TextButton createNiceButton(String text) {
-        TextButton niceButton = new TextButton(text, skin);
-        niceButton.getLabel().setFontScale(0.5f);
-        niceButton.setSize(280, 50);
-        niceButton.getLabel().setStyle(new Label.LabelStyle(CustomAssetManager.getBitmapFontNew(NEW_FONT_SPECIAL_ELITE, 42), Color.WHITE));
-        return niceButton;
-    }
-
     private TextButton createMainMenuButton(String text) {
         TextButton button = new TextButton(text, AncientTerrorMenuStyles.button());
         AncientTerrorMenuStyles.makeMomentary(button);
@@ -727,11 +719,26 @@ public class InitGameViewImpl implements Screen, InitGameView {
         TouchBlocker touchBlocker = new TouchBlocker(data.getBlockerArea().getWidth(), data.getBlockerArea().getHeight());
         touchBlocker.setPosition(data.getBlockerArea().getX(), data.getBlockerArea().getY());
         if (data.getWindowLocation() != null) {
-            Vector2 location = LocationPositionResolver.resolve(data.getWindowLocation());
-            touchBlocker.enableWindow(new Rectangle(
-                    location.x - touchBlocker.getX() - data.getWindowArea().getWidth() / 2f,
-                    location.y - touchBlocker.getY() - data.getWindowArea().getHeight() / 2f,
-                    data.getWindowArea().getWidth(), data.getWindowArea().getHeight()));
+            float windowWidth = Math.max(104f, data.getWindowArea() == null ? 0f : data.getWindowArea().getWidth());
+            float windowHeight = Math.max(104f, data.getWindowArea() == null ? 0f : data.getWindowArea().getHeight());
+            Rectangle locationWindow = new Rectangle();
+            touchBlocker.followWindow(() -> {
+                Vector2[] copies = LocationPositionResolver.resolveAll(data.getWindowLocation());
+                Vector2 nearest = copies[1];
+                float cameraX = MapStage.getCamera().position.x;
+                float nearestDistance = Float.POSITIVE_INFINITY;
+                for (Vector2 copy : copies) {
+                    float distance = Math.abs(copy.x - cameraX);
+                    if (distance < nearestDistance) {
+                        nearest = copy;
+                        nearestDistance = distance;
+                    }
+                }
+                return locationWindow.set(
+                        nearest.x - touchBlocker.getX() - windowWidth / 2f,
+                        nearest.y - touchBlocker.getY() - windowHeight / 2f,
+                        windowWidth, windowHeight);
+            });
         } else if (data.getWindowArea() != null) {
             touchBlocker.enableWindow(new Rectangle(data.getWindowArea().getX(), data.getWindowArea().getY(),
                             data.getWindowArea().getWidth(), data.getWindowArea().getHeight()));

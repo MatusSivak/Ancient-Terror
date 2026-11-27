@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Interpolation;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.scenes.scene2d.Group;
+import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
@@ -23,7 +24,10 @@ import rx.subjects.PublishSubject;
 import sk.sivak.eldritchhorror.core.constants.tracker.AnalyticsCategory;
 import sk.sivak.eldritchhorror.core.constants.tracker.GoogleServicesHolder;
 import sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager;
+import sk.sivak.eldritchhorror.core.view.utils.AncientTerrorMenuStyles;
 import sk.sivak.eldritchhorror.core.view.utils.ButtonUtils;
+
+import java.util.Locale;
 
 import static sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager.NEW_FONT_SOURCE_SERIF_4;
 import static sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager.NEW_FONT_SPECIAL_ELITE;
@@ -45,8 +49,9 @@ public class Chalkboard extends Group {
     private static final float FONT_SCALE = 0.56f;
     private static final float DIALOG_BUTTON_WIDTH = 176f;
     private static final float DIALOG_BUTTON_HEIGHT = 64f;
-    private static final String NARRATED_SPEED_PREFIX = "{SPEED=1.55}";
-    private static final String SILENT_SPEED_PREFIX = "{SPEED=1.35}";
+    private static final float FALLBACK_NARRATED_SPEED = 0.56f;
+    private static final float SILENT_SPEED = 0.85f;
+    private static final float NARRATION_REVEAL_RATIO = 0.94f;
 
     private static final Color DOSSIER_TINT = new Color(0.84f, 0.87f, 0.82f, 0.97f);
     private static final Color INK_CREAM = new Color(0xf2e5caff);
@@ -124,14 +129,15 @@ public class Chalkboard extends Group {
         this.waitOnClick = waitOnClick;
         this.hintPulseTime = 0f;
         this.currentStep = TutorialProgress.forKey(textKey);
+        setTouchable(Touchable.enabled);
         updateHeader();
         layoutContent();
         publishSubject = PublishSubject.create();
         if (visible) {
-            restartTextAreaSafe(text);
+            restartTextAreaSafe(text, textKey);
         } else {
             visible = true;
-            restartTextAreaSafe(text);
+            restartTextAreaSafe(text, textKey);
             clearActions();
             addAction(Actions.scaleTo(1f, 1f, 0.38f, Interpolation.swingOut));
         }
@@ -279,15 +285,42 @@ public class Chalkboard extends Group {
         batch.draw(white, x + w - t, y + h - len, t, len);
     }
 
-    private void restartTextAreaSafe(String text) {
+    private void restartTextAreaSafe(String text, String textKey) {
         try {
-            String prefix = TutorialNarrationPlayer.isPlaying() ? NARRATED_SPEED_PREFIX : SILENT_SPEED_PREFIX;
             String body = text == null ? "" : text;
-            textArea.restart(body.isEmpty() ? "" : prefix + body);
+            if (body.isEmpty()) {
+                textArea.restart("");
+                return;
+            }
+            float duration = TutorialNarrationPlayer.getClipDurationSeconds(textKey);
+            float speed = computeSpeedModifier(body, duration, TutorialNarrationPlayer.isPlaying());
+            String prefix = String.format(Locale.ROOT, "{SPEED=%.3f}", speed);
+            textArea.restart(prefix + body);
         } catch (Exception e) {
             GoogleServicesHolder.getAnalyticsTracker().trackInteraction(AnalyticsCategory.EXCEPTION,
                     "textArea.restart(text) - " + e.toString(), text);
         }
+    }
+
+    /**
+     * Computes a {@code TypingLabel} {@code {SPEED=...}} multiplier so text reveal tracks the
+     * spoken narration clip duration (finishing right as the final word lands).
+     */
+    static float computeSpeedModifier(String body, float clipDurationSeconds, boolean narrationActive) {
+        if (clipDurationSeconds > 0f && body != null && !body.isEmpty()) {
+            float units = 0f;
+            for (int i = 0; i < body.length(); i++) {
+                char c = body.charAt(i);
+                if (c == '\n') continue;
+                units += TypingConfig.INTERVAL_MULTIPLIERS_BY_CHAR.get(c, 1f);
+            }
+            if (units > 0f) {
+                float targetSeconds = Math.max(0.5f, clipDurationSeconds * NARRATION_REVEAL_RATIO);
+                float defaultDuration = units * TypingConfig.DEFAULT_SPEED_PER_CHAR;
+                return MathUtils.clamp(defaultDuration / targetSeconds, 0.25f, 1.10f);
+            }
+        }
+        return narrationActive ? FALLBACK_NARRATED_SPEED : SILENT_SPEED;
     }
 
     public Single<Boolean> displayWithNoYesButtons(String text) {
@@ -364,11 +397,11 @@ public class Chalkboard extends Group {
     }
 
     private TextButton createNiceButton(String text) {
-        TextButton niceButton = new TextButton(text, skin);
-        niceButton.getLabel().setFontScale(0.58f);
-        niceButton.getLabel().setStyle(new Label.LabelStyle(
-                CustomAssetManager.getBitmapFontNew(NEW_FONT_SPECIAL_ELITE, 42), Color.WHITE));
-        return niceButton;
+        TextButton button = new TextButton(text, AncientTerrorMenuStyles.button());
+        AncientTerrorMenuStyles.makeMomentary(button);
+        AncientTerrorMenuStyles.addFocusHighlight(button);
+        button.getLabel().setFontScale(0.42f);
+        return button;
     }
 
     public void hide() {
@@ -380,6 +413,7 @@ public class Chalkboard extends Group {
             return;
         }
         visible = false;
+        setTouchable(Touchable.disabled);
         clearActions();
         addAction(Actions.sequence(
                 Actions.scaleTo(0f, 0f, 0.28f, Interpolation.swingIn),

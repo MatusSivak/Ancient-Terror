@@ -90,12 +90,13 @@ public class TestViewImpl implements TestView {
     static final float SAFE_TOP = VIEWPORT_HEIGHT - 8f;
     static final float LAYOUT_GAP = 12f;
     private static final float MAX_CARD_SCALE = 0.155f;
-    private static final float MIN_CARD_SCALE = 0.145f;
+    private static final float MIN_CARD_SCALE = 0.125f;
     private static final float CARD_PANEL_PAD = 6f;
-    private static final float COMBAT_CONTROLS_LEFT = 88f;
-    private static final float COMBAT_CONTROLS_RIGHT = VIEWPORT_WIDTH / 2f;
+    static final float COMBAT_CONTROLS_LEFT = 80f;
+    static final float COMBAT_CONTROLS_RIGHT = 720f;
     private static final float COMBAT_BUTTON_Y = VIEWPORT_HEIGHT * 0.46f;
-    private static final float COMBAT_CARD_SCALE = 0.145f;
+    private static final float COMBAT_MAX_CARD_SCALE = 0.145f;
+    private static final float COMBAT_MIN_CARD_SCALE = 0.115f;
 
     private TestController controller;
     private TestInfoTable testInfoTable;
@@ -150,7 +151,7 @@ public class TestViewImpl implements TestView {
             testButton.addListener(confirmListener);
 
             float infoColumnWidth = Math.max(testInfoTable.getWidth(), testButton.getWidth());
-            float columnGap = isCombat ? 16f : LAYOUT_GAP * 3;
+            float columnGap = isCombat ? 12f : LAYOUT_GAP * 3;
             float availableWidth = isCombat ? COMBAT_CONTROLS_RIGHT - COMBAT_CONTROLS_LEFT : SAFE_RIGHT - SAFE_LEFT;
             VisTable cardsPanel = createDragAndDrop(usableAssets, testInfoTable, availableWidth - infoColumnWidth - columnGap,
                     isCombat, confirmListener::confirm);
@@ -161,8 +162,7 @@ public class TestViewImpl implements TestView {
             float zoneHeight = SAFE_TOP - zoneBottom;
             float summaryHeight = testInfoTable.getHeight() + LAYOUT_GAP + testButton.getHeight();
             float buttonY = isCombat ? COMBAT_BUTTON_Y : zoneBottom + Math.max(0f, (zoneHeight - summaryHeight) / 2f);
-            float cardsY = isCombat ? SAFE_TOP - LAYOUT_GAP * 2 - cardsPanel.getHeight()
-                    : zoneBottom + Math.max(0f, (zoneHeight - cardsPanel.getHeight()) / 2f);
+            float cardsY = zoneBottom + Math.max(0f, (zoneHeight - cardsPanel.getHeight()) / 2f);
             cardsPanel.setPosition(left + infoColumnWidth + columnGap, cardsY);
             InfoStage.showButton(testButton, summaryCenterX - testButton.getWidth() / 2f, buttonY);
             testInfoTable.setPosition(summaryCenterX - testInfoTable.getWidth() / 2f, testButton.getTop() + LAYOUT_GAP);
@@ -176,21 +176,25 @@ public class TestViewImpl implements TestView {
         return InfoStage.getInvestigatorHud().getPrefHeight() + 8f;
     }
 
+    static float computeCardScale(int cardCount, float maxInnerWidth, float maxGroupHeight, boolean isCombat) {
+        int count = Math.max(1, cardCount);
+        float scaleForHeight = (maxGroupHeight - VIEWPORT_HEIGHT * 0.1f) / 2f / CardTemplate.CARD_HEIGHT;
+        float scaleForWidth = maxInnerWidth / (count * (float) CardTemplate.CARD_WIDTH);
+        float fitScale = Math.min(scaleForHeight, scaleForWidth);
+        float minScale = isCombat ? COMBAT_MIN_CARD_SCALE : MIN_CARD_SCALE;
+        float maxScale = isCombat ? COMBAT_MAX_CARD_SCALE : MAX_CARD_SCALE;
+        float preferredScale = Math.max(minScale, Math.min(maxScale, fitScale));
+        return Math.min(preferredScale, Math.min(scaleForHeight, maxInnerWidth / CardTemplate.CARD_WIDTH));
+    }
+
     private VisTable createDragAndDrop(List<UsableAsset> usableAssets, TestInfoTable testInfoTable, float maxWidth,
                                       boolean isCombat, Runnable confirm) {
 
-        // Keep cards large enough to drag on a phone; overflow scrolls horizontally.
+        // Keep cards large enough to drag on a phone; shrink smoothly to fit 3+ cards before scrolling horizontally.
         float maxInnerWidth = maxWidth - CARD_PANEL_PAD * 2;
         float hintHeight = 24f;
         float maxGroupHeight = SAFE_TOP - getHudTop() - CARD_PANEL_PAD * 3 - hintHeight;
-        float scaleForHeight = (maxGroupHeight - VIEWPORT_HEIGHT * 0.1f) / 2f / CardTemplate.CARD_HEIGHT;
-        int visibleCards = usableAssets.size();
-        float scaleForWidth = maxInnerWidth / (visibleCards * (float) CardTemplate.CARD_WIDTH);
-        float fitScale = Math.min(scaleForHeight, scaleForWidth);
-        float preferredScale = isCombat ? COMBAT_CARD_SCALE
-                : Math.max(MIN_CARD_SCALE, Math.min(MAX_CARD_SCALE, fitScale));
-        float cardScale = Math.min(preferredScale, Math.min(scaleForHeight,
-                maxInnerWidth / CardTemplate.CARD_WIDTH));
+        float cardScale = computeCardScale(usableAssets.size(), maxInnerWidth, maxGroupHeight, isCombat);
         CardTemplate[] cardTemplates = collectToList(map(usableAssets, it -> {
             CardTemplate cardTemplate = CardTemplate.buildCard(it.getCardInfo());
             cardTemplate.setDisabledBadgeVisible(false);

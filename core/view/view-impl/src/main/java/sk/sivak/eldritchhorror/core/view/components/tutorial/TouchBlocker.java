@@ -18,6 +18,7 @@ public class TouchBlocker extends Group {
 
     private final Image[] images;
     private Supplier<Actor> windowActor;
+    private Supplier<Rectangle> windowRectSupplier;
     private final Vector2 corner = new Vector2();
     private final Rectangle actorWindow = new Rectangle();
     private final Rectangle windowArea = new Rectangle();
@@ -42,6 +43,14 @@ public class TouchBlocker extends Group {
     /** Resolve on every frame so token movement, scaling and wrapped map copies stay aligned. */
     public void followActor(Supplier<Actor> windowActor) {
         this.windowActor = windowActor;
+        this.windowRectSupplier = null;
+        updateActorWindow();
+    }
+
+    /** Resolve a dynamic local window every frame (e.g. nearest wrapped copy of a map location). */
+    public void followWindow(Supplier<Rectangle> windowRectSupplier) {
+        this.windowRectSupplier = windowRectSupplier;
+        this.windowActor = null;
         updateActorWindow();
     }
 
@@ -52,6 +61,11 @@ public class TouchBlocker extends Group {
     }
 
     private void updateActorWindow() {
+        if (windowRectSupplier != null) {
+            Rectangle rect = windowRectSupplier.get();
+            enableWindow(rect == null ? actorWindow.set(0, 0, 0, 0) : rect);
+            return;
+        }
         if (windowActor == null) return;
         Actor actor = windowActor.get();
         if (actor == null || actor.getParent() == null || !isActorVisible(actor)) {

@@ -11,6 +11,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import rx.CompletableSubscriber;
 import sk.sivak.eldritchhorror.core.constants.location.LocationId;
 import sk.sivak.eldritchhorror.core.constants.monster.MonsterInfo;
+import sk.sivak.eldritchhorror.core.view.utils.AncientTerrorMenuStyles;
 
 import java.util.List;
 
@@ -31,7 +32,10 @@ public class ConfirmGateSpawnDialog extends SoundDialog {
     public void init(LocationId locationId, List<MonsterInfo> monsters) {
         getContentTable().clear();
         Label gateLabel = new Label(locationId.name(), getSkin());
-        TextButton button = new TextButton(get("dialog.ok"), getSkin());
+        TextButton button = new TextButton(get("dialog.ok"), AncientTerrorMenuStyles.button());
+        AncientTerrorMenuStyles.makeMomentary(button);
+        AncientTerrorMenuStyles.addFocusHighlight(button);
+        button.getLabel().setFontScale(0.38f);
         button.addListener(new ButtonListener());
         getContentTable().add(gateLabel).colspan(monsters.size()).row();
         for (MonsterInfo monster : monsters) {

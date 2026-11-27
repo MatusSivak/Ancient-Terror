@@ -56,4 +56,6 @@ public interface TutorialActionProvider {
     Action<Object, Object> notifyPhaseStarted(String phaseName);
 
     Action<Object, Object> ensureReckoningSuccess();
+
+    Action<Object, Object> commentIstanbulEncounter();
 }

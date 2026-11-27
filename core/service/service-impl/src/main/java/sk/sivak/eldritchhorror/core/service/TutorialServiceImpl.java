@@ -144,7 +144,7 @@ public class TutorialServiceImpl extends AbstractCommonService implements Tutori
         displayChalkboard("tutorial.actionPhase.secondActionTravel", CENTER_X + 270, CENTER_Y, true);
         displayChalkboard("tutorial.actionPhase.travelIstanbul", CENTER_X + 270, CENTER_Y, true);
         hideChalkboard();
-        displayLocationWindowOnMapStage(LocationId.ISTANBUL, 60, 60);
+        displayLocationWindowOnMapStage(LocationId.ISTANBUL, 104, 104);
         enableOnlyThisAction(ActionButtonData.ActionButtonId.TRAVEL);
         gameService.justPerformAction();
         displayWindowOnMapStage(-MAP_WIDTH, 0, MAP_WIDTH * 3, MAP_HEIGHT, false);
@@ -167,6 +167,7 @@ public class TutorialServiceImpl extends AbstractCommonService implements Tutori
         // OtherWorld -> Close Gate & Lose 2 Sanity
         // Istanbul -> Improved one Skill
         // General -> Leg Injury (reckoning: Leg Injury discarded, Illness gained)
+        commentIstanbulEncounter();
         displayChalkboard("tutorial.encounterPhase.finished", CENTER_X, CENTER_Y, true);
         hideChalkboard();
         gameService.changeAndShowPhase();
@@ -174,7 +175,7 @@ public class TutorialServiceImpl extends AbstractCommonService implements Tutori
         doomOmenService.resolveMythosPhase();
         displayActorWindowOnInfoStage("tutorial.hud.tracks", true, true);
         displayChalkboard("tutorial.mythosPhase.survivedGateOpened", CENTER_X + 80, CENTER_Y - 40, true);
-        displayBlockerOnInfoStage();
+        displayWindowOnInfoStage(0, 0, VIEWPORT_WIDTH, VIEWPORT_HEIGHT, false);
         displayChalkboard("tutorial.mythosPhase.newRound", CENTER_X, CENTER_Y, true);
         hideChalkboard();
         gameService.changeAndShowPhase();
@@ -183,7 +184,7 @@ public class TutorialServiceImpl extends AbstractCommonService implements Tutori
         investigatorService.showActiveInvestigator(true);
         displayChalkboard("tutorial.actionPhase2.travelPyramids", CENTER_X + 270, CENTER_Y, true);
         hideChalkboard();
-        displayLocationWindowOnMapStage(LocationId.THE_PYRAMIDS, 60, 60);
+        displayLocationWindowOnMapStage(LocationId.THE_PYRAMIDS, 104, 104);
         enableOnlyThisAction(ActionButtonData.ActionButtonId.TRAVEL);
         resetPerformedActions();
         gameService.justPerformAction();
@@ -214,7 +215,7 @@ public class TutorialServiceImpl extends AbstractCommonService implements Tutori
         notifyPhaseStarted("Action Phase (3)");
         displayChalkboard("tutorial.actionPhase3.finishMystery", CENTER_X + 270, CENTER_Y, true);
         hideChalkboard();
-        displayLocationWindowOnMapStage(LocationId.ISTANBUL, 60, 60);
+        displayLocationWindowOnMapStage(LocationId.ISTANBUL, 104, 104);
         enableOnlyThisAction(ActionButtonData.ActionButtonId.TRAVEL);
         resetPerformedActions();
         gameService.justPerformAction();
@@ -271,6 +272,10 @@ public class TutorialServiceImpl extends AbstractCommonService implements Tutori
 
     private void ensureReckoningSuccess() {
         execute(new ActionCommand<>(tutorialActionProvider.ensureReckoningSuccess(), "ENSURE_RECKONING_SUCCESS"));
+    }
+
+    private void commentIstanbulEncounter() {
+        execute(new ActionCommand<>(tutorialActionProvider.commentIstanbulEncounter(), "COMMENT_ISTANBUL_ENCOUNTER"));
     }
     private void changeCluePool() {
         execute(new ActionCommand<>(tutorialActionProvider.changeCluePool(), "CHANGE_CLUE_POOL"));
