@@ -7,10 +7,10 @@ public class MistsOfRelehSpellBack1 extends AbstractSpellBack {
 
     public MistsOfRelehSpellBack1() {
         // Lose 1 Health and 1 Sanity.
-        addSpellEffect("0-1", new SpellEffectImpl("A thick, black fog engulfs you, choking your lungs and stinging your eyes."));
+        addSpellEffect("0-1", new SpellEffectImpl("Bitter, icy vapor curls into your throat and dims your lantern, chilling body and spirit alike."));
 
         // No additional effects.
-        addSpellEffect("2+", new SpellEffectImpl("Your body and mind become whole again."));
+        addSpellEffect("2+", new SpellEffectImpl("A cool silver veil drifts silently across the street, masking your footsteps without a trace of harm."));
 
     }
 }

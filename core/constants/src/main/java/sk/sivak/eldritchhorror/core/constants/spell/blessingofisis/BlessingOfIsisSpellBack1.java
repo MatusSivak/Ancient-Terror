@@ -7,10 +7,10 @@ public class BlessingOfIsisSpellBack1 extends AbstractSpellBack {
 
     public BlessingOfIsisSpellBack1() {
         // The chosen investigator gains 1 Cursed Condition.
-        addSpellEffect("0", new SpellEffectImpl("The goddess has been angered, and her wrath is terrible to behold."));
+        addSpellEffect("0", new SpellEffectImpl("The sacred incense turns acrid and black, twisting the invocation into a bitter omen that clings to your ally."));
         // Lose 1 Sanity.
-        addSpellEffect("1", new SpellEffectImpl("You feel an almighty power surge through you and it is too much for your mind to handle."));
+        addSpellEffect("1", new SpellEffectImpl("A blinding radiance floods the room, briefly overwhelming your senses with the weight of ancient majesty."));
         // No additional effects.
-        addSpellEffect("2+", new SpellEffectImpl("The goddess smiles upon your cause."));
+        addSpellEffect("2+", new SpellEffectImpl("Golden warmth settles quietly over the circle like desert sunlight at dawn, steady and unburdened."));
     }
 }

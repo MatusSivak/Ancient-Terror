@@ -7,8 +7,8 @@ public class BlessingOfIsisSpellBack2 extends AbstractSpellBack {
 
     public BlessingOfIsisSpellBack2() {
         // Lose 1 Health.
-        addSpellEffect("0-2", new SpellEffectImpl("Your chanting fills the air with ancient voices, and you fear the invocation has drained part of your life away."));
+        addSpellEffect("0-2", new SpellEffectImpl("Calling down the old solar liturgy leaves your chest tight and your hands trembling with sudden exhaustion."));
         // Each investigator on your space that does not have a Blessed Condition may gain a Blessed Condition.
-        addSpellEffect("3+", new SpellEffectImpl("The goddess smiles upon your cause."));
+        addSpellEffect("3+", new SpellEffectImpl("A luminous hush washes across everyone gathered nearby, anointing each willing soul with quiet fortune."));
     }
 }

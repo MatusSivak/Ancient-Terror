@@ -7,10 +7,10 @@ public class ClairvoyanceSpellBack2 extends AbstractSpellBack {
 
     public ClairvoyanceSpellBack2() {
         // Discard the chosen Clue.
-        addSpellEffect("0", new SpellEffectImpl("The knowledge gets lost in the void."));
+        addSpellEffect("0", new SpellEffectImpl("Your clumsy astral reach disturbs the faraway site, scattering the fragile evidence before anyone can claim it."));
         // Lose 1 Sanity.
-        addSpellEffect("1-2", new SpellEffectImpl("The knowledge is too great for one mind to contain."));
+        addSpellEffect("1-2", new SpellEffectImpl("Stretching your awareness across leagues of dark terrain leaves your thoughts dizzy and unmoored."));
         // Gain 1 Clue.
-        addSpellEffect("3+", new SpellEffectImpl("Suddenly, the images and ideas coalesce into a new realization."));
+        addSpellEffect("3+", new SpellEffectImpl("Along the edge of the vision, a second overlooked detail snaps into focus and lodges cleanly in your memory."));
     }
 }

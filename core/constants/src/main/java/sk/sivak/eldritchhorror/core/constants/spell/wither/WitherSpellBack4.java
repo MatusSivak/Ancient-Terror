@@ -7,12 +7,12 @@ public class WitherSpellBack4 extends AbstractSpellBack {
 
     public WitherSpellBack4() {
         // Gain 1 Illness Condition.
-        addSpellEffect("0", new SpellEffectImpl("The magic backfires, infecting your lungs and invading your blood stream."));
+        addSpellEffect("0", new SpellEffectImpl("The blighted mist clings to your own breath, planting a deep, shivering sickness in your chest."));
 
         // Lose 1 Health.
-        addSpellEffect("1", new SpellEffectImpl("Completing the incantation requires a blood sacrifice."));
+        addSpellEffect("1", new SpellEffectImpl("Channeling rot leaves your knuckles chalk-pale and your energy noticeably depleted."));
 
         // Reduce the Monster's damage by 1 to a minimum of 1.
-        addSpellEffect("2+", new SpellEffectImpl("Your target's body withers into a weakened, malformed shape."));
+        addSpellEffect("2+", new SpellEffectImpl("The monster's limbs stiffen and sag under the hex, taking the lethal sting out of its retaliation."));
     }
 }

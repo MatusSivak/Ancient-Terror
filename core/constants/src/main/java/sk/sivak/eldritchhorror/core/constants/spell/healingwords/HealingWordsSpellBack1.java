@@ -7,10 +7,10 @@ public class HealingWordsSpellBack1 extends AbstractSpellBack {
 
     public HealingWordsSpellBack1() {
         // If you rolled any 1's, discard this card
-        addSpellEffect("0", new SpellEffectImpl("The words of the incantation seem somehow foreign to you."));
+        addSpellEffect("0", new SpellEffectImpl("The soothing verse falters into a dry whisper, risking the loss of its restorative cadence."));
 
         // No additional effect.
-        addSpellEffect("1+", new SpellEffectImpl("Your body and mind become whole again."));
+        addSpellEffect("1+", new SpellEffectImpl("Calm melody settles over the shelter, letting rest mend both weariness and dread without any catch."));
 
     }
 }

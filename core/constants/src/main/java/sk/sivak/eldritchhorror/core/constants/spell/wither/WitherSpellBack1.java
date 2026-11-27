@@ -7,9 +7,9 @@ public class WitherSpellBack1 extends AbstractSpellBack {
 
     public WitherSpellBack1() {
         // Discard this card unless you lose 2 Sanity.
-        addSpellEffect("0-1", new SpellEffectImpl("The spell's dark energy turns against you, flooding your mind with madness."));
+        addSpellEffect("0-1", new SpellEffectImpl("The draining hex curls back toward its caster, forcing you to let the spell die or suffer a jarring mental chill."));
 
         //  Lose 1 Sanity and gain +5 Strength during that encounter instead.
-        addSpellEffect("2+", new SpellEffectImpl("The incantation takes effect with horrifying success."));
+        addSpellEffect("2+", new SpellEffectImpl("A ferocious wave of decay saps the monster's vigor and floods your strike with terrifying might."));
     }
 }

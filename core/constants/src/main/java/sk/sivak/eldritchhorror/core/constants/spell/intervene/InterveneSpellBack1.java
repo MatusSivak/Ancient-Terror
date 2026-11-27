@@ -7,12 +7,12 @@ public class InterveneSpellBack1 extends AbstractSpellBack {
 
     public InterveneSpellBack1() {
         // If you rolled any 1's, discard this card.
-        addSpellEffect("0", new SpellEffectImpl("For the moment, you cannot remember the words of the incantation."));
+        addSpellEffect("0", new SpellEffectImpl("Your distant tether frays in the static, risking the loss of the guiding phrase altogether."));
 
         //  Lose 1 Sanity.
-        addSpellEffect("1-2", new SpellEffectImpl("You have a vision of our companion's battle and fear for his safety."));
+        addSpellEffect("1-2", new SpellEffectImpl("Watching your ally trade blows across miles of darkness leaves your own nerves ragged."));
 
         //  No additional effect.
-        addSpellEffect("3+", new SpellEffectImpl("You see the battle clearly, as if standing there yourself."));
+        addSpellEffect("3+", new SpellEffectImpl("Your distant aid lands right on the beat, lending crisp momentum without a hint of strain."));
     }
 }

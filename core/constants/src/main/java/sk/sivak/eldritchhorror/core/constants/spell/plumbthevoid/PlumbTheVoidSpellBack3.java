@@ -7,9 +7,9 @@ public class PlumbTheVoidSpellBack3 extends AbstractSpellBack {
 
     public PlumbTheVoidSpellBack3() {
         // The chosen investigator loses 1 Sanity and moves to a random space.
-        addSpellEffect("0", new SpellEffectImpl("You misspeak the words, opening the portal in the wrong place."));
+        addSpellEffect("0", new SpellEffectImpl("The coordinates drift at the last moment, spitting a dazed traveler out beneath unfamiliar skies."));
 
         // The chosen investigator loses 1 Sanity.
-        addSpellEffect("1+", new SpellEffectImpl("Traveling through the void takes a toll on your mind. "));
+        addSpellEffect("1+", new SpellEffectImpl("One brief stride across the lightless gap reaches the destination, yet leaves the traveler trembling."));
     }
 }

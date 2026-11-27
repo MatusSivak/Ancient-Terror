@@ -7,8 +7,8 @@ public class FeedTheMindSpellBack1 extends AbstractSpellBack {
 
     public FeedTheMindSpellBack1() {
         // Discard this card unless you lose 2 Sanity.
-        addSpellEffect("0-2", new SpellEffectImpl("Casting the spell, you open yourself to terrible knowledge. Your mind is filled with gibberish, repeating endlessly."));
+        addSpellEffect("0-2", new SpellEffectImpl("Borrowed recollections surge too fast through the conduit, leaving you to either break the spell or endure the mental shock."));
         // The chosen investigator may improve 1 additional skill of his choice.
-        addSpellEffect("3+", new SpellEffectImpl("You manipulate memories and potential knowledge with a practiced ease."));
+        addSpellEffect("3+", new SpellEffectImpl("Centuries of disciplined craft unfold smoothly, honing a second talent alongside the first."));
     }
 }

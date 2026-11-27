@@ -7,9 +7,9 @@ public class InstillBraverySpellBack1 extends AbstractSpellBack {
 
     public InstillBraverySpellBack1() {
         // If you did not roll any 4's, discard this card.
-        addSpellEffect("0", new SpellEffectImpl("Your malformed magic lashes against your mind, and you fear your memories have been altered."));
+        addSpellEffect("0", new SpellEffectImpl("The rallying verse catches in your throat, threatening to slip away if fate offers no mercy."));
 
         // Lose 1 Health.
-        addSpellEffect("1+", new SpellEffectImpl("Your incantation inspires courage in the face of madness, but at the cost of your own blood."));
+        addSpellEffect("1+", new SpellEffectImpl("Lending iron nerve to a shaken soul drains the warmth straight from your own veins."));
     }
 }

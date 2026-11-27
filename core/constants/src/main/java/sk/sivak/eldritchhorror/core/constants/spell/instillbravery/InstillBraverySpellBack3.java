@@ -7,12 +7,12 @@ public class InstillBraverySpellBack3 extends AbstractSpellBack {
 
     public InstillBraverySpellBack3() {
         // That investigator gains 1 Madness Condition.
-        addSpellEffect("0", new SpellEffectImpl("You feel your consciousness being altered in some way."));
+        addSpellEffect("0", new SpellEffectImpl("Forcing false courage onto a frayed mind snaps its delicate balance into lasting delusion."));
 
         // Lose 1 Health.
-        addSpellEffect("1", new SpellEffectImpl("Casting the magic requires a payment of blood."));
+        addSpellEffect("1", new SpellEffectImpl("A sudden nosebleed and heavy pulse mark the physical cost of shielding another's resolve."));
 
         // No additional effect.
-        addSpellEffect("2+", new SpellEffectImpl("The chant echoes in your mind and heart, inspiring your courage."));
+        addSpellEffect("2+", new SpellEffectImpl("Quiet determination takes hold in an instant, steadying breath and hand without any price."));
     }
 }

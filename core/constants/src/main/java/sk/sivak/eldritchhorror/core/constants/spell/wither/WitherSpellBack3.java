@@ -7,12 +7,12 @@ public class WitherSpellBack3 extends AbstractSpellBack {
 
     public WitherSpellBack3() {
         // If you rolled any 1's, discard this card.
-        addSpellEffect("0", new SpellEffectImpl("You misspeak the incantation, causing the magic to dissipate."));
+        addSpellEffect("0", new SpellEffectImpl("The dry, rasping syllables stumble apart, threatening to fade from your mind before the fight ends."));
 
         // Lose 1 Health.
-        addSpellEffect("1", new SpellEffectImpl("The harmful magic lingers in your body."));
+        addSpellEffect("1", new SpellEffectImpl("A dull cramp knots your forearm as the sap-draining force briefly turns inward."));
 
         // No additional effect.
-        addSpellEffect("2+", new SpellEffectImpl("The magic takes hold in your target's body. "));
+        addSpellEffect("2+", new SpellEffectImpl("Grey fatigue washes cleanly over your opponent, leaving your own strength untouched."));
     }
 }

@@ -7,10 +7,10 @@ public class MistsOfRelehSpellBack2 extends AbstractSpellBack {
 
     public MistsOfRelehSpellBack2() {
         // Discard this card unless you gain a Hallucinations Condition.
-        addSpellEffect("0", new SpellEffectImpl("You see a monstrous form vanish into the fog. Whatever it was, you fear it may return the next time you recite the incantation."));
+        addSpellEffect("0", new SpellEffectImpl("Tall, impossible silhouettes sway inside the fogbank, threatening to haunt your sight unless you let the spell go."));
 
         // Lose 1 Sanity.
-        addSpellEffect("1+", new SpellEffectImpl("Although you are hidden by the darkness, you feel unnatural tendrils of fog wrapping around your body."));
+        addSpellEffect("1+", new SpellEffectImpl("The shroud conceals you well enough, yet cold drafts inside the vapor whisper names you do not recognize."));
 
     }
 }

@@ -7,12 +7,12 @@ public class InstillBraverySpellBack2 extends AbstractSpellBack {
 
     public InstillBraverySpellBack2() {
         // The chosen investigator loses 1 Sanity unless he gains an Hallucinations Condition.
-        addSpellEffect("0", new SpellEffectImpl("The magic warps your mind and thoughts until you can no longer tell reality from delusion."));
+        addSpellEffect("0", new SpellEffectImpl("The overstrained ward cracks like thin glass, flooding the target's senses with phantom sights unless they brace for the shock."));
 
         // No additional effect.
-        addSpellEffect("1-2", new SpellEffectImpl("The spell prevents any lingering effects of the traumatic experience."));
+        addSpellEffect("1-2", new SpellEffectImpl("A steady pulse of resolve anchors the mind against panic, leaving no lingering scar."));
 
         // Prevent that investigator from losing Sanity up to your test result instead.
-        addSpellEffect("3+", new SpellEffectImpl("The spell inspires and invigorates."));
+        addSpellEffect("3+", new SpellEffectImpl("Unshakable clarity rises like a seawall, turning back even the darkest wave of terror."));
     }
 }

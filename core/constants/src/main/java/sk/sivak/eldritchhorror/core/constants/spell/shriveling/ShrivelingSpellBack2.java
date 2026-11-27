@@ -7,10 +7,10 @@ public class ShrivelingSpellBack2 extends AbstractSpellBack {
 
     public ShrivelingSpellBack2() {
         // Lose 2 Health.
-        addSpellEffect("0", new SpellEffectImpl("The spell backfires, searing your hands."));
+        addSpellEffect("0", new SpellEffectImpl("Heat erupts inside your own sleeves instead of leaping outward, leaving raw burns across your arms."));
         // Lose 1 Sanity.
-        addSpellEffect("1", new SpellEffectImpl("The distinct smell of burning flesh lets you know the spell has been cast correctly."));
+        addSpellEffect("1", new SpellEffectImpl("The ozone sting and shrill crack of the blast leave an unsettling tremor behind your eyes."));
         // Each other Monster on your space also loses 2 Health.
-        addSpellEffect("2+", new SpellEffectImpl("The magic spreads, and the burning flesh peels from your enemies' bodies."));
+        addSpellEffect("2+", new SpellEffectImpl("Forked arcs leap from target to target, scorching every other monster crowding the area."));
     }
 }
