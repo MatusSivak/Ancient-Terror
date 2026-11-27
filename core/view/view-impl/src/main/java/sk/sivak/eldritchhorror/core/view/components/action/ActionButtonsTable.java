@@ -97,6 +97,18 @@ public class ActionButtonsTable extends Table {
         this.actionButtonClickedListener = actionButtonClickedListener;
     }
 
+    public ActionButton getOnlyEnabledButton() {
+        ActionButton result = null;
+        for (Cell cell : getCells()) {
+            if (!(cell.getActor() instanceof ActionButtonWithText)) continue;
+            ActionButton button = ((ActionButtonWithText) cell.getActor()).getActionButton();
+            if (!button.getActionButtonData().isEnabled()) continue;
+            if (result != null) return null;
+            result = button;
+        }
+        return result;
+    }
+
     private void addButtonToTable(ActionButtonData actionButtonData) {
         ActionButtonWithText buttonWithText = new ActionButtonWithText(actionButtonData);
         ButtonUtils.addClickListener(buttonWithText, () -> onButtonClick(buttonWithText));

@@ -12,6 +12,7 @@ import sk.sivak.eldritchhorror.core.constants.asset.AbstractAssetInfo;
 import sk.sivak.eldritchhorror.core.constants.condition.AbstractConditionInfo;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
 import sk.sivak.eldritchhorror.core.constants.spell.AbstractSpellInfo;
+import sk.sivak.eldritchhorror.core.constants.tracker.GoogleServicesHolder;
 import sk.sivak.eldritchhorror.core.eventtype.BeforeAfterEvent;
 
 /**
@@ -27,7 +28,9 @@ public class ExecuteActionAction extends AbstractHookableAction<ActionPhaseActio
 
     @Override
     protected void onExecute(SingleSubscriber<? super Void> ss) {
-        ServicePlatform.get().getGameController().hideCityInfoLabels();
+        if (GoogleServicesHolder.isTutorialPassed()) {
+            ServicePlatform.get().getGameController().hideCityInfoLabels();
+        }
         input.execute();
         if (input instanceof CardInfoAware) {
             if (((CardInfoAware) input).getCardInfo() instanceof AbstractSpellInfo) {

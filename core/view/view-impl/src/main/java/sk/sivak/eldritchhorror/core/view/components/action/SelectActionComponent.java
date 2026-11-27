@@ -17,6 +17,8 @@ import sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager;
 import sk.sivak.eldritchhorror.core.view.bigactors.BigActorsManager;
 import sk.sivak.eldritchhorror.core.view.components.button.HideOkButtons;
 import sk.sivak.eldritchhorror.core.view.game.InfoStage;
+import sk.sivak.eldritchhorror.core.view.components.tutorial.TutorialPointer;
+import sk.sivak.eldritchhorror.core.constants.tracker.GoogleServicesHolder;
 
 import java.util.List;
 
@@ -128,6 +130,11 @@ public class SelectActionComponent extends VisTable implements ActionButtonClick
             hideOkButtons.hideInstantly();
             hideOkButtons.disableOkButton();
             hideOkButtons.pressShowButton();
+            if (!GoogleServicesHolder.isTutorialPassed()) {
+                TutorialPointer.follow(this, () -> !onStage || !visible ? null
+                        : selectedActionButtonData == null ? actionButtonsTable.getOnlyEnabledButton()
+                        : hideOkButtons.getOkButton());
+            }
         } else if (isOnStage()) {
             flipAlpha();
         }

@@ -27,6 +27,10 @@ public interface InitGameView {
 
     Completable displayChalkboard(String text, int positionX, int positionY);
 
+    default Completable displayChalkboard(String text, int positionX, int positionY, boolean waitOnClick) {
+        return displayChalkboard(text, positionX, positionY);
+    }
+
     void hideChalkboard();
 
     void clearTouchBlockers(TouchBlockerData.BlockerTarget blockerTarget);

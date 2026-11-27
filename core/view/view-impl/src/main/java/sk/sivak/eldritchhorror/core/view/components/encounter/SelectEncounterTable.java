@@ -15,10 +15,12 @@ import com.badlogic.gdx.utils.Align;
 import rx.SingleSubscriber;
 import sk.sivak.eldritchhorror.core.constants.encounter.CombatEncounterButtonData;
 import sk.sivak.eldritchhorror.core.constants.encounter.EncounterButtonData;
+import sk.sivak.eldritchhorror.core.constants.tracker.GoogleServicesHolder;
 import sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager;
 import sk.sivak.eldritchhorror.core.view.bigactors.BigActorsManager;
 import sk.sivak.eldritchhorror.core.view.components.sheet.DisplayHide;
 import sk.sivak.eldritchhorror.core.view.components.table.LabelTable;
+import sk.sivak.eldritchhorror.core.view.components.tutorial.TutorialPointer;
 import sk.sivak.eldritchhorror.core.view.game.InfoStage;
 import sk.sivak.eldritchhorror.core.view.utils.ButtonBuilder;
 import sk.sivak.eldritchhorror.core.view.utils.ButtonUtils;
@@ -38,6 +40,7 @@ public class SelectEncounterTable extends Table {
     private TextButton showButton;
     private LabelTable showLabel;
     private ScrollPane scrollPane;
+    private EncounterButton onlyEnabledEncounterButton;
 
     public SelectEncounterTable() {
         this.displayHide = new DisplayHide(this, BigActorsManager.BigActorKey.ENCOUNTER_TABLE);
@@ -184,11 +187,17 @@ public class SelectEncounterTable extends Table {
         buttonsTable.align(Align.topLeft);
         boolean compact = options.size() <= COMPACT_MAX_OPTIONS;
         boolean left = true;
+        EncounterButton singleEnabled = null;
+        int enabledCount = 0;
         for (EncounterButtonData encounterButtonData : options) {
             boolean required = combatRequired && isRequiredCombat(encounterButtonData);
             boolean hideReason = DEFEAT_MONSTERS_REASON.equals(encounterButtonData.getDisabledReason());
             EncounterButton encounterButton = new EncounterButton(encounterButtonData, compact, required, hideReason);
             encounterButton.setSelectEncounterListener(this);
+            if (encounterButtonData.isEnabled()) {
+                enabledCount++;
+                singleEnabled = encounterButton;
+            }
             buttonsTable.add(encounterButton)
                     .width(OPTION_WIDTH)
                     .minHeight(compact ? 64 : 70)
@@ -200,6 +209,7 @@ public class SelectEncounterTable extends Table {
             }
             left = !left;
         }
+        onlyEnabledEncounterButton = enabledCount == 1 ? singleEnabled : null;
 
         if (!left) {
             buttonsTable.row();
@@ -227,8 +237,12 @@ public class SelectEncounterTable extends Table {
     }
 
     public void displayOrHide() {
+        boolean opening = getParent() == null;
         displayHide.setDisplayedY(VIEWPORT_HEIGHT / 2 - getHeight() / 2);
         displayHide.displayOrHide().subscribe();
+        if (opening && !GoogleServicesHolder.isTutorialPassed() && onlyEnabledEncounterButton != null) {
+            TutorialPointer.follow(this, () -> onlyEnabledEncounterButton);
+        }
     }
 
     private void beforeHide() {

@@ -22,7 +22,7 @@ public class DisplayChalkboardAction implements Action<Object, Object> {
     @Override
     public Single<Object> execute() {
         return Single.create(onSub -> {
-            Completable displayChalkboard = ServicePlatform.get().getInitGameController().displayChalkboard(text, positionX, positionY);
+            Completable displayChalkboard = ServicePlatform.get().getInitGameController().displayChalkboard(text, positionX, positionY, waitOnClick);
             if (waitOnClick) {
                 displayChalkboard.subscribe(() -> {
                     onSub.onSuccess(null);

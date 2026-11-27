@@ -387,6 +387,10 @@ public class BigActorsManager {
         return getInstance().reserveSheet;
     }
 
+    public static InvestigatorsSheet getInvestigatorsSheet() {
+        return getInstance().investigatorsSheet;
+    }
+
     public static boolean isActionTableOnStage() {
         return getInstance().selectActionComponent.getParent() != null;
     }

@@ -22,6 +22,7 @@ public class NewMusicBox {
 
     private static NewMusicBox instance;
     private float volume;
+    private float duckMultiplier = 1f;
     private final Map<Music, Float> trackVolumes = new HashMap<>();
 
     private Stack<String> musicInfoStack;
@@ -56,18 +57,33 @@ public class NewMusicBox {
 
     public void setVolume(float volume) {
         this.volume = Math.max(0f, Math.min(1f, volume));
-        for (Map.Entry<Music, Float> track : trackVolumes.entrySet()) {
-            track.getKey().setVolume(track.getValue() * this.volume);
-        }
+        applyTrackVolumes();
         Preferences preferences = Gdx.app.getPreferences("AncientTerror.xml");
         preferences.putFloat("music_volume", this.volume);
         preferences.putBoolean("music_disabled", this.volume == 0f);
         preferences.flush();
     }
 
+    /** Temporarily scales active music without changing the saved user volume (e.g. during voice narration). */
+    public void setDuckMultiplier(float multiplier) {
+        this.duckMultiplier = Math.max(0f, Math.min(1f, multiplier));
+        applyTrackVolumes();
+    }
+
+    public float getDuckMultiplier() {
+        return duckMultiplier;
+    }
+
+    private void applyTrackVolumes() {
+        float effective = this.volume * this.duckMultiplier;
+        for (Map.Entry<Music, Float> track : trackVolumes.entrySet()) {
+            track.getKey().setVolume(track.getValue() * effective);
+        }
+    }
+
     void setTrackVolume(Music music, float fadeVolume) {
         trackVolumes.put(music, fadeVolume);
-        music.setVolume(fadeVolume * volume);
+        music.setVolume(fadeVolume * volume * duckMultiplier);
     }
 
     public void changeMusic(String newTrack) {
@@ -148,6 +164,7 @@ public class NewMusicBox {
     }
 
     public void reset() {
+        duckMultiplier = 1f;
         resetOngoingFadeAction();
         if (!musicInfoStack.isEmpty()) {
             setTrackVolume(findMusic(musicInfoStack.peek()), 0f);

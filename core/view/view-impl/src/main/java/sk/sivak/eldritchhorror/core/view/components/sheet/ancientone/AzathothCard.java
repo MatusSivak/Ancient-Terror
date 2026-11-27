@@ -228,14 +228,13 @@ public class AzathothCard extends VisTable implements AncientOneCard{
     public void displayOrHide() {
         displayHide.setDisplayedY(VIEWPORT_HEIGHT / 2f - getHeight() / 2);
 
-        if (beforeDisplayAction == null) {
-            displayHide.setBeforeDisplayAction(() -> {
-                InfoStage.getInvestigatorHud().hide().subscribe();
-                HudButtons.getTrackHud().hide().subscribe();
-            });
-        } else {
-            displayHide.setBeforeDisplayAction(beforeDisplayAction);
-        }
+        displayHide.setBeforeDisplayAction(() -> {
+            InfoStage.getInvestigatorHud().hide().subscribe();
+            HudButtons.getTrackHud().hide().subscribe();
+            if (beforeDisplayAction != null) {
+                beforeDisplayAction.call();
+            }
+        });
 
         displayHide.setBeforeHideAction(() -> {
             InfoStage.getInvestigatorHud().show().subscribe();

@@ -374,6 +374,7 @@ public class TestViewImpl implements TestView {
                 rerollButtonAction(onSub, true, originalBottomHeight);
             };
             buttons = ButtonUtils.buildNoYesButtons(0, noAction, yesAction);
+            buttons[1].setName("tutorial.reroll.clue.yes");
             labelTable = createRerollPrompt(question, "test.rerollClue", "Clue", CustomAssetManager.CLUE_TOKEN);
         });
     }

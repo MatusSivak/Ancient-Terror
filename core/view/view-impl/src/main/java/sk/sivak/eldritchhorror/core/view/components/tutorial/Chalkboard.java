@@ -4,6 +4,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.math.Interpolation;
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
@@ -30,8 +31,8 @@ import static sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager.
 import static sk.sivak.eldritchhorror.core.view.utils.UiText.get;
 
 public class Chalkboard extends Group {
-    private static final float BACKGROUND_SCALE = 0.35f;
-    private static final float FONT_SCALE = 0.6f;
+    private static final float BACKGROUND_SCALE = 0.38f;
+    private static final float FONT_SCALE = 0.55f;
     private static final float DIALOG_BUTTON_WIDTH = 176f;
     private static final float DIALOG_BUTTON_HEIGHT = 64f;
     private static final float BORDER_SIZE = 70;
@@ -42,6 +43,11 @@ public class Chalkboard extends Group {
     private final Skin skin;
     private boolean visible = false;
     private PublishSubject<Object> publishSubject;
+    private Label continueHint;
+    private String lastHintKey;
+    private float hintPulseTime;
+    private boolean waitOnClick = true;
+    private boolean hasChoiceButtons;
 
     public Chalkboard(Skin skin) {
         TypingConfig.INTERVAL_MULTIPLIERS_BY_CHAR.put('\n',0);
@@ -67,20 +73,34 @@ public class Chalkboard extends Group {
         setSize(TEXTURE_WIDTH * BACKGROUND_SCALE, TEXTURE_HEIGHT * BACKGROUND_SCALE);
 
         addActor(textArea);
+        continueHint = new Label("", new Label.LabelStyle(
+                CustomAssetManager.getBitmapFontNew(NEW_FONT_SPECIAL_ELITE, 28), new Color(1f, .84f, .48f, 1f)));
+        continueHint.setFontScale(.62f);
+        continueHint.setAlignment(Align.center);
+        addActor(continueHint);
+        resetChalkboard();
 
         setOrigin(Align.center);
         setScale(0);
 
         ButtonUtils.addClickListener(this, () -> {
             if (!textArea.hasEnded()) {
+                textArea.skipToTheEnd();
                 return;
             }
+            if (!waitOnClick || hasChoiceButtons || publishSubject == null) return;
             publishSubject.onNext("XYZ");
             publishSubject.onCompleted();
         });
     }
 
     public Completable display(String text) {
+        return display(text, true);
+    }
+
+    public Completable display(String text, boolean waitOnClick) {
+        this.waitOnClick = waitOnClick;
+        this.hintPulseTime = 0f;
         publishSubject = PublishSubject.create();
         if (visible) {
             restartTextAreaSafe(text);
@@ -88,9 +108,33 @@ public class Chalkboard extends Group {
             visible = true;
             restartTextAreaSafe(text);
             clearActions();
-            addAction(Actions.scaleTo(1f,1f,1f, Interpolation.swingOut));
+            addAction(Actions.scaleTo(1f, 1f, 0.45f, Interpolation.swingOut));
         }
         return publishSubject.toCompletable();
+    }
+
+    public void setWaitOnClick(boolean waitOnClick) {
+        this.waitOnClick = waitOnClick;
+    }
+
+    @Override public void act(float delta) {
+        super.act(delta);
+        continueHint.setVisible(!hasChoiceButtons);
+        if (hasChoiceButtons) return;
+        boolean ended = textArea.hasEnded();
+        String hintKey = !ended ? "tutorial.hint.reveal"
+                : waitOnClick ? "tutorial.hint.continue" : "tutorial.hint.target";
+        if (!hintKey.equals(lastHintKey)) {
+            lastHintKey = hintKey;
+            continueHint.setText(get(hintKey));
+        }
+        if (ended) {
+            hintPulseTime += Math.min(delta, 0.1f);
+            continueHint.getColor().a = 0.68f + 0.32f * (0.5f + 0.5f * MathUtils.sin(hintPulseTime * 3.5f));
+        } else {
+            hintPulseTime = 0f;
+            continueHint.getColor().a = 0.78f;
+        }
     }
 
     private void restartTextAreaSafe(String text) {
@@ -106,10 +150,9 @@ public class Chalkboard extends Group {
     }
 
     public Single<Boolean> displayWithNoYesButtons(String text) {
+        hasChoiceButtons = true;
         textArea.setPosition(BORDER_SIZE * BACKGROUND_SCALE, BORDER_SIZE * BACKGROUND_SCALE + 50);
         textArea.setSize(getWidth() - 2*BORDER_SIZE*BACKGROUND_SCALE, getHeight() - 2*BORDER_SIZE*BACKGROUND_SCALE - 50);
-        display(text).subscribe();
-
         Table buttonsTable = new Table();
         buttonsTable.align(Align.bottom);
         buttonsTable.setX(getWidth()/2f);
@@ -118,6 +161,7 @@ public class Chalkboard extends Group {
 
         PublishSubject<Boolean> selectedValue = PublishSubject.create();
         Action0 showButtons = () -> {
+            if (buttonsTable.hasChildren()) return;
             TextButton noButton = createNiceButton(get("dialog.no"));
             noButton.getLabel().setColor(Color.RED);
             buttonsTable.add(noButton).padRight(10).size(DIALOG_BUTTON_WIDTH, DIALOG_BUTTON_HEIGHT);
@@ -156,8 +200,11 @@ public class Chalkboard extends Group {
     }
 
     private void resetChalkboard() {
-        textArea.setPosition(BORDER_SIZE * BACKGROUND_SCALE, BORDER_SIZE * BACKGROUND_SCALE);
-        textArea.setSize(getWidth() - 2*BORDER_SIZE*BACKGROUND_SCALE, getHeight() - 2*BORDER_SIZE*BACKGROUND_SCALE);
+        hasChoiceButtons = false;
+        float border = BORDER_SIZE * BACKGROUND_SCALE;
+        textArea.setPosition(border, border + 23);
+        textArea.setSize(getWidth() - 2 * border, getHeight() - 2 * border - 23);
+        if (continueHint != null) continueHint.setBounds(border, border - 3, getWidth() - 2 * border, 20);
     }
 
     private TextButton createNiceButton(String text) {
@@ -178,7 +225,7 @@ public class Chalkboard extends Group {
         visible = false;
         clearActions();
         addAction(Actions.sequence(
-                Actions.scaleTo(0f,0f,0.5f, Interpolation.swingIn),
+                Actions.scaleTo(0f, 0f, 0.3f, Interpolation.swingIn),
                 Actions.run(() -> {
                     textArea.setText("");
                     onHideAction.call();
@@ -192,7 +239,7 @@ public class Chalkboard extends Group {
         if (background != null) {
             background.setSize(getWidth(), getHeight());
         }
-        textArea.setSize(getWidth() - 2*BORDER_SIZE*BACKGROUND_SCALE, getHeight() - 2*BORDER_SIZE*BACKGROUND_SCALE);
+        if (textArea != null) resetChalkboard();
     }
 
 }

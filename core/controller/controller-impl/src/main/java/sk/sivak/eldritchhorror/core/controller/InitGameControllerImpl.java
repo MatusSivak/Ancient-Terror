@@ -67,6 +67,11 @@ public class InitGameControllerImpl implements InitGameController {
     }
 
     @Override
+    public Completable displayChalkboard(String text, int positionX, int positionY, boolean waitOnClick) {
+        return view.displayChalkboard(text, positionX, positionY, waitOnClick);
+    }
+
+    @Override
     public void hideChalkboard() {
         view.hideChalkboard();
     }

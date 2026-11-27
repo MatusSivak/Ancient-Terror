@@ -5,7 +5,6 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
-import com.badlogic.gdx.scenes.scene2d.actions.MoveToAction;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.VerticalGroup;
 import com.badlogic.gdx.utils.Align;
@@ -17,12 +16,9 @@ import sk.sivak.eldritchhorror.core.view.utils.FastForwardAction;
 import java.util.ArrayList;
 import java.util.List;
 
-import static com.badlogic.gdx.scenes.scene2d.actions.Actions.after;
 import static com.badlogic.gdx.scenes.scene2d.actions.Actions.run;
-import static com.badlogic.gdx.scenes.scene2d.actions.Actions.sequence;
 import static sk.sivak.eldritchhorror.core.constants.GameProperties.MAX_FOCUS_TOKENS;
 import static sk.sivak.eldritchhorror.core.constants.GameProperties.MAX_TRAVEL_TICKETS;
-import static sk.sivak.eldritchhorror.core.constants.ViewProperties.FAST_ACTION_DURATION;
 import static sk.sivak.eldritchhorror.core.constants.ViewProperties.VIEWPORT_WIDTH;
 
 /**
@@ -39,8 +35,7 @@ public class InvestigatorHud extends Table {
 
     private VerticalGroup healthSanityGroup;
     private VerticalGroup clueFocusGroup;
-    private boolean displayed;
-    private boolean moving;
+    private final HudSlideAnimator slideAnimator;
     private boolean initialized;
     private int valuesVersion;
 
@@ -116,6 +111,11 @@ public class InvestigatorHud extends Table {
 
         padBottom(PADDING / 4);
         padLeft(PADDING / 4);
+        slideAnimator = new HudSlideAnimator(this, this::hiddenY);
+    }
+
+    private float hiddenY() {
+        return -Math.max(getHeight(), getPrefHeight()) - PADDING - 4f;
     }
 
     public float getHudPadding() {
@@ -149,46 +149,18 @@ public class InvestigatorHud extends Table {
         setHeight(0);
         setHeight(previousHeight);
         initialized = true;
+        slideAnimator.syncHiddenPositionIfHidden();
     }
 
     public Completable show() {
         if (!initialized) {
             return Completable.complete();
         }
-        return hideOrShow(true);
+        return slideAnimator.slide(true);
     }
 
     public Completable hide() {
-        return hideOrShow(false);
-    }
-
-    private Completable hideOrShow(boolean show) {
-        if (moving) {
-            moving = false;
-            displayed = show;
-            clearActions();
-            return Completable.complete();
-        }
-        if (displayed == show) {
-            return Completable.complete();
-        }
-        return Completable.create(onSub -> {
-            moving = true;
-            MoveToAction action = new MoveToAction();
-            if (show) {
-                action.setPosition(0,0);
-            } else {
-                action.setPosition(0,-66);
-            }
-            action.setDuration(FAST_ACTION_DURATION);
-            action.setTarget(this);
-            addAction(after(sequence(new FastForwardAction(action), run(() -> {
-                        displayed = show;
-                        moving = false;
-                        onSub.onCompleted();
-                    })))
-            );
-        });
+        return slideAnimator.slide(false);
     }
 
     @Override

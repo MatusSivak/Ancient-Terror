@@ -94,28 +94,28 @@ public class HudButtons {
         InfoStage.getHudButtonsLayer().addActor(background);
 
         hudButtons = new ButtonGroup<>();
-        addHudButtonOnStage(HUD_INVESTIGATOR, 0, true, () -> {
+        addHudButtonOnStage(HUD_INVESTIGATOR, "tutorial.hud.investigator", 0, true, () -> {
             GoogleServicesHolder.getAnalyticsTracker().trackInteraction(HUD_BUTTON, "Investigators");
             controller.showInvestigators();
         });
-        addHudButtonOnStage(HUD_RESERVE, 1, true, () -> {
+        addHudButtonOnStage(HUD_RESERVE, "tutorial.hud.reserve", 1, true, () -> {
             GoogleServicesHolder.getAnalyticsTracker().trackInteraction(HUD_BUTTON, "Reserve");
             controller.showReserve();
         });
-        addHudButtonOnStage(HUD_DISCARD, 2, false, () -> {
+        addHudButtonOnStage(HUD_DISCARD, null, 2, false, () -> {
             GoogleServicesHolder.getAnalyticsTracker().trackInteraction(HUD_BUTTON, "Discard");
             controller.showDiscard();
         });
-        addHudButtonOnStage(HUD_MYSTERY, 3, true, () -> {
+        addHudButtonOnStage(HUD_MYSTERY, "tutorial.hud.mystery", 3, true, () -> {
             GoogleServicesHolder.getAnalyticsTracker().trackInteraction(HUD_BUTTON, "Mystery");
             controller.showCurrentMysteryCard(true)
                     .subscribe();
         });
-        addHudButtonOnStage(HUD_RUMOR, 4, false, () -> {
+        addHudButtonOnStage(HUD_RUMOR, null, 4, false, () -> {
             GoogleServicesHolder.getAnalyticsTracker().trackInteraction(HUD_BUTTON, "Rumor");
             controller.showRumorCard().subscribe();
         });
-        addHudButtonOnStage(HUD_ANCIENT_ONE, 5, true, () -> {
+        addHudButtonOnStage(HUD_ANCIENT_ONE, "tutorial.hud.ancientOne", 5, true, () -> {
             GoogleServicesHolder.getAnalyticsTracker().trackInteraction(HUD_BUTTON, "Ancient One");
             controller.showAncientOneCard().subscribe();
         });
@@ -163,7 +163,7 @@ public class HudButtons {
         enabledByDefault.remove(rumorsButton);
     }
 
-    private void addHudButtonOnStage(String iconPath, int position, boolean enabled, Runnable onClickAction) {
+    private void addHudButtonOnStage(String iconPath, String actorName, int position, boolean enabled, Runnable onClickAction) {
         float size = availableSpace / 6f;
         HudButton button;
         if (enabled) {
@@ -171,6 +171,9 @@ public class HudButtons {
             enabledByDefault.add(button);
         } else {
             button = HudButton.buildDisabled(iconPath);
+        }
+        if (actorName != null) {
+            button.setName(actorName);
         }
         if (onClickAction != null) {
             ButtonUtils.addClickListener(button, () -> {

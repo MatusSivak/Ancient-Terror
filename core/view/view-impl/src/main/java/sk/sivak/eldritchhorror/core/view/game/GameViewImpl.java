@@ -158,6 +158,7 @@ public class GameViewImpl implements Screen, GameView {
                 new BackKeyHandler(() -> InfoStage.getMenuButton().handleBackKey())));
             initHudButtonsAndNoiseEffect();
             initOmenAndDoomTrack();
+            compositeMap.refreshCityInfoLabels();
             addCurtainToInfoStage();
             restartGameAction = new RestartGameAction(changeScreenHandler, skin);
             InfoStage.getMenuButton().setRestartGameAction(restartGameAction);

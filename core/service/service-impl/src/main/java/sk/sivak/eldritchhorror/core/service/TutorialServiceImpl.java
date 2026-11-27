@@ -79,30 +79,31 @@ public class TutorialServiceImpl extends AbstractCommonService implements Tutori
     @Override
     public void startTutorial() {
         // TODO add listener -> reckonings must be successful
+        long tutorialStartTime = System.currentTimeMillis();
         hold();
 
         notifyPhaseStarted("Welcome");
         displayBlockerOnInfoStage();
         displayBlockerOnMapStage();
         displayChalkboard("tutorial.intro.welcome", CENTER_X, CENTER_Y, true);
-        displayChalkboard("tutorial.intro.preventAncientOne", CENTER_X,CENTER_Y, true);
+        displayChalkboard("tutorial.intro.preventAncientOne", CENTER_X, CENTER_Y, true);
         showHudButtons();
-        displayWindowOnInfoStage(5,395, 65,65,true);
-        displayChalkboard("tutorial.intro.openAncientOneInfo", CENTER_X,CENTER_Y, false);
+        displayActorWindowOnInfoStage("tutorial.hud.ancientOne", true, false);
+        displayChalkboard("tutorial.intro.openAncientOneInfo", CENTER_X, CENTER_Y, false);
         waitForAncientOneClick();
         notifyPhaseStarted("Ancient One");
         hideChalkboard();
-        displayWindowOnInfoStage(90,0,VIEWPORT_WIDTH-180, VIEWPORT_HEIGHT,false);
+        displayWindowOnInfoStage(0, 0, VIEWPORT_WIDTH, VIEWPORT_HEIGHT, false);
         waitForAncientOneHide();
         displayBlockerOnInfoStage();
         displayChalkboard("tutorial.ancientOne.azathothIntro", CENTER_X, CENTER_Y, true);
         displayChalkboard("tutorial.ancientOne.solveMysteries", CENTER_X, CENTER_Y, true);
-        displayWindowOnInfoStage(5,260, 65,65,true);
+        displayActorWindowOnInfoStage("tutorial.hud.mystery", true, false);
         displayChalkboard("tutorial.ancientOne.viewMystery", CENTER_X, CENTER_Y, false);
         waitForMysteryClick();
         notifyPhaseStarted("Mystery");
         hideChalkboard();
-        displayWindowOnInfoStage(190,100,600, 340,false);
+        displayWindowOnInfoStage(0, 0, VIEWPORT_WIDTH, VIEWPORT_HEIGHT, false);
         waitForMysteryHide();
         displayBlockerOnInfoStage();
         displayChalkboard("tutorial.mystery.tunguskaObjective", CENTER_X + 270, CENTER_Y + 130, true);
@@ -111,14 +112,14 @@ public class TutorialServiceImpl extends AbstractCommonService implements Tutori
         investigatorService.changeActiveInvestigator();
         investigatorService.showActiveInvestigator(true);
         displayChalkboard("tutorial.investigator.checkSpecial", CENTER_X + 270, CENTER_Y - 130, false);
-        displayWindowOnInfoStage(73,60,VIEWPORT_WIDTH-73, VIEWPORT_HEIGHT-60,false);
-        displayWindowOnMapStage(MAP_WIDTH + 2171,MAP_HEIGHT-200,120, 120,true);
+        displayWindowOnInfoStage(73, 60, VIEWPORT_WIDTH - 73, VIEWPORT_HEIGHT - 60, false);
+        displayInvestigatorWindowOnMapStage(InvestigatorId.THE_SPY);
         waitForInvestigatorClick();
         notifyPhaseStarted("Investigator");
         displayBlockerOnMapStage();
         displayBlockerOnInfoStage();
         hideChalkboard();
-        waitFewMilliseconds(2000);
+        waitFewMilliseconds(750);
         highlightSpyAction();
         waitForInvestigatorHide();
         displayBlockerOnInfoStage();
@@ -130,8 +131,8 @@ public class TutorialServiceImpl extends AbstractCommonService implements Tutori
         notifyPhaseStarted("Action Phase (1)");
         displayChalkboard("tutorial.actionPhase.firstAction", CENTER_X, CENTER_Y, true);
         hideChalkboard();
-        displayWindowOnInfoStage(0,0,VIEWPORT_WIDTH, VIEWPORT_HEIGHT,false);
-        displayWindowOnMapStage(-MAP_WIDTH,0,MAP_WIDTH*3, MAP_HEIGHT,false);
+        displayWindowOnInfoStage(0, 0, VIEWPORT_WIDTH, VIEWPORT_HEIGHT, false);
+        displayWindowOnMapStage(-MAP_WIDTH, 0, MAP_WIDTH * 3, MAP_HEIGHT, false);
         enableOnlyThisAction(ActionButtonData.ActionButtonId.INVESTIGATOR);
         gameService.justPerformAction();
         displayChalkboard("tutorial.actionPhase.needSecondClue", CENTER_X, CENTER_Y, true);
@@ -143,9 +144,10 @@ public class TutorialServiceImpl extends AbstractCommonService implements Tutori
         displayChalkboard("tutorial.actionPhase.secondActionTravel", CENTER_X + 270, CENTER_Y, true);
         displayChalkboard("tutorial.actionPhase.travelIstanbul", CENTER_X + 270, CENTER_Y, true);
         hideChalkboard();
-        displayWindowOnMapStage(MAP_WIDTH + 1878 - 30, MAP_HEIGHT - 355 - 30, 60, 60, false);
+        displayLocationWindowOnMapStage(LocationId.ISTANBUL, 60, 60);
         enableOnlyThisAction(ActionButtonData.ActionButtonId.TRAVEL);
         gameService.justPerformAction();
+        displayWindowOnMapStage(-MAP_WIDTH, 0, MAP_WIDTH * 3, MAP_HEIGHT, false);
         displayChalkboard("tutorial.actionPhase.noActionsLeft", CENTER_X, CENTER_Y, true);
         displayChalkboard("tutorial.actionPhase.encounterIncoming", CENTER_X, CENTER_Y, true);
         hideChalkboard();
@@ -176,13 +178,13 @@ public class TutorialServiceImpl extends AbstractCommonService implements Tutori
         notifyPhaseStarted("Action Phase (2)");
         investigatorService.changeActiveInvestigator(InvestigatorId.THE_SPY);
         investigatorService.showActiveInvestigator(true);
-        displayChalkboard("tutorial.actionPhase2.travelPyramids", CENTER_X + 270,CENTER_Y, true);
+        displayChalkboard("tutorial.actionPhase2.travelPyramids", CENTER_X + 270, CENTER_Y, true);
         hideChalkboard();
-        displayWindowOnMapStage(MAP_WIDTH + 1765 - 30, MAP_HEIGHT - 509 - 30, 60, 60, false);
+        displayLocationWindowOnMapStage(LocationId.THE_PYRAMIDS, 60, 60);
         enableOnlyThisAction(ActionButtonData.ActionButtonId.TRAVEL);
         resetPerformedActions();
         gameService.justPerformAction();
-        displayWindowOnMapStage(-MAP_WIDTH,0,MAP_WIDTH*3, MAP_HEIGHT,false);
+        displayWindowOnMapStage(-MAP_WIDTH, 0, MAP_WIDTH * 3, MAP_HEIGHT, false);
         displayChalkboard("tutorial.actionPhase2.executeFocus", CENTER_X, CENTER_Y, true);
         hideChalkboard();
         enableOnlyThisAction(ActionButtonData.ActionButtonId.FOCUS);
@@ -207,31 +209,31 @@ public class TutorialServiceImpl extends AbstractCommonService implements Tutori
         investigatorService.changeActiveInvestigator(InvestigatorId.THE_SPY);
         investigatorService.showActiveInvestigator(true);
         notifyPhaseStarted("Action Phase (3)");
-        displayChalkboard("tutorial.actionPhase3.finishMystery", CENTER_X + 270,CENTER_Y, true);
+        displayChalkboard("tutorial.actionPhase3.finishMystery", CENTER_X + 270, CENTER_Y, true);
         hideChalkboard();
-        displayWindowOnMapStage(MAP_WIDTH + 1878 - 30, MAP_HEIGHT - 355 - 30, 60, 60, false);
+        displayLocationWindowOnMapStage(LocationId.ISTANBUL, 60, 60);
         enableOnlyThisAction(ActionButtonData.ActionButtonId.TRAVEL);
         resetPerformedActions();
         gameService.justPerformAction();
+        displayWindowOnMapStage(-MAP_WIDTH, 0, MAP_WIDTH * 3, MAP_HEIGHT, false);
 
         displayChalkboard("tutorial.actionPhase3.clickReserve", CENTER_X, CENTER_Y, false);
-        displayWindowOnInfoStage(5,128, 65,65,true);
+        displayActorWindowOnInfoStage("tutorial.hud.reserve", true, false);
         displayBlockerOnMapStage();
         waitForReserveClick();
         displayBlockerOnInfoStage();
         hideChalkboard();
-        waitFewMilliseconds(1500);
-        displayWindowOnInfoStage(292, 121,181,250,true);
+        waitFewMilliseconds(700);
+        displayActorWindowOnInfoStage("tutorial.reserve.charterFlight", true, false);
         waitForCharterFlightInspected();
-        displayWindowOnInfoStage(0,0, VIEWPORT_WIDTH,VIEWPORT_HEIGHT,false);
-        waitFewMilliseconds(500);
+        displayWindowOnInfoStage(0, 0, VIEWPORT_WIDTH, VIEWPORT_HEIGHT, false);
+        waitFewMilliseconds(400);
         displayChalkboard("tutorial.actionPhase3.obtainCharterFlight", CENTER_X, CENTER_Y, true);
         displayChalkboard("tutorial.actionPhase3.buyCharterFlight", CENTER_X, CENTER_Y, true);
         hideChalkboard();
         enableOnlyThisAction(ActionButtonData.ActionButtonId.ACQUIRE_ASSETS);
         adjustRolledDicesInAcquireAssets();
         adjustCharterFlight();
-        displayWindowOnMapStage(MAP_WIDTH + 2231 - 30, MAP_HEIGHT - 311 - 30, 113 + 60, 131 + 60, false);
         gameService.justPerformAction();
         displayWindowOnMapStage(-MAP_WIDTH, 0, MAP_WIDTH * 3, MAP_HEIGHT, false);
         displayChalkboard("tutorial.actionPhase3.tunguskaArrival", CENTER_X, CENTER_Y, true);
@@ -252,7 +254,7 @@ public class TutorialServiceImpl extends AbstractCommonService implements Tutori
         displayChalkboard("tutorial.outro.congratulations", CENTER_X, CENTER_Y, true);
         displayChalkboard("tutorial.outro.readyQuestion", CENTER_X, CENTER_Y, true);
         hideChalkboard();
-        endTutorial(System.currentTimeMillis());
+        endTutorial(tutorialStartTime);
         release();
     }
 
@@ -312,14 +314,23 @@ public class TutorialServiceImpl extends AbstractCommonService implements Tutori
     }
 
     private void highlightSpyAction() {
-        CompositeTouchBlockerData.TouchBlockerData highlightSpyAction = displayWindowOnInfoStage(185, 95, 625, 55, true);
-        highlightSpyAction.setClickthrough(true);
+        displayActorWindowOnInfoStage("tutorial.investigator.action", true, true);
     }
 
     @Override
     public void highlightSpySpecial() {
-        CompositeTouchBlockerData.TouchBlockerData highlightSpySpecial = displayWindowOnInfoStage(185, 39, 625, 55, true);
-        highlightSpySpecial.setClickthrough(true);
+        displayActorWindowOnInfoStage("tutorial.investigator.ability", true, true);
+    }
+
+    @Override
+    public void displayActorWindowOnInfoStage(String actorName, boolean semiTransparent, boolean clickthrough) {
+        CompositeTouchBlockerData data = new CompositeTouchBlockerData(CompositeTouchBlockerData.BlockerTarget.INFO_STAGE);
+        CompositeTouchBlockerData.TouchBlockerData blocker = createBlockerData(0, 0, VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
+        blocker.setWindowActorName(actorName);
+        blocker.setSemiTransparent(semiTransparent);
+        blocker.setClickthrough(clickthrough);
+        data.addTouchBlockerData(blocker);
+        displayTouchBlockers(data);
     }
 
 
@@ -387,6 +398,25 @@ public class TutorialServiceImpl extends AbstractCommonService implements Tutori
     private CompositeTouchBlockerData.TouchBlockerData displayWindowOnMapStage(int windowX, int windowY, int windowWidth, int windowHeight, boolean semiTransparent) {
         return displayWindowOnStage(windowX, windowY, windowWidth, windowHeight, semiTransparent, CompositeTouchBlockerData.BlockerTarget.MAP,
                 -MAP_WIDTH,0, MAP_WIDTH*3, MAP_HEIGHT);
+    }
+
+    private void displayInvestigatorWindowOnMapStage(InvestigatorId investigatorId) {
+        CompositeTouchBlockerData data = new CompositeTouchBlockerData(CompositeTouchBlockerData.BlockerTarget.MAP);
+        CompositeTouchBlockerData.TouchBlockerData blocker = createBlockerData(-MAP_WIDTH, 0, MAP_WIDTH * 3, MAP_HEIGHT);
+        blocker.setWindowInvestigator(investigatorId);
+        blocker.setSemiTransparent(true);
+        data.addTouchBlockerData(blocker);
+        displayTouchBlockers(data);
+    }
+
+    @Override
+    public void displayLocationWindowOnMapStage(LocationId locationId, int width, int height) {
+        CompositeTouchBlockerData data = new CompositeTouchBlockerData(CompositeTouchBlockerData.BlockerTarget.MAP);
+        CompositeTouchBlockerData.TouchBlockerData blocker = createBlockerData(-MAP_WIDTH, 0, MAP_WIDTH * 3, MAP_HEIGHT);
+        blocker.setWindowLocation(locationId);
+        blocker.setWindowArea(new CompositeTouchBlockerData.Rectangle(0, 0, width, height));
+        data.addTouchBlockerData(blocker);
+        displayTouchBlockers(data);
     }
 
     private CompositeTouchBlockerData.TouchBlockerData displayWindowOnStage(int windowX, int windowY, int windowWidth, int windowHeight,

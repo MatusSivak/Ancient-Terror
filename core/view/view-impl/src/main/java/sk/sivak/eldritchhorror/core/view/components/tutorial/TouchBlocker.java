@@ -1,21 +1,37 @@
 package sk.sivak.eldritchhorror.core.view.components.tutorial;
 
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import java8.features.function.Supplier;
 
 import sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager;
+import sk.sivak.eldritchhorror.core.view.components.card.CardTemplate;
 
 public class TouchBlocker extends Group {
 
     private final Image[] images;
+    private Supplier<Actor> windowActor;
+    private final Vector2 corner = new Vector2();
+    private final Rectangle actorWindow = new Rectangle();
+    private final Rectangle windowArea = new Rectangle();
 
     public TouchBlocker(int width, int height) {
+        this(width, height, new TextureRegionDrawable(new TextureRegion(
+                CustomAssetManager.getTexture(CustomAssetManager.PURE_WHITE_BACKGROUND))));
+    }
+
+    TouchBlocker(int width, int height, Drawable drawable) {
         setSize(width, height);
         images = new Image[8];
         for (int i = 0; i < 8; i++) {
-            images[i] = new Image(CustomAssetManager.getTexture(CustomAssetManager.PURE_WHITE_BACKGROUND));
+            images[i] = new Image(drawable);
             images[i].getColor().a = 0f;
             images[i].setSize(width, height);
             addActor(images[i]);
@@ -23,7 +39,51 @@ public class TouchBlocker extends Group {
         setTouchable(Touchable.childrenOnly);
     }
 
+    /** Resolve on every frame so token movement, scaling and wrapped map copies stay aligned. */
+    public void followActor(Supplier<Actor> windowActor) {
+        this.windowActor = windowActor;
+        updateActorWindow();
+    }
+
+    @Override
+    public void act(float delta) {
+        super.act(delta);
+        updateActorWindow();
+    }
+
+    private void updateActorWindow() {
+        if (windowActor == null) return;
+        Actor actor = windowActor.get();
+        if (actor == null || actor.getParent() == null || !isActorVisible(actor)) {
+            enableWindow(actorWindow.set(0, 0, 0, 0));
+            return;
+        }
+        float actorWidth = actor instanceof CardTemplate ? CardTemplate.CARD_WIDTH : actor.getWidth();
+        float actorHeight = actor instanceof CardTemplate ? CardTemplate.CARD_HEIGHT : actor.getHeight();
+        float minX = Float.POSITIVE_INFINITY, minY = Float.POSITIVE_INFINITY;
+        float maxX = Float.NEGATIVE_INFINITY, maxY = Float.NEGATIVE_INFINITY;
+        for (int i = 0; i < 4; i++) {
+            corner.set((i & 1) == 0 ? 0 : actorWidth, (i & 2) == 0 ? 0 : actorHeight);
+            stageToLocalCoordinates(actor.localToStageCoordinates(corner));
+            minX = Math.min(minX, corner.x);
+            minY = Math.min(minY, corner.y);
+            maxX = Math.max(maxX, corner.x);
+            maxY = Math.max(maxY, corner.y);
+        }
+        enableWindow(actorWindow.set(minX, minY, maxX - minX, maxY - minY));
+    }
+
+    private static boolean isActorVisible(Actor actor) {
+        for (Actor current = actor; current != null; current = current.getParent()) {
+            if (!current.isVisible() || current.getColor().a < 0.1f) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public void enableWindow(Rectangle visibleArea) {
+        windowArea.set(visibleArea);
         for (Image image : images) {
             image.setSize(0,0);
         }
@@ -50,6 +110,10 @@ public class TouchBlocker extends Group {
 
         images[7].setPosition(visibleArea.getX() + visibleArea.getWidth(), visibleArea.getY() + visibleArea.getHeight());
         images[7].setSize(getWidth() - visibleArea.getWidth() - visibleArea.getX(), getHeight() - visibleArea.getY() - visibleArea.getHeight());
+    }
+
+    public Rectangle getWindowArea() {
+        return windowArea;
     }
 
     public void setSemiTransparent() {

@@ -21,6 +21,7 @@ import static sk.sivak.eldritchhorror.core.view.utils.UiText.get;
 public class HideOkButtons {
     private TextButton hideButton;
     private TextButton okButton;
+
     private LabelTable labelTable;
 
     private Action0 onConfirmAction;
@@ -214,7 +215,7 @@ public class HideOkButtons {
         };
     }
 
-    protected TextButton getOkButton() {
+    public TextButton getOkButton() {
         return okButton;
     }
 

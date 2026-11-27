@@ -58,15 +58,19 @@ import sk.sivak.eldritchhorror.core.view.components.investigator.SelectMultipleI
 import sk.sivak.eldritchhorror.core.view.components.sheet.monster.MonsterCard;
 import sk.sivak.eldritchhorror.core.view.components.table.ActorFrame;
 import sk.sivak.eldritchhorror.core.view.components.tutorial.Chalkboard;
+import sk.sivak.eldritchhorror.core.view.components.tutorial.TutorialNarrationPlayer;
 import sk.sivak.eldritchhorror.core.view.components.tutorial.AzathothEndingDialog;
 import sk.sivak.eldritchhorror.core.view.components.tutorial.AncientOneEndingDialog;
 import sk.sivak.eldritchhorror.core.view.components.tutorial.YigEndingDialog;
 import sk.sivak.eldritchhorror.core.view.components.tutorial.TouchBlocker;
+import sk.sivak.eldritchhorror.core.view.components.tutorial.TutorialPointer;
 import sk.sivak.eldritchhorror.core.view.game.HudButtons;
 import sk.sivak.eldritchhorror.core.view.game.InfoStage;
 import sk.sivak.eldritchhorror.core.view.game.MapStage;
 import sk.sivak.eldritchhorror.core.view.handler.ChangeScreenHandler;
 import sk.sivak.eldritchhorror.core.view.map.helper.MoveCameraToLocationHelper;
+import sk.sivak.eldritchhorror.core.view.map.investigator.InvestigatorUtils;
+import sk.sivak.eldritchhorror.core.view.map.LocationPositionResolver;
 import sk.sivak.eldritchhorror.core.view.music.NewMusicBox;
 import sk.sivak.eldritchhorror.core.view.utils.ButtonUtils;
 import sk.sivak.eldritchhorror.core.view.utils.MyMoveToAction;
@@ -624,6 +628,7 @@ public class InitGameViewImpl implements Screen, InitGameView {
 
     @Override
     public void hide() {
+        TutorialNarrationPlayer.stop();
         closeLocaleOptions();
         removeOnRewardedAdLoadedListener.run();
         removeOnRewardedAdLoadedListener = () -> {};
@@ -633,6 +638,7 @@ public class InitGameViewImpl implements Screen, InitGameView {
 
     @Override
     public void dispose() {
+        TutorialNarrationPlayer.stop();
         removeOnRewardedAdLoadedListener.run();
         removeOnRewardedAdLoadedListener = () -> {};
         removeOnRewardedAdFailedToLoadListener.run();
@@ -645,6 +651,11 @@ public class InitGameViewImpl implements Screen, InitGameView {
 
     @Override
     public Completable displayChalkboard(String text, int positionX, int positionY) {
+        return displayChalkboard(text, positionX, positionY, true);
+    }
+
+    @Override
+    public Completable displayChalkboard(String text, int positionX, int positionY, boolean waitOnClick) {
         if (AzathothEndingDialog.TEXT_KEY.equals(text) || YigEndingDialog.TEXT_KEY.equals(text)) {
             if (chalkboard != null) {
                 chalkboard.remove();
@@ -660,9 +671,14 @@ public class InitGameViewImpl implements Screen, InitGameView {
         if (chalkboard == null) {
             chalkboard = new Chalkboard(skin);
         }
-        chalkboard.setPosition(positionX - chalkboard.getWidth()/2f, positionY - chalkboard.getHeight()/2f);
+        float margin = 10f;
+        float x = Math.max(margin, Math.min(positionX - chalkboard.getWidth() / 2f, VIEWPORT_WIDTH - chalkboard.getWidth() - margin));
+        float y = Math.max(margin, Math.min(positionY - chalkboard.getHeight() / 2f, VIEWPORT_HEIGHT - chalkboard.getHeight() - margin));
+        chalkboard.setPosition(x, y);
         InfoStage.getChalkboardLayer().addActor(chalkboard);
-        return chalkboard.display(resolveLocalizedText(text));
+        TutorialNarrationPlayer.play(text);
+        return chalkboard.display(resolveLocalizedText(text), waitOnClick)
+                .doOnCompleted(TutorialNarrationPlayer::stop);
     }
 
     public Single<Boolean> displayChalkboardWithNoYesButtons(String text, int positionX, int positionY) {
@@ -688,6 +704,7 @@ public class InitGameViewImpl implements Screen, InitGameView {
 
     @Override
     public void hideChalkboard() {
+        TutorialNarrationPlayer.stop();
         if (ancientOneEndingDialog != null) {
             ancientOneEndingDialog.remove();
             ancientOneEndingDialog = null;
@@ -709,7 +726,13 @@ public class InitGameViewImpl implements Screen, InitGameView {
     public void displayTouchBlocker(TouchBlockerData data) {
         TouchBlocker touchBlocker = new TouchBlocker(data.getBlockerArea().getWidth(), data.getBlockerArea().getHeight());
         touchBlocker.setPosition(data.getBlockerArea().getX(), data.getBlockerArea().getY());
-        if (data.getWindowArea() != null) {
+        if (data.getWindowLocation() != null) {
+            Vector2 location = LocationPositionResolver.resolve(data.getWindowLocation());
+            touchBlocker.enableWindow(new Rectangle(
+                    location.x - touchBlocker.getX() - data.getWindowArea().getWidth() / 2f,
+                    location.y - touchBlocker.getY() - data.getWindowArea().getHeight() / 2f,
+                    data.getWindowArea().getWidth(), data.getWindowArea().getHeight()));
+        } else if (data.getWindowArea() != null) {
             touchBlocker.enableWindow(new Rectangle(data.getWindowArea().getX(), data.getWindowArea().getY(),
                             data.getWindowArea().getWidth(), data.getWindowArea().getHeight()));
         }
@@ -722,8 +745,31 @@ public class InitGameViewImpl implements Screen, InitGameView {
 
         if (data.getBlockerTarget() == TouchBlockerData.BlockerTarget.INFO_STAGE) {
             InfoStage.getTouchBlockerLayer().addActor(touchBlocker);
+            if (data.getWindowActorName() != null) {
+                touchBlocker.followActor(() -> InfoStage.getStageSafe().getRoot().findActor(data.getWindowActorName()));
+            }
         } else if (data.getBlockerTarget() == TouchBlockerData.BlockerTarget.MAP) {
             MapStage.getTouchBlockerLayer().addActor(touchBlocker);
+            if (data.getWindowInvestigator() != null) {
+                touchBlocker.followActor(() -> {
+                    List<Actor> portraits = MapStage.getActor(
+                            InvestigatorUtils.getIdLayerResolver(data.getWindowInvestigator(), false));
+                    Actor nearest = null;
+                    float nearestDistance = Float.POSITIVE_INFINITY;
+                    for (Actor portrait : portraits) {
+                        float distance = Math.abs(portrait.getX() + portrait.getWidth() / 2f
+                                - MapStage.getCamera().position.x);
+                        if (distance < nearestDistance) {
+                            nearest = portrait;
+                            nearestDistance = distance;
+                        }
+                    }
+                    return nearest;
+                });
+            }
+        }
+        if (data.getWindowArea() != null || data.getWindowInvestigator() != null || data.getWindowActorName() != null) {
+            TutorialPointer.highlight(touchBlocker, !data.isClickthrough());
         }
     }
 
@@ -758,7 +804,7 @@ public class InitGameViewImpl implements Screen, InitGameView {
         return Completable.create(onSub -> {
             MoveCameraToLocationHelper.setEnabled(true);
             BigActorsManager.getMysteryCard().setBeforeDisplayAction(() -> {
-                BigActorsManager.getAncientOneCard().setBeforeDisplayAction(null);
+                BigActorsManager.getMysteryCard().setBeforeDisplayAction(null);
                 onSub.onCompleted();
             });
         });
@@ -767,7 +813,19 @@ public class InitGameViewImpl implements Screen, InitGameView {
     @Override
     public Completable waitForInvestigatorClick() {
         return Completable.create(onSub -> {
+            BigActorsManager.getInvestigatorsSheet().setBeforeDisplayAction(() -> {
+                BigActorsManager.getInvestigatorsSheet().setBeforeDisplayAction(null);
+                hideChalkboard();
+                clearTouchBlockers(TouchBlockerData.BlockerTarget.INFO_STAGE);
+                TouchBlockerData data = new TouchBlockerData(
+                        new TouchBlockerData.Rectangle(0, 0, VIEWPORT_WIDTH, VIEWPORT_HEIGHT),
+                        TouchBlockerData.BlockerTarget.INFO_STAGE);
+                data.setWindowActorName("tutorial.investigators.portrait");
+                data.setSemiTransparent(true);
+                displayTouchBlocker(data);
+            });
             BigActorsManager.getPassportTable().setBeforeDisplayAction(() -> {
+                BigActorsManager.getInvestigatorsSheet().setBeforeDisplayAction(null);
                 BigActorsManager.getPassportTable().setBeforeDisplayAction(null);
                 onSub.onCompleted();
             });
@@ -808,6 +866,7 @@ public class InitGameViewImpl implements Screen, InitGameView {
     public Completable waitForCharterFlightInspected() {
         return Completable.create(onSub -> {
             BigActorsManager.getReserveSheet().setScaledDownConsumer(in -> {
+                BigActorsManager.getReserveSheet().setScaledDownConsumer(cardTemplate -> {});
                 BigActorsManager.displayOrHideReserve();
                 onSub.onCompleted();
             });

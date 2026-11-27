@@ -50,6 +50,7 @@ public class InfoStage {
     private final Group buttonLayer;
     private final Group chalkboardLayer;
     private final Group touchBlockerLayer;
+    private final Group tutorialGuideLayer;
     private final Group noiseEffectLayer;
     private final Group hudButtonsLayer;
     private float bottomHeight = 5;
@@ -69,6 +70,8 @@ public class InfoStage {
         buttonLayer = new Group();
         chalkboardLayer = new Group();
         touchBlockerLayer = new Group();
+        tutorialGuideLayer = new Group();
+        tutorialGuideLayer.setTouchable(Touchable.disabled);
         hudButtonsLayer = new Group();
         diceLayer = new Group();
         cardResolutionBackgrounds = new Group();
@@ -108,6 +111,7 @@ public class InfoStage {
 
         stage.addActor(hudButtonsLayer);
         stage.addActor(touchBlockerLayer);
+        stage.addActor(tutorialGuideLayer);
         stage.addActor(chalkboardLayer);
         stage.addActor(noiseEffectLayer);
 
@@ -217,6 +221,17 @@ public class InfoStage {
 
     public static Group getTouchBlockerLayer() {
         return get().touchBlockerLayer;
+    }
+
+    public static Group getTutorialGuideLayer() {
+        return get().tutorialGuideLayer;
+    }
+
+    public static boolean hasVisibleBigActor() {
+        for (Actor actor : get().bigActors.getChildren()) {
+            if (actor.isVisible() && actor.getColor().a > .1f) return true;
+        }
+        return false;
     }
 
     public static Group getHudButtonsLayer() {

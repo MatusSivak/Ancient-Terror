@@ -31,6 +31,9 @@ public class DisplayTouchBlockersAction implements Action<Object, Object> {
                 toRectangle(sourceData.getBlockerArea()), toBlockerTarget(blockerTarget));
         targetData.setClickthrough(sourceData.isClickthrough());
         targetData.setSemiTransparent(sourceData.isSemiTransparent());
+        targetData.setWindowInvestigator(sourceData.getWindowInvestigator());
+        targetData.setWindowLocation(sourceData.getWindowLocation());
+        targetData.setWindowActorName(sourceData.getWindowActorName());
         if (sourceData.getWindowArea() != null) {
             targetData.setWindowArea(toRectangle(sourceData.getWindowArea()));
         }

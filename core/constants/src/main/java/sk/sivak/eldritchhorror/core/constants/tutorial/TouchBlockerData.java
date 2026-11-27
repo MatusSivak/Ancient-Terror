@@ -1,10 +1,19 @@
 package sk.sivak.eldritchhorror.core.constants.tutorial;
 
+import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
+import sk.sivak.eldritchhorror.core.constants.location.LocationId;
+
 public class TouchBlockerData {
 
     private final Rectangle blockerArea;
     private final BlockerTarget blockerTarget;
     private Rectangle windowArea = null;
+    private InvestigatorId windowInvestigator;
+    private LocationId windowLocation;
+    private String windowActorName;
+
+    public String getWindowActorName() { return windowActorName; }
+    public void setWindowActorName(String windowActorName) { this.windowActorName = windowActorName; }
     private boolean semiTransparent = false;
     private boolean clickthrough = false;
 
@@ -15,6 +24,22 @@ public class TouchBlockerData {
 
     public void setWindowArea(Rectangle windowArea) {
         this.windowArea = windowArea;
+    }
+
+    public InvestigatorId getWindowInvestigator() {
+        return windowInvestigator;
+    }
+
+    public LocationId getWindowLocation() {
+        return windowLocation;
+    }
+
+    public void setWindowLocation(LocationId windowLocation) {
+        this.windowLocation = windowLocation;
+    }
+
+    public void setWindowInvestigator(InvestigatorId windowInvestigator) {
+        this.windowInvestigator = windowInvestigator;
     }
 
     public void setSemiTransparent(boolean semiTransparent) {

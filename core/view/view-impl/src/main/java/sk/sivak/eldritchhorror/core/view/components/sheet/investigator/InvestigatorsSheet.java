@@ -6,6 +6,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.utils.Scaling;
+import rx.functions.Action0;
 import rx.functions.Action1;
 import rx.functions.Func1;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorBasics;
@@ -36,6 +37,7 @@ public class InvestigatorsSheet extends Table {
     private final DisplayHide displayHide = new DisplayHide(this, BigActorsManager.BigActorKey.INVESTIGATORS);
     private Image hitImage;
     private Action1<InvestigatorId> onInvestigatorSelected;
+    private Action0 beforeDisplayAction;
 
     public InvestigatorsSheet() {
         setTransform(true);
@@ -43,11 +45,18 @@ public class InvestigatorsSheet extends Table {
         displayHide.setBeforeDisplayAction(() -> {
             InfoStage.getInvestigatorHud().hide().subscribe();
             HudButtons.getTrackHud().hide().subscribe();
+            if (beforeDisplayAction != null) {
+                beforeDisplayAction.call();
+            }
         });
         displayHide.setBeforeHideAction(() -> {
             InfoStage.getInvestigatorHud().show().subscribe();
             HudButtons.getTrackHud().show().subscribe();
         });
+    }
+
+    public void setBeforeDisplayAction(Action0 beforeDisplayAction) {
+        this.beforeDisplayAction = beforeDisplayAction;
     }
 
     public void init(List<InvestigatorBasics> investigators, InvestigatorId activeInvestigatorId,
@@ -109,6 +118,9 @@ public class InvestigatorsSheet extends Table {
     private Table tile(InvestigatorBasics investigator, boolean active, int remainingActions) {
         Table tile = new Table();
         Image portrait = new Image(getInvestigatorDrawable(investigator.getInvestigatorId()));
+        if (active) {
+            portrait.setName("tutorial.investigators.portrait");
+        }
         portrait.setScaling(Scaling.fit);
         addClickListener(portrait, () -> {
             if (BigActorsManager.isLocked() || !displayHide.isDisplayed() || onInvestigatorSelected == null) return;

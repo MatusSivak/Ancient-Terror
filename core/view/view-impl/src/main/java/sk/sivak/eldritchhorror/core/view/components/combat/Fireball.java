@@ -218,8 +218,10 @@ public class Fireball extends FireballImage {
         if (intercepted) {
             setVisible(false);
             FireballShatter.burst(getParent(), impact, new Vector2(impact).sub(aim).nor(), burstColor, sizeMultiplier);
+            CombatSounds.playFireballImpact();
+        } else {
+            CombatSounds.playFireballInvestigatorHit();
         }
-        CombatSounds.playFireballImpact();
         if (!intercepted && !Gdx.app.getPreferences("AncientTerror.xml").getBoolean("vibration_disabled", false)) {
             sk.sivak.eldritchhorror.core.view.utils.SoundPlayer.runInBackground(() -> Gdx.input.vibrate(50));
         }

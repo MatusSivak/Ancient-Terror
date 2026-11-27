@@ -8,6 +8,7 @@ import sk.sivak.eldritchhorror.core.constants.tracker.AnalyticsCategory;
 import sk.sivak.eldritchhorror.core.constants.tracker.GoogleServicesHolder;
 import sk.sivak.eldritchhorror.core.view.ScreenType;
 import sk.sivak.eldritchhorror.core.view.components.RestartConfirmationDialog;
+import sk.sivak.eldritchhorror.core.view.components.tutorial.TutorialNarrationPlayer;
 import sk.sivak.eldritchhorror.core.view.bigactors.BigActorsManager;
 import sk.sivak.eldritchhorror.core.view.handler.ChangeScreenHandler;
 import sk.sivak.eldritchhorror.core.view.initgame.InAppPurchaseManager;
@@ -73,6 +74,7 @@ public class RestartGameAction {
     }
 
     private void cleanUpGame() {
+        TutorialNarrationPlayer.stop();
         cleanMapStage();
         BigActorsManager.reset();
         InfoStage.reset();

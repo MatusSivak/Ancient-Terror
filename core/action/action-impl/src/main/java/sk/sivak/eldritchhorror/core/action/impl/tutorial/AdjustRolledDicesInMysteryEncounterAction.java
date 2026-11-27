@@ -114,19 +114,19 @@ public class AdjustRolledDicesInMysteryEncounterAction implements Action<Object,
             ServicePlatform.get().getTutorialService().displayChalkboard("tutorial.mysteryEncounter.checkInvestigatorPassive",
                     ViewProperties.VIEWPORT_WIDTH/2, ViewProperties.VIEWPORT_HEIGHT/2, false);
 
-            ServicePlatform.get().getTutorialService().displayWindowOnInfoStage(5,60, 65,65,true);
+            ServicePlatform.get().getTutorialService().displayActorWindowOnInfoStage("tutorial.hud.investigator", true, false);
             ServicePlatform.get().getTutorialService().waitForInvestigatorClick();
             ServicePlatform.get().getTutorialService().displayBlockerOnMapStage();
             ServicePlatform.get().getTutorialService().displayBlockerOnInfoStage();
             ServicePlatform.get().getTutorialService().hideChalkboard();
-            ServicePlatform.get().getTutorialService().waitFewMilliseconds(2000);
+            ServicePlatform.get().getTutorialService().waitFewMilliseconds(750);
             ServicePlatform.get().getTutorialService().highlightSpySpecial();
             ServicePlatform.get().getTutorialService().waitForInvestigatorHide();
             ServicePlatform.get().getTutorialService().displayBlockerOnInfoStage();
             ServicePlatform.get().getTutorialService().displayChalkboard("tutorial.mysteryEncounter.sacrificeClueReroll",
                     ViewProperties.VIEWPORT_WIDTH/2, ViewProperties.VIEWPORT_HEIGHT/2, true);
             ServicePlatform.get().getTutorialService().hideChalkboard();
-            ServicePlatform.get().getTutorialService().displayWindowOnInfoStage(480,63, 115,50,false);
+            ServicePlatform.get().getTutorialService().displayActorWindowOnInfoStage("tutorial.reroll.clue.yes", false, false);
             /*
             ServicePlatform.get().getService().addEventCommand(in -> {
                 return Single.create(ss -> {

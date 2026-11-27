@@ -10,6 +10,7 @@ import com.badlogic.gdx.utils.Align;
 import com.kotcrab.vis.ui.widget.VisTable;
 import java8.features.function.Consumer;
 import rx.functions.Action0;
+import sk.sivak.eldritchhorror.core.constants.asset.AssetId;
 import sk.sivak.eldritchhorror.core.constants.asset.AssetInfo;
 import sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager;
 import sk.sivak.eldritchhorror.core.view.bigactors.BigActorsManager;
@@ -133,7 +134,11 @@ public class ReserveSheet extends VisTable {
         List<CardTemplate> cardTemplates = new LinkedList<>();
 
         for (AssetInfo asset : assets) {
-            cardTemplates.add(CardTemplate.buildCard(asset));
+            CardTemplate card = CardTemplate.buildCard(asset);
+            if (asset.getId() == AssetId.CHARTER_FLIGHT) {
+                card.setName("tutorial.reserve.charterFlight");
+            }
+            cardTemplates.add(card);
         }
         return cardTemplates;
     }

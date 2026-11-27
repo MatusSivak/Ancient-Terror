@@ -11,11 +11,13 @@ import sk.sivak.eldritchhorror.core.constants.asset.AssetInfo;
 import sk.sivak.eldritchhorror.core.constants.asset.BankLoanAsset;
 import sk.sivak.eldritchhorror.core.constants.card.CardInfo;
 import sk.sivak.eldritchhorror.core.constants.reserve.ShowReserveDragAndDropOutput;
+import sk.sivak.eldritchhorror.core.constants.tracker.GoogleServicesHolder;
 import sk.sivak.eldritchhorror.core.controller.CardController;
 import sk.sivak.eldritchhorror.core.view.CardView;
 import sk.sivak.eldritchhorror.core.view.components.card.CardTemplate;
 import sk.sivak.eldritchhorror.core.view.components.select.SelectSingleComponent;
 import sk.sivak.eldritchhorror.core.view.components.table.LabelTable;
+import sk.sivak.eldritchhorror.core.view.components.tutorial.TutorialPointer;
 import sk.sivak.eldritchhorror.core.view.draganddrop.impl.SourceTargetGroup;
 import sk.sivak.eldritchhorror.core.view.draganddrop.impl.reserve.ReserveDragAndDropBinder;
 import sk.sivak.eldritchhorror.core.view.game.InfoStage;
@@ -48,6 +50,7 @@ public class CardViewImpl implements CardView {
     private LabelTable displayReserveLabel;
     private ShowReserveDragAndDropOutput output;
     private TextButton hideButton;
+    private List<CardTemplate> reserveCardTemplates;
 
     public void setController(CardController controller) {
         this.controller = controller;
@@ -79,6 +82,22 @@ public class CardViewImpl implements CardView {
                 }
             }
         });
+        if (!GoogleServicesHolder.isTutorialPassed() && reserveCardTemplates != null) {
+            CardTemplate mandatoryCard = findReserveCard(mandatoryAssetId);
+            if (mandatoryCard != null) {
+                TutorialPointer.follow(dragAndDropBinder.getSourceTargetGroup(),
+                        () -> okButton.isDisabled() ? mandatoryCard : okButton);
+            }
+        }
+    }
+
+    private CardTemplate findReserveCard(AssetId assetId) {
+        for (CardTemplate cardTemplate : reserveCardTemplates) {
+            if (cardTemplate.getAssetInfo() != null && cardTemplate.getAssetInfo().getId() == assetId) {
+                return cardTemplate;
+            }
+        }
+        return null;
     }
 
     @Override
@@ -188,6 +207,7 @@ public class CardViewImpl implements CardView {
 
     private void showDragAndDrop(int testScore, List<AssetInfo> reserve, boolean bankLoanAvailable, int costReduction) {
         List<CardTemplate> cardTemplates = toCardTemplates(reserve);
+        reserveCardTemplates = cardTemplates;
         if (bankLoanAvailable) {
             cardTemplates.add(0, CardTemplate.buildCard(new BankLoanAsset()));
         }

@@ -23,6 +23,8 @@ public class SpecialTable extends VisTable {
 
         actionValue = createValue();
         abilityValue = createValue();
+        actionValue.setName("tutorial.investigator.action");
+        abilityValue.setName("tutorial.investigator.ability");
 
         addPair(actionLabel, actionValue, 5);
         row();

@@ -33,6 +33,11 @@ public final class CombatSounds {
         play(CustomAssetManager.FIREBALL_IMPACT_SOUND, 0.50f, 0.06f);
     }
 
+    /** Monster fireball slamming into the investigator. Credits: sounds/FIREBALL_HIT_AUDIO.md. */
+    public static void playFireballInvestigatorHit() {
+        play(CustomAssetManager.FIREBALL_HIT_INVESTIGATOR_SOUND, 0.85f, 0.06f, false);
+    }
+
     /** Monster Horror / Damage icon scorched by a fireball. */
     public static void playMonsterTokenHit() {
         play(CustomAssetManager.MONSTER_TOKEN_HIT_SOUND, 0.50f, 0.04f);

@@ -68,6 +68,21 @@ public class MusicVolumeTest {
         assertEquals(0f, outgoing[0], 0f);
     }
 
+    @Test public void duckMultiplierScalesActiveTracksWithoutChangingSavedVolume() {
+        NewMusicBox box = NewMusicBox.getInstance();
+        float[] track = {0f};
+        box.setVolume(0.8f);
+        box.setTrackVolume(music(track), 0.5f);
+        assertEquals(0.4f, track[0], 0.001f);
+
+        box.setDuckMultiplier(0.25f);
+        assertEquals(0.8f, box.getVolume(), 0.001f);
+        assertEquals(0.1f, track[0], 0.001f);
+
+        box.setDuckMultiplier(1f);
+        assertEquals(0.4f, track[0], 0.001f);
+    }
+
     private Music music(float[] volume) {
         return (Music) Proxy.newProxyInstance(Music.class.getClassLoader(), new Class[]{Music.class},
                 (p, method, args) -> {

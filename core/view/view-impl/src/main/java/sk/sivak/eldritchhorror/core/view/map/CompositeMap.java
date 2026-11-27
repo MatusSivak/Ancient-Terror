@@ -62,7 +62,17 @@ public class CompositeMap {
         MapStage.getCityInfoLayer().setVisible(true);
     }
 
-    private void initCityInfoLabels() {
+    /** Rebuilds location labels after MapStage cleanup (e.g. restarting a game or replaying the tutorial). */
+    public void refreshCityInfoLabels() {
+        for (LocationId location : buildLocationLabelMap().keySet()) {
+            MapStage.removeActor(new CityInfoLabelLayerResolver(location));
+        }
+        MapStage.getCityInfoLayer().clearChildren();
+        initCityInfoLabels();
+        showCityInfoLabels();
+    }
+
+    private Map<LocationId, String> buildLocationLabelMap() {
         Map<LocationId, String> locationLabelMap = new HashMap<>();
         locationLabelMap.put(LocationId.SAN_FRANCISCO, get("map.cityInfo.sanFrancisco"));
         locationLabelMap.put(LocationId.ARKHAM, get("map.cityInfo.arkham"));
@@ -79,6 +89,11 @@ public class CompositeMap {
         locationLabelMap.put(LocationId.ANTARCTICA, "");
         locationLabelMap.put(LocationId.THE_HIMALAYAS, "");
         locationLabelMap.put(LocationId.TUNGUSKA, "");
+        return locationLabelMap;
+    }
+
+    private void initCityInfoLabels() {
+        Map<LocationId, String> locationLabelMap = buildLocationLabelMap();
         IterableUtils.forEach(locationLabelMap.entrySet(), entry -> {
             LocationId location = entry.getKey();
             String text = get("map.locationName." + location.name());
@@ -92,6 +107,10 @@ public class CompositeMap {
         });
     }
 
+    static float labelAlpha(float distance) {
+        return Math.max(0, Math.min(1, (-2 / 150f) * distance + 2));
+    }
+
     private Table createCityInfoLabel(String text, String effect, Vector2 location) {
         Table label = new Table() {
             @Override
@@ -101,7 +120,7 @@ public class CompositeMap {
                 // Keep camera proximity independent of the label's height and typography.
                 float distance = (float) DistanceHelper.getDistance(
                         new Vector2(location.x, location.y - 32.5f), getStage().getCamera().position);
-                getColor().a = Math.max(0, Math.min(1, (-2 / 150f) * distance + 2));
+                getColor().a = labelAlpha(distance);
             }
         };
         TextureRegionDrawable background = new TextureRegionDrawable(CustomAssetManager.getTextureRegionDrawable(GRAY_BACKGROUND)) {

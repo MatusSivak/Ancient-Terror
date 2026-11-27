@@ -1,0 +1,8 @@
+﻿{
+    "voice_id":  "voice_snznexsh5wlk",
+    "model":  "gemini-3.8-flash-tts",
+    "display_name":  "Ancient Terror 1920s Noir Investigator",
+    "language_code":  "en-US",
+    "prompt":  "A deep, gravelly baritone male private investigator in his late 40s with a classic 1920s mid-Atlantic American accent, weathered and resonant, speaking with unhurried poise and quiet noir mystery.",
+    "created_at":  "2026-11-27T15:01:05.4184916+01:00"
+}
