@@ -611,16 +611,17 @@ public class InitGameViewImpl implements Screen, InitGameView {
 
     @Override
     public void pause() {
+        TutorialNarrationPlayer.pause();
     }
 
     @Override
     public void resume() {
-
+        TutorialNarrationPlayer.resume();
     }
 
     @Override
     public void hide() {
-        TutorialNarrationPlayer.stop();
+        TutorialNarrationPlayer.stopAndClear();
         closeLocaleOptions();
         removeOnRewardedAdLoadedListener.run();
         removeOnRewardedAdLoadedListener = () -> {};
@@ -630,7 +631,7 @@ public class InitGameViewImpl implements Screen, InitGameView {
 
     @Override
     public void dispose() {
-        TutorialNarrationPlayer.stop();
+        TutorialNarrationPlayer.stopAndClear();
         removeOnRewardedAdLoadedListener.run();
         removeOnRewardedAdLoadedListener = () -> {};
         removeOnRewardedAdFailedToLoadListener.run();
@@ -663,14 +664,31 @@ public class InitGameViewImpl implements Screen, InitGameView {
         if (chalkboard == null) {
             chalkboard = new Chalkboard(skin);
         }
-        float margin = 10f;
-        float x = Math.max(margin, Math.min(positionX - chalkboard.getWidth() / 2f, VIEWPORT_WIDTH - chalkboard.getWidth() - margin));
-        float y = Math.max(margin, Math.min(positionY - chalkboard.getHeight() / 2f, VIEWPORT_HEIGHT - chalkboard.getHeight() - margin));
-        chalkboard.setPosition(x, y);
         InfoStage.getChalkboardLayer().addActor(chalkboard);
         TutorialNarrationPlayer.play(text);
-        return chalkboard.display(resolveLocalizedText(text), waitOnClick, text)
+        Completable result = chalkboard.display(resolveLocalizedText(text), waitOnClick, text)
                 .doOnCompleted(TutorialNarrationPlayer::stop);
+        Vector2 pos = clampChalkboardPosition(positionX, positionY,
+                chalkboard.getWidth(), chalkboard.getHeight(), !GoogleServicesHolder.isTutorialPassed());
+        chalkboard.setPosition(pos.x, pos.y);
+        return result;
+    }
+
+    static Vector2 clampChalkboardPosition(float centerX, float centerY,
+                                           float width, float height, boolean skipButtonVisible) {
+        float margin = 10f;
+        float x = Math.max(margin, Math.min(centerX - width / 2f, VIEWPORT_WIDTH - width - margin));
+        float y = Math.max(margin, Math.min(centerY - height / 2f, VIEWPORT_HEIGHT - height - margin));
+        if (skipButtonVisible) {
+            float skipReserveLeft = VIEWPORT_WIDTH - 122f;
+            float skipReserveBottom = VIEWPORT_HEIGHT - 64f;
+            boolean overlapsSkipX = x + width > skipReserveLeft;
+            boolean overlapsSkipY = y + height > skipReserveBottom;
+            if (overlapsSkipX && overlapsSkipY) {
+                y = Math.max(margin, skipReserveBottom - height);
+            }
+        }
+        return new Vector2(x, y);
     }
 
     public Single<Boolean> displayChalkboardWithNoYesButtons(String text, int positionX, int positionY) {
@@ -696,7 +714,7 @@ public class InitGameViewImpl implements Screen, InitGameView {
 
     @Override
     public void hideChalkboard() {
-        TutorialNarrationPlayer.stop();
+        TutorialNarrationPlayer.stopAndClear();
         if (ancientOneEndingDialog != null) {
             ancientOneEndingDialog.remove();
             ancientOneEndingDialog = null;

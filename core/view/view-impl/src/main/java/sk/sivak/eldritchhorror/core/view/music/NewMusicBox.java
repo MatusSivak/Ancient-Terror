@@ -3,6 +3,8 @@ package sk.sivak.eldritchhorror.core.view.music;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Preferences;
 import com.badlogic.gdx.audio.Music;
+import com.badlogic.gdx.scenes.scene2d.Action;
+import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import sk.sivak.eldritchhorror.core.view.game.InfoStage;
 import sk.sivak.eldritchhorror.core.view.utils.FastForwardAction;
@@ -23,6 +25,7 @@ public class NewMusicBox {
     private static NewMusicBox instance;
     private float volume;
     private float duckMultiplier = 1f;
+    private Action ongoingDuckFadeAction;
     private final Map<Music, Float> trackVolumes = new HashMap<>();
 
     private Stack<String> musicInfoStack;
@@ -66,8 +69,64 @@ public class NewMusicBox {
 
     /** Temporarily scales active music without changing the saved user volume (e.g. during voice narration). */
     public void setDuckMultiplier(float multiplier) {
+        cancelOngoingDuckFade();
         this.duckMultiplier = Math.max(0f, Math.min(1f, multiplier));
         applyTrackVolumes();
+    }
+
+    /** Smoothly ramps the duck multiplier on InfoStage (falls back to immediate update if no stage is active). */
+    public void fadeDuckMultiplier(float targetMultiplier, float durationSeconds) {
+        float clampedTarget = Math.max(0f, Math.min(1f, targetMultiplier));
+        if (durationSeconds <= 0f || Math.abs(clampedTarget - duckMultiplier) < 0.001f) {
+            setDuckMultiplier(clampedTarget);
+            return;
+        }
+        Stage stage = null;
+        try {
+            stage = InfoStage.getStageSafe();
+        } catch (RuntimeException ignored) {
+            // Headless / test environment without InfoStage.
+        }
+        if (stage == null) {
+            setDuckMultiplier(clampedTarget);
+            return;
+        }
+        cancelOngoingDuckFade();
+        ongoingDuckFadeAction = createDuckFadeAction(clampedTarget, durationSeconds);
+        stage.getRoot().addAction(ongoingDuckFadeAction);
+    }
+
+    Action createDuckFadeAction(float targetMultiplier, float durationSeconds) {
+        final float start = this.duckMultiplier;
+        final float targetValue = Math.max(0f, Math.min(1f, targetMultiplier));
+        final float duration = Math.max(0.001f, durationSeconds);
+        return new Action() {
+            private float elapsed;
+
+            @Override
+            public boolean act(float delta) {
+                elapsed += Math.max(0f, delta);
+                float t = Math.min(1f, elapsed / duration);
+                duckMultiplier = start + (targetValue - start) * t;
+                applyTrackVolumes();
+                if (t >= 1f) {
+                    if (ongoingDuckFadeAction == this) {
+                        ongoingDuckFadeAction = null;
+                    }
+                    return true;
+                }
+                return false;
+            }
+        };
+    }
+
+    private void cancelOngoingDuckFade() {
+        if (ongoingDuckFadeAction != null) {
+            if (ongoingDuckFadeAction.getActor() != null) {
+                ongoingDuckFadeAction.getActor().removeAction(ongoingDuckFadeAction);
+            }
+            ongoingDuckFadeAction = null;
+        }
     }
 
     public float getDuckMultiplier() {
@@ -164,6 +223,7 @@ public class NewMusicBox {
     }
 
     public void reset() {
+        cancelOngoingDuckFade();
         duckMultiplier = 1f;
         resetOngoingFadeAction();
         if (!musicInfoStack.isEmpty()) {

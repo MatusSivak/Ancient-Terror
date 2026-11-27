@@ -90,6 +90,7 @@ $StyleByKey = @{
     "tutorial.encounterPhase3.discoveredMeteorite"    = "quiet triumph and eerie awe"
     "tutorial.encounterPhase3.mysteryResolvesNextMythos" = "steady, grave, wrapping up the case"
     "tutorial.outro.congratulations"                  = "warm, proud, classic noir sign-off"
+    "tutorial.outro.fieldNotes"                       = "practical, veteran 1920s noir mentor passing down final field advice"
     "tutorial.outro.readyQuestion"                    = "inviting, mysterious, lingering challenge"
     "tutorial.mysteryEncounter.veryUnsuccessfulRoll"  = "empathetic, wry noir calm under pressure"
     "tutorial.mysteryEncounter.checkInvestigatorPassive" = "knowing, tactical, guiding"

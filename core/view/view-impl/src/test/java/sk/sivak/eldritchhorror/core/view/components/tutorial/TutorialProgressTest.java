@@ -35,7 +35,16 @@ public class TutorialProgressTest {
             assertTrue("Missing title property " + step.titleKey, props.containsKey(step.titleKey));
             mappedCount++;
         }
-        assertEquals(48, mappedCount);
+        assertEquals(49, mappedCount);
+    }
+
+    @Test
+    public void chalkboardPreferredHeightClampsShortAndLongBodies() {
+        assertEquals(Chalkboard.MIN_CARD_HEIGHT, Chalkboard.computePreferredHeight(20f, true), 0.001f);
+        assertEquals(Chalkboard.MAX_CARD_HEIGHT, Chalkboard.computePreferredHeight(400f, true), 0.001f);
+        float mid = Chalkboard.computePreferredHeight(120f, true);
+        assertTrue("Expected mid height between min and max, got " + mid,
+                mid > Chalkboard.MIN_CARD_HEIGHT && mid < Chalkboard.MAX_CARD_HEIGHT);
     }
 
     @Test

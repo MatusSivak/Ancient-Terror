@@ -83,6 +83,25 @@ public class MusicVolumeTest {
         assertEquals(0.4f, track[0], 0.001f);
     }
 
+    @Test public void duckFadeActionSmoothlyRampsBackWithoutChangingSavedVolume() {
+        NewMusicBox box = NewMusicBox.getInstance();
+        float[] track = {0f};
+        box.setVolume(1f);
+        box.setTrackVolume(music(track), 1f);
+        box.setDuckMultiplier(0.2f);
+        assertEquals(0.2f, track[0], 0.001f);
+
+        com.badlogic.gdx.scenes.scene2d.Action fade = box.createDuckFadeAction(1f, 0.4f);
+        assertFalse(fade.act(0.2f));
+        assertEquals(0.6f, box.getDuckMultiplier(), 0.001f);
+        assertEquals(0.6f, track[0], 0.001f);
+        assertEquals(1f, box.getVolume(), 0.001f);
+
+        assertTrue(fade.act(0.2f));
+        assertEquals(1f, box.getDuckMultiplier(), 0.001f);
+        assertEquals(1f, track[0], 0.001f);
+    }
+
     private Music music(float[] volume) {
         return (Music) Proxy.newProxyInstance(Music.class.getClassLoader(), new Class[]{Music.class},
                 (p, method, args) -> {

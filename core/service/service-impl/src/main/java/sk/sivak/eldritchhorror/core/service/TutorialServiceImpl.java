@@ -256,6 +256,7 @@ public class TutorialServiceImpl extends AbstractCommonService implements Tutori
         notifyPhaseStarted("Mythos Phase (3)");
         doomOmenService.resolveMythosPhase();
         displayChalkboard("tutorial.outro.congratulations", CENTER_X, CENTER_Y, true);
+        displayChalkboard("tutorial.outro.fieldNotes", CENTER_X, CENTER_Y, true);
         displayChalkboard("tutorial.outro.readyQuestion", CENTER_X, CENTER_Y, true);
         hideChalkboard();
         endTutorial(tutorialStartTime);

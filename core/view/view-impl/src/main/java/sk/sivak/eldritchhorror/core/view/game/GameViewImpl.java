@@ -15,6 +15,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Scaling;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import java8.features.function.Supplier;
@@ -65,6 +66,8 @@ import sk.sivak.eldritchhorror.core.view.asset.PhaseView;
 import sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager;
 import sk.sivak.eldritchhorror.core.view.bigactors.BigActorsManager;
 import sk.sivak.eldritchhorror.core.view.components.FpsLogger;
+import sk.sivak.eldritchhorror.core.view.components.SkipTutorialConfirmationDialog;
+import sk.sivak.eldritchhorror.core.view.components.tutorial.TutorialNarrationPlayer;
 import sk.sivak.eldritchhorror.core.view.components.effect.NoiseEffect;
 import sk.sivak.eldritchhorror.core.view.components.select.SelectSingleComponent;
 import sk.sivak.eldritchhorror.core.view.components.sheet.ancientone.AncientOneCard;
@@ -214,14 +217,31 @@ public class GameViewImpl implements Screen, GameView {
         InfoStage.getMenuButton().setRestartGameAction(restartGameAction);
     }
 
+    private boolean skipTutorialDialogOpen;
+
     private void checkIfTutorialWasPassed() {
         if (!GoogleServicesHolder.isTutorialPassed()) {
             MoveCameraToLocationHelper.setEnabled(false);
             TextButton skipTutorial = createNiceButton(get("game.skipTutorial"));
             addClickListener(skipTutorial, () -> {
-                GoogleServicesHolder.getAnalyticsTracker().trackInteraction(AnalyticsCategory.TUTORIAL, "Skip!");
-                GoogleServicesHolder.executeTutorialPassedAction();
-                restartGameAction.justRestartGame();
+                if (skipTutorialDialogOpen) {
+                    return;
+                }
+                skipTutorialDialogOpen = true;
+                SkipTutorialConfirmationDialog.show(InfoStage.getStageSafe()).subscribe(confirmed -> {
+                    skipTutorialDialogOpen = false;
+                    if (!Boolean.TRUE.equals(confirmed)) {
+                        return;
+                    }
+                    TutorialNarrationPlayer.stopAndClear();
+                    MoveCameraToLocationHelper.setEnabled(true);
+                    InfoStage.getTouchBlockerLayer().clear();
+                    MapStage.getTouchBlockerLayer().clear();
+                    InfoStage.getChalkboardLayer().clear();
+                    GoogleServicesHolder.getAnalyticsTracker().trackInteraction(AnalyticsCategory.TUTORIAL, "Skip!");
+                    GoogleServicesHolder.executeTutorialPassedAction();
+                    restartGameAction.justRestartGame();
+                });
             });
             skipTutorial.setPosition(VIEWPORT_WIDTH - skipTutorial.getWidth() - 8f,
                     VIEWPORT_HEIGHT - skipTutorial.getHeight() - 8f);
@@ -1144,16 +1164,17 @@ public class GameViewImpl implements Screen, GameView {
 
     @Override
     public void pause() {
-
+        TutorialNarrationPlayer.pause();
     }
 
     @Override
     public void resume() {
-
+        TutorialNarrationPlayer.resume();
     }
 
     @Override
     public void hide() {
+        TutorialNarrationPlayer.stopAndClear();
         if (fpsLogger != null) {
             fpsLogger.print();
         }
@@ -1163,6 +1184,7 @@ public class GameViewImpl implements Screen, GameView {
 
     @Override
     public void dispose() {
+        TutorialNarrationPlayer.stopAndClear();
         removeOnRewardedAdLoadedListener.run();
         removeOnRewardedAdLoadedListener = () -> {};
     }
@@ -1172,13 +1194,14 @@ public class GameViewImpl implements Screen, GameView {
     }
 
     private TextButton createNiceButton(String text) {
-        TextButton button = new TextButton(text, AncientTerrorMenuStyles.button());
+        TextButton button = new TextButton(text, AncientTerrorMenuStyles.investigatorButton());
         AncientTerrorMenuStyles.makeMomentary(button);
         AncientTerrorMenuStyles.addFocusHighlight(button);
-        button.getLabel().setFontScale(0.36f);
-        button.pad(6f, 18f, 6f, 18f);
+        button.getLabel().setFontScale(0.30f);
+        button.getLabel().setAlignment(Align.center);
+        button.pad(6f, 12f, 6f, 12f);
         button.pack();
-        button.setHeight(Math.max(40f, button.getHeight()));
+        button.setSize(Math.max(88f, button.getWidth()), Math.max(46f, button.getHeight()));
         return button;
     }
 }
