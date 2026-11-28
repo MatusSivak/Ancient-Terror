@@ -146,19 +146,19 @@ public final class ViewportLayout {
     }
 
     public static float safeLeft(Viewport viewport) {
-        return left(viewport) + insetLeft(viewport);
+        return left(viewport);
     }
 
     public static float safeRight(Viewport viewport) {
-        return right(viewport) - insetRight(viewport);
+        return right(viewport);
     }
 
     public static float safeBottom(Viewport viewport) {
-        return bottom(viewport) + insetBottom(viewport);
+        return bottom(viewport);
     }
 
     public static float safeTop(Viewport viewport) {
-        return top(viewport) - insetTop(viewport);
+        return top(viewport);
     }
 
     public static boolean isOnScreen(Viewport viewport, float x, float y) {

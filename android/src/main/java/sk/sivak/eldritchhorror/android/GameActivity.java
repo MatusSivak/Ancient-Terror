@@ -5,8 +5,6 @@ import android.os.Bundle;
 import android.os.Process;
 import android.view.View;
 import android.view.WindowManager;
-import androidx.core.view.DisplayCutoutCompat;
-import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
@@ -17,7 +15,6 @@ import sk.sivak.eldritchhorror.core.Game;
 import sk.sivak.eldritchhorror.core.constants.LocalTesting;
 import sk.sivak.eldritchhorror.core.constants.tracker.AnalyticsTracker;
 import sk.sivak.eldritchhorror.core.constants.tracker.GoogleServicesHolder;
-import sk.sivak.eldritchhorror.core.view.utils.ViewportLayout;
 
 public class GameActivity extends AndroidApplication {
 
@@ -104,22 +101,6 @@ public class GameActivity extends AndroidApplication {
     private void configureEdgeToEdgeFullscreen() {
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         hideSystemBars();
-        View contentView = findViewById(android.R.id.content);
-        View insetsTarget = contentView != null ? contentView : getWindow().getDecorView();
-        ViewCompat.setOnApplyWindowInsetsListener(insetsTarget, (view, insets) -> {
-            DisplayCutoutCompat cutout = insets.getDisplayCutout();
-            if (cutout != null) {
-                ViewportLayout.setSystemCutoutInsetsPx(
-                        cutout.getSafeInsetLeft(),
-                        cutout.getSafeInsetTop(),
-                        cutout.getSafeInsetRight(),
-                        cutout.getSafeInsetBottom());
-            } else {
-                ViewportLayout.setSystemCutoutInsetsPx(0, 0, 0, 0);
-            }
-            return ViewCompat.onApplyWindowInsets(view, insets);
-        });
-        ViewCompat.requestApplyInsets(insetsTarget);
     }
 
     private void hideSystemBars() {

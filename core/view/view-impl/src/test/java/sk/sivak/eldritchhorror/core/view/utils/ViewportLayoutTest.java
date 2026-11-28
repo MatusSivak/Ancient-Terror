@@ -90,22 +90,20 @@ public class ViewportLayoutTest {
     }
 
     @Test
-    public void displayCutoutInsetsShiftOnlyAffectedSafeEdges() {
+    public void displayCutoutInsetsDoNotPushHudEdgesInward() {
         ExtendViewport viewport = headlessViewport();
         ViewportLayout.updateCentered(viewport, 2400, 1080);
-        // 110px camera punch-hole on the left edge => 55 world units (1200 / 2400 = 0.5).
         ViewportLayout.setSystemCutoutInsetsPx(110, 0, 0, 0);
 
         assertEquals(-120f, ViewportLayout.left(viewport), 0.01f);
-        assertEquals(-65f, ViewportLayout.safeLeft(viewport), 0.01f);
+        assertEquals(-120f, ViewportLayout.safeLeft(viewport), 0.01f);
         assertEquals(1080f, ViewportLayout.safeRight(viewport), 0.01f);
         assertEquals(0f, ViewportLayout.safeBottom(viewport), 0.01f);
         assertEquals(540f, ViewportLayout.safeTop(viewport), 0.01f);
 
-        // Rotate 180 degrees: cutout moves to the right edge.
         ViewportLayout.setSystemCutoutInsetsPx(0, 0, 110, 0);
         assertEquals(-120f, ViewportLayout.safeLeft(viewport), 0.01f);
-        assertEquals(1025f, ViewportLayout.safeRight(viewport), 0.01f);
+        assertEquals(1080f, ViewportLayout.safeRight(viewport), 0.01f);
     }
 
     @Test
