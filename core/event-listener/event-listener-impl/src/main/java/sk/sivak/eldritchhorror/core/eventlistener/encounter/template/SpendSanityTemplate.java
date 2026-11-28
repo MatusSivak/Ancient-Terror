@@ -8,6 +8,7 @@ public class SpendSanityTemplate extends AbstractEncounterTemplate{
     private final int amount;
     private Runnable onSpendAction;
     private boolean finishAfterSpend = true;
+    private boolean showPaperAfterSpend = true;
     private rx.functions.Action0 onNo;
     private rx.functions.Action0 onMissingSanity;
 
@@ -33,7 +34,7 @@ public class SpendSanityTemplate extends AbstractEncounterTemplate{
                             ServicePlatform.get().getEncounterService().hideTypewriterPaper();
                         }
                         spendData.pay();
-                        if (!finishAfterSpend) {
+                        if (!finishAfterSpend && showPaperAfterSpend) {
                             ServicePlatform.get().getEncounterService().showTypewriterPaper(false);
                         }
                         onSpendAction.run();
@@ -51,6 +52,11 @@ public class SpendSanityTemplate extends AbstractEncounterTemplate{
 
     public SpendSanityTemplate withFinishAfterSpend(boolean finishAfterSpend) {
         this.finishAfterSpend = finishAfterSpend;
+        return this;
+    }
+
+    public SpendSanityTemplate withShowPaperAfterSpend(boolean showPaperAfterSpend) {
+        this.showPaperAfterSpend = showPaperAfterSpend;
         return this;
     }
 

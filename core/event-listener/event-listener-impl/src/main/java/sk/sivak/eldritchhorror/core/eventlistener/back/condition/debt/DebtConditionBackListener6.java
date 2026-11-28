@@ -29,6 +29,8 @@ public class DebtConditionBackListener6 extends AbstractConditionBackListener{
     protected void execute() {
         TypewriterUtils.displayTestConditionButton(Stat.INFLUENCE, 0, getConditionInfo(),
                 () -> {
+                    ServicePlatform.get().getService().hold();
+                    ServicePlatform.get().getEncounterService().typeFlavor("With steady composure and a few well-placed names, you persuade the broker that seizing your gear would invite unwanted scrutiny. He pockets the writ and withdraws.");
                     confirmInfos(
                             "[#GOOD]Discard this card[]").subscribe(() -> {
                         ServicePlatform.get().getService().hold();
@@ -36,8 +38,11 @@ public class DebtConditionBackListener6 extends AbstractConditionBackListener{
                         discardThisCard();
                         ServicePlatform.get().getService().release();
                     });
+                    ServicePlatform.get().getService().release();
                 },
                 () -> {
+                    ServicePlatform.get().getService().hold();
+                    ServicePlatform.get().getEncounterService().typeFlavor("Your protests fall on deaf ears. The bailiffs pry open your cases and haul off your equipment to satisfy the overdue ledger.");
                     confirmInfos(
                             "[#BAD]Discard two Item possessions[]",
                             "[#GOOD]Discard this card[]").subscribe(() -> {
@@ -61,6 +66,7 @@ public class DebtConditionBackListener6 extends AbstractConditionBackListener{
                         }
                         ServicePlatform.get().getService().release();
                     });
+                    ServicePlatform.get().getService().release();
                 });
     }
 

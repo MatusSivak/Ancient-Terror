@@ -42,6 +42,7 @@ public class DebtConditionBackListener1 extends AbstractConditionBackListener{
             if (spendData.hasEnough()) {
                 spendData.pay();
                 ServicePlatform.get().getEncounterService().showTypewriterPaper(false);
+                ServicePlatform.get().getEncounterService().typeFlavor("You hand over your hard-won notes. The enforcers pocket the papers, tear up your promissory note, and vanish into the hall.");
                 TypewriterUtils.confirmInfos("[#GOOD]Discard this card[]").subscribe(() -> {
                     ServicePlatform.get().getService().hold();
                     ServicePlatform.get().getEncounterService().finishTypewriterPaper();
@@ -58,6 +59,8 @@ public class DebtConditionBackListener1 extends AbstractConditionBackListener{
     }
 
     private void notSpendingClue() {
+        ServicePlatform.get().getService().hold();
+        ServicePlatform.get().getEncounterService().typeFlavor("A heavy sack drops over your head before you can reach the door. Hours later, you wake bruised and bound beside an unfamiliar road.");
         TypewriterUtils.confirmInfos(
                 "[#BAD]Move to a random space[]",
                 "[#BAD]Become Delayed[]",
@@ -80,6 +83,7 @@ public class DebtConditionBackListener1 extends AbstractConditionBackListener{
             discardThisCard();
             ServicePlatform.get().getService().release();
         });
+        ServicePlatform.get().getService().release();
     }
 
     private void discardThisCard() {

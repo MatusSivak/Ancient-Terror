@@ -18,27 +18,35 @@ public class SanFrancisco10Encounter extends AbstractLocationEncounter{
     protected void execute() {
        new SpendSanityTemplate(getTextBuilder(), 2,this::selectLocationAndMove)
                .withFinishAfterSpend(false)
+               .withShowPaperAfterSpend(false)
                .withOnNoAction(() -> finishAfterFlavor(getTextBuilder().withFail().withFlavor().build()))
                .withOnMissingSanity(() -> finishAfterFlavor(getTextBuilder().withFail().withFlavor(2).build())).execute();
     }
 
     private void selectLocationAndMove() {
+        ServicePlatform.get().getService().hold();
+        ServicePlatform.get().getService().hideBackground();
         ServicePlatform.get().getGameService().selectLocation(new SelectLocationData(null)).subscribe(location -> {
-            finishAfterFlavor(getTextBuilder().withPass().withFlavor().build(), () -> {
             ServicePlatform.get().getService().hold();
-            ServicePlatform.get().getBasicActionService().travelToLocation(new LocationInfo.Connection() {
-                @Override
-                public LocationId getLocationId() {
-                    return location;
-                }
+            ServicePlatform.get().getService().showLocationBackground(LocationId.SAN_FRANCISCO);
+            ServicePlatform.get().getEncounterService().showTypewriterPaper(false);
+            finishAfterFlavor(getTextBuilder().withPass().withFlavor().build(), () -> {
+                ServicePlatform.get().getService().hold();
+                ServicePlatform.get().getBasicActionService().travelToLocation(new LocationInfo.Connection() {
+                    @Override
+                    public LocationId getLocationId() {
+                        return location;
+                    }
 
-                @Override
-                public PathType getPathType() {
-                    return PathType.WALK;
-                }
+                    @Override
+                    public PathType getPathType() {
+                        return PathType.WALK;
+                    }
+                });
+                ServicePlatform.get().getService().release();
             });
             ServicePlatform.get().getService().release();
-            });
         });
+        ServicePlatform.get().getService().release();
     }
 }

@@ -15,8 +15,10 @@ import com.badlogic.gdx.utils.Scaling;
 import rx.Completable;
 import rx.subjects.AsyncSubject;
 import sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager;
+import sk.sivak.eldritchhorror.core.view.game.InfoStage;
 import sk.sivak.eldritchhorror.core.view.utils.ButtonUtils;
 import sk.sivak.eldritchhorror.core.view.utils.SoundPlayer;
+import sk.sivak.eldritchhorror.core.view.utils.ViewportLayout;
 
 import static sk.sivak.eldritchhorror.core.constants.ViewProperties.VIEWPORT_HEIGHT;
 import static sk.sivak.eldritchhorror.core.constants.ViewProperties.VIEWPORT_WIDTH;
@@ -34,9 +36,36 @@ public class AncientOneEndingDialog extends Group {
     private Music openingSound;
     private final AsyncSubject<Void> dismissed = AsyncSubject.create();
 
+    public static boolean isEndingTextKey(String textKey) {
+        return AzathothEndingDialog.TEXT_KEY.equals(textKey)
+                || YigEndingDialog.TEXT_KEY.equals(textKey)
+                || CthulhuEndingDialog.TEXT_KEY.equals(textKey)
+                || ShubNiggurathEndingDialog.TEXT_KEY.equals(textKey)
+                || YogSothothEndingDialog.TEXT_KEY.equals(textKey);
+    }
+
+    public static AncientOneEndingDialog createForTextKey(String textKey) {
+        if (AzathothEndingDialog.TEXT_KEY.equals(textKey)) {
+            return new AzathothEndingDialog();
+        }
+        if (YigEndingDialog.TEXT_KEY.equals(textKey)) {
+            return new YigEndingDialog();
+        }
+        if (CthulhuEndingDialog.TEXT_KEY.equals(textKey)) {
+            return new CthulhuEndingDialog();
+        }
+        if (ShubNiggurathEndingDialog.TEXT_KEY.equals(textKey)) {
+            return new ShubNiggurathEndingDialog();
+        }
+        if (YogSothothEndingDialog.TEXT_KEY.equals(textKey)) {
+            return new YogSothothEndingDialog();
+        }
+        return null;
+    }
+
     protected AncientOneEndingDialog(String name, String textKey, String prefix, String artPath, String soundPath) {
         this.soundPath = soundPath;
-        setSize(VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
+        ViewportLayout.fillViewport(this, InfoStage.getStageSafe().getViewport());
         setTouchable(Touchable.enabled);
 
         Image dimmer = solid(Color.valueOf("09080DDD"));

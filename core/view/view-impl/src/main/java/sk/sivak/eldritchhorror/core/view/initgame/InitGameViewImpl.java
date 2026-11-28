@@ -35,7 +35,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.Window;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Align;
-import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.gdx.utils.viewport.Viewport;
 import java8.features.function.Supplier;
 import rx.Completable;
 import rx.Observable;
@@ -59,9 +59,7 @@ import sk.sivak.eldritchhorror.core.view.components.sheet.monster.MonsterCard;
 import sk.sivak.eldritchhorror.core.view.components.table.ActorFrame;
 import sk.sivak.eldritchhorror.core.view.components.tutorial.Chalkboard;
 import sk.sivak.eldritchhorror.core.view.components.tutorial.TutorialNarrationPlayer;
-import sk.sivak.eldritchhorror.core.view.components.tutorial.AzathothEndingDialog;
 import sk.sivak.eldritchhorror.core.view.components.tutorial.AncientOneEndingDialog;
-import sk.sivak.eldritchhorror.core.view.components.tutorial.YigEndingDialog;
 import sk.sivak.eldritchhorror.core.view.components.tutorial.TouchBlocker;
 import sk.sivak.eldritchhorror.core.view.components.tutorial.TutorialPointer;
 import sk.sivak.eldritchhorror.core.view.game.HudButtons;
@@ -75,6 +73,7 @@ import sk.sivak.eldritchhorror.core.view.music.NewMusicBox;
 import sk.sivak.eldritchhorror.core.view.utils.ButtonUtils;
 import sk.sivak.eldritchhorror.core.view.utils.MyMoveToAction;
 import sk.sivak.eldritchhorror.core.view.utils.UiText;
+import sk.sivak.eldritchhorror.core.view.utils.ViewportLayout;
 
 import java.util.List;
 
@@ -125,6 +124,7 @@ public class InitGameViewImpl implements Screen, InitGameView {
     private SingleSubscriber<? super Integer> numberOfPlayersSingleSubscriber;
     private Runnable removeOnRewardedAdLoadedListener = () -> {};
     private Runnable removeOnRewardedAdFailedToLoadListener = () -> {};
+    private Runnable removeSafeAreaListener = () -> {};
     private ImageButton selectedLocaleFlag;
     private Table localeOptions;
     private Image splashTitle;
@@ -154,8 +154,8 @@ public class InitGameViewImpl implements Screen, InitGameView {
             nrPlayersDialog.setSize(DIALOG_WIDTH, DIALOG_HEIGHT);
             nrPlayersDialog.setScale(1f);
             nrPlayersDialog.setPosition(
-                    stage.getWidth() / 2f - nrPlayersDialog.getWidth() / 2f,
-                    stage.getHeight() / 2f - nrPlayersDialog.getHeight() / 2f + 20f
+                    VIEWPORT_WIDTH / 2f - nrPlayersDialog.getWidth() / 2f,
+                    VIEWPORT_HEIGHT / 2f - nrPlayersDialog.getHeight() / 2f + 20f
             );
             nrPlayersDialog.setSubscriber(sub);
         }).doOnSuccess(x -> {
@@ -231,17 +231,24 @@ public class InitGameViewImpl implements Screen, InitGameView {
         initLocaleFromPreferences();
         new InAppPurchaseManager().restoreFullGame().subscribe(this::offerFullGameOnLaunch);
         screenInitialized = true;
-        stage = new Stage(new FitViewport(VIEWPORT_WIDTH, VIEWPORT_HEIGHT));
+        stage = new Stage(ViewportLayout.createCenteredViewport());
+        removeSafeAreaListener.run();
+        removeSafeAreaListener = ViewportLayout.addSafeAreaListener(this::updateCornerLayout);
         CustomAssetManager.getTextureAsync(SPLASH).subscribe(texture -> {
             background = new Image(CustomAssetManager.getTexture(SPLASH));
-            background.setSize(VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
-            background.setOrigin(Align.center);
+            ViewportLayout.coverViewport(background, stage.getViewport());
 
             background.setScale(1.25f);
-            float width = ViewProperties.VIEWPORT_WIDTH * background.getScaleX() - ViewProperties.VIEWPORT_WIDTH;
-            float height = ViewProperties.VIEWPORT_HEIGHT * background.getScaleY() - ViewProperties.VIEWPORT_HEIGHT;
-            MyMoveToAction moveToAction = new MyMoveToAction(new Vector2(0, 0),
-                    () -> randomPointInRectangle(new Vector2(0, 0), width, height), 30f, 1.25f);
+            float baseLeft = ViewportLayout.left(stage.getViewport());
+            float baseBottom = ViewportLayout.bottom(stage.getViewport());
+            MyMoveToAction moveToAction = new MyMoveToAction(new Vector2(baseLeft, baseBottom),
+                    () -> {
+                        float left = ViewportLayout.left(stage.getViewport());
+                        float bottom = ViewportLayout.bottom(stage.getViewport());
+                        return randomPointInRectangle(new Vector2(left, bottom),
+                                ViewportLayout.width(stage.getViewport()) * 0.25f,
+                                ViewportLayout.height(stage.getViewport()) * 0.25f);
+                    }, 30f, 1.25f);
             background.addAction(Actions.repeat(RepeatAction.FOREVER,
                     moveToAction));
             stage.getRoot().addActorAt(0, background);
@@ -292,11 +299,11 @@ public class InitGameViewImpl implements Screen, InitGameView {
 
 
         noAdsButton = new NoAdsButton();
-        noAdsButton.setPosition(VIEWPORT_WIDTH - noAdsButton.getWidth() - 5, 5);
         stage.addActor(noAdsButton);
         initLocaleSelector();
         stage.addActor(selectedLocaleFlag);
         stage.addActor(localeOptions);
+        updateCornerLayout();
 
         if (GoogleServicesHolder.isTutorialPassed()) {
             stage.addActor(collectionButton);
@@ -606,7 +613,29 @@ public class InitGameViewImpl implements Screen, InitGameView {
 
     @Override
     public void resize(int width, int height) {
-        stage.getViewport().update(width, height, false);
+        ViewportLayout.updateCentered(stage.getViewport(), width, height);
+        InfoStage.resize(width, height);
+        if (background != null) {
+            ViewportLayout.coverViewportSize(background, stage.getViewport());
+        }
+        updateCornerLayout();
+    }
+
+    private void updateCornerLayout() {
+        if (stage == null) return;
+        Viewport viewport = stage.getViewport();
+        float safeLeft = ViewportLayout.safeLeft(viewport);
+        float safeRight = ViewportLayout.safeRight(viewport);
+        float safeBottom = ViewportLayout.safeBottom(viewport);
+        if (selectedLocaleFlag != null) {
+            selectedLocaleFlag.setPosition(safeLeft + 8f, safeBottom + 8f);
+        }
+        if (localeOptions != null) {
+            localeOptions.setPosition(safeLeft + 8f, safeBottom + 44f);
+        }
+        if (noAdsButton != null) {
+            noAdsButton.setPosition(safeRight - noAdsButton.getWidth() - 12f, safeBottom + 12f);
+        }
     }
 
     @Override
@@ -636,6 +665,8 @@ public class InitGameViewImpl implements Screen, InitGameView {
         removeOnRewardedAdLoadedListener = () -> {};
         removeOnRewardedAdFailedToLoadListener.run();
         removeOnRewardedAdFailedToLoadListener = () -> {};
+        removeSafeAreaListener.run();
+        removeSafeAreaListener = () -> {};
     }
 
     public void setController(InitGameController controller) {
@@ -649,15 +680,14 @@ public class InitGameViewImpl implements Screen, InitGameView {
 
     @Override
     public Completable displayChalkboard(String text, int positionX, int positionY, boolean waitOnClick) {
-        if (AzathothEndingDialog.TEXT_KEY.equals(text) || YigEndingDialog.TEXT_KEY.equals(text)) {
+        if (AncientOneEndingDialog.isEndingTextKey(text)) {
             if (chalkboard != null) {
                 chalkboard.remove();
             }
             if (ancientOneEndingDialog != null) {
                 ancientOneEndingDialog.remove();
             }
-            ancientOneEndingDialog = YigEndingDialog.TEXT_KEY.equals(text)
-                    ? new YigEndingDialog() : new AzathothEndingDialog();
+            ancientOneEndingDialog = AncientOneEndingDialog.createForTextKey(text);
             InfoStage.getChalkboardLayer().addActor(ancientOneEndingDialog);
             return ancientOneEndingDialog.awaitDismissal();
         }
@@ -734,8 +764,24 @@ public class InitGameViewImpl implements Screen, InitGameView {
     }
     @Override
     public void displayTouchBlocker(TouchBlockerData data) {
-        TouchBlocker touchBlocker = new TouchBlocker(data.getBlockerArea().getWidth(), data.getBlockerArea().getHeight());
-        touchBlocker.setPosition(data.getBlockerArea().getX(), data.getBlockerArea().getY());
+        boolean fullInfoStageBlocker = data.getBlockerTarget() == TouchBlockerData.BlockerTarget.INFO_STAGE
+                && data.getBlockerArea().getX() == 0
+                && data.getBlockerArea().getY() == 0
+                && data.getBlockerArea().getWidth() == VIEWPORT_WIDTH
+                && data.getBlockerArea().getHeight() == VIEWPORT_HEIGHT;
+        float blockerX = data.getBlockerArea().getX();
+        float blockerY = data.getBlockerArea().getY();
+        int blockerWidth = data.getBlockerArea().getWidth();
+        int blockerHeight = data.getBlockerArea().getHeight();
+        if (fullInfoStageBlocker) {
+            Viewport infoViewport = InfoStage.getStageSafe().getViewport();
+            blockerX = ViewportLayout.left(infoViewport);
+            blockerY = ViewportLayout.bottom(infoViewport);
+            blockerWidth = Math.round(ViewportLayout.width(infoViewport));
+            blockerHeight = Math.round(ViewportLayout.height(infoViewport));
+        }
+        TouchBlocker touchBlocker = new TouchBlocker(blockerWidth, blockerHeight);
+        touchBlocker.setPosition(blockerX, blockerY);
         if (data.getWindowLocation() != null) {
             float windowWidth = Math.max(104f, data.getWindowArea() == null ? 0f : data.getWindowArea().getWidth());
             float windowHeight = Math.max(104f, data.getWindowArea() == null ? 0f : data.getWindowArea().getHeight());
@@ -758,8 +804,22 @@ public class InitGameViewImpl implements Screen, InitGameView {
                         windowWidth, windowHeight);
             });
         } else if (data.getWindowArea() != null) {
-            touchBlocker.enableWindow(new Rectangle(data.getWindowArea().getX(), data.getWindowArea().getY(),
-                            data.getWindowArea().getWidth(), data.getWindowArea().getHeight()));
+            TouchBlockerData.Rectangle area = data.getWindowArea();
+            if (fullInfoStageBlocker && area.getX() == 0 && area.getY() == 0
+                    && area.getWidth() == VIEWPORT_WIDTH && area.getHeight() == VIEWPORT_HEIGHT) {
+                touchBlocker.enableWindow(new Rectangle(0, 0, blockerWidth, blockerHeight));
+            } else if (fullInfoStageBlocker) {
+                float winX = area.getX() - blockerX;
+                float winY = area.getY() - blockerY;
+                float winW = area.getX() + area.getWidth() >= VIEWPORT_WIDTH
+                        ? blockerWidth - winX : area.getWidth();
+                float winH = area.getY() + area.getHeight() >= VIEWPORT_HEIGHT
+                        ? blockerHeight - winY : area.getHeight();
+                touchBlocker.enableWindow(new Rectangle(winX, winY, winW, winH));
+            } else {
+                touchBlocker.enableWindow(new Rectangle(area.getX(), area.getY(),
+                        area.getWidth(), area.getHeight()));
+            }
         }
         if (data.isSemiTransparent()) {
             touchBlocker.setSemiTransparent();
@@ -941,7 +1001,7 @@ public class InitGameViewImpl implements Screen, InitGameView {
 
     private void restoreNoAdsButton() {
         if (noAdsButton == null || stage == null) return;
-        noAdsButton.setPosition(VIEWPORT_WIDTH - noAdsButton.getWidth() - 12f, 12f);
+        updateCornerLayout();
         stage.addActor(noAdsButton);
     }
 

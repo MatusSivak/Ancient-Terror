@@ -6,9 +6,14 @@ import rx.Single;
 import sk.sivak.eldritchhorror.core.commandqueue.AbstractCommand;
 import sk.sivak.eldritchhorror.core.commandqueue.CommandQueueFacadeImpl;
 import sk.sivak.eldritchhorror.core.commandqueue.CommandQueueImpl;
+import sk.sivak.eldritchhorror.core.constants.location.LocationId;
 import sk.sivak.eldritchhorror.core.eventlistener.ServicePlatform;
+import sk.sivak.eldritchhorror.core.eventtype.data.token.SpendData;
+import sk.sivak.eldritchhorror.core.service.BasicActionService;
 import sk.sivak.eldritchhorror.core.service.EncounterService;
+import sk.sivak.eldritchhorror.core.service.GameService;
 import sk.sivak.eldritchhorror.core.service.Service;
+import sk.sivak.eldritchhorror.core.service.TokenService;
 
 import java.lang.reflect.Proxy;
 import java.util.ArrayList;
@@ -33,6 +38,128 @@ public class LocationPaperOrderTest {
 
     @Test public void nestedHoldPreservesTheSamePaperOrder() {
         runScenario(true);
+    }
+
+    @Test public void sanFrancisco10HidesPaperWhileSelectingDestination() {
+        CommandQueueImpl.nullifyInstance();
+        CommandQueueImpl queue = CommandQueueImpl.get();
+        List<Throwable> errors = new ArrayList<>();
+        queue.setThrowableConsumer(errors::add);
+        events.clear();
+        paperOpen = false;
+        final boolean[] paperVisible = {false};
+
+        ServicePlatform p = ServicePlatform.get();
+        p.setService((Service) Proxy.newProxyInstance(Service.class.getClassLoader(),
+                new Class<?>[]{Service.class}, (proxy, method, args) -> {
+                    switch (method.getName()) {
+                        case "hold": facade.hold(); return null;
+                        case "release": facade.release(); return null;
+                        case "hideBackground": enqueue("hideBg", () -> {}); return null;
+                        case "showLocationBackground": enqueue("showBg", () -> {}); return null;
+                        case "convertToNull": return null;
+                        default: throw new AssertionError(method.getName());
+                    }
+                }));
+        p.setEncounterService((EncounterService) Proxy.newProxyInstance(EncounterService.class.getClassLoader(),
+                new Class<?>[]{EncounterService.class}, (proxy, method, args) -> {
+                    switch (method.getName()) {
+                        case "showTypewriterPaper":
+                            boolean isNew = (Boolean) args[0];
+                            enqueue(isNew ? "open" : "show", () -> { paperOpen = true; paperVisible[0] = true; });
+                            return null;
+                        case "hideTypewriterPaper":
+                            enqueue("hide", () -> { assertTrue(paperOpen); paperVisible[0] = false; });
+                            return null;
+                        case "typeHeader":
+                            enqueue("header", () -> assertTrue(paperVisible[0]));
+                            return null;
+                        case "typeFlavor":
+                            enqueue("flavor", () -> assertTrue("Flavor while paper hidden", paperVisible[0]));
+                            return null;
+                        case "typeInfo":
+                            enqueue("info", () -> assertTrue("Info while paper hidden", paperVisible[0]));
+                            return null;
+                        case "displayButtons": {
+                            String[] buttons = (String[]) args[0];
+                            int result = buttons.length == 2 ? 1 : 0; // Yes, then OK
+                            return Single.<Integer>create(sub -> {
+                                AbstractCommand<Object, Integer> cmd = new AbstractCommand<Object, Integer>() {
+                                    @Override public String getName() { return "buttons:" + buttons.length; }
+                                    @Override public Single<Integer> execute() {
+                                        return Single.fromCallable(() -> {
+                                            events.add("buttons:" + buttons.length);
+                                            assertTrue("Buttons while paper hidden", paperVisible[0]);
+                                            return result;
+                                        });
+                                    }
+                                };
+                                cmd.addOnCompletedListener(sub);
+                                facade.execute(cmd);
+                            });
+                        }
+                        case "finishTypewriterPaper":
+                            enqueue("finish", () -> { paperOpen = false; paperVisible[0] = false; });
+                            return null;
+                        default: throw new AssertionError(method.getName());
+                    }
+                }));
+        p.setTokenService((TokenService) Proxy.newProxyInstance(TokenService.class.getClassLoader(),
+                new Class<?>[]{TokenService.class}, (proxy, method, args) -> {
+                    if (method.getName().equals("spend")) {
+                        SpendData sd = new SpendData();
+                        sd.setHasEnough(true);
+                        sd.setPayAction(() -> enqueue("pay", () -> assertFalse("Paid while paper visible", paperVisible[0])));
+                        return Single.<SpendData>create(sub -> {
+                            AbstractCommand<Object, SpendData> cmd = new AbstractCommand<Object, SpendData>() {
+                                @Override public String getName() { return "spend"; }
+                                @Override public Single<SpendData> execute() {
+                                    return Single.fromCallable(() -> { events.add("spend"); return sd; });
+                                }
+                            };
+                            cmd.addOnCompletedListener(sub);
+                            facade.execute(cmd);
+                        });
+                    }
+                    throw new AssertionError(method.getName());
+                }));
+        p.setGameService((GameService) Proxy.newProxyInstance(GameService.class.getClassLoader(),
+                new Class<?>[]{GameService.class}, (proxy, method, args) -> {
+                    if (method.getName().equals("selectLocation")) {
+                        return Single.<LocationId>create(sub -> {
+                            AbstractCommand<Object, LocationId> cmd = new AbstractCommand<Object, LocationId>() {
+                                @Override public String getName() { return "selectLocation"; }
+                                @Override public Single<LocationId> execute() {
+                                    return Single.fromCallable(() -> {
+                                        events.add("selectLocation");
+                                        assertFalse("Typewriter paper must be hidden during selectLocation", paperVisible[0]);
+                                        return LocationId.LONDON;
+                                    });
+                                }
+                            };
+                            cmd.addOnCompletedListener(sub);
+                            facade.execute(cmd);
+                        });
+                    }
+                    throw new AssertionError(method.getName());
+                }));
+        p.setBasicActionService((BasicActionService) Proxy.newProxyInstance(BasicActionService.class.getClassLoader(),
+                new Class<?>[]{BasicActionService.class}, (proxy, method, args) -> {
+                    if (method.getName().equals("travelToLocation")) {
+                        enqueue("travel", () -> assertFalse("Travel before paper closed", paperOpen));
+                        return null;
+                    }
+                    throw new AssertionError(method.getName());
+                }));
+
+        new SanFrancisco10Encounter().executeWhole();
+        for (int frame = 0; frame < 50; frame++) queue.tick();
+        assertEquals("Queue errors: " + errors, 0, errors.size());
+        assertEquals(Arrays.asList(
+                "open", "header", "flavor", "info", "buttons:2",
+                "spend", "hide", "pay", "hideBg", "selectLocation",
+                "showBg", "show", "flavor", "buttons:1", "finish", "travel"), events);
+        assertFalse(paperOpen);
     }
 
     private void runScenario(boolean nested) {

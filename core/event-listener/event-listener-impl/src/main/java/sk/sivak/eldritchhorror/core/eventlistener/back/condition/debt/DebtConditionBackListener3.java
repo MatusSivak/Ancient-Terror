@@ -23,6 +23,8 @@ public class DebtConditionBackListener3 extends AbstractConditionBackListener{
     protected void execute() {
         TypewriterUtils.displayTestConditionButton(Stat.STRENGTH, 0, getConditionInfo(),
                 () -> {
+                    ServicePlatform.get().getService().hold();
+                    ServicePlatform.get().getEncounterService().typeFlavor("You bowl through the nearest bruiser and slip down a narrow side alley before the others can corner you. The collector writes the balance off as a bad investment.");
                     confirmInfos(
                             "[#GOOD]Discard this card[]").subscribe(() -> {
                         ServicePlatform.get().getService().hold();
@@ -30,8 +32,11 @@ public class DebtConditionBackListener3 extends AbstractConditionBackListener{
                         discardThisCard();
                         ServicePlatform.get().getService().release();
                     });
+                    ServicePlatform.get().getService().release();
                 },
                 () -> {
+                    ServicePlatform.get().getService().hold();
+                    ServicePlatform.get().getEncounterService().typeFlavor("Heavy blows rain down in the dark alley until you collapse against the wet cobblestones. By the time you drag yourself upright, your creditors consider the account settled.");
                     confirmInfos(
                             "[#BAD]Lose 3 Health[]",
                             "[#GOOD]Discard this card[]").subscribe(() -> {
@@ -41,6 +46,7 @@ public class DebtConditionBackListener3 extends AbstractConditionBackListener{
                         discardThisCard();
                         ServicePlatform.get().getService().release();
                     });
+                    ServicePlatform.get().getService().release();
                 });
     }
 

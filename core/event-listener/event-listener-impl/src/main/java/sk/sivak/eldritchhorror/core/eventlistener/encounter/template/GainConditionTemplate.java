@@ -57,9 +57,11 @@ public class GainConditionTemplate extends AbstractEncounterTemplate {
     }
 
     private void gain() {
+        ServicePlatform.get().getService().hold();
         ServicePlatform.get().getEncounterService().finishTypewriterPaper();
         ServicePlatform.get().getGameService().gainCondition(conditionId);
         onGainAction.run();
+        ServicePlatform.get().getService().release();
     }
 
     private static void typeFlavor(String flavor) {

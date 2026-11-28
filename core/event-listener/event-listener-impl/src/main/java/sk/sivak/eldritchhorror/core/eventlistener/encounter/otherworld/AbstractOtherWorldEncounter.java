@@ -91,9 +91,11 @@ public abstract class AbstractOtherWorldEncounter {
     protected static final Runnable NOTHING = () -> {};
 
     protected void finishAfterFlavor(String flavor) {
+        ServicePlatform.get().getService().hold();
         ServicePlatform.get().getEncounterService().typeFlavor(flavor);
         ServicePlatform.get().getEncounterService().displayButtons("OK").subscribe(button ->
                 ServicePlatform.get().getEncounterService().finishTypewriterPaper());
+        ServicePlatform.get().getService().release();
     }
 
     protected void selectReward(Runnable option1, Runnable option2) {

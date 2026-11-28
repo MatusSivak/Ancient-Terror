@@ -46,13 +46,14 @@ public class GreenMythosCard10Test {
     @Test public void choiceExplainsGateDiscardAndItsDoomConsequence() {
         new GreenMythosCard10().execute();
         assertTrue(selection.getTitleText().contains("Choose a Gate to discard"));
+        assertTrue(selection.getTitleText().contains("matches the current Omen"));
         assertTrue(selection.getTitleText().contains("advance Doom by 1"));
-        assertEquals(Arrays.asList("hold", "discardGate", "release"), effects);
+        assertEquals(Arrays.asList("hold", "discardGate", "advanceDoom", "release"), effects);
     }
-    @Test public void mismatchedColorStillAdvancesDoom() {
+    @Test public void mismatchedColorDoesNotAdvanceDoom() {
         selectedColor = GateColor.BLUE;
         new GreenMythosCard10().execute();
-        assertEquals(Arrays.asList("hold", "discardGate", "advanceDoom", "release"), effects);
+        assertEquals(Arrays.asList("hold", "discardGate", "release"), effects);
     }
     @Test public void noGatesCannotOpenAnUnanswerableChooser() {
         gates = Collections.emptyList();

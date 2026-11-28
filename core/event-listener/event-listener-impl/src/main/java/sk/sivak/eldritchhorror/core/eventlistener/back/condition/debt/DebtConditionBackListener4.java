@@ -24,6 +24,8 @@ public class DebtConditionBackListener4 extends AbstractConditionBackListener{
     protected void execute() {
         TypewriterUtils.displayTestConditionButton(Stat.LORE, 0, getConditionInfo(),
                 () -> {
+                    ServicePlatform.get().getService().hold();
+                    ServicePlatform.get().getEncounterService().typeFlavor("You recognize the soporific incense and trace a swift counter-sign, clearing the haze before it can take hold. The occultist lowers the censer and lets your debt expire.");
                     confirmInfos(
                             "[#GOOD]Discard this card[]").subscribe(() -> {
                         ServicePlatform.get().getService().hold();
@@ -31,8 +33,10 @@ public class DebtConditionBackListener4 extends AbstractConditionBackListener{
                         discardThisCard();
                         ServicePlatform.get().getService().release();
                     });
+                    ServicePlatform.get().getService().release();
                 },
                 () -> {
+                    ServicePlatform.get().getService().hold();
                     ServicePlatform.get().getEncounterService().typeFlavor("The pale smoke wipes the following days from your memory.");
                     confirmInfos(
                             "[#BAD]Gain an Amnesia Condition[]",
@@ -43,6 +47,7 @@ public class DebtConditionBackListener4 extends AbstractConditionBackListener{
                         discardThisCard();
                         ServicePlatform.get().getService().release();
                     });
+                    ServicePlatform.get().getService().release();
                 });
     }
 

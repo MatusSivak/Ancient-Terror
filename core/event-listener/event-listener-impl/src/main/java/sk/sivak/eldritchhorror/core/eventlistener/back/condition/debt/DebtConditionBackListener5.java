@@ -34,6 +34,8 @@ public class DebtConditionBackListener5 extends AbstractConditionBackListener{
     protected void execute() {
         TypewriterUtils.displayTestConditionButton(Stat.OBSERVATION, 0, getConditionInfo(),
                 () -> {
+                    ServicePlatform.get().getService().hold();
+                    ServicePlatform.get().getEncounterService().typeFlavor("You spot a service stair behind the laundry chute and slip past the cordon unseen. With no suspect to hold, the magistrate quietly drops the warrant.");
                     confirmInfos(
                             "[#GOOD]Discard this card[]").subscribe(() -> {
                         ServicePlatform.get().getService().hold();
@@ -41,6 +43,7 @@ public class DebtConditionBackListener5 extends AbstractConditionBackListener{
                         discardThisCard();
                         ServicePlatform.get().getService().release();
                     });
+                    ServicePlatform.get().getService().release();
                 },
                 () -> {
                     if (findAllies().isEmpty()) {
@@ -59,6 +62,7 @@ public class DebtConditionBackListener5 extends AbstractConditionBackListener{
                                 ServicePlatform.get().getService().hold();
                                 EncounterUtils.onSelectCardToDiscardByChoice(selectedAlly);
                                 ServicePlatform.get().getEncounterService().showTypewriterPaper(false);
+                                ServicePlatform.get().getEncounterService().typeFlavor("Your companion steps forward to draw the constables away, buying you just enough time to vanish down the street at the cost of their company.");
                                 TypewriterUtils.confirmInfos("[#GOOD]Discard this card.[]").subscribe(() -> {
                                     ServicePlatform.get().getService().hold();
                                     ServicePlatform.get().getEncounterService().finishTypewriterPaper();
@@ -79,6 +83,8 @@ public class DebtConditionBackListener5 extends AbstractConditionBackListener{
     }
 
     private void becomeDetained() {
+        ServicePlatform.get().getService().hold();
+        ServicePlatform.get().getEncounterService().typeFlavor("Uniformed officers block every exit before you reach the curb. Handcuffed and escorted into the patrol car, you are hauled off to face the magistrate.");
         confirmInfos(
                 "Move to the nearest City",
                 "[#BAD]Gain a Detained Condition[]",
@@ -105,6 +111,7 @@ public class DebtConditionBackListener5 extends AbstractConditionBackListener{
             discardThisCard();
             ServicePlatform.get().getService().release();
         });
+        ServicePlatform.get().getService().release();
     }
 
     private void discardThisCard() {

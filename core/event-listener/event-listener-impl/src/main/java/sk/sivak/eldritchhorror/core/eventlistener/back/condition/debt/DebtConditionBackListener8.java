@@ -25,11 +25,18 @@ public class DebtConditionBackListener8 extends AbstractConditionBackListener{
             advanceDoom();
         } else {
             TypewriterUtils.noYesQuestion("Gain a [#BAD]Dark Pact Condition?[]", this::advanceDoom, () -> {
-                ServicePlatform.get().getGameService().hold();
-                ServicePlatform.get().getEncounterService().finishTypewriterPaper();
-                ServicePlatform.get().getGameService().gainCondition(ConditionId.DARK_PACT);
-                discardThisCard();
-                ServicePlatform.get().getGameService().release();
+                ServicePlatform.get().getService().hold();
+                ServicePlatform.get().getEncounterService().typeFlavor("You sign the broker's black-bound ledger under the gaslamp. Your old debt is struck through in red ink, replaced by a far darker obligation.");
+                TypewriterUtils.confirmInfos(
+                        "[#BAD]Gain a Dark Pact Condition[]",
+                        "[#GOOD]Discard this card[]").subscribe(() -> {
+                    ServicePlatform.get().getGameService().hold();
+                    ServicePlatform.get().getEncounterService().finishTypewriterPaper();
+                    ServicePlatform.get().getGameService().gainCondition(ConditionId.DARK_PACT);
+                    discardThisCard();
+                    ServicePlatform.get().getGameService().release();
+                });
+                ServicePlatform.get().getService().release();
             });
         }
     }

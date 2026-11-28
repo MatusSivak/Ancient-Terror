@@ -268,7 +268,7 @@ public class DrawMythosCardAction extends AbstractHookableAction<Object, MythosC
             ServicePlatform.get().getEncounterService().typeInfo("No open " + color + " Gates.");
             return;
         }
-        TypewriterUtils.confirmInfos("1 Doom per " + color + " Gate.").subscribe(() -> {
+        TypewriterUtils.confirmInfos("Doom advances for each " + color + " Gate.").subscribe(() -> {
             unsetActiveInvestigator();
             ServicePlatform.get().getService().hold();
             ServicePlatform.get().getEncounterService().hideTypewriterPaper();

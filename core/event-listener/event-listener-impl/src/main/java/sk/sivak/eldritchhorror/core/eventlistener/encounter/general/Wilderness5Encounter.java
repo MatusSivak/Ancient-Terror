@@ -20,6 +20,7 @@ public class Wilderness5Encounter extends AbstractGeneralEncounter {
     private void onYes() {
         ServicePlatform.get().getTokenService().spend(1, 0, 0, 0).subscribe(
                 spendData -> {
+                    ServicePlatform.get().getService().hold();
                     if (spendData.hasEnough()) {
                         ServicePlatform.get().getEncounterService().typeFlavor(getTextBuilder().withPass().withFlavor().build());
                         TypewriterUtils.confirmInfos(
@@ -37,6 +38,7 @@ public class Wilderness5Encounter extends AbstractGeneralEncounter {
                         TypewriterUtils.confirmInfos("[#BAD]You don't have a Clue[]")
                                 .subscribe(() -> ServicePlatform.get().getEncounterService().finishTypewriterPaper());
                     }
+                    ServicePlatform.get().getService().release();
                 }
         );
     }

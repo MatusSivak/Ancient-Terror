@@ -12,7 +12,10 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import sk.sivak.eldritchhorror.core.view.components.tutorial.AncientOneEndingDialog;
+import sk.sivak.eldritchhorror.core.view.components.tutorial.CthulhuEndingDialog;
+import sk.sivak.eldritchhorror.core.view.components.tutorial.ShubNiggurathEndingDialog;
 import sk.sivak.eldritchhorror.core.view.components.tutorial.YigEndingDialog;
+import sk.sivak.eldritchhorror.core.view.components.tutorial.YogSothothEndingDialog;
 import sk.sivak.eldritchhorror.core.view.game.InfoStage;
 import sk.sivak.eldritchhorror.core.view.initgame.InitGameViewImpl;
 import sk.sivak.eldritchhorror.core.view.utils.UiText;
@@ -60,7 +63,7 @@ public class AzathothEndingPreview extends ApplicationAdapter {
                     });
             stage = InfoStage.getStageSafe();
             InitGameViewImpl view = new InitGameViewImpl();
-            for (String ancient : new String[]{"azathoth", "yig"}) {
+            for (String ancient : new String[]{"azathoth", "yig", "cthulhu", "shubNiggurath", "yogSothoth"}) {
             for (String language : new String[]{"en", "sk"}) {
                 setPreviewLanguage(language);
                 int[] completed = {0};
@@ -69,13 +72,19 @@ public class AzathothEndingPreview extends ApplicationAdapter {
                 AncientOneEndingDialog dialog = (AncientOneEndingDialog) InfoStage.getChalkboardLayer().getChildren().peek();
                 if (ancient.equals("yig") && !(dialog instanceof YigEndingDialog))
                     throw new AssertionError("Yig defeat did not route to its illustrated dialog");
+                if (ancient.equals("cthulhu") && !(dialog instanceof CthulhuEndingDialog))
+                    throw new AssertionError("Cthulhu defeat did not route to its illustrated dialog");
+                if (ancient.equals("shubNiggurath") && !(dialog instanceof ShubNiggurathEndingDialog))
+                    throw new AssertionError("Shub-Niggurath defeat did not route to its illustrated dialog");
+                if (ancient.equals("yogSothoth") && !(dialog instanceof YogSothothEndingDialog))
+                    throw new AssertionError("Yog-Sothoth defeat did not route to its illustrated dialog");
                 int previousPlays = soundPlays;
                 int previousStops = soundStops;
                 int previousDisposals = soundDisposals;
                 stage.act(1f);
                 stage.act(1f);
                 if (soundPlays != previousPlays + 1) throw new AssertionError("Opening sound must play once" );
-                if (!"sounds/ancient_one_ending.wav".equals(playedSoundPath))
+                if (!"sounds/ancient_one_ending.ogg".equals(playedSoundPath))
                     throw new AssertionError("Defeat played wrong cue: " + playedSoundPath);
                 Gdx.gl.glClearColor(0.18f, 0.2f, 0.19f, 1);
                 Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);

@@ -45,9 +45,11 @@ public abstract class AbstractGeneralEncounter {
     protected abstract void execute();
 
     protected void finishAfterFlavor(String flavor) {
+        ServicePlatform.get().getService().hold();
         ServicePlatform.get().getEncounterService().typeFlavor(flavor);
         ServicePlatform.get().getEncounterService().displayButtons("OK").subscribe(button ->
                 ServicePlatform.get().getEncounterService().finishTypewriterPaper());
+        ServicePlatform.get().getService().release();
     }
 
     protected void chooseReserveOrDeckReward(boolean reserveAvailable, Action0 gainFromReserve, Action0 gainFromDeck) {
