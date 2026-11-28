@@ -22,9 +22,6 @@ public class LoadViewAction implements Action<Object, Void> {
     public Single<Void> execute() {
         return Single.create(onSub -> {
 
-            ServicePlatform.get().getInitGameController().rewriteUnlockedAssets(saveData.getUnlockedAssets());
-            ServicePlatform.get().getInitGameController().rewriteUnlockedArtifacts(saveData.getUnlockedArtifacts());
-
             // Spawn Clues
             for (ClueInfo spawnedClue : ServicePlatform.get().getCluePool().getSpawnedClues()) {
                 ServicePlatform.get().getGameController().justSpawnClue(

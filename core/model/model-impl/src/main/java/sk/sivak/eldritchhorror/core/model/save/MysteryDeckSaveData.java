@@ -14,7 +14,7 @@ public class MysteryDeckSaveData implements SaveDataWrite.MysteryDeckSaveDataWri
     private int clueCredit;
     public int getClueCredit() { return clueCredit; }
     public void setClueCredit(int clueCredit) { this.clueCredit = clueCredit; }
-    private List<LocationId> pinLocations = new LinkedList<>();
+    private List<LocationId> pinLocations;
     private List<Integer> specialEncounterDeck = new LinkedList<>();
     public List<Integer> getSpecialEncounterDeck() { return specialEncounterDeck; }
     public void setSpecialEncounterDeck(List<Integer> deck) { specialEncounterDeck = deck; }

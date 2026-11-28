@@ -169,7 +169,16 @@ public class TestData {
     }
 
     public boolean isSuccessful() {
-        return count(diceRolls, diceRoll -> diceRoll.getScore() != DiceRoll.Score.BAD) + scoreBonus >= minScoreToBeSuccessful;
+        return getScore() >= minScoreToBeSuccessful;
+    }
+
+    public boolean hasFailedDice() {
+        for (DiceRoll diceRoll : diceRolls) {
+            if (diceRoll.getScore() == DiceRoll.Score.BAD) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public int getScore() {

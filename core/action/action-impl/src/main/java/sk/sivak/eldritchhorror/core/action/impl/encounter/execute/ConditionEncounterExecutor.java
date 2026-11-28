@@ -10,6 +10,7 @@ public class ConditionEncounterExecutor {
     public static void execute(ConditionEncounter input) {
         GoogleServicesHolder.getAnalyticsTracker().trackInteraction(ENCOUNTER, "Condition", input.getConditionInfo().getName());
         ServicePlatform.get().getService().hold();
+        ServicePlatform.get().getService().hideSelectEncounterTable();
         ServicePlatform.get().getEventListenerProvider().executeConditionBack(input.getConditionInfo());
         ServicePlatform.get().getEncounterService().endOfEncounter(input);
         ServicePlatform.get().getService().hideBackground();

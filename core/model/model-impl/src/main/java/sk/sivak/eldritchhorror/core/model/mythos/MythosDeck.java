@@ -107,11 +107,21 @@ public class MythosDeck implements MythosDeckWrite {
     public void load(MythosDeckSaveDataRead mythosDeckSaveData) {
         initAllAvailableMythosCards();
         drawnCardsCount = mythosDeckSaveData.getDrawnCardsCount();
+        if (mythosDeckSaveData.getSelectedMythosCards() == null) {
+            return;
+        }
         for (String savedSelectedMythosCard : mythosDeckSaveData.getSelectedMythosCards()) {
-            MythosCard selectedMythosCard = Stream.findFirstOrException(allAvailableMythosCards,
-                    mythosCard -> mythosCard.getClass().getSimpleName().equals(savedSelectedMythosCard));
-            selectedMythosCards.add(selectedMythosCard);
-            allAvailableMythosCards.remove(selectedMythosCard);
+            MythosCard selectedMythosCard = null;
+            for (MythosCard candidate : allAvailableMythosCards) {
+                if (candidate.getClass().getSimpleName().equals(savedSelectedMythosCard)) {
+                    selectedMythosCard = candidate;
+                    break;
+                }
+            }
+            if (selectedMythosCard != null) {
+                selectedMythosCards.add(selectedMythosCard);
+                allAvailableMythosCards.remove(selectedMythosCard);
+            }
         }
     }
 }

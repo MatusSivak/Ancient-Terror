@@ -136,12 +136,21 @@ public class AssetsDeck implements AssetsDeckWrite {
         }
         int amount = 4 - reserve.size();
         for (int i = 0; i < amount; i++) {
-            if (deck.size() == 0) {
+            reshuffleDiscardIfEmpty();
+            if (deck.isEmpty()) {
                 return;
             }
             AssetInfo asset = deck.remove(0);
             logger.info("Asset '" + asset.getName() + "' added to reserve.");
             reserve.add(asset);
+        }
+    }
+
+    private void reshuffleDiscardIfEmpty() {
+        if (deck.isEmpty() && !discard.isEmpty()) {
+            deck.addAll(discard);
+            discard.clear();
+            Collections.shuffle(deck);
         }
     }
 
@@ -167,7 +176,10 @@ public class AssetsDeck implements AssetsDeckWrite {
 
     @Override
     public void discard(InvestigatorId investigatorId, AssetInfo assetInfo) {
-        investigatorAssetsMap.get(investigatorId).remove(assetInfo);
+        List<AssetInfo> owned = investigatorAssetsMap.get(investigatorId);
+        if (owned != null) {
+            owned.remove(assetInfo);
+        }
         discard.add(assetInfo);
         logger.info("Investigator '" + investigatorId + "' discarded asset '" + assetInfo.getName() + "'.");
     }
@@ -241,6 +253,7 @@ public class AssetsDeck implements AssetsDeckWrite {
 
     @Override
     public AssetInfo findFirst() {
+        reshuffleDiscardIfEmpty();
         return deck.isEmpty() ? null : deck.get(0);
     }
 
@@ -304,14 +317,40 @@ public class AssetsDeck implements AssetsDeckWrite {
             }
         }
         for (Map.Entry<String, List<? extends AssetsDeckSaveDataRead.OwnedAssetSaveDataRead>> entry : saveData.getInvestigatorAssetsMap().entrySet()) {
+            InvestigatorId investigatorId;
+            try {
+                investigatorId = InvestigatorId.valueOf(entry.getKey());
+            } catch (IllegalArgumentException e) {
+                logger.warn("Skipping saved assets for unknown investigator: " + entry.getKey());
+                continue;
+            }
             for (AssetsDeckSaveDataRead.OwnedAssetSaveDataRead ownedAsset : entry.getValue()) {
-                AssetInfo assetInfo = Stream.findFirstOrException(deck, ai -> ai.getId().equals(ownedAsset.getAssetId()));
-                addToInvestigator(InvestigatorId.valueOf(entry.getKey()), assetInfo);
+                AssetInfo assetInfo = findInDeck(ownedAsset.getAssetId());
+                if (assetInfo == null) {
+                    assetInfo = instantiateFallbackAsset(ownedAsset.getAssetId());
+                }
+                if (assetInfo == null) {
+                    logger.warn("Skipping missing saved asset: " + ownedAsset.getAssetId());
+                    continue;
+                }
+                addToInvestigator(investigatorId, assetInfo);
                 if (ownedAsset.isDisabled()) {
                     disable(assetInfo);
                 }
                 deck.remove(assetInfo);
             }
+        }
+    }
+
+    private AssetInfo instantiateFallbackAsset(AssetId assetId) {
+        if (assetId == null) {
+            return null;
+        }
+        try {
+            return (AssetInfo) Class.forName(assetId.getAssetClassName()).newInstance();
+        } catch (Exception e) {
+            logger.warn("Unable to instantiate saved asset " + assetId, e);
+            return null;
         }
     }
 }

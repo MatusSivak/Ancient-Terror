@@ -110,6 +110,9 @@ public class AwakenCthulhuInitListener extends AncientOneInitListener {
 
         @Override
         public void onNotify(Integer amount) {
+            if (amount == null || amount <= 0) {
+                return;
+            }
             Question<Object> question = new Question<>();
             question.setOptions(Question.Option.okOption);
             question.setTitle("Cthulhu's power rises!");
@@ -184,14 +187,22 @@ public class AwakenCthulhuInitListener extends AncientOneInitListener {
             }
             Question<Object> confirmation = new Question<>();
             confirmation.setPortraitBeforeTitle(AncientOneId.CTHULHU);
-            confirmation.setTitle("The " + getActiveInvestigatorId().toString() + " becomes Delayed and loses one Sanity. Cthulhu's power rises!");
+            confirmation.setTitle("The " + investigatorId.toString() + " becomes Delayed and loses one Sanity. Cthulhu's power rises!");
             confirmation.setOptions(Question.Option.okOption);
+            InvestigatorId previousActive = getActiveInvestigatorId();
             ServicePlatform.get().getGameService().ask(confirmation).subscribe(ok -> {
                 ServicePlatform.get().getService().hold();
-                DelayedData delayedData = new DelayedData(getActiveInvestigatorId(), true);
+                boolean switched = previousActive != investigatorId;
+                if (switched) {
+                    ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(investigatorId);
+                }
+                DelayedData delayedData = new DelayedData(investigatorId, true);
                 ServicePlatform.get().getInvestigatorService().becomeDelayed(delayedData);
                 ServicePlatform.get().getTokenService().loseSanity(1);
                 ServicePlatform.get().getDoomOmenService().increaseAncientOnePower(1);
+                if (switched && previousActive != null) {
+                    ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(previousActive);
+                }
                 ServicePlatform.get().getService().convertTo(Void.class, () -> null);
                 ServicePlatform.get().getService().release();
             });

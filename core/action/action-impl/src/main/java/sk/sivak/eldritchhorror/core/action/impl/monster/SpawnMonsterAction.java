@@ -40,14 +40,17 @@ public class SpawnMonsterAction extends AbstractHookableAction<SpawnMonsterData,
         if (monsterInfo == null) {
             Question<Object> question = new Question<>();
             question.setOptions(Question.Option.okOption);
-            AbstractMonsterInfo notFoundMonster;
-            try {
-                notFoundMonster = (AbstractMonsterInfo) Class.forName(((NonEpicMonsterId)input.getMonsterId()).getMonsterClassName()).newInstance();
-            } catch (Exception e) {
-                throw new IllegalArgumentException(input.getMonsterId().toString());
+            if (input.getMonsterId() instanceof NonEpicMonsterId) {
+                try {
+                    AbstractMonsterInfo notFoundMonster = (AbstractMonsterInfo) Class.forName(
+                            ((NonEpicMonsterId) input.getMonsterId()).getMonsterClassName()).newInstance();
+                    question.setPortraitBeforeTitle(notFoundMonster);
+                } catch (Exception e) {
+                    logger.warn("Unable to load portrait for unavailable monster " + input.getMonsterId(), e);
+                }
             }
-            question.setPortraitBeforeTitle(notFoundMonster);
-            question.setTitle("There are no more " + input.getMonsterId().asString()+ "s available.");
+            String label = input.getMonsterId() != null ? input.getMonsterId().asString() + "s" : "Monsters";
+            question.setTitle("There are no more " + label + " available.");
             ServicePlatform.get().getGameController().ask(question).subscribe(ok -> {
                 ss.onSuccess(input);
             });

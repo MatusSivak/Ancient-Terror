@@ -26,21 +26,52 @@ class DiscoveredRepositoryTemplate<E extends Enum<E>, I extends HasManyValues<E>
         this.keyName = keyName;
     }
 
+    private static final String V2_PREFIX = "V2:";
+
     void saveData(List<E> discovered) {
-        this.discovered = discovered;
-        byte[] indexesOfDiscovered = new byte[discovered.size()];
+        this.discovered = new LinkedList<>(discovered);
+        StringBuilder sb = new StringBuilder(V2_PREFIX);
         for (int i = 0; i < discovered.size(); i++) {
-            indexesOfDiscovered[i] = (byte)discovered.get(i).ordinal();
+            if (i > 0) {
+                sb.append(',');
+            }
+            sb.append(discovered.get(i).name());
         }
-        preferences.putString(getKeyName(), new String(Base64Coder.encode(indexesOfDiscovered)));
+        preferences.putString(getKeyName(), sb.toString());
         preferences.flush();
     }
 
     private List<E> loadData() {
         List<E> loaded = new LinkedList<>();
+        String stored = preferences.getString(getKeyName());
+        if (stored == null || stored.isEmpty()) {
+            this.discovered = loaded;
+            return loaded;
+        }
         E[] values = isEnum.values();
-        for (byte index : Base64Coder.decode(preferences.getString(getKeyName()))) {
-            loaded.add(values[index]);
+        if (stored.startsWith(V2_PREFIX)) {
+            String payload = stored.substring(V2_PREFIX.length());
+            if (!payload.isEmpty()) {
+                for (String token : payload.split(",")) {
+                    if (token.isEmpty()) {
+                        continue;
+                    }
+                    for (E value : values) {
+                        if (value.name().equals(token)) {
+                            loaded.add(value);
+                            break;
+                        }
+                    }
+                }
+            }
+            this.discovered = loaded;
+            return loaded;
+        }
+        for (byte raw : Base64Coder.decode(stored)) {
+            int index = raw & 0xFF;
+            if (index < values.length) {
+                loaded.add(values[index]);
+            }
         }
         this.discovered = loaded;
         return loaded;

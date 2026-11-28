@@ -30,7 +30,10 @@ public class SpawnCluesAction extends AbstractHookableAction<Integer, List<ClueI
     @Override
     protected void onExecute(SingleSubscriber<? super List<ClueInfo>> ss) {
         for (int i = 0; i < input; i++) {
-            output.add(ServicePlatform.get().getCluePool().spawnClue());
+            ClueInfo spawned = ServicePlatform.get().getCluePool().spawnClue();
+            if (spawned != null) {
+                output.add(spawned);
+            }
         }
 
         if (quick) {

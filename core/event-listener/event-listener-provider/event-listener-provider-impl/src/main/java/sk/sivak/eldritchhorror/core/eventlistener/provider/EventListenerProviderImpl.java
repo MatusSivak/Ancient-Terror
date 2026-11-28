@@ -261,6 +261,7 @@ public class EventListenerProviderImpl implements EventListenerProvider {
         shubNiggurathInitListener = new ShubNiggurathInitListener();
         yogSothothInitListener = new YogSothothInitListener();
         awakenShubNiggurathInitListener = new AwakenShubNiggurathInitListener();
+        yigInitListener = null;
         monsterListenersMap = new HashMap<>();
         mysteryListenerMap = new HashMap<>();
     }

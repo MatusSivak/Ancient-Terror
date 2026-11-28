@@ -26,12 +26,12 @@ public class CheckDefeatedBeforeShowingPaperAction implements Action<Object, Obj
             onSub.onSuccess(input);
             return;
         }
-        List<? extends InvestigatorWrite> onBoardInvestigators = ServicePlatform.get().getInvestigators().getOnBoardInvestigators();
-        for (InvestigatorRead investigator : onBoardInvestigators) {
+        List<? extends InvestigatorRead> selectedInvestigators = ServicePlatform.get().getInvestigators().getSelectedInvestigators();
+        for (InvestigatorRead investigator : new java.util.LinkedList<>(selectedInvestigators)) {
             execute(investigator);
         }
         InvestigatorWrite activeInvestigator = ServicePlatform.get().getInvestigators().getActiveInvestigator();
-        if (activeInvestigator == null || !onBoardInvestigators.contains(activeInvestigator) &&
+        if (activeInvestigator == null || !selectedInvestigators.contains(activeInvestigator) &&
                 (activeInvestigator.getCurrentSanity() <= 0 ||
                 activeInvestigator.getCurrentHealth() <= 0)) {
             ServicePlatform.get().getService().hold();
@@ -57,11 +57,33 @@ public class CheckDefeatedBeforeShowingPaperAction implements Action<Object, Obj
         }
 
         InvestigatorWrite activeInvestigator = ServicePlatform.get().getInvestigators().getActiveInvestigator();
+        if (investigator.isLostInTimeAndSpace()) {
+            devourLostInvestigator(investigator, activeInvestigator == investigator);
+            return;
+        }
         if (activeInvestigator == investigator) {
             defeatActiveInvestigator(investigator, defeatedByHealth);
         } else {
             defeatNotActiveInvestigator(investigator, defeatedByHealth);
         }
+    }
+
+    private void devourLostInvestigator(InvestigatorRead investigator, boolean isActive) {
+        ServicePlatform.get().getService().hold();
+        if (isActive) {
+            ServicePlatform.get().getService().addEventCommand(in -> {
+                ServicePlatform.get().getService().startInsertingAfterCommand("INSERT_DEFEAT_SEQUENCE_POINT");
+                ServicePlatform.get().getService().hold();
+                ServicePlatform.get().getInvestigatorService().devourInvestigator(investigator.getInfo().getInvestigatorId());
+                ServicePlatform.get().getService().release();
+                ServicePlatform.get().getService().endInsertingAtCommand();
+            });
+            finishTypewriterPaper();
+            ServicePlatform.get().getService().skipAfterEvent(BeforeAfterEvent.END_OF_ENCOUNTER, null);
+        } else {
+            ServicePlatform.get().getInvestigatorService().devourInvestigator(investigator.getInfo().getInvestigatorId());
+        }
+        ServicePlatform.get().getService().release();
     }
 
     private void defeatActiveInvestigator(InvestigatorRead investigator, Boolean defeatedByHealth) {

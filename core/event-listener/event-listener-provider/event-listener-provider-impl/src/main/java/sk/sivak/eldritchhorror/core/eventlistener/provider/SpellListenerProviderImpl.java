@@ -100,6 +100,9 @@ public class SpellListenerProviderImpl implements SpellListenerProvider {
 
     @Override
     public void unregister(SpellInfo spellInfo) {
-        registeredListenersMap.get(spellInfo).unregister();
+        AbstractSpellListener<? extends SpellInfo> listener = registeredListenersMap.remove(spellInfo);
+        if (listener != null) {
+            listener.unregister();
+        }
     }
 }

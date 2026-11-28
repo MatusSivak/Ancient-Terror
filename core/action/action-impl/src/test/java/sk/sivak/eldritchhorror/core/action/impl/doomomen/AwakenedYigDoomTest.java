@@ -113,6 +113,11 @@ public class AwakenedYigDoomTest {
         awake=true;id=AncientOneId.CTHULHU;doom=3;advance(1);assertEquals(2,doom);
         new RetreatDoomAction().execute().subscribe();assertEquals(3,doom);
     }
+    @Test public void normalAdvanceClampsAtZeroAndAwakenedNonYigDoesNotRetreatFromZero() {
+        awake=false;id=AncientOneId.AZATHOTH;doom=1;advance(3);assertEquals(0,doom);
+        awake=true;id=AncientOneId.CTHULHU;doom=0;calls.clear();
+        new RetreatDoomAction().execute().subscribe();assertEquals(0,doom);assertTrue(calls.isEmpty());
+    }
     @Test public void loadingOldTokensPreservesTimeAndDoesNotResetNewSaves() {
         power=5;doom=0;load();assertEquals(-5,doom);assertEquals(0,power);
         doom=-3;load();assertEquals(-3,doom);

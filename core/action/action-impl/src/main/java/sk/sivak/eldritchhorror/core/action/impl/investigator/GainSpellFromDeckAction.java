@@ -26,7 +26,7 @@ public class GainSpellFromDeckAction extends AbstractHookableAction<GainSpellFro
     @Override
     protected void onExecute(SingleSubscriber<? super GainSpellFromDeckData> ss) {
         SpellsDeckWrite spellsDeck = ServicePlatform.get().getSpellsDeck();
-        if (!spellsDeck.hasSpell(input.getInvestigatorId(), input.getSpellId())) {
+        if (spellsDeck.canGetSpellId(input.getInvestigatorId(), input.getSpellId())) {
             SpellInfo spellInfo = spellsDeck.gainSpell(input.getSpellId(), input.getInvestigatorId());
             ServicePlatform.get().getSpellListenerProvider().getSpellListener(spellInfo).register(spellInfo, input.getInvestigatorId());
             ss.onSuccess(input);

@@ -51,4 +51,39 @@ public class SaveLoadCompatibilityTest {
             assertFalse(contents[0].contains("retiredRoleFlag"));
         } finally { Gdx.files = previous; }
     }
+
+    @Test public void atomicSaveWritesViaTempAndFallsBackToBackupWhenPrimaryIsCorrupt() throws Exception {
+        Files previous = Gdx.files;
+        java.io.File tempDir = java.nio.file.Files.createTempDirectory("save-load-atomic").toFile();
+        Gdx.files = (Files) Proxy.newProxyInstance(Files.class.getClassLoader(), new Class[]{Files.class},
+                (proxy, method, args) -> {
+                    if ("local".equals(method.getName()) && args != null && args.length == 1) {
+                        return new FileHandle(new java.io.File(tempDir, (String) args[0]));
+                    }
+                    return null;
+                });
+        try {
+            SaveLoadGameHelper helper = new SaveLoadGameHelper();
+            sk.sivak.eldritchhorror.core.model.save.ModelSaveData first = new sk.sivak.eldritchhorror.core.model.save.ModelSaveData();
+            first.setCurrentRound(4);
+            first.setInvestigatorCount(2);
+            helper.save(first);
+
+            sk.sivak.eldritchhorror.core.model.save.ModelSaveData second = new sk.sivak.eldritchhorror.core.model.save.ModelSaveData();
+            second.setCurrentRound(5);
+            second.setInvestigatorCount(2);
+            helper.save(second);
+
+            // Corrupt primary save.json and verify load() recovers from save.json.bak.
+            new FileHandle(new java.io.File(tempDir, "save.json")).writeString("{corrupt", false);
+            sk.sivak.eldritchhorror.core.model.save.ModelSaveData recovered =
+                    helper.load(sk.sivak.eldritchhorror.core.model.save.ModelSaveData.class);
+            assertNotNull(recovered);
+            assertEquals(4, recovered.getCurrentRound());
+        } finally {
+            Gdx.files = previous;
+            for (java.io.File f : tempDir.listFiles()) f.delete();
+            tempDir.delete();
+        }
+    }
 }

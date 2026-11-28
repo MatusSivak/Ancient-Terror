@@ -39,6 +39,7 @@ public class Model implements ModelWrite {
         currentRound = 1;
         playTime.restore(0L);
         reckoningTriggered = false;
+        mythosCardTextEffect = false;
     }
 
     @Override
@@ -122,6 +123,8 @@ public class Model implements ModelWrite {
     public void load(ModelSaveDataRead saveData) {
         currentRound = saveData.getCurrentRound();
         playTime.restore(saveData.getPlayTimeMillis());
+        reckoningTriggered = false;
+        mythosCardTextEffect = false;
         initReferenceCard(saveData.getInvestigatorCount());
         if (saveData.getDifficulty() != null) {
             switch (saveData.getDifficulty()) {

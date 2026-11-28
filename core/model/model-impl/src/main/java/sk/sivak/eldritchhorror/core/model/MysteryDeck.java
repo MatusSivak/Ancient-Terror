@@ -72,31 +72,44 @@ public class MysteryDeck implements MysteryDeckWrite {
     public MysteryDeckSaveData save() {
         MysteryDeckSaveData mysteryDeckSaveData = new MysteryDeckSaveData();
         mysteryDeckSaveData.setSolvedMysteries(solvedMysteries);
-        mysteryDeckSaveData.setProgress(currentMysteryCard.getProgress());
-        mysteryDeckSaveData.setSpecialEncounterDeck(new LinkedList<>(currentMysteryCard.getSpecialEncounterDeck()));
-        mysteryDeckSaveData.setClueCredit(currentMysteryCard.getClueCredit());
-        mysteryDeckSaveData.setPinLocations(new LinkedList<>(currentMysteryCard.getPinLocations()));
-        List<MysteryCardId> mysteryCards = Stream.collectToList(Stream.map(this.mysteryCards, MysteryCardInfo::getMysteryCardId));
-        mysteryCards.add(0, currentMysteryCard.getMysteryCardId());
-        mysteryDeckSaveData.setMysteryCards(mysteryCards);
+        List<MysteryCardId> savedCards = Stream.collectToList(Stream.map(this.mysteryCards, MysteryCardInfo::getMysteryCardId));
+        if (currentMysteryCard != null) {
+            mysteryDeckSaveData.setProgress(currentMysteryCard.getProgress());
+            mysteryDeckSaveData.setSpecialEncounterDeck(new LinkedList<>(currentMysteryCard.getSpecialEncounterDeck()));
+            mysteryDeckSaveData.setClueCredit(currentMysteryCard.getClueCredit());
+            List<sk.sivak.eldritchhorror.core.constants.location.LocationId> pinLocations = currentMysteryCard.getPinLocations();
+            mysteryDeckSaveData.setPinLocations(pinLocations != null ? new LinkedList<>(pinLocations) : new LinkedList<>());
+            savedCards.add(0, currentMysteryCard.getMysteryCardId());
+        }
+        mysteryDeckSaveData.setMysteryCards(savedCards);
         return mysteryDeckSaveData;
     }
 
     @Override
     public void load(MysteryDeckSaveDataRead saveData) {
         List<MysteryCardInfo> newMysteryCards = new LinkedList<>();
-        for (MysteryCardId mysteryCardId : saveData.getMysteryCards()) {
-            MysteryCardInfo foundMysteryCard = Stream.findFirstOrException(mysteryCards,
-                    mysteryCardInfo -> mysteryCardInfo.getMysteryCardId().equals(mysteryCardId));
-            newMysteryCards.add(foundMysteryCard);
+        if (saveData.getMysteryCards() != null) {
+            for (MysteryCardId mysteryCardId : saveData.getMysteryCards()) {
+                for (MysteryCardInfo mysteryCardInfo : mysteryCards) {
+                    if (mysteryCardInfo.getMysteryCardId().equals(mysteryCardId)) {
+                        newMysteryCards.add(mysteryCardInfo);
+                        break;
+                    }
+                }
+            }
         }
         mysteryCards = newMysteryCards;
         solvedMysteries = saveData.getSolvedMysteries();
-        mysteryCards.get(0).setClueCredit(saveData.getClueCredit());
-        if (saveData.getSpecialEncounterDeck() != null)
-            mysteryCards.get(0).getSpecialEncounterDeck().addAll(saveData.getSpecialEncounterDeck());
-        if (mysteryCards.get(0).getPinLocations() != null && !mysteryCards.get(0).getPinLocations().isEmpty()) {
-            mysteryCards.get(0).setPinLocationsSupplier(saveData::getPinLocations);
+        if (!mysteryCards.isEmpty()) {
+            mysteryCards.get(0).setClueCredit(saveData.getClueCredit());
+            if (saveData.getSpecialEncounterDeck() != null) {
+                mysteryCards.get(0).getSpecialEncounterDeck().addAll(saveData.getSpecialEncounterDeck());
+            }
+            if (saveData.getPinLocations() != null
+                    && mysteryCards.get(0).getPinLocations() != null
+                    && !mysteryCards.get(0).getPinLocations().isEmpty()) {
+                mysteryCards.get(0).setPinLocationsSupplier(saveData::getPinLocations);
+            }
         }
     }
 }

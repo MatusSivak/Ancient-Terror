@@ -54,7 +54,6 @@ public class ImproveSkillAction extends AbstractHookableAction<Stat, Stat> {
         ServicePlatform.get().getGameService().ask(question).subscribe(answer -> {
             ServicePlatform.get().getGameController().hideImproveSkillTable().subscribe();
             ServicePlatform.get().getService().convertTo(Stat.class, () -> null);
-            ss.onSuccess(null);
         });
         ss.onSuccess(null);
     }

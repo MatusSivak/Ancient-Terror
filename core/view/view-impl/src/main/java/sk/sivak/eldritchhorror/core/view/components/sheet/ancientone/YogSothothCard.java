@@ -180,16 +180,11 @@ public class YogSothothCard extends VisTable implements AncientOneCard{
     private Table createTopLeftPart(AncientOneInfo ancientOneInfo) {
         VisTable table = new VisTable();
 
-        Label nameLabel = createNameLabel(get(ancientOneInfo.getName()));
-        Label altNameLabel = createNiceLabel("-"+get(ancientOneInfo.getAltName())+"-");
-
-        Image ancientOneLabel = new Image(CustomAssetManager.getTexture(ANCIENT_ONE_LABEL));
-        ancientOneLabel.setScaling(Scaling.fit);
+        Label titleLabel = AncientOneStyles.title(get(ancientOneInfo.getName()));
+        Label altNameLabel = createNiceLabel("-" + get(ancientOneInfo.getAltName()) + "-");
 
         float width = 350;
-        table.add(ancientOneLabel).width(width* SCALE).height(171 * (width*SCALE / 896f)).align(Align.bottom);
-        table.row();
-        table.add(nameLabel).width(width * SCALE);
+        table.add(titleLabel).width(width * SCALE).align(Align.bottom);
         table.row();
         table.add(altNameLabel).width(width * SCALE);
         table.row();

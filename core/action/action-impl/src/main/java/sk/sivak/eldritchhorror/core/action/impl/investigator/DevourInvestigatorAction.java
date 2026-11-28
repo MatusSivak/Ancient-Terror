@@ -29,6 +29,7 @@ public class DevourInvestigatorAction extends AbstractHookableAction<Object, Voi
 
     @Override
     protected void onExecute(SingleSubscriber<? super Void> ss) {
+        boolean wasActive = ServicePlatform.get().getInvestigators().getActiveInvestigatorId() == investigatorId;
         ServicePlatform.get().getService().hold();
         ServicePlatform.get().getDoomOmenService().advanceDoom();
         ServicePlatform.get().getEventListenerProvider().unregisterInvestigatorListeners(investigatorId);
@@ -37,11 +38,16 @@ public class DevourInvestigatorAction extends AbstractHookableAction<Object, Voi
         discardConditions(investigatorId);
         discardSpells(investigatorId);
         discardClues(investigatorId);
-        ServicePlatform.get().getInvestigatorService().changeActiveInvestigator();
+        ServicePlatform.get().getService().addEventCommand(in -> {
+            ServicePlatform.get().getInvestigators().devourInvestigator(investigatorId);
+            ServicePlatform.get().getPerformedActions().clearFreeActions(investigatorId);
+            ServicePlatform.get().getPerformedEncounters().disableAnotherEncounter(investigatorId);
+        });
+        if (wasActive) {
+            ServicePlatform.get().getInvestigatorService().changeActiveInvestigator();
+        }
         ServicePlatform.get().getService().convertToNull();
         ServicePlatform.get().getService().release();
-
-        ServicePlatform.get().getInvestigators().devourInvestigator(investigatorId);
 
         ServicePlatform.get().getGameController().devourInvestigator(investigatorId).subscribe(() -> {
             ss.onSuccess(null);

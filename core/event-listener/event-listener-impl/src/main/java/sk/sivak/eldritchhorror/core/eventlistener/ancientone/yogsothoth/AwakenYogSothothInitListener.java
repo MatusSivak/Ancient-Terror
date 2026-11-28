@@ -174,6 +174,9 @@ public class AwakenYogSothothInitListener extends AncientOneInitListener {
 
         @Override
         public void onNotify(Integer amount) {
+            if (amount == null || amount <= 0) {
+                return;
+            }
             Question<Object> question = new Question<>();
             question.setOptions(Question.Option.okOption);
             question.setTitle("Yog-Sothoth's power rises!");

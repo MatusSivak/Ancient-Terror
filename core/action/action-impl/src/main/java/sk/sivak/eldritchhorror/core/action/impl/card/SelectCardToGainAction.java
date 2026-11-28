@@ -99,11 +99,13 @@ public class SelectCardToGainAction extends AbstractHookableAction<GainCardData,
     private void gainSpellById() {
         InvestigatorId activeInvestigatorId = ServicePlatform.get().getInvestigators().getActiveInvestigatorId();
         SpellsDeckWrite spellsDeck = ServicePlatform.get().getSpellsDeck();
-        if (!spellsDeck.hasSpell(activeInvestigatorId, input.getSpellId())) {
+        if (spellsDeck.hasSpell(activeInvestigatorId, input.getSpellId())) {
+            displayCannotGainCard(activeInvestigatorId + " cannot gain another " + input.getSpellId().asString() + " Spell");
+        } else if (!spellsDeck.canGetSpellId(activeInvestigatorId, input.getSpellId())) {
+            displayCannotGainCard("There is no " + input.getSpellId().asString() + " Spell in the deck.");
+        } else {
             SpellInfo spellInfo = spellsDeck.gainSpell(input.getSpellId(), activeInvestigatorId);
             ss.onSuccess(new GainedCardData(spellInfo, GainedCardData.CardType.SPELL, input.isConfirmRequired()));
-        } else {
-            displayCannotGainCard(activeInvestigatorId + " cannot gain another " + input.getSpellId().asString() + " Spell");
         }
     }
 
@@ -134,6 +136,10 @@ public class SelectCardToGainAction extends AbstractHookableAction<GainCardData,
         ArtifactsDeckWrite artifactsDeck = ServicePlatform.get().getArtifactsDeck();
 
         ArtifactInfo artifactInfo = artifactsDeck.gainRandomArtifact();
+        if (artifactInfo == null) {
+            displayCannotGainCard("There are no more Artifacts available.");
+            return;
+        }
         artifactsDeck.addToInvestigator(activeInvestigatorId, artifactInfo);
         ss.onSuccess(new GainedCardData(artifactInfo, GainedCardData.CardType.ARTIFACT, input.isConfirmRequired()));
     }
@@ -143,6 +149,10 @@ public class SelectCardToGainAction extends AbstractHookableAction<GainCardData,
         ArtifactsDeckWrite artifactsDeck = ServicePlatform.get().getArtifactsDeck();
 
         ArtifactInfo artifactInfo = artifactsDeck.findFirst(assetTrait);
+        if (artifactInfo == null) {
+            displayCannotGainCard("There are no more " + assetTrait.asString() + " Artifacts available.");
+            return;
+        }
 
         if (artifactsDeck.removeFromDeck(artifactInfo.getId()) != null) {
             artifactsDeck.addToInvestigator(activeInvestigatorId, artifactInfo);

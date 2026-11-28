@@ -130,6 +130,11 @@ public class SpellsDeck implements SpellsDeckWrite {
     }
 
     @Override
+    public boolean canGetSpellId(InvestigatorId investigatorId, SpellId spellId) {
+        return canGainSpell(si -> si.getId() == spellId, investigatorId);
+    }
+
+    @Override
     public boolean canGetTrait(InvestigatorId investigatorId, SpellTrait trait) {
         return canGainSpell(ci -> ci.getTraits().contains(trait), investigatorId);
     }
@@ -161,7 +166,11 @@ public class SpellsDeck implements SpellsDeckWrite {
 
     @Override
     public void discard(InvestigatorId investigatorId, SpellInfo spellInfo) {
-        investigatorSpellsMap.get(investigatorId).remove(spellInfo);
+        List<SpellInfo> owned = investigatorSpellsMap.get(investigatorId);
+        if (owned != null) {
+            owned.remove(spellInfo);
+        }
+        enable(spellInfo);
         deck.add(spellInfo);
         Collections.shuffle(deck);
         logger.info("Investigator '" + investigatorId + "' discarded spell '" + spellInfo.getName() + "'.");
@@ -215,12 +224,26 @@ public class SpellsDeck implements SpellsDeckWrite {
     @Override
     public void load(SpellsDeckSaveDataRead saveData) {
         createDeck();
-
+        if (saveData.getInvestigatorSpellInfoMap() == null) {
+            return;
+        }
         for (Map.Entry<String, List<? extends SpellsDeckSaveDataRead.SpellInfoSaveDataRead>> entry : saveData.getInvestigatorSpellInfoMap().entrySet()) {
+            InvestigatorId investigatorId;
+            try {
+                investigatorId = InvestigatorId.valueOf(entry.getKey());
+            } catch (IllegalArgumentException e) {
+                logger.warn("Skipping saved spells for unknown investigator: " + entry.getKey());
+                continue;
+            }
+            if (entry.getValue() == null) {
+                continue;
+            }
             for (SpellsDeckSaveDataRead.SpellInfoSaveDataRead ownedSpell : entry.getValue()) {
-                SpellInfo spellInfo = Stream.findFirstOrException(deck,
-                        ai -> ai.getId().equals(ownedSpell.getSpellId()) && ai.getSpellBack().getSpellBackId() == ownedSpell.getSpellBackId());
-                InvestigatorId investigatorId = InvestigatorId.valueOf(entry.getKey());
+                SpellInfo spellInfo = findSavedSpell(ownedSpell);
+                if (spellInfo == null) {
+                    logger.warn("Skipping missing saved spell: " + ownedSpell.getSpellId());
+                    continue;
+                }
                 List<SpellInfo> existingSpells = getOrDefault(investigatorSpellsMap, investigatorId, new LinkedList<>());
                 existingSpells.add(spellInfo);
                 if (ownedSpell.isDisabled()) {
@@ -230,5 +253,23 @@ public class SpellsDeck implements SpellsDeckWrite {
                 investigatorSpellsMap.put(investigatorId, existingSpells);
             }
         }
+    }
+
+    private SpellInfo findSavedSpell(SpellsDeckSaveDataRead.SpellInfoSaveDataRead ownedSpell) {
+        if (ownedSpell.getSpellId() == null) {
+            return null;
+        }
+        SpellInfo sameIdFallback = null;
+        for (SpellInfo candidate : deck) {
+            if (candidate.getId().equals(ownedSpell.getSpellId())) {
+                if (candidate.getSpellBack().getSpellBackId() == ownedSpell.getSpellBackId()) {
+                    return candidate;
+                }
+                if (sameIdFallback == null) {
+                    sameIdFallback = candidate;
+                }
+            }
+        }
+        return sameIdFallback;
     }
 }

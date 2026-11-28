@@ -44,12 +44,14 @@ public class UnlockedAssetsRepository  {
     public void saveData(List<AssetId> unlockedAssets) {
         StringBuilder sb = new StringBuilder("NEW:");
         for (int i = 0; i < unlockedAssets.size(); i++) {
-            sb.append(unlockedAssets.get(i).ordinal()).append(",");
+            if (i > 0) {
+                sb.append(",");
+            }
+            sb.append(unlockedAssets.get(i).ordinal());
         }
-        sb.deleteCharAt(sb.length()-1);
         preferences.putString(UNLOCKED_ASSETS, sb.toString());
         preferences.flush();
-        this.unlockedAssets = unlockedAssets;
+        this.unlockedAssets = new LinkedList<>(unlockedAssets);
     }
 
     public List<AssetId> getUnlockedAssets() {
@@ -66,19 +68,34 @@ public class UnlockedAssetsRepository  {
     public List<AssetId> loadData() {
         String unlockedAssets = preferences.getString(UNLOCKED_ASSETS);
         List<AssetId> assetIds = new LinkedList<>();
+        if (unlockedAssets == null || unlockedAssets.isEmpty()) {
+            this.unlockedAssets = assetIds;
+            return assetIds;
+        }
         AssetId[] values = AssetId.values();
 
         if (unlockedAssets.startsWith("NEW:")) {
             unlockedAssets = unlockedAssets.substring(4);
-            for (String oneAsset : unlockedAssets.split(",")) {
-                assetIds.add(values[Integer.parseInt(oneAsset)]);
+            if (!unlockedAssets.isEmpty()) {
+                for (String oneAsset : unlockedAssets.split(",")) {
+                    if (oneAsset.isEmpty()) {
+                        continue;
+                    }
+                    int ordinal = Integer.parseInt(oneAsset);
+                    if (ordinal >= 0 && ordinal < values.length) {
+                        assetIds.add(values[ordinal]);
+                    }
+                }
             }
             this.unlockedAssets = assetIds;
             return assetIds;
         }
 
-        for (byte index : Base64Coder.decode(unlockedAssets)) {
-            assetIds.add(values[index]);
+        for (byte raw : Base64Coder.decode(unlockedAssets)) {
+            int index = raw & 0xFF;
+            if (index < values.length) {
+                assetIds.add(values[index]);
+            }
         }
         this.unlockedAssets = assetIds;
         return assetIds;

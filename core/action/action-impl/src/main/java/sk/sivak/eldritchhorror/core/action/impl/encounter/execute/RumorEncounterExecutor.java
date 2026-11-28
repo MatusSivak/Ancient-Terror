@@ -11,6 +11,7 @@ public class RumorEncounterExecutor {
     public static void execute(RumorEncounter encounter) {
         GoogleServicesHolder.getAnalyticsTracker().trackInteraction(ENCOUNTER, "Rumor", encounter.getSecondLine());
         ServicePlatform.get().getService().hold();
+        ServicePlatform.get().getService().hideSelectEncounterTable();
         ServicePlatform.get().getEventQueue().fireDirectEvent(DirectEvent.ENCOUNTER_ONGOING_RUMOR, encounter);
         ServicePlatform.get().getEncounterService().endOfEncounter(encounter);
         ServicePlatform.get().getEncounterService().insertDefeatSequencePoint();

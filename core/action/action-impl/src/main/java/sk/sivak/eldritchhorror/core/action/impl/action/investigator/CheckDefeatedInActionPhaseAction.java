@@ -4,15 +4,15 @@ import rx.Single;
 import rx.SingleSubscriber;
 import sk.sivak.eldritchhorror.core.action.Action;
 import sk.sivak.eldritchhorror.core.action.ServicePlatform;
-import sk.sivak.eldritchhorror.core.model.InvestigatorWrite;
+import sk.sivak.eldritchhorror.core.model.InvestigatorRead;
 
 import java.util.Random;
 
 public class CheckDefeatedInActionPhaseAction implements Action<Object, Object> {
 
     private Object input;
-    private InvestigatorWrite focusedInvestigator;
-    private InvestigatorWrite activeToEndWith;
+    private InvestigatorRead focusedInvestigator;
+    private InvestigatorRead activeToEndWith;
 
     @Override
     public Single<Object> execute() {
@@ -23,7 +23,7 @@ public class CheckDefeatedInActionPhaseAction implements Action<Object, Object> 
         activeToEndWith = ServicePlatform.get().getInvestigators().getActiveInvestigator();
         focusedInvestigator = activeToEndWith;
         ServicePlatform.get().getService().hold();
-        for (InvestigatorWrite investigator : ServicePlatform.get().getInvestigators().getOnBoardInvestigators()) {
+        for (InvestigatorRead investigator : new java.util.LinkedList<>(ServicePlatform.get().getInvestigators().getSelectedInvestigators())) {
             execute(investigator);
         }
         if (activeToEndWith != null) { // if previously there was someone focused
@@ -35,7 +35,7 @@ public class CheckDefeatedInActionPhaseAction implements Action<Object, Object> 
         onSub.onSuccess(input);
     }
 
-    private void execute(InvestigatorWrite investigator) {
+    private void execute(InvestigatorRead investigator) {
         Boolean defeatedByHealth = null;
         if (investigator.getCurrentHealth() <= 0 && investigator.getCurrentSanity() <= 0) {
             defeatedByHealth = new Random().nextBoolean();
@@ -51,14 +51,16 @@ public class CheckDefeatedInActionPhaseAction implements Action<Object, Object> 
 
 
         ServicePlatform.get().getService().hold();
-        changeToDefeatedInvestigator(investigator);
-
-        ServicePlatform.get().getInvestigatorService().defeatInvestigator(investigator.getInfo().getInvestigatorId(), defeatedByHealth);
-
+        if (investigator.isLostInTimeAndSpace()) {
+            ServicePlatform.get().getInvestigatorService().devourInvestigator(investigator.getInfo().getInvestigatorId());
+        } else {
+            changeToDefeatedInvestigator(investigator);
+            ServicePlatform.get().getInvestigatorService().defeatInvestigator(investigator.getInfo().getInvestigatorId(), defeatedByHealth);
+        }
         ServicePlatform.get().getService().release();
     }
 
-    private void changeToDefeatedInvestigator(InvestigatorWrite investigator) {
+    private void changeToDefeatedInvestigator(InvestigatorRead investigator) {
         ServicePlatform.get().getService().addEventCommand(in -> {
             if (focusedInvestigator == null || focusedInvestigator != investigator) {
                 ServicePlatform.get().getService().hold();

@@ -34,7 +34,7 @@ public class RerollUsingClueAction extends AbstractHookableAction<RerollUsingDat
             ss.onSuccess(rerollData);
             return;
         }
-        if (input.getTestData().getCalculatedDicePool() <= input.getTestData().getScore()) {
+        if (!input.getTestData().hasFailedDice()) {
             rerollData.setExecuted(false);
             ss.onSuccess(rerollData);
             return;

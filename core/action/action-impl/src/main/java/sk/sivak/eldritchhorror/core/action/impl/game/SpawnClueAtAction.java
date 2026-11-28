@@ -22,6 +22,10 @@ public class SpawnClueAtAction implements Action<Object, Void> {
     public Single<Void> execute() {
         return Single.create(onSub -> {
             ClueInfo clueInfo = ServicePlatform.get().getCluePool().spawnClue(locationId);
+            if (clueInfo == null) {
+                onSub.onSuccess(null);
+                return;
+            }
             ServicePlatform.get().getGameController()
                     .confirmClueLocation(clueInfo.getSpawnLocationId(), clueInfo.getCurrentLocationId()).subscribe(() -> {
                 onSub.onSuccess(null);

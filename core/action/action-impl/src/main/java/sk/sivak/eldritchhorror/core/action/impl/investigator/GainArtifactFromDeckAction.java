@@ -27,6 +27,10 @@ public class GainArtifactFromDeckAction extends AbstractHookableAction<GainArtif
     @Override
     protected void onExecute(SingleSubscriber<? super GainArtifactFromDeckData> ss) {
         ArtifactInfo artifactInfo = ServicePlatform.get().getArtifactsDeck().removeFromDeck(input.getArtifactId());
+        if (artifactInfo == null) {
+            ss.onSuccess(input);
+            return;
+        }
         ServicePlatform.get().getArtifactsDeck().addToInvestigator(input.getInvestigatorId(), artifactInfo);
         AbstractArtifactListener<? extends ArtifactInfo> artifactListener = ServicePlatform.get().getArtifactListenerProvider().getArtifactListener(input.getArtifactId());
         artifactListener.registerWithOwner(input.getInvestigatorId(), artifactInfo);

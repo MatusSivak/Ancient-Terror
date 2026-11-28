@@ -62,7 +62,10 @@ public class MonsterCup implements MonsterCupWrite {
 
     @Override
     public MonsterInfo spawnMonster(LocationId locationId, boolean overrideSpawnLocation) {
-
+        if (monsterCup.isEmpty()) {
+            logger.warn("Monster cup is empty; cannot spawn monster at '" + locationId + "'");
+            return null;
+        }
         AbstractMonsterInfo monster = monsterCup.remove(0);
 
         monster.setAlive(true);
@@ -188,6 +191,10 @@ public class MonsterCup implements MonsterCupWrite {
         if (monsterId != null) {
             monsterIdToUse = monsterId;
         } else {
+            if (monsterCup.isEmpty()) {
+                logger.warn("Monster cup is empty; cannot initialize ambushing monster at '" + locationId + "'");
+                return null;
+            }
             monsterIdToUse = monsterCup.get(0).getMonsterId();
         }
 

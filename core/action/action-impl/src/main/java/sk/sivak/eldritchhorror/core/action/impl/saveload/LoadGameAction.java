@@ -20,8 +20,6 @@ public class LoadGameAction implements Action<Object, Object> {
             }
 
             GoogleServicesHolder.getAnalyticsTracker().trackInteraction(AnalyticsCategory.GAME_STATE, "loaded");
-            ServicePlatform.get().getInitGameController().rewriteUnlockedAssets(saveData.getUnlockedAssets());
-            ServicePlatform.get().getInitGameController().rewriteUnlockedArtifacts(saveData.getUnlockedArtifacts());
             ServicePlatform.get().getGeneralEncounterDeck().init();
             ServicePlatform.get().getLocationEncounterDeck().init();
             ServicePlatform.get().getPerformedEncounters().reset();

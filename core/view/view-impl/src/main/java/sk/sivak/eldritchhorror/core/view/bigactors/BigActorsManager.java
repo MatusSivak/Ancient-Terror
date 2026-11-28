@@ -54,6 +54,7 @@ public class BigActorsManager {
     private MysteryCard mysteryCard;
     private RumorCard rumorCard;
     private AncientOneCard ancientOneCard;
+    private AncientOneId ancientOneId;
     private Boolean ancientOneAwaken;
     private ReserveSheet reserveSheet;
     private InvestigatorsSheet investigatorsSheet;
@@ -196,9 +197,12 @@ public class BigActorsManager {
     }
 
     public static void createAncientOneCard(AncientOneId ancientOneId, boolean awaken) {
-        if (getInstance().ancientOneAwaken != null && getInstance().ancientOneAwaken.equals(awaken)) {
+        if (getInstance().ancientOneId == ancientOneId
+                && getInstance().ancientOneAwaken != null
+                && getInstance().ancientOneAwaken.equals(awaken)) {
             return;
         }
+        getInstance().ancientOneId = ancientOneId;
         getInstance().ancientOneAwaken = awaken;
         switch (ancientOneId) {
             case YIG:

@@ -92,17 +92,24 @@ public class AwakenShubNiggurathInitListener extends AncientOneInitListener {
 
         @Override
         public void onNotify(Integer amount) {
+            if (amount == null || amount <= 0) {
+                return;
+            }
             ServicePlatform.get().getService().hold();
             ServicePlatform.get().getService().moveCameraToLocation(LocationId.THE_HEART_OF_AFRICA);
             Question<Object> question = new Question<>();
             question.setOptions(Question.Option.okOption);
-            question.setTitle("Shub-Niggurath spawns another Monster!");
+            question.setTitle(amount == 1
+                    ? "Shub-Niggurath spawns another Monster!"
+                    : "Shub-Niggurath spawns " + amount + " Monsters!");
             question.setPortraitBeforeTitle(AncientOneId.SHUB_NIGGURATH);
             ServicePlatform.get().getGameService().ask(question).subscribe(ok -> {
                 ServicePlatform.get().getService().hold();
-                SpawnMonsterData spawnMonsterData = new SpawnMonsterData();
-                spawnMonsterData.setLocationId(LocationId.THE_HEART_OF_AFRICA);
-                ServicePlatform.get().getGameService().spawnMonster(spawnMonsterData);
+                for (int i = 0; i < amount; i++) {
+                    SpawnMonsterData spawnMonsterData = new SpawnMonsterData();
+                    spawnMonsterData.setLocationId(LocationId.THE_HEART_OF_AFRICA);
+                    ServicePlatform.get().getGameService().spawnMonster(spawnMonsterData);
+                }
                 checkMonsterCount();
                 ServicePlatform.get().getService().skipAfterEvent(BeforeAfterEvent.ADVANCE_DOOM, null);
                 ServicePlatform.get().getService().release();

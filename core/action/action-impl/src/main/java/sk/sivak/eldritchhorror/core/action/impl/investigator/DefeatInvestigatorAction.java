@@ -82,9 +82,16 @@ public class DefeatInvestigatorAction extends AbstractHookableAction<Object, Voi
 
     private void travelToNearestCity() {
         InvestigatorWrite investigator = ServicePlatform.get().getInvestigators().getInvestigator(investigatorId);
+        LocationId currentLocationId = investigator.getCurrentLocationId();
+        if (currentLocationId == null) {
+            return;
+        }
+        if (ServicePlatform.get().getLocationMap().getLocationInfo(currentLocationId).getLocationType() == LocationType.CITY) {
+            return;
+        }
         FindNearestData nearestCity = ServicePlatform.get().getLocationMap().findNearest(
-                investigator.getCurrentLocationId(), locationInfo -> locationInfo.getLocationType() == LocationType.CITY);
-        if (ServicePlatform.get().getLocationMap().getLocationInfo(investigator.getCurrentLocationId()).getLocationType() == LocationType.CITY) {
+                currentLocationId, locationInfo -> locationInfo.getLocationType() == LocationType.CITY);
+        if (nearestCity == null || nearestCity.getLocationId() == null) {
             return;
         }
         InvestigatorId previousActive = ServicePlatform.get().getInvestigators().getActiveInvestigatorId();
@@ -92,16 +99,13 @@ public class DefeatInvestigatorAction extends AbstractHookableAction<Object, Voi
         if (switched) {
             ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(investigatorId);
         }
-        ServicePlatform.get().getBasicActionService().travelToLocation(new LocationInfo.Connection() {
-            @Override
-            public LocationId getLocationId() {
-                return nearestCity.getLocationId();
-            }
-
-            @Override
-            public PathType getPathType() {
-                return null;
-            }
+        // Move directly without firing TRAVEL_TO_LOCATION hooks (e.g. Cthulhu vortex triggers) on a defeated investigator.
+        ServicePlatform.get().getService().addEventCommand(in -> {
+            return Single.create(onSub ->
+                    ServicePlatform.get().getGameController().travelToLocation(nearestCity.getLocationId()).subscribe(() -> {
+                        investigator.setCurrentLocationId(nearestCity.getLocationId());
+                        onSub.onSuccess(in);
+                    }));
         });
         if (switched && previousActive != null) {
             ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(previousActive);

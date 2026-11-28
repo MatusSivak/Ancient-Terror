@@ -27,4 +27,9 @@ public class PoisonedCondition extends AbstractConditionInfo{
                 "\n" +
                 "RECKONING: Lose 1 Health.";
     }
+
+    @Override
+    public boolean hasReckoning() {
+        return true;
+    }
 }

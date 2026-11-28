@@ -49,6 +49,14 @@ public class SpendCluesAsGroupAction extends AbstractHookableAction<Integer, Boo
         // Revert payment if it was not successful
         revertPayment(agreedToPay, alreadyPayedMap);
 
+        ServicePlatform.get().getService().addEventCommand(in -> {
+            if (activeInvestigatorId != null) {
+                ServicePlatform.get().getService().hold();
+                changeAndShowActiveInvestigator(activeInvestigatorId);
+                ServicePlatform.get().getService().release();
+            }
+        });
+
         ServicePlatform.get().getService().convertTo(Boolean.class, () -> agreedToPay.get() == input);
         ServicePlatform.get().getService().release();
         ss.onSuccess(null);
@@ -130,7 +138,9 @@ public class SpendCluesAsGroupAction extends AbstractHookableAction<Integer, Boo
                 }
             });
         }
-        ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(activeInvestigatorId);
+        if (activeInvestigatorId != null) {
+            ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(activeInvestigatorId);
+        }
         return canSpendClueInvestigators;
     }
 

@@ -200,10 +200,7 @@ public class TestServiceImpl extends AbstractCommonService implements TestServic
         if (testData.hasReachedMinScoreToEndTest()) {
             return false;
         }
-        if (testData.getCalculatedDicePool() <= testData.getScore()) {
-            return false;
-        }
-        return true;
+        return testData.hasFailedDice();
     }
 
     @Override

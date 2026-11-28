@@ -36,16 +36,21 @@ public class AdvanceDoomAction extends AbstractHookableAction<Integer, Void> {
                     .subscribe(() -> ss.onSuccess(null));
             return;
         }
+        int steps = 0;
         for (int i = 0; i < input; i++) {
-            ServicePlatform.get().getDoomTrack().advanceDoom();
+            int after = ServicePlatform.get().getDoomTrack().advanceDoom();
+            steps++;
+            if (after <= 0) {
+                break;
+            }
         }
         int currentDoom = ServicePlatform.get().getDoomTrack().getCurrentDoom();
 
-        if (currentDoom <=0) {
-            ServicePlatform.get().getDoomOmenController().advanceDoom(0, -previousDoom)
+        if (currentDoom <= 0) {
+            ServicePlatform.get().getDoomOmenController().advanceDoom(0, -steps)
                     .subscribe(() -> ss.onSuccess(null));
         } else {
-            ServicePlatform.get().getDoomOmenController().advanceDoom(currentDoom, -input)
+            ServicePlatform.get().getDoomOmenController().advanceDoom(currentDoom, -steps)
                     .subscribe(() -> ss.onSuccess(null));
         }
     }

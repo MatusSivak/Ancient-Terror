@@ -46,6 +46,10 @@ public class CluePool implements CluePoolWrite {
 
     @Override
     public void gainClueFromPool(InvestigatorId investigatorId) {
+        if (cluePool.isEmpty()) {
+            logger.warn("Clue pool is empty; investigator '" + investigatorId + "' cannot gain clue from pool.");
+            return;
+        }
         computeIfAbsent(investigatorCluesMap, investigatorId, k -> new LinkedList<>());
 
         Clue clue = cluePool.remove(0);
@@ -73,7 +77,12 @@ public class CluePool implements CluePoolWrite {
 
     @Override
     public void loseClue(InvestigatorId investigatorId) {
-        Clue removedClue = investigatorCluesMap.get(investigatorId).remove(0);
+        List<Clue> clues = investigatorCluesMap.get(investigatorId);
+        if (clues == null || clues.isEmpty()) {
+            return;
+        }
+        Clue removedClue = clues.remove(0);
+        removedClue.setCurrentLocationId(removedClue.getSpawnLocationId());
         cluePool.add(removedClue);
         Collections.shuffle(cluePool);
         logger.info("Investigator '" + investigatorId + "' lost clue '" + removedClue.getSpawnLocationId() + "'.");
@@ -106,7 +115,9 @@ public class CluePool implements CluePoolWrite {
     public LocationId discardClue(LocationId locationId) {
         Clue clueAtLocation = Stream.findFirstOrException(spawnedClues, c -> c.getCurrentLocationId() == locationId);
         spawnedClues.remove(clueAtLocation);
+        clueAtLocation.setCurrentLocationId(clueAtLocation.getSpawnLocationId());
         cluePool.add(clueAtLocation);
+        Collections.shuffle(cluePool);
         return clueAtLocation.getSpawnLocationId();
     }
 

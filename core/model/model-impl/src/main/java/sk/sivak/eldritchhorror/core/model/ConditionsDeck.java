@@ -182,17 +182,49 @@ public class ConditionsDeck implements ConditionsDeckWrite {
     @Override
     public void load(ConditionsDeckSaveDataRead saveData) {
         createDeck();
-
+        if (saveData.getInvestigatorConditionInfoMap() == null) {
+            return;
+        }
         for (Map.Entry<String, List<? extends ConditionsDeckSaveDataRead.ConditionInfoSaveDataRead>> entry : saveData.getInvestigatorConditionInfoMap().entrySet()) {
+            InvestigatorId investigatorId;
+            try {
+                investigatorId = InvestigatorId.valueOf(entry.getKey());
+            } catch (IllegalArgumentException e) {
+                logger.warn("Skipping saved conditions for unknown investigator: " + entry.getKey());
+                continue;
+            }
+            if (entry.getValue() == null) {
+                continue;
+            }
             for (ConditionsDeckSaveDataRead.ConditionInfoSaveDataRead ownedCondition : entry.getValue()) {
-                ConditionInfo conditionInfo = Stream.findFirstOrException(deck,
-                        ai -> ai.getId().equals(ownedCondition.getConditionId()) && ai.getConditionBack().getConditionBackId() == ownedCondition.getConditionBackId());
-                InvestigatorId investigatorId = InvestigatorId.valueOf(entry.getKey());
+                ConditionInfo conditionInfo = findSavedCondition(ownedCondition);
+                if (conditionInfo == null) {
+                    logger.warn("Skipping missing saved condition: " + ownedCondition.getConditionId());
+                    continue;
+                }
                 List<ConditionInfo> existingConditions = getOrDefault(investigatorConditionsMap, investigatorId, new LinkedList<>());
                 existingConditions.add(conditionInfo);
                 deck.remove(conditionInfo);
                 investigatorConditionsMap.put(investigatorId, existingConditions);
             }
         }
+    }
+
+    private ConditionInfo findSavedCondition(ConditionsDeckSaveDataRead.ConditionInfoSaveDataRead ownedCondition) {
+        if (ownedCondition.getConditionId() == null) {
+            return null;
+        }
+        ConditionInfo sameIdFallback = null;
+        for (ConditionInfo candidate : deck) {
+            if (candidate.getId().equals(ownedCondition.getConditionId())) {
+                if (candidate.getConditionBack().getConditionBackId() == ownedCondition.getConditionBackId()) {
+                    return candidate;
+                }
+                if (sameIdFallback == null) {
+                    sameIdFallback = candidate;
+                }
+            }
+        }
+        return sameIdFallback;
     }
 }

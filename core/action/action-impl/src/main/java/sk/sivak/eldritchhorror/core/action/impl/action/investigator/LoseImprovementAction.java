@@ -22,7 +22,17 @@ public class LoseImprovementAction extends AbstractHookableAction<LoseImprovemen
     protected void onExecute(SingleSubscriber<? super LoseImprovementData> ss) {
         InvestigatorWrite activeInvestigator = ServicePlatform.get().getInvestigators().getActiveInvestigator();
 
-        if (input.getStat() == null || activeInvestigator.getStatBonus(input.getStat()) != 0) { // choose which stat
+        if (input.getStat() == null) {
+            int totalBonus = 0;
+            for (Stat stat : Stat.values()) {
+                totalBonus += activeInvestigator.getStatBonus(stat);
+            }
+            if (totalBonus <= 0) {
+                onMissingImprovement("No skill is improved, cannot lose improvement.");
+            } else {
+                ServicePlatform.get().getGameController().loseImprovement(null, input.getAmount()).subscribe(this::onImprovementRemoved);
+            }
+        } else if (activeInvestigator.getStatBonus(input.getStat()) > 0) {
             ServicePlatform.get().getGameController().loseImprovement(input.getStat(), input.getAmount()).subscribe(this::onImprovementRemoved);
         } else { // cannot remove improvement
             onMissingImprovement(input.getStat().prettyString() + " is not improved, cannot lose improvement.");
@@ -43,8 +53,7 @@ public class LoseImprovementAction extends AbstractHookableAction<LoseImprovemen
         ServicePlatform.get().getGameController().showImproveSkillTable().subscribe();
         ServicePlatform.get().getGameService().ask(question).subscribe(answer -> {
             ServicePlatform.get().getGameController().hideImproveSkillTable().subscribe();
-            ServicePlatform.get().getService().convertTo(Stat.class, () -> null);
-            ss.onSuccess(null);
+            ServicePlatform.get().getService().convertTo(LoseImprovementData.class, () -> null);
         });
         ss.onSuccess(null);
     }

@@ -46,8 +46,8 @@ public class ShowReserveDragAndDropAction extends AbstractHookableAction<ShowRes
 
     private void setBankLoanAvailable() {
         InvestigatorId activeInvestigatorId = ServicePlatform.get().getInvestigators().getActiveInvestigatorId();
-        boolean hasDebt = ServicePlatform.get().getConditionsDeck().hasCondition(activeInvestigatorId, ConditionId.DEBT);
-        input.setBankLoanAvailable(!hasDebt);
+        boolean canGetDebt = ServicePlatform.get().getConditionsDeck().canGetConditionId(activeInvestigatorId, ConditionId.DEBT);
+        input.setBankLoanAvailable(canGetDebt);
     }
 
     private void displaySelectAssetsText() {

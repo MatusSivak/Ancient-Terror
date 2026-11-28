@@ -16,10 +16,16 @@ public class RetreatDoomAction extends AbstractHookableAction<Object, Object> {
     @Override
     protected void onExecute(SingleSubscriber<? super Object> ss) {
         AncientOneInfo ancient = ServicePlatform.get().getModel().getAncientOne().getAncientOneInfo();
-        if (ancient.getAncientOneId() == AncientOneId.YIG && ancient.isAwaken()) {
-            int doom = ServicePlatform.get().getDoomTrack().advanceDoom();
-            ServicePlatform.get().getDoomOmenController().retreatDoom(-doom, 1).subscribe(() -> ss.onSuccess(input));
-            return;
+        if (ancient.isAwaken()) {
+            if (ancient.getAncientOneId() == AncientOneId.YIG) {
+                int doom = ServicePlatform.get().getDoomTrack().advanceDoom();
+                ServicePlatform.get().getDoomOmenController().retreatDoom(-doom, 1).subscribe(() -> ss.onSuccess(input));
+                return;
+            }
+            if (ServicePlatform.get().getDoomTrack().getCurrentDoom() <= 0) {
+                ss.onSuccess(input);
+                return;
+            }
         }
         ServicePlatform.get().getDoomTrack().retreatDoom();
         int doom = ServicePlatform.get().getDoomTrack().getCurrentDoom();

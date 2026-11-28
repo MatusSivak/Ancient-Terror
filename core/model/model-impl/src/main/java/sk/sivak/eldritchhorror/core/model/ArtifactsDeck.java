@@ -192,22 +192,66 @@ public class ArtifactsDeck implements ArtifactsDeckWrite {
         return artifactsDeckSaveData;
     }
 
+    private ArtifactInfo findInDeck(ArtifactId artifactId) {
+        if (artifactId == null) {
+            return null;
+        }
+        for (ArtifactInfo artifactInfo : deck) {
+            if (artifactInfo.getId().equals(artifactId)) {
+                return artifactInfo;
+            }
+        }
+        return null;
+    }
+
+    private ArtifactInfo instantiateFallbackArtifact(ArtifactId artifactId) {
+        if (artifactId == null) {
+            return null;
+        }
+        try {
+            return (ArtifactInfo) Class.forName(artifactId.getArtifactClassName()).newInstance();
+        } catch (Exception e) {
+            logger.warn("Unable to instantiate saved artifact " + artifactId, e);
+            return null;
+        }
+    }
+
     @Override
     public void load(ArtifactsDeckSaveDataRead saveData) {
         createDeck();
-        for (ArtifactId artifactId : saveData.getDiscarded()) {
-            ArtifactInfo artifactInfo = Stream.findFirstOrException(deck, ai -> ai.getId().equals(artifactId));
-            discard.add(artifactInfo);
-            deck.remove(artifactInfo);
-        }
-        for (Map.Entry<String, List<? extends ArtifactsDeckSaveDataRead.OwnedArtifactSaveDataRead>> entry : saveData.getInvestigatorArtifactsMap().entrySet()) {
-            for (ArtifactsDeckSaveDataRead.OwnedArtifactSaveDataRead ownedArtifact : entry.getValue()) {
-                ArtifactInfo artifactInfo = Stream.findFirstOrException(deck, ai -> ai.getId().equals(ownedArtifact.getArtifactId()));
-                addToInvestigator(InvestigatorId.valueOf(entry.getKey()), artifactInfo);
-                if (ownedArtifact.isDisabled()) {
-                    disable(artifactInfo);
+        if (saveData.getDiscarded() != null) {
+            for (ArtifactId artifactId : saveData.getDiscarded()) {
+                ArtifactInfo artifactInfo = findInDeck(artifactId);
+                if (artifactInfo != null) {
+                    discard.add(artifactInfo);
+                    deck.remove(artifactInfo);
                 }
-                deck.remove(artifactInfo);
+            }
+        }
+        if (saveData.getInvestigatorArtifactsMap() != null) {
+            for (Map.Entry<String, List<? extends ArtifactsDeckSaveDataRead.OwnedArtifactSaveDataRead>> entry : saveData.getInvestigatorArtifactsMap().entrySet()) {
+                InvestigatorId investigatorId;
+                try {
+                    investigatorId = InvestigatorId.valueOf(entry.getKey());
+                } catch (IllegalArgumentException e) {
+                    logger.warn("Skipping saved artifacts for unknown investigator: " + entry.getKey());
+                    continue;
+                }
+                for (ArtifactsDeckSaveDataRead.OwnedArtifactSaveDataRead ownedArtifact : entry.getValue()) {
+                    ArtifactInfo artifactInfo = findInDeck(ownedArtifact.getArtifactId());
+                    if (artifactInfo == null) {
+                        artifactInfo = instantiateFallbackArtifact(ownedArtifact.getArtifactId());
+                    }
+                    if (artifactInfo == null) {
+                        logger.warn("Skipping missing saved artifact: " + ownedArtifact.getArtifactId());
+                        continue;
+                    }
+                    addToInvestigator(investigatorId, artifactInfo);
+                    if (ownedArtifact.isDisabled()) {
+                        disable(artifactInfo);
+                    }
+                    deck.remove(artifactInfo);
+                }
             }
         }
     }

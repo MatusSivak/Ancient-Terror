@@ -46,6 +46,12 @@ public class ThunderEffect {
         @Override
         public void setActor(Actor actor) {
             super.setActor(actor);
+            if (actor == null) {
+                if (whiteImage != null) {
+                    whiteImage.remove();
+                }
+                return;
+            }
             Runnable strobeDisabledRunnable = () -> {
                 strobeDisabled = Gdx.app.getPreferences("AncientTerror.xml").getBoolean("strobe_disabled");
             };
@@ -60,7 +66,9 @@ public class ThunderEffect {
             whiteImage.getColor().a = 0.0f;
             whiteImage.setPosition(actor.getX(), actor.getY());
             if (actor.getParent() == null) {
-                actor.getStage().addActor(whiteImage);
+                if (actor.getStage() != null) {
+                    actor.getStage().addActor(whiteImage);
+                }
             } else {
                 actor.getParent().addActorAfter(actor, whiteImage);
             }
@@ -69,6 +77,9 @@ public class ThunderEffect {
 
         @Override
         public boolean act(float v) {
+            if (actor == null || whiteImage == null) {
+                return false;
+            }
             if (strobeDisabled) {
                 whiteImage.getColor().a = 0f;
                 actor.setColor(0.66f, 0.66f, 0.66f, actor.getColor().a);

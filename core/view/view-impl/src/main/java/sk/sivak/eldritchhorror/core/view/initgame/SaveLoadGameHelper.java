@@ -8,6 +8,8 @@ import com.badlogic.gdx.utils.JsonWriter;
 public class SaveLoadGameHelper {
 
     private static final String FILE_NAME = "save.json";
+    private static final String TEMP_FILE_NAME = "save.json.tmp";
+    private static final String BACKUP_FILE_NAME = "save.json.bak";
     private final Json json;
 
     public SaveLoadGameHelper() {
@@ -58,16 +60,46 @@ public class SaveLoadGameHelper {
     public void save(Object saveData) {
         String saveDataString = json.toJson(saveData);
         FileHandle saveFile = Gdx.files.local(FILE_NAME);
-        saveFile.writeString(saveDataString, false);
+        FileHandle tempFile = Gdx.files.local(TEMP_FILE_NAME);
+        if (tempFile == saveFile) {
+            saveFile.writeString(saveDataString, false);
+            return;
+        }
+        tempFile.writeString(saveDataString, false);
+        if (saveFile.exists()) {
+            FileHandle backupFile = Gdx.files.local(BACKUP_FILE_NAME);
+            if (backupFile != saveFile) {
+                try {
+                    saveFile.copyTo(backupFile);
+                } catch (Exception ignored) {
+                    // Best-effort backup; proceed with replacing primary save.
+                }
+            }
+        }
+        tempFile.moveTo(saveFile);
     }
 
     public <T> T load(Class<T> saveDataClazz) {
         FileHandle saveFile = Gdx.files.local(FILE_NAME);
-        if (saveFile.exists()) {
+        T loaded = tryLoad(saveDataClazz, saveFile, FILE_NAME);
+        if (loaded != null) {
+            return loaded;
+        }
+        FileHandle backupFile = Gdx.files.local(BACKUP_FILE_NAME);
+        if (backupFile != saveFile) {
+            return tryLoad(saveDataClazz, backupFile, BACKUP_FILE_NAME);
+        }
+        return null;
+    }
+
+    private <T> T tryLoad(Class<T> saveDataClazz, FileHandle file, String label) {
+        if (file != null && file.exists()) {
             try {
-                return json.fromJson(saveDataClazz, saveFile.readString());
+                return json.fromJson(saveDataClazz, file.readString());
             } catch (Exception e) {
-                Gdx.app.error("SaveLoad", "save.json corrupt", e);
+                if (Gdx.app != null) {
+                    Gdx.app.error("SaveLoad", label + " corrupt", e);
+                }
             }
         }
         return null;

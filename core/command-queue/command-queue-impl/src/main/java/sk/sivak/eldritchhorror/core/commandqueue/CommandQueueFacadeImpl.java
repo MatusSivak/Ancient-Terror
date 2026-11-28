@@ -26,11 +26,19 @@ public class CommandQueueFacadeImpl implements CommandQueueFacade {
 
     @Override
     public void release() {
+        if (holdingCount <= 0) {
+            logger.warn("Release called with holdingCount=" + holdingCount);
+            holdingCount = 0;
+            return;
+        }
         holdingCount--;
         if (holdingCount == 0) {
             logger.debug("Releasing " + holdedCommands.size() + " command(s).");
-            CommandQueueImpl.get().addCommands(holdedCommands.toArray(new Command[holdedCommands.size()]));
-            holdedCommands.clear();
+            if (!holdedCommands.isEmpty()) {
+                Command[] toRelease = holdedCommands.toArray(new Command[holdedCommands.size()]);
+                holdedCommands.clear();
+                CommandQueueImpl.get().addCommands(toRelease);
+            }
         } else {
             logger.debug("Release (" + holdingCount + ")");
         }

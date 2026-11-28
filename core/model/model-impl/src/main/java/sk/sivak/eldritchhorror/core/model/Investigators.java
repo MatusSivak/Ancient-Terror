@@ -90,17 +90,22 @@ public class Investigators implements InvestigatorsWrite {
             playedInvestigators.add(replacing.getInvestigatorId());
         }
         int indexOfRemovedInvestigator = investigatorOrder.indexOf(removedInvestigator);
-        investigatorOrder.remove(removedInvestigator);
+        if (indexOfRemovedInvestigator < 0) {
+            indexOfRemovedInvestigator = investigatorOrder.size();
+        } else {
+            investigatorOrder.remove(removedInvestigator);
+        }
         investigatorOrder.add(indexOfRemovedInvestigator, replacing.getInvestigatorId());
+        int selectedInsertIndex = Math.min(indexOfRemovedInvestigator, selectedInvestigators.size());
         InvestigatorWrite newInvestigator = new Investigator();
-        selectedInvestigators.add(indexOfRemovedInvestigator, newInvestigator);
+        selectedInvestigators.add(selectedInsertIndex, newInvestigator);
         InvestigatorsHelper.initSelectedInvestigators(
                 Collections.singletonList(newInvestigator), new InvestigatorInfo[]{replacing});
 
         IterableUtils.removeIf(availableInvestigators,
                 investigator -> investigator == replacing);
         if (activeInvestigator == null) {
-            activeInvestigator = selectedInvestigators.get(indexOfRemovedInvestigator);
+            activeInvestigator = selectedInvestigators.get(selectedInsertIndex);
         }
     }
 
@@ -359,9 +364,18 @@ public class Investigators implements InvestigatorsWrite {
 
         investigatorOrder = saveData.getInvestigatorOrder();
         defeatedOrDevouredCount = saveData.getDefeatedOrDevouredCount();
+        List<InvestigatorInfo> allInvestigators = null;
         for (InvestigatorsSaveDataRead.InvestigatorSaveDataRead savedSelectedInvestigator : saveData.getSelectedInvestigators()) {
-            InvestigatorInfo savedInvestigatorInfo = Stream.findFirstOrException(availableInvestigators,
-                    ai -> ai.getInvestigatorId().equals(savedSelectedInvestigator.getInvestigatorId()));
+            InvestigatorInfo savedInvestigatorInfo = findInvestigatorInfo(availableInvestigators, savedSelectedInvestigator.getInvestigatorId());
+            if (savedInvestigatorInfo == null) {
+                if (allInvestigators == null) {
+                    allInvestigators = InvestigatorsHelper.initAvailableInvestigators(true);
+                }
+                savedInvestigatorInfo = findInvestigatorInfo(allInvestigators, savedSelectedInvestigator.getInvestigatorId());
+            }
+            if (savedInvestigatorInfo == null) {
+                continue;
+            }
             Investigator investigator = new Investigator();
             investigator.setInfo(savedInvestigatorInfo);
             investigator.setCurrentHealth(savedSelectedInvestigator.getHealth());
@@ -384,6 +398,16 @@ public class Investigators implements InvestigatorsWrite {
         }
 
         for (InvestigatorsSaveDataRead.DefeatedInvestigatorSaveDataRead defeatedInvestigator : saveData.getDefeatedInvestigators()) {
+            InvestigatorInfo savedInvestigatorInfo = findInvestigatorInfo(availableInvestigators, defeatedInvestigator.getInvestigatorId());
+            if (savedInvestigatorInfo == null) {
+                if (allInvestigators == null) {
+                    allInvestigators = InvestigatorsHelper.initAvailableInvestigators(true);
+                }
+                savedInvestigatorInfo = findInvestigatorInfo(allInvestigators, defeatedInvestigator.getInvestigatorId());
+            }
+            if (savedInvestigatorInfo == null) {
+                continue;
+            }
             Investigator investigator = new Investigator();
             investigator.setShipTickets(defeatedInvestigator.getShipTickets());
             investigator.setTrainTickets(defeatedInvestigator.getTrainTickets());
@@ -395,8 +419,6 @@ public class Investigators implements InvestigatorsWrite {
                 investigator.setCurrentHealth(1);
                 investigator.setCurrentSanity(0);
             }
-            InvestigatorInfo savedInvestigatorInfo = Stream.findFirstOrException(availableInvestigators,
-                    ai -> ai.getInvestigatorId().equals(defeatedInvestigator.getInvestigatorId()));
             investigator.setInfo(savedInvestigatorInfo);
             defeatedInvestigators.add(investigator);
         }
@@ -404,5 +426,17 @@ public class Investigators implements InvestigatorsWrite {
         IterableUtils.removeIf(availableInvestigators,
                 ai -> !saveData.getAvailableInvestigators().contains(ai.getInvestigatorId()));
 
+    }
+
+    private static InvestigatorInfo findInvestigatorInfo(List<InvestigatorInfo> pool, InvestigatorId investigatorId) {
+        if (pool == null || investigatorId == null) {
+            return null;
+        }
+        for (InvestigatorInfo info : pool) {
+            if (info.getInvestigatorId().equals(investigatorId)) {
+                return info;
+            }
+        }
+        return null;
     }
 }

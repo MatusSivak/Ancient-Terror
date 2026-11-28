@@ -10,6 +10,8 @@ import java.util.List;
 public interface SpellsDeckRead {
     boolean hasSpell(InvestigatorId investigatorId, SpellId spellId);
 
+    boolean canGetSpellId(InvestigatorId investigatorId, SpellId spellId);
+
     boolean hasTrait(InvestigatorId investigatorId, SpellTrait trait);
 
     List<SpellInfo> getSpells(InvestigatorId investigatorId);

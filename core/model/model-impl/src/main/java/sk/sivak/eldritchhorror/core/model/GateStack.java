@@ -144,6 +144,12 @@ public class GateStack implements GateStackWrite {
         if (gateList.size() < 2) {
             addDiscardedGatesToGateList();
         }
+        if (gateList.isEmpty()) {
+            return Collections.emptyList();
+        }
+        if (gateList.size() == 1) {
+            return Collections.singletonList(gateList.get(0));
+        }
         return Arrays.asList(gateList.get(0), gateList.get(1));
     }
 
@@ -152,7 +158,7 @@ public class GateStack implements GateStackWrite {
         if (gateList.size() < 1) {
             addDiscardedGatesToGateList();
         }
-        return gateList.get(0);
+        return gateList.isEmpty() ? null : gateList.get(0);
     }
 
     @Override

@@ -68,9 +68,15 @@ public class UnlockedArtifactsRepository {
 
     public List<ArtifactId> loadData() {
         List<ArtifactId> artifactIds = new LinkedList<>();
+        String stored = preferences.getString(UNLOCKED_ARTIFACTS);
         ArtifactId[] values = ArtifactId.values();
-        for (byte index : Base64Coder.decode(preferences.getString(UNLOCKED_ARTIFACTS))) {
-            artifactIds.add(values[index]);
+        if (stored != null && !stored.isEmpty()) {
+            for (byte raw : Base64Coder.decode(stored)) {
+                int index = raw & 0xFF;
+                if (index < values.length) {
+                    artifactIds.add(values[index]);
+                }
+            }
         }
         this.unlockedArtifacts = artifactIds;
         for (ArtifactId id : getDefaultUnlockedArtifacts()) {
