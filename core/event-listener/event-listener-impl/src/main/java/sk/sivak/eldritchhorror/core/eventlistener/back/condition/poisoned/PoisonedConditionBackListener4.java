@@ -33,7 +33,10 @@ public class PoisonedConditionBackListener4 extends AbstractConditionBackListene
     }
 
     private void onSuccess() {
+        ServicePlatform.get().getService().hold();
+        ServicePlatform.get().getEncounterService().typeFlavor("You trace an older banishing sigil in chalk and murmur the counter-formula until the silver frost melts from your hands, leaving your blood clean once more.");
         TypewriterUtils.confirmInfos("[#GOOD]Discard this card[]").subscribe(this::onConfirmSuccessResult);
+        ServicePlatform.get().getService().release();
     }
 
     private void onConfirmSuccessResult() {

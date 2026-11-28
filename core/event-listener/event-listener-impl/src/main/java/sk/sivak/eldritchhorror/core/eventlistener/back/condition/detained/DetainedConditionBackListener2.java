@@ -41,15 +41,27 @@ public class DetainedConditionBackListener2 extends AbstractConditionBackListene
     }
 
     private void onSuccess() {
+        ServicePlatform.get().getService().hold();
+        ServicePlatform.get().getEncounterService().typeFlavor("Before the next shift arrives, your calm persuasion wears the tired turnkey down. He slips the brass key into the lock and points you quietly toward the back stairwell.");
         TypewriterUtils.confirmInfos("Discard this card").subscribe(this::onConfirmSuccessResult);
+        ServicePlatform.get().getService().release();
+    }
+
+    private void onSpendClueSuccess() {
+        ServicePlatform.get().getService().hold();
+        ServicePlatform.get().getEncounterService().typeFlavor("You surrender a crucial lead to satisfy the sergeant's questions. With a curt nod, he tosses your coat across the desk and waves you out into the pre-dawn fog.");
+        TypewriterUtils.confirmInfos("Discard this card").subscribe(this::onConfirmSuccessResult);
+        ServicePlatform.get().getService().release();
     }
 
     private void onFail() {
+        ServicePlatform.get().getService().hold();
         ServicePlatform.get().getEncounterService().typeFlavor("The interrogators drag you into the cellar and leave you broken in the dark.");
         TypewriterUtils.confirmInfos(
                 "[#BAD]Lose two Health[]",
                 "[#BAD]Lose two Sanity[]",
                 "[#GOOD]Discard this card[]").subscribe(this::onConfirmFailResult);
+        ServicePlatform.get().getService().release();
     }
 
     private void onConfirmSuccessResult() {
@@ -130,7 +142,7 @@ public class DetainedConditionBackListener2 extends AbstractConditionBackListene
                 ServicePlatform.get().getService().hold();
                 spendData.pay();
                 ServicePlatform.get().getEncounterService().showTypewriterPaper(false);
-                onSuccess();
+                onSpendClueSuccess();
                 ServicePlatform.get().getService().release();
             } else {
                 ServicePlatform.get().getService().hold();

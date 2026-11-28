@@ -23,11 +23,9 @@ public class VictoryEpilogueTest {
         }
     }
 
-    @Test public void allAncientOneMysteriesHaveEnglishVictoryEpilogues() {
+    @Test public void allAncientOneMysteriesHaveVictoryEpiloguesInBothLanguages() {
         String previous = System.getProperty("ui.language");
         try {
-            System.setProperty("ui.language", "en");
-            Properties epilogue = DisplayVictoryPaperAction.loadEpilogue();
             MysteryCardId[][] groups = {
                     MysteryCardId.Azathoth.values(),
                     MysteryCardId.Cthulhu.values(),
@@ -35,10 +33,14 @@ public class VictoryEpilogueTest {
                     MysteryCardId.YogSothoth.values(),
                     MysteryCardId.Yig.values()
             };
-            for (MysteryCardId[] group : groups) {
-                for (MysteryCardId mystery : group) {
-                    assertNotNull("Missing victory epilogue for " + mystery, epilogue.getProperty(mystery.toString()));
-                    assertFalse("Blank victory epilogue for " + mystery, epilogue.getProperty(mystery.toString()).trim().isEmpty());
+            for (String language : new String[]{"en", "sk"}) {
+                System.setProperty("ui.language", language);
+                Properties epilogue = DisplayVictoryPaperAction.loadEpilogue();
+                for (MysteryCardId[] group : groups) {
+                    for (MysteryCardId mystery : group) {
+                        assertNotNull("Missing " + language + " victory epilogue for " + mystery, epilogue.getProperty(mystery.toString()));
+                        assertFalse("Blank " + language + " victory epilogue for " + mystery, epilogue.getProperty(mystery.toString()).trim().isEmpty());
+                    }
                 }
             }
         } finally {

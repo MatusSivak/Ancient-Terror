@@ -4,6 +4,8 @@ import rx.Completable;
 import sk.sivak.eldritchhorror.core.constants.asset.AssetId;
 import sk.sivak.eldritchhorror.core.constants.condition.ConditionId;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
+import sk.sivak.eldritchhorror.core.constants.investigator.Stat;
+import sk.sivak.eldritchhorror.core.constants.spell.SpellTrait;
 import sk.sivak.eldritchhorror.core.eventlistener.ServicePlatform;
 import sk.sivak.eldritchhorror.core.eventlistener.encounter.builder.DefeatedEncounterTextBuilder;
 import sk.sivak.eldritchhorror.core.eventlistener.typewriter.TypewriterUtils;
@@ -81,6 +83,9 @@ public class DefeatedInvestigatorEncounterTemplate {
             } else if ((data.getInvestigatorId() == InvestigatorId.THE_DILETTANTE && data.isHealth())
                     || (data.getInvestigatorId() == InvestigatorId.THE_SALESMAN && !data.isHealth())) {
                 ServicePlatform.get().getCardService().acquireAssets(ANY_RESERVE_VALUE);
+            } else if (data.getInvestigatorId() == InvestigatorId.THE_ENTERTAINER && data.isHealth()) {
+                ServicePlatform.get().getInvestigatorService().improveSkill(Stat.LORE);
+                ServicePlatform.get().getGameService().gainSpell(SpellTrait.GLAMOUR);
             } else {
                 ServicePlatform.get().getDoomOmenService().retreatDoom();
             }
@@ -105,6 +110,7 @@ public class DefeatedInvestigatorEncounterTemplate {
     }
 
     private void finishBargain(boolean accepted) {
+        ServicePlatform.get().getService().hold();
         ServicePlatform.get().getEncounterService().typeFlavor(
                 textBuilder.withPass().withOption(accepted ? 1 : 2).withFlavor().build());
         ServicePlatform.get().getEncounterService().displayButtons("OK").subscribe(button -> {
@@ -116,6 +122,7 @@ public class DefeatedInvestigatorEncounterTemplate {
             }
             ServicePlatform.get().getService().release();
         });
+        ServicePlatform.get().getService().release();
     }
 
     private void closeOneGate() {

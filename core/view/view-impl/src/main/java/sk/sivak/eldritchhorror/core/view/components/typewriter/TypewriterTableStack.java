@@ -10,6 +10,10 @@ public class TypewriterTableStack {
 
     private Stack<TableData> tableDataStack = new Stack();
 
+    public boolean isEmpty() {
+        return tableDataStack.isEmpty();
+    }
+
     public TableData push(TableData tableData) {
         return tableDataStack.push(tableData);
     }

@@ -37,9 +37,12 @@ public class BlessedConditionBackListener1 extends AbstractBlessedConditionBackL
                 "that does not have a Blessed Condition\n" +
                 "gains a Blessed Condition[]").subscribe(() -> {
             if (notBlessedInvestigators.isEmpty()) {
+                ServicePlatform.get().getService().hold();
+                ServicePlatform.get().getEncounterService().typeFlavor("You reach for the worn silver keepsake, only to see that every companion already walks beneath the same quiet shelter. You tuck the charm back into your coat.");
                 TypewriterUtils.confirmInfos("Everyone has Blessed Condition.").subscribe(() -> {
                     ServicePlatform.get().getEncounterService().finishTypewriterPaper();
                 });
+                ServicePlatform.get().getService().release();
                 return;
             }
             ServicePlatform.get().getService().hold();

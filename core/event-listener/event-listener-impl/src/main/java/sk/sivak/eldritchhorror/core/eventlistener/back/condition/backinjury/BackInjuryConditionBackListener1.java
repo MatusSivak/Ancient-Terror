@@ -41,6 +41,8 @@ public class BackInjuryConditionBackListener1 extends AbstractConditionBackListe
                     ServicePlatform.get().getEncounterService().showTypewriterPaper(false);
                     ServicePlatform.get().getEncounterService().typeFlavor(" \nAt daybreak, a mirror reveals blistered geometric runes burned along your spine.");
                     TypewriterUtils.displayTestConditionButton(Stat.LORE, -1, getConditionInfo(), () -> {
+                        ServicePlatform.get().getService().hold();
+                        ServicePlatform.get().getEncounterService().typeFlavor("Studying the blistered sigils in the glass, you recognize the angular cipher of a forgotten star-cult. You sketch the markings into your notebook before the fever finally breaks.");
                         TypewriterUtils.confirmInfos(
                                 "[#GOOD]Gain one Clue[]",
                                 "[#GOOD]Discard this card[]").subscribe(() -> {
@@ -50,7 +52,10 @@ public class BackInjuryConditionBackListener1 extends AbstractConditionBackListe
                             discardThisCard();
                             ServicePlatform.get().getService().release();
                         });
+                        ServicePlatform.get().getService().release();
                     },() -> {
+                        ServicePlatform.get().getService().hold();
+                        ServicePlatform.get().getEncounterService().typeFlavor("The jagged welts swim before your exhausted eyes, their geometry defying every treatise you have ever read. By noon the blisters fade into pale, unreadable scars.");
                         TypewriterUtils.confirmInfos(
                                 "[#GOOD]Discard this card[]").subscribe(() -> {
                             ServicePlatform.get().getService().hold();
@@ -58,6 +63,7 @@ public class BackInjuryConditionBackListener1 extends AbstractConditionBackListe
                             discardThisCard();
                             ServicePlatform.get().getService().release();
                         });
+                        ServicePlatform.get().getService().release();
                     });
                     ServicePlatform.get().getService().release();
         });

@@ -42,14 +42,27 @@ public class DetainedConditionBackListener3 extends AbstractConditionBackListene
     }
 
     private void onSuccess() {
+        ServicePlatform.get().getService().hold();
+        ServicePlatform.get().getEncounterService().typeFlavor("You anchor your mind to steady breath and refuse to let the maddening rhythm behind the brick break you. When the bolt finally slides back, you walk out shaken but unbroken.");
         TypewriterUtils.confirmInfos("Discard this card").subscribe(this::onConfirmSuccessResult);
+        ServicePlatform.get().getService().release();
+    }
+
+    private void onSpendClueSuccess() {
+        ServicePlatform.get().getService().hold();
+        ServicePlatform.get().getEncounterService().typeFlavor("Before they can bar the pitch-black door, you offer up a piece of your findings in exchange for your freedom. Satisfied for now, your captors escort you back to the street.");
+        TypewriterUtils.confirmInfos("Discard this card").subscribe(this::onConfirmSuccessResult);
+        ServicePlatform.get().getService().release();
     }
 
     private void onFail() {
+        ServicePlatform.get().getService().hold();
+        ServicePlatform.get().getEncounterService().typeFlavor("The relentless ticking worms straight into your thoughts until every shadow in the pitch-black cell seems to whisper your name. When they finally drag you out, you cannot shake the dread that someone is still watching.");
         TypewriterUtils.confirmInfos(
                 "[#BAD]Lose three Sanity[]",
                 "[#BAD]Gain a Paranoia Condition[]",
                 "[#GOOD]Discard this card[]").subscribe(this::onConfirmFailResult);
+        ServicePlatform.get().getService().release();
     }
 
     private void onConfirmSuccessResult() {
@@ -130,7 +143,7 @@ public class DetainedConditionBackListener3 extends AbstractConditionBackListene
                 ServicePlatform.get().getService().hold();
                 spendData.pay();
                 ServicePlatform.get().getEncounterService().showTypewriterPaper(false);
-                onSuccess();
+                onSpendClueSuccess();
                 ServicePlatform.get().getService().release();
             } else {
                 ServicePlatform.get().getService().hold();

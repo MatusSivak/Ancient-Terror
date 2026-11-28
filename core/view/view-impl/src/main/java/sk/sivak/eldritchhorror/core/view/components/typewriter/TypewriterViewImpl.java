@@ -89,6 +89,7 @@ public class TypewriterViewImpl implements TypewriterView  {
     }
 
     void increaseOffset(float amount) {
+        if (typewriterTableStack.isEmpty()) return;
         typewriterTableStack.peek().increaseOffsetY(amount);
     }
 
@@ -97,14 +98,15 @@ public class TypewriterViewImpl implements TypewriterView  {
     }
 
     public Table getTable() {
-        return typewriterTableStack.peek().getTable();
+        return typewriterTableStack.isEmpty() ? null : typewriterTableStack.peek().getTable();
     }
 
     public Vector2 getTablePosition() {
-        return typewriterTableStack.peek().getTablePosition();
+        return typewriterTableStack.isEmpty() ? null : typewriterTableStack.peek().getTablePosition();
     }
 
     public void updateTablePosition(Vector2 vector2) {
+        if (typewriterTableStack.isEmpty()) return;
         typewriterTableStack.peek().setTablePosition(vector2);
     }
 
@@ -138,7 +140,18 @@ public class TypewriterViewImpl implements TypewriterView  {
     }
 
     void prepareAndRepeatRuns(String text, CompletableSubscriber onSub) {
+        if (typewriterTableStack.isEmpty()) {
+            logEmptyStack("prepareAndRepeatRuns");
+            onSub.onCompleted();
+            return;
+        }
         repeatRuns(prepareRuns(text), onSub);
+    }
+
+    private static void logEmptyStack(String operation) {
+        if (com.badlogic.gdx.Gdx.app != null) {
+            com.badlogic.gdx.Gdx.app.error("TypewriterViewImpl", operation + " called with no active typewriter paper");
+        }
     }
 
     void playButtonStamp() {
@@ -292,7 +305,7 @@ public class TypewriterViewImpl implements TypewriterView  {
     public Completable showPaper(boolean newPaper) {
         audio.prepare(CustomAssetManager.getSoundGeneration());
         BigActorsManager.setTypewriterView(this);
-        if (newPaper) {
+        if (newPaper || typewriterTableStack.isEmpty()) {
             createTable();
         }
         CardResolutionArtwork.clearSuspended();
@@ -324,17 +337,23 @@ public class TypewriterViewImpl implements TypewriterView  {
     }
 
     private void removeCardBackground() {
-        if (typewriterTableStack.peek().getCardBackground() != null) {
+        if (!typewriterTableStack.isEmpty() && typewriterTableStack.peek().getCardBackground() != null) {
             CardResolutionArtwork.hide(typewriterTableStack.peek().getCardBackground());
         }
     }
 
     @Override
     public Completable finishPaper() {
+        if (typewriterTableStack.isEmpty()) {
+            logEmptyStack("finishPaper");
+            return Completable.complete();
+        }
         return getTypewriterEffect().finishPaper().andThen(Completable.create(onSub -> {
             removeCardBackground();
             CardResolutionArtwork.clearSuspended();
-            typewriterTableStack.pop();
+            if (!typewriterTableStack.isEmpty()) {
+                typewriterTableStack.pop();
+            }
             onSub.onCompleted();
         }));
     }
@@ -347,9 +366,17 @@ public class TypewriterViewImpl implements TypewriterView  {
     @Override
     public Completable hidePaper(boolean forDiceCheck) {
         return Completable.defer(() -> {
+            if (typewriterTableStack.isEmpty()) {
+                logEmptyStack("hidePaper");
+                return Completable.complete();
+            }
             if (forDiceCheck) CardResolutionArtwork.retainDuringDiceCheck(InfoStage.getCardResolutionBackgrounds());
-            return getTypewriterEffect().hidePaper().doOnCompleted(() -> CardResolutionArtwork.suspend(
-                    InfoStage.getCardResolutionBackgrounds(), typewriterTableStack.peek().getCardBackground()));
+            return getTypewriterEffect().hidePaper().doOnCompleted(() -> {
+                if (!typewriterTableStack.isEmpty()) {
+                    CardResolutionArtwork.suspend(
+                            InfoStage.getCardResolutionBackgrounds(), typewriterTableStack.peek().getCardBackground());
+                }
+            });
         });
     }
 
@@ -359,6 +386,11 @@ public class TypewriterViewImpl implements TypewriterView  {
     @Override
     public Single<String> readInput(String label) {
         return Single.create(onSub -> {
+            if (typewriterTableStack.isEmpty()) {
+                logEmptyStack("readInput");
+                onSub.onSuccess("");
+                return;
+            }
             TypingLabel typingLabel = createTypingLabel(label);
             typingLabel.setWrap(true);
             typingLabel.setTypingListener(new TypingAdapter() {

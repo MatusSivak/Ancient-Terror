@@ -23,13 +23,18 @@ public class CursedConditionBackListener4 extends AbstractCursedConditionBackLis
     @Override
     protected void execute() {
         if (ServicePlatform.get().getOmenTrack().getCurrentOmen().getOmenColor() == OmenColor.RED) {
+            ServicePlatform.get().getService().hold();
+            ServicePlatform.get().getEncounterService().typeFlavor("The crimson moon swells until it fills your vision, and the veil splits directly beneath your boots. Cold starlight swallows your scream before anyone can reach you.");
             TypewriterUtils.confirmInfos("[#BAD]You are Devoured[]").subscribe(() -> {
                 ServicePlatform.get().getEncounterService().hold();
                 ServicePlatform.get().getEncounterService().finishTypewriterPaper();
                 ServicePlatform.get().getInvestigatorService().devourInvestigator(getActiveInvestigatorId());
                 ServicePlatform.get().getEncounterService().release();
             });
+            ServicePlatform.get().getService().release();
         } else {
+            ServicePlatform.get().getService().hold();
+            ServicePlatform.get().getEncounterService().typeFlavor("The bruised halo spares your flesh for now, yet its dark tide rips two fresh wounds through the waking world. As the eclipse passes, the curse loosens its grip on your throat.");
             TypewriterUtils.confirmInfos(
                     "[#BAD]Spawn two Gates[]",
                     "[#GOOD]Discard this card[]").subscribe(() -> {
@@ -40,6 +45,7 @@ public class CursedConditionBackListener4 extends AbstractCursedConditionBackLis
                 discardThisCard();
                 ServicePlatform.get().getEncounterService().release();
             });
+            ServicePlatform.get().getService().release();
         }
     }
 

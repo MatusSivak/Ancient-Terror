@@ -23,8 +23,6 @@ public class DiscardDefeatedInvestigatorAction implements Action<Object, Void> {
     @Override
     public Single<Void> execute() {
         return Single.create(onSub -> {
-            // TODO move camera to that location
-
             InvestigatorRead defeatedInvestigator = Stream.findFirstOrException(ServicePlatform.get().getInvestigators().getDefeatedInvestigators(),
                     investigator -> investigator.getInfo().getInvestigatorId() == investigatorId);
             ServicePlatform.get().getGameController().moveCameraToLocation(defeatedInvestigator.getCurrentLocationId()).subscribe(() -> {

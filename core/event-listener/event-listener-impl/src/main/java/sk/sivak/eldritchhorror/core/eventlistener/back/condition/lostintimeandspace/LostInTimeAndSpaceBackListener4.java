@@ -35,15 +35,18 @@ public class LostInTimeAndSpaceBackListener4 extends AbstractConditionBackListen
     }
 
     private void onSuccess() {
-        ServicePlatform.get().getEncounterService().hold();
+        ServicePlatform.get().getService().hold();
+        ServicePlatform.get().getEncounterService().typeFlavor("You press the iron pen into the charred ledger, and the boatman dips his oar in silent salute. The skiff glides smoothly through the black currents toward whichever shore you name.");
         ServicePlatform.get().getEncounterService().finishTypewriterPaper();
         ServicePlatform.get().getGameService().gainCondition(ConditionId.DARK_PACT);
         ServicePlatform.get().getInvestigatorService().hideLostInTimeAndSpace(getActiveInvestigatorId());
         ServicePlatform.get().getGameService().selectLocation(new SelectLocationData(null)).subscribe(this::onSelectLocation);
-        ServicePlatform.get().getEncounterService().release();
+        ServicePlatform.get().getService().release();
     }
 
     private void onFail() {
+        ServicePlatform.get().getService().hold();
+        ServicePlatform.get().getEncounterService().typeFlavor("Without the boatman's passage, you hurl yourself into the freezing wake. The violent current tears open a fresh rift in reality and spits you out beneath a shifting sky.");
         TypewriterUtils.confirmInfos(
                 "[#BAD]One Gate is spawned[]",
                 "Place your Investigator on that space",
@@ -64,6 +67,7 @@ public class LostInTimeAndSpaceBackListener4 extends AbstractConditionBackListen
             });
             ServicePlatform.get().getService().release();
         });
+        ServicePlatform.get().getService().release();
     }
 
 

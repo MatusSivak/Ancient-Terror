@@ -58,6 +58,9 @@ public class RighteousConditionBackListener2 extends AbstractConditionBackListen
                 ServicePlatform.get().getDoomOmenService().retreatDoom();
             }
             ServicePlatform.get().getEncounterService().showTypewriterPaper(false);
+            ServicePlatform.get().getEncounterService().typeFlavor((hasGates && choice == 0)
+                    ? "The elders lock their brass lenses onto a distant rift, and a beam of resonant silver snaps the breach shut across the miles. The cellar candles gutter as the concord's debt is spent."
+                    : "The elders turn their copper astrolabe counterclockwise as the cellar vibrates with solemn chanting. Somewhere beyond the storm clouds, the looming hour of doom recedes by a single breath.");
             TypewriterUtils.confirmInfos("[#BAD]Discard this card[]").subscribe(() -> {
                 ServicePlatform.get().getService().hold();
                 ServicePlatform.get().getEncounterService().finishTypewriterPaper();

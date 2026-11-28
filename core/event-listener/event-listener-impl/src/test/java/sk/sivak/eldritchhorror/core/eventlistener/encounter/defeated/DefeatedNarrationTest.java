@@ -43,6 +43,7 @@ public class DefeatedNarrationTest {
         p.setCardService(stub(CardService.class));
         p.setAssetDeck(stub(AssetDeckRead.class));
         p.setGateStackRead(stub(GateStackRead.class));
+        p.setInvestigatorService(stub(InvestigatorService.class));
     }
 
     @After public void cleanup() { ServicePlatform.nullifyInstance(); }
@@ -92,6 +93,7 @@ public class DefeatedNarrationTest {
         } else {
             if (id == InvestigatorId.THE_PRIEST) return Collections.singletonList("BLESSED");
             if (id == InvestigatorId.THE_DILETTANTE) return Collections.singletonList("reserve");
+            if (id == InvestigatorId.THE_ENTERTAINER) return Arrays.asList("LORE", "GLAMOUR");
         }
         return Collections.singletonList("doom");
     }
@@ -120,7 +122,8 @@ public class DefeatedNarrationTest {
                     return Single.just(result);
                 case "finishTypewriterPaper": finishes++; return null;
                 case "retreatDoom": rewards.add("doom"); return null;
-                case "gainSpell": rewards.add("spell"); return null;
+                case "improveSkill": rewards.add(((Stat) args[0]).name()); return null;
+                case "gainSpell": rewards.add(args != null && args.length == 1 && args[0] != null ? args[0].toString() : "spell"); return null;
                 case "gainArtifact": rewards.add("artifact"); return null;
                 case "gainAsset": rewards.add("asset"); return null;
                 case "acquireAssets": assertEquals(99, args[0]); rewards.add("reserve"); return null;

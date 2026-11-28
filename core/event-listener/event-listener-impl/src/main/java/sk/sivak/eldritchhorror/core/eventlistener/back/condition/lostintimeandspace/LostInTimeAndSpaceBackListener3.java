@@ -30,6 +30,8 @@ public class LostInTimeAndSpaceBackListener3 extends AbstractConditionBackListen
     }
 
     private void onSuccess() {
+        ServicePlatform.get().getService().hold();
+        ServicePlatform.get().getEncounterService().typeFlavor("You meet the imposter's hollow gaze without flinching and outmaneuver every sly bargain it offers. With a stiff bow, the traveler parts the silver mist and leaves you free to choose your road home.");
         TypewriterUtils.confirmInfos(
                 "[#GOOD]Place your Investigator\non a space of your choice.[]",
                 "[#GOOD]Discard this card[]").subscribe(() -> {
@@ -39,9 +41,12 @@ public class LostInTimeAndSpaceBackListener3 extends AbstractConditionBackListen
             ServicePlatform.get().getGameService().selectLocation(new SelectLocationData(null)).subscribe(this::onSelectLocation);
             ServicePlatform.get().getEncounterService().release();
         });
+        ServicePlatform.get().getService().release();
     }
 
     private void onFail() {
+        ServicePlatform.get().getService().hold();
+        ServicePlatform.get().getEncounterService().typeFlavor("A single slip of the tongue gives the gray-faced imposter all it needs. It steps laughing through a fresh rift wearing your face while the mist hurls you back onto an unfamiliar shore.");
         TypewriterUtils.confirmInfos(
                 "[#BAD]One Gate is spawned[]",
                 "[#BAD]Spawn the Doppelganger Epic Monster\non that space[]",
@@ -65,6 +70,7 @@ public class LostInTimeAndSpaceBackListener3 extends AbstractConditionBackListen
             });
             ServicePlatform.get().getEncounterService().release();
         });
+        ServicePlatform.get().getService().release();
     }
 
 

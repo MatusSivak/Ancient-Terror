@@ -41,15 +41,28 @@ public class DetainedConditionBackListener1 extends AbstractConditionBackListene
     }
 
     private void onSuccess() {
+        ServicePlatform.get().getService().hold();
+        ServicePlatform.get().getEncounterService().typeFlavor("You catch the faint oily sheen floating across the tin cup and pour it down the floor drain instead. Parched but clear-headed, you outlast the lockup until they turn you loose at morning.");
         TypewriterUtils.confirmInfos("Discard this card").subscribe(this::onConfirmSuccessResult);
+        ServicePlatform.get().getService().release();
+    }
+
+    private void onSpendClueSuccess() {
+        ServicePlatform.get().getService().hold();
+        ServicePlatform.get().getEncounterService().typeFlavor("You trade a page of your notes to the turnkey in exchange for clean water and a quiet release. By dawn, the heavy iron door clicks open and you step back into the alley.");
+        TypewriterUtils.confirmInfos("Discard this card").subscribe(this::onConfirmSuccessResult);
+        ServicePlatform.get().getService().release();
     }
 
     private void onFail() {
+        ServicePlatform.get().getService().hold();
+        ServicePlatform.get().getEncounterService().typeFlavor("Desperate thirst wins out, and the foul brackish water burns all the way down. Within minutes the damp stone walls begin to breathe and melt around you as fever grips your limbs.");
         TypewriterUtils.confirmInfos(
                 "[#BAD]Gain a Poisoned Condition[]",
                 "[#BAD]Gain a Hallucinations Condition[]",
                 "[#BAD]Become Delayed[]",
                 "[#GOOD]Discard this card[]").subscribe(this::onConfirmFailResult);
+        ServicePlatform.get().getService().release();
     }
 
     private void onConfirmSuccessResult() {
@@ -131,7 +144,7 @@ public class DetainedConditionBackListener1 extends AbstractConditionBackListene
                 ServicePlatform.get().getService().hold();
                 spendData.pay();
                 ServicePlatform.get().getEncounterService().showTypewriterPaper(false);
-                onSuccess();
+                onSpendClueSuccess();
                 ServicePlatform.get().getService().release();
             } else {
                 ServicePlatform.get().getService().hold();

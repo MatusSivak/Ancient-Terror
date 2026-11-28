@@ -48,6 +48,9 @@ public class RighteousConditionBackListener1 extends AbstractConditionBackListen
                 ServicePlatform.get().getTokenService().gainClueFromPool();
             }
             ServicePlatform.get().getEncounterService().showTypewriterPaper(false);
+            ServicePlatform.get().getEncounterService().typeFlavor(choice == 0
+                    ? "Spread across the harbor maps, the conspirators' calculations expose the heart of their grand design. You race out into the fog with the final pieces clicking into place."
+                    : "You stuff the coded ledgers and annotated star-charts into your satchel before the wharf watch arrives. Every page brims with leads the cultists never meant anyone to read.");
             TypewriterUtils.confirmInfos("[#BAD]Discard this card[]").subscribe(() -> {
                 ServicePlatform.get().getService().hold();
                 ServicePlatform.get().getEncounterService().finishTypewriterPaper();

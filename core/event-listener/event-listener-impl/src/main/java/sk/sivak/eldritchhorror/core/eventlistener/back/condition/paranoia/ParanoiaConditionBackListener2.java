@@ -60,13 +60,19 @@ public class ParanoiaConditionBackListener2 extends AbstractConditionBackListene
             ServicePlatform.get().getEncounterService().typeInfo("Roll at least "+randomItem.getCost()+" success(es).");
             TypewriterUtils.displayTestConditionButton(Stat.OBSERVATION, getConditionInfo(), testData -> {
                 if (testData.getScore() < randomItem.getCost()) {
+                    ServicePlatform.get().getService().hold();
+                    ServicePlatform.get().getEncounterService().typeFlavor("Heavy boots round the corner before you can duck into the alley. Two constables wrench the parcel from your grasp and snap cold iron cuffs over your wrists.");
                     TypewriterUtils.confirmInfos(
                             "[#BAD]Discard gained Item[]",
                             "[#BAD]Gain a Detained Condition[]",
                             "[#GOOD]Discard this card[]").subscribe(() -> onTestFailed(randomItem));
+                    ServicePlatform.get().getService().release();
                 } else {
+                    ServicePlatform.get().getService().hold();
+                    ServicePlatform.get().getEncounterService().typeFlavor("You cut through a steam-shrouded laundry yard and slip into the evening crowd with the parcel tucked beneath your coat. The whistles fade harmlessly behind you.");
                     TypewriterUtils.confirmInfos(
                             "[#GOOD]Discard this card[]").subscribe(this::onTestPassed);
+                    ServicePlatform.get().getService().release();
                 }
             });
             ServicePlatform.get().getService().release();

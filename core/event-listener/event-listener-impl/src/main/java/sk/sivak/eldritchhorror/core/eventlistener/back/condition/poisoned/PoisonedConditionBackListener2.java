@@ -32,7 +32,10 @@ public class PoisonedConditionBackListener2 extends AbstractConditionBackListene
     }
 
     private void onSuccess() {
+        ServicePlatform.get().getService().hold();
+        ServicePlatform.get().getEncounterService().typeFlavor("Through sheer grit you sweat the foul toxin from your system, your pulse steadying as the dark lines fade beneath your collar.");
         TypewriterUtils.confirmInfos("[#GOOD]Discard this card[]").subscribe(this::onConfirmSuccessResult);
+        ServicePlatform.get().getService().release();
     }
 
     private void onConfirmSuccessResult() {

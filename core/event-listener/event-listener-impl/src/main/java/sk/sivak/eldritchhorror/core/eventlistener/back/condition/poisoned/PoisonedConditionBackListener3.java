@@ -32,7 +32,10 @@ public class PoisonedConditionBackListener3 extends AbstractConditionBackListene
     }
 
     private void onSuccess() {
+        ServicePlatform.get().getService().hold();
+        ServicePlatform.get().getEncounterService().typeFlavor("Fixing your gaze on a steady point in the room, you master the violet haze until the walls stop breathing and the venom burns itself out.");
         TypewriterUtils.confirmInfos("[#GOOD]Discard this card[]").subscribe(this::onConfirmSuccessResult);
+        ServicePlatform.get().getService().release();
     }
 
     private void onConfirmSuccessResult() {
@@ -55,11 +58,14 @@ public class PoisonedConditionBackListener3 extends AbstractConditionBackListene
     }
 
     private void onFail() {
+        ServicePlatform.get().getService().hold();
+        ServicePlatform.get().getEncounterService().typeFlavor("The violet halos swallow the lamps altogether, and whispering silhouettes crowd in from the corners of the room. Even after your pulse slows, the visions refuse to leave.");
         TypewriterUtils.confirmInfos("[#BAD]Gain a Hallucinations Condition[]").subscribe(() -> {
             ServicePlatform.get().getService().hold();
             ServicePlatform.get().getEncounterService().finishTypewriterPaper();
             ServicePlatform.get().getGameService().gainCondition(ConditionId.HALLUCINATIONS);
             ServicePlatform.get().getService().release();
         });
+        ServicePlatform.get().getService().release();
     }
 }

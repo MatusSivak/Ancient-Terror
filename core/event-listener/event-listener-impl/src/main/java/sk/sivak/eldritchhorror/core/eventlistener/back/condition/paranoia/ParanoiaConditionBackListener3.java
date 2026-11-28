@@ -64,6 +64,7 @@ public class ParanoiaConditionBackListener3 extends AbstractConditionBackListene
 
         } else {
             ServicePlatform.get().getService().hold();
+            ServicePlatform.get().getEncounterService().typeFlavor("Far from the crowded avenues, the empty horizon offers nowhere for imagined spies to lurk. Your racing pulse gradually slows in the quiet.");
             TypewriterUtils.confirmInfos("No other people around. Without side effect.").subscribe(() -> {
                 ServicePlatform.get().getService().hold();
                 ServicePlatform.get().getEncounterService().finishTypewriterPaper();

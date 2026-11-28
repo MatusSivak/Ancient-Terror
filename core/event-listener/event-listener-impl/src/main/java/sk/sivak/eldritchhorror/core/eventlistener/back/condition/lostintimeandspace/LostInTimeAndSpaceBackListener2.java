@@ -29,6 +29,8 @@ public class LostInTimeAndSpaceBackListener2 extends AbstractConditionBackListen
     }
 
     private void onSuccess() {
+        ServicePlatform.get().getService().hold();
+        ServicePlatform.get().getEncounterService().typeFlavor("The chalked sigils flare with pale blue fire, snapping the warped angles into a clean archway. You step calmly across the threshold onto familiar ground.");
         TypewriterUtils.confirmInfos(
                 "[#GOOD]Place your Investigator\non a space of your choice.[]",
                 "[#GOOD]Discard this card[]").subscribe(() -> {
@@ -38,9 +40,12 @@ public class LostInTimeAndSpaceBackListener2 extends AbstractConditionBackListen
             ServicePlatform.get().getGameService().selectLocation(new SelectLocationData(null)).subscribe(this::onSelectLocation);
             ServicePlatform.get().getEncounterService().release();
         });
+        ServicePlatform.get().getService().release();
     }
 
     private void onFail() {
+        ServicePlatform.get().getService().hold();
+        ServicePlatform.get().getEncounterService().typeFlavor("One misdrawn line twists the formula inside out, tearing open a roaring rift in the basalt floor. You plummet straight back into an unstable threshold between worlds.");
         TypewriterUtils.confirmInfos(
                 "[#BAD]One Gate is spawned[]",
                 "Place your Investigator on that space",
@@ -68,6 +73,7 @@ public class LostInTimeAndSpaceBackListener2 extends AbstractConditionBackListen
             });
             ServicePlatform.get().getEncounterService().release();
         });
+        ServicePlatform.get().getService().release();
     }
 
 

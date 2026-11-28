@@ -77,6 +77,13 @@ public class TypewriterQuestionTyper {
     }
 
     private void displayQuestion(String[] buttonTexts, SingleSubscriber<? super Integer> onSub, boolean autoPress) {
+        if (typewriterView.getTable() == null) {
+            if (com.badlogic.gdx.Gdx.app != null) {
+                com.badlogic.gdx.Gdx.app.error("TypewriterQuestionTyper", "displayQuestion called with no active typewriter paper");
+            }
+            onSub.onSuccess(0);
+            return;
+        }
         boolean onNewLine = false;
         for (String buttonText : buttonTexts) {
             if (buttonText.length() > 35) {

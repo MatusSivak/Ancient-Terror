@@ -37,9 +37,12 @@ public class CursedConditionBackListener3 extends AbstractCursedConditionBackLis
                 "that does not have a Cursed Condition\n" +
                 "gains a Cursed Condition[]").subscribe(() -> {
             if (notCursedInvestigators.isEmpty()) {
+                ServicePlatform.get().getService().hold();
+                ServicePlatform.get().getEncounterService().typeFlavor("The creeping shadow coils hungrily across the room, only to recoil; every companion beside you is already marked by the same black hex.");
                 TypewriterUtils.confirmInfos("Everyone has Cursed Condition.").subscribe(() -> {
                     ServicePlatform.get().getEncounterService().finishTypewriterPaper();
                 });
+                ServicePlatform.get().getService().release();
                 return;
             }
             ServicePlatform.get().getService().hold();

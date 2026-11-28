@@ -42,14 +42,27 @@ public class DetainedConditionBackListener4 extends AbstractConditionBackListene
     }
 
     private void onSuccess() {
+        ServicePlatform.get().getService().hold();
+        ServicePlatform.get().getEncounterService().typeFlavor("You set your jaw against the sleet and haul load after load until the long shift ends without faltering. Seeing you will not break, the warden cuts you loose at dusk.");
         TypewriterUtils.confirmInfos("Discard this card").subscribe(this::onConfirmSuccessResult);
+        ServicePlatform.get().getService().release();
+    }
+
+    private void onSpendClueSuccess() {
+        ServicePlatform.get().getService().hold();
+        ServicePlatform.get().getEncounterService().typeFlavor("You hand over a dossier of hard-won notes before the irons can close around your wrists. The warden pockets the papers and signs your release without another word.");
+        TypewriterUtils.confirmInfos("Discard this card").subscribe(this::onConfirmSuccessResult);
+        ServicePlatform.get().getService().release();
     }
 
     private void onFail() {
+        ServicePlatform.get().getService().hold();
+        ServicePlatform.get().getEncounterService().typeFlavor("A heavy coal cart slips on the icy cobbles and slams into your ribs as the guard's baton drives you back down. By the time they unchain you at the gate, every breath stabs like broken glass.");
         TypewriterUtils.confirmInfos(
                 "[#BAD]Lose three Health[]",
                 "[#BAD]Gain an Internal Injury Condition[]",
                 "[#GOOD]Discard this card[]").subscribe(this::onConfirmFailResult);
+        ServicePlatform.get().getService().release();
     }
 
     private void onConfirmSuccessResult() {
@@ -130,7 +143,7 @@ public class DetainedConditionBackListener4 extends AbstractConditionBackListene
                 ServicePlatform.get().getService().hold();
                 spendData.pay();
                 ServicePlatform.get().getEncounterService().showTypewriterPaper(false);
-                onSuccess();
+                onSpendClueSuccess();
                 ServicePlatform.get().getService().release();
             } else {
                 ServicePlatform.get().getService().hold();

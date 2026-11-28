@@ -60,6 +60,9 @@ public class RighteousConditionBackListener3 extends AbstractConditionBackListen
                 }
             }
             ServicePlatform.get().getEncounterService().showTypewriterPaper(false);
+            ServicePlatform.get().getEncounterService().typeFlavor(choice == 0
+                    ? "Through sheer force of will, you shake off the lingering hexes, wounds, and fears that have dogged your steps. Rain washes the dust from your brow as you stand unburdened once more."
+                    : "Clarity cuts through the storm like lightning, honing your instincts and steadying your grip. Every hard lesson of the road settles into sharp, practiced resolve.");
             TypewriterUtils.confirmInfos("[#BAD]Discard this card[]").subscribe(() -> {
                 ServicePlatform.get().getService().hold();
                 ServicePlatform.get().getEncounterService().finishTypewriterPaper();

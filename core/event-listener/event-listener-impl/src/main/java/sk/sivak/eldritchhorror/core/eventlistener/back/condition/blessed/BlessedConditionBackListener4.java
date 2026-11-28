@@ -32,9 +32,12 @@ public class BlessedConditionBackListener4 extends AbstractBlessedConditionBackL
 
         TypewriterUtils.confirmInfos("[#GOOD]You or another investigator\ngain Boon Condition[]").subscribe(() -> {
             if (canGainBoonInvestigators.isEmpty()) {
+                ServicePlatform.get().getService().hold();
+                ServicePlatform.get().getEncounterService().typeFlavor("You look across your companions, yet every one of them already carries all the favors providence can spare. The quiet sign fades without finding a new vessel.");
                 TypewriterUtils.confirmInfos("No one can gain Boon Condition").subscribe(() -> {
                     ServicePlatform.get().getEncounterService().finishTypewriterPaper();
                 });
+                ServicePlatform.get().getService().release();
                 return;
             }
             ServicePlatform.get().getService().hold();

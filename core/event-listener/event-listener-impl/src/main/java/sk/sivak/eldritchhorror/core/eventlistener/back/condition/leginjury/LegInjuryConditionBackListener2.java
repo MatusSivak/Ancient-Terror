@@ -45,11 +45,13 @@ public class LegInjuryConditionBackListener2 extends AbstractConditionBackListen
         ServicePlatform.get().getEncounterService().typeInfo("-[#BAD]Lose one Health[]");
         TypewriterUtils.noYesQuestion("-[#BAD]Become Delayed[] to [#GOOD]Discard this card?[]", () -> {
             ServicePlatform.get().getService().hold();
+            ServicePlatform.get().getEncounterService().typeFlavor("You grit your teeth and hobble on without stopping, leaving the splint askew as the torn muscle throbs with every step.");
             ServicePlatform.get().getEncounterService().finishTypewriterPaper();
             ServicePlatform.get().getTokenService().loseHealth(1);
             ServicePlatform.get().getService().release();
         }, () -> {
             ServicePlatform.get().getService().hold();
+            ServicePlatform.get().getEncounterService().typeFlavor("You sink onto a crate beside the apothecary's stall while he rebinds the limb in firm linen. The lost hour is worth the steadier footing.");
             ServicePlatform.get().getEncounterService().finishTypewriterPaper();
             ServicePlatform.get().getTokenService().loseHealth(1);
             ServicePlatform.get().getInvestigatorService().becomeDelayed(new DelayedData(getActiveInvestigatorId(), false));

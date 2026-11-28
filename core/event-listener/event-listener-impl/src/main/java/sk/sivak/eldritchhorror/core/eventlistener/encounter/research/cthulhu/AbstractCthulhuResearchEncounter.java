@@ -50,6 +50,8 @@ public abstract class AbstractCthulhuResearchEncounter extends AbstractResearchE
         if (spawnedVortexes.isEmpty()) {
             return;
         }
+        ServicePlatform.get().getService().hold();
+        ServicePlatform.get().getService().hideBackground();
         SelectLocationData selectLocationData = new SelectLocationData(spawnedVortexes);
         ServicePlatform.get().getGameService().selectLocation(selectLocationData).subscribe(locationId -> {
             ServicePlatform.get().getService().hold();
@@ -57,5 +59,6 @@ public abstract class AbstractCthulhuResearchEncounter extends AbstractResearchE
             ServicePlatform.get().getGameService().removeVortex(locationId);
             ServicePlatform.get().getService().release();
         });
+        ServicePlatform.get().getService().release();
     }
 }
