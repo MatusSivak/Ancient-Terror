@@ -85,7 +85,7 @@ public class TypewriterAudioTest {
     @Test public void spacebarUsesItsOwnSampleWithoutReloading() {
         audio.prepare(0);
         audio.onChar(' ', false);
-        assertTrue(paths.get(0).endsWith("typewriter_space.wav"));
+        assertTrue(paths.get(0).endsWith("typewriter_space.ogg"));
         assertEquals(9, loads);
     }
 
@@ -93,12 +93,12 @@ public class TypewriterAudioTest {
         audio.prepare(0);
         audio.buttonsDisplayed();
         assertEquals(1, paths.size());
-        assertTrue(paths.get(0).endsWith("typewriter_button_stamp.wav"));
+        assertTrue(paths.get(0).endsWith("typewriter_button_stamp.ogg"));
         clock.addAndGet(200_000_000L);
         audio.buttonsDisplayed();
         assertEquals(2, paths.size());
         audio.removePaper(false);
-        assertTrue(paths.get(2).endsWith("typewriter_paper_out.wav"));
+        assertTrue(paths.get(2).endsWith("typewriter_paper_out.ogg"));
         assertEquals(9, loads);
     }
 

@@ -43,6 +43,9 @@ allprojects  {
 
 subprojects {
   plugins.withId('java') {
+    dependencies {
+      testImplementation 'junit:junit:4.12'
+    }
     tasks.withType(JavaCompile).configureEach {
       // Keep bytecode compatible with Android dexing even when using newer JDKs.
       options.release = 8
@@ -57,7 +60,6 @@ project(":desktop") {
 
   dependencies {
     implementation project(":eldritch-horror-core:Entry")
-    implementation group: 'org.springframework.boot', name: 'spring-boot-starter-web', version: '2.7.18'
     implementation "com.badlogicgames.gdx:gdx-backend-lwjgl:$gdxVersion"
     implementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
   }

@@ -14,6 +14,7 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.ScreenUtils;
 import rx.Completable;
@@ -71,26 +72,36 @@ public class InvestigatorPuzzleEffect {
 
     public static Completable destroyPuzzleImages(List<Image> puzzleImages, PublishSubject publishSubject) {
         for (int i = 0; i < puzzleImages.size(); i++) {
-            puzzleImages.get(i).addAction(new FastForwardAction<>(Actions.sequence(
-                    Actions.alpha(1,i * 0.075f),
+            final Image piece = puzzleImages.get(i);
+            piece.addAction(new FastForwardAction<>(Actions.sequence(
+                    Actions.alpha(1, i * 0.075f),
                     Actions.parallel(
-                            Actions.scaleTo(0,0,1f, Interpolation.sineIn),
-                            Actions.alpha(0,1f, Interpolation.sineIn)
+                            Actions.scaleTo(0, 0, 1f, Interpolation.sineIn),
+                            Actions.alpha(0, 1f, Interpolation.sineIn)
                     ),
-                    Actions.removeActor()
+                    Actions.removeActor(),
+                    Actions.run(() -> disposePieceTexture(piece))
             )));
-            if (i == puzzleImages.size()-1) {
-                puzzleImages.get(i).addAction(new FastForwardAction<>(Actions.delay( + i * 0.075f + 1f, Actions.run(() -> {
-                    /*
-                    for (Image piece : puzzleImages) {
-                        ((TextureRegionDrawable) piece.getDrawable()).getRegion().getTexture().dispose();
+            if (i == puzzleImages.size() - 1) {
+                piece.addAction(new FastForwardAction<>(Actions.delay(i * 0.075f + 1f, Actions.run(() -> {
+                    for (Image remaining : puzzleImages) {
+                        disposePieceTexture(remaining);
                     }
-                    */
                     publishSubject.onCompleted();
                 }))));
             }
         }
         return publishSubject.toCompletable();
+    }
+
+    private static void disposePieceTexture(Image piece) {
+        if (piece != null && piece.getDrawable() instanceof TextureRegionDrawable) {
+            TextureRegion region = ((TextureRegionDrawable) piece.getDrawable()).getRegion();
+            if (region != null && region.getTexture() != null) {
+                region.getTexture().dispose();
+            }
+            piece.setDrawable(null);
+        }
     }
 
     private static List<Image> createPuzzleImages(InvestigatorImage investigatorImage, List<TextureRegion> textureRegions, Group group) {

@@ -11,8 +11,6 @@ import rx.subjects.PublishSubject;
 import sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager;
 import sk.sivak.eldritchhorror.core.view.action.TokenSounds;
 
-import javax.sound.sampled.AudioFileFormat;
-import javax.sound.sampled.AudioSystem;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
@@ -131,12 +129,11 @@ public class GameplaySoundsTest {
             assertTrue("Missing cue: " + path, Files.isRegularFile(path));
             // Dice success sounds are unmodified downloads the user swaps freely; only require that they exist.
             if (cue.startsWith("sounds/dice_success_")) continue;
-            AudioFileFormat wav = AudioSystem.getAudioFileFormat(path.toFile());
-            assertEquals(cue, 1, wav.getFormat().getChannels());
-            assertEquals(cue, 16, wav.getFormat().getSampleSizeInBits());
-            assertEquals(cue, 44100f, wav.getFormat().getSampleRate(), 0f);
-            assertTrue(cue, wav.getFrameLength() > 0);
-            assertTrue(cue, wav.getFrameLength() * wav.getFormat().getFrameSize() < 1_000_000);
+            OggVorbisHeader ogg = OggVorbisHeader.read(path);
+            assertEquals(cue, 1, ogg.channels);
+            assertEquals(cue, 44100, ogg.sampleRate);
+            assertTrue(cue, ogg.totalSamples > 0);
+            assertTrue(cue, ogg.decodedPcm16Bytes() < 1_000_000);
         }
     }
 

@@ -8,9 +8,8 @@ import org.junit.Before;
 import org.junit.Test;
 import sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager;
 import sk.sivak.eldritchhorror.core.view.utils.FastForwardAction;
+import sk.sivak.eldritchhorror.core.view.utils.OggVorbisHeader;
 
-import javax.sound.sampled.AudioFileFormat;
-import javax.sound.sampled.AudioSystem;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
@@ -89,13 +88,12 @@ public class FireballHitSoundTest {
         Path root = Paths.get("").toAbsolutePath();
         while (root != null && !Files.isDirectory(root.resolve("assets/sounds"))) root = root.getParent();
         assertNotNull("Cannot find game assets", root);
-        Path wavPath = root.resolve("assets").resolve(CustomAssetManager.FIREBALL_HIT_INVESTIGATOR_SOUND);
-        assertTrue("Missing sound: " + wavPath, Files.isRegularFile(wavPath));
-        AudioFileFormat wav = AudioSystem.getAudioFileFormat(wavPath.toFile());
-        assertEquals(1, wav.getFormat().getChannels());
-        assertEquals(16, wav.getFormat().getSampleSizeInBits());
-        assertEquals(44100f, wav.getFormat().getSampleRate(), 0f);
-        assertTrue(wav.getFrameLength() > 0);
-        assertTrue(wav.getFrameLength() * wav.getFormat().getFrameSize() < 1_000_000);
+        Path soundPath = root.resolve("assets").resolve(CustomAssetManager.FIREBALL_HIT_INVESTIGATOR_SOUND);
+        assertTrue("Missing sound: " + soundPath, Files.isRegularFile(soundPath));
+        OggVorbisHeader ogg = OggVorbisHeader.read(soundPath);
+        assertEquals(1, ogg.channels);
+        assertEquals(44100, ogg.sampleRate);
+        assertTrue(ogg.totalSamples > 0);
+        assertTrue(ogg.decodedPcm16Bytes() < 1_000_000);
     }
 }

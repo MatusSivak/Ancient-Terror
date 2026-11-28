@@ -30,6 +30,7 @@ import sk.sivak.eldritchhorror.core.view.utils.AncientTerrorMenuStyles;
 import sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager;
 import sk.sivak.eldritchhorror.core.view.music.NewMusicBox;
 import sk.sivak.eldritchhorror.core.view.utils.ButtonUtils;
+import sk.sivak.eldritchhorror.core.view.utils.SoundPlayer;
 
 import static sk.sivak.eldritchhorror.core.constants.ViewProperties.VIEWPORT_HEIGHT;
 import static sk.sivak.eldritchhorror.core.constants.ViewProperties.VIEWPORT_WIDTH;
@@ -102,6 +103,8 @@ public class MenuButton extends ImageButton {
             dialog.getContentTable().row();
         }
         dialog.getContentTable().add(createMusicVolumeControl()).size(280, 66);
+        dialog.getContentTable().row();
+        dialog.getContentTable().add(createSfxVolumeControl()).size(280, 66);
         dialog.getContentTable().row();
 
         Cell<ImageTextButton> vibrationToggleButtonCell;
@@ -240,22 +243,30 @@ public class MenuButton extends ImageButton {
 
     private Table createMusicVolumeControl() {
         NewMusicBox music = NewMusicBox.getInstance();
+        return createVolumeControl(get("menu.musicVolume"), music.getVolume(), music::setVolume);
+    }
+
+    private Table createSfxVolumeControl() {
+        return createVolumeControl(get("menu.sfxVolume"), SoundPlayer.getSfxVolume(), SoundPlayer::setSfxVolume);
+    }
+
+    private Table createVolumeControl(String title, float initialVolume, java8.features.function.Consumer<Float> onChanged) {
         TextButton.TextButtonStyle buttonStyle = createMenuButtonStyle();
-        Label label = new Label(get("menu.musicVolume"),
+        Label label = new Label(title,
                 new Label.LabelStyle(buttonStyle.font, buttonStyle.fontColor));
-        Label value = new Label(Math.round(music.getVolume() * 100f) + "%", label.getStyle());
+        Label value = new Label(Math.round(initialVolume * 100f) + "%", label.getStyle());
         label.setFontScale(0.32f);
         value.setFontScale(0.30f);
         value.setAlignment(Align.right);
-        Image icon = new Image(getTextureRegionDrawable(music.isEnabled()
+        Image icon = new Image(getTextureRegionDrawable(initialVolume > 0f
                 ? "icon/volume_on.png" : "icon/volume_off.png"));
         icon.setScaling(com.badlogic.gdx.utils.Scaling.fit);
         Slider slider = new Slider(0f, 100f, 1f, false, AncientTerrorMenuStyles.volumeSlider());
-        slider.setValue(Math.round(music.getVolume() * 100f));
+        slider.setValue(Math.round(initialVolume * 100f));
         slider.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
-                music.setVolume(slider.getValue() / 100f);
+                onChanged.accept(slider.getValue() / 100f);
                 value.setText(Math.round(slider.getValue()) + "%");
                 icon.setDrawable(getTextureRegionDrawable(slider.getValue() > 0f
                         ? "icon/volume_on.png" : "icon/volume_off.png"));

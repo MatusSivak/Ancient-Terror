@@ -5,12 +5,13 @@ import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.graphics.glutils.PixmapTextureData;
 import com.badlogic.gdx.scenes.scene2d.utils.BaseDrawable;
 import sk.sivak.eldritchhorror.core.constants.encounter.EncounterButtonData;
 import sk.sivak.eldritchhorror.core.constants.encounter.EncounterType;
 
 /** Shared visual language of the encounter chooser: accents, circular icon badge and plain skip glyph. */
-final class EncounterIconStyle {
+public final class EncounterIconStyle {
 
     private static final int TEXTURE_SIZE = 128;
     private static final Color BADGE_FILL = new Color(0x0e1715ff);
@@ -209,10 +210,37 @@ final class EncounterIconStyle {
     }
 
     private static Texture toTexture(Pixmap pixmap) {
-        Texture texture = new Texture(pixmap);
+        // Keep the pixmap backing a managed TextureData so Android GL context loss reloads it cleanly.
+        Texture texture = new Texture(new PixmapTextureData(pixmap, null, false, false, true));
         texture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
-        pixmap.dispose();
         return texture;
+    }
+
+    public static void dispose() {
+        disposeManaged(disc);
+        disposeManaged(ring);
+        disposeManaged(skipGlyph != null ? skipGlyph.getTexture() : null);
+        disposeManaged(glow);
+        disposeManaged(lock);
+        disposeManaged(cross);
+        disc = null;
+        ring = null;
+        skipGlyph = null;
+        glow = null;
+        lock = null;
+        cross = null;
+    }
+
+    private static void disposeManaged(Texture texture) {
+        if (texture == null) {
+            return;
+        }
+        try {
+            texture.getTextureData().consumePixmap().dispose();
+        } catch (RuntimeException ignored) {
+            // Backing pixmap may already be disposed.
+        }
+        texture.dispose();
     }
 
     private static float clamp(float value) {

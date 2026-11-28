@@ -25,6 +25,7 @@ import rx.subjects.PublishSubject;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
 import sk.sivak.eldritchhorror.core.view.font.FontGlyphEnricher;
 import sk.sivak.eldritchhorror.core.view.components.card.CardMaskedImageBuilder;
+import sk.sivak.eldritchhorror.core.view.components.encounter.EncounterIconStyle;
 import sk.sivak.eldritchhorror.core.view.font.BitmapFontSizing;
 import sk.sivak.eldritchhorror.core.view.map.monster.MonsterFootsteps;
 import sk.sivak.eldritchhorror.core.view.utils.UiText;
@@ -37,6 +38,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Semaphore;
@@ -85,6 +87,7 @@ public class CustomAssetManager extends AssetManager {
     private static final class PendingTexture {
         final String fileName;
         final AtomicBoolean claimed = new AtomicBoolean();
+        final CountDownLatch done = new CountDownLatch(1);
         int references = 1;
         volatile Pixmap pixmap;
         volatile boolean failed;
@@ -148,17 +151,21 @@ public class CustomAssetManager extends AssetManager {
             return;
         }
         try {
-            decodedSlots.acquire();
-            pending.slotHeld = true;
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
+            try {
+                decodedSlots.acquire();
+                pending.slotHeld = true;
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+            decode(pending);
+            if (decodingCancelled) {
+                discard(pending);
+                return;
+            }
+            decodedTextures.add(pending);
+        } finally {
+            pending.done.countDown();
         }
-        decode(pending);
-        if (decodingCancelled) {
-            discard(pending);
-            return;
-        }
-        decodedTextures.add(pending);
     }
 
     private static void decode(PendingTexture pending) {
@@ -251,15 +258,37 @@ public class CustomAssetManager extends AssetManager {
     public void finishLoadingAsset(String fileName) {
         System.out.println("Finish loading called for: " + fileName);
         PendingTexture pending;
+        boolean waitForWorker = false;
         synchronized (this) {
             pending = pendingTextures.get(fileName);
-            if (pending != null && pending.claimed.compareAndSet(false, true)) {
-                // Needed right now: decode here instead of waiting behind the pool queue.
-                decode(pending);
+            if (pending != null) {
+                if (pending.claimed.compareAndSet(false, true)) {
+                    // Needed right now: decode here instead of waiting behind the pool queue.
+                    try {
+                        decode(pending);
+                    } finally {
+                        pending.done.countDown();
+                    }
+                    upload(pending);
+                } else {
+                    waitForWorker = true;
+                }
+            }
+        }
+        if (waitForWorker) {
+            try {
+                pending.done.await();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+            synchronized (this) {
+                decodedTextures.remove(pending);
                 upload(pending);
             }
         }
-        super.finishLoadingAsset(fileName);
+        if (!isLoaded(fileName)) {
+            super.finishLoadingAsset(fileName);
+        }
     }
 
     @Override
@@ -352,12 +381,17 @@ public class CustomAssetManager extends AssetManager {
         textures1Queued = true;
         // Queue small audio buffers during the loading screen, not while typing.
         for (int i = 1; i <= 6; i++) {
-            String path = "sounds/typewriter_key_" + i + ".wav";
+            String path = "sounds/typewriter_key_" + i + ".ogg";
             load(path, Sound.class);
             soundPaths.add(path);
         }
         for (String cue : new String[]{"space", "button_stamp", "paper_out"}) {
-            String path = "sounds/typewriter_" + cue + ".wav";
+            String path = "sounds/typewriter_" + cue + ".ogg";
+            load(path, Sound.class);
+            soundPaths.add(path);
+        }
+        for (int i = 1; i <= 3; i++) {
+            String path = "sounds/dice_roll_" + i + ".ogg";
             load(path, Sound.class);
             soundPaths.add(path);
         }
@@ -595,33 +629,33 @@ public class CustomAssetManager extends AssetManager {
     public final static String OTHER_WORLD_BACKGROUND = "encounter/background/other_world.jpg";
     public final static String RECKONING = "icon/reckoning.png";
     public final static String TICK = "icon/tick.png";
-    public final static String TRAVEL_DEPART_SOUND = "sounds/travel_depart.wav";
-    public final static String TRAVEL_ARRIVE_SOUND = "sounds/travel_arrive.wav";
+    public final static String TRAVEL_DEPART_SOUND = "sounds/travel_depart.ogg";
+    public final static String TRAVEL_ARRIVE_SOUND = "sounds/travel_arrive.ogg";
     // Last chime of "German Grandfather Clock Tick & Chime x12" by 3bagbrew (Freesound 609763), CC0.
-    public final static String DOOM_ADVANCE_SOUND = "sounds/doom_advance.wav";
-    public final static String DOOM_RETREAT_SOUND = "sounds/doom_retreat.wav";
+    public final static String DOOM_ADVANCE_SOUND = "sounds/doom_advance.ogg";
+    public final static String DOOM_RETREAT_SOUND = "sounds/doom_retreat.ogg";
     // CC0 Freesound whooshes by brktkrgll (856169) and TommasoMotteran (850767).
-    public final static String TRACK_ZOOM_IN_SOUND = "sounds/track_zoom_in.wav";
-    public final static String TRACK_ZOOM_OUT_SOUND = "sounds/track_zoom_out.wav";
+    public final static String TRACK_ZOOM_IN_SOUND = "sounds/track_zoom_in.ogg";
+    public final static String TRACK_ZOOM_OUT_SOUND = "sounds/track_zoom_out.ogg";
     // "maximize_006" from Kenney Interface Sounds (www.kenney.nl), CC0.
     public final static String INVESTIGATOR_HIGHLIGHT_SOUND = "sounds/investigator_highlight.ogg";
     // Shared by Health and Sanity.
-    public final static String TOKEN_GAIN_SOUND = "sounds/health_gain.wav";
-    public final static String TOKEN_LOSS_SOUND = "sounds/health_loss.wav";
-    public final static String TOKEN_LEAVE_SOUND = "sounds/token_leave.wav";
-    public final static String TOKEN_LAND_SOUND = "sounds/token_land.wav";
+    public final static String TOKEN_GAIN_SOUND = "sounds/health_gain.ogg";
+    public final static String TOKEN_LOSS_SOUND = "sounds/health_loss.ogg";
+    public final static String TOKEN_LEAVE_SOUND = "sounds/token_leave.ogg";
+    public final static String TOKEN_LAND_SOUND = "sounds/token_land.ogg";
     // Combat cues, generated by tools/generate_combat_sounds.py.
-    public final static String FIREBALL_LAUNCH_SOUND = "sounds/fireball_launch.wav";
-    public final static String FIREBALL_LAUNCH_SHOTGUN_SOUND = "sounds/fireball_launch_shotgun.wav";
-    public final static String FIREBALL_LAUNCH_GUNSHOT2_SOUND = "sounds/fireball_launch_gunshot2.wav";
-    public final static String FIREBALL_LAUNCH_MONSTER_SOUND = "sounds/fireball_launch_monster.wav";
-    public final static String MONSTER_ATTACK_DAMAGE_SOUND = "sounds/monster_attack_damage.wav";
-    public final static String MONSTER_ATTACK_SANITY_SOUND = "sounds/monster_attack_sanity.wav";
-    public final static String FIREBALL_IMPACT_SOUND = "sounds/fireball_impact.wav";
-    public final static String FIREBALL_HIT_INVESTIGATOR_SOUND = "sounds/fireball_hit_investigator.wav";
-    public final static String MONSTER_TOKEN_HIT_SOUND = "sounds/monster_token_hit.wav";
-    public final static String MONSTER_HEALTH_LEAVE_SOUND = "sounds/monster_health_leave.wav";
-    public final static String MONSTER_HEALTH_TEAR_SOUND = "sounds/monster_health_tear.wav";
+    public final static String FIREBALL_LAUNCH_SOUND = "sounds/fireball_launch.ogg";
+    public final static String FIREBALL_LAUNCH_SHOTGUN_SOUND = "sounds/fireball_launch_shotgun.ogg";
+    public final static String FIREBALL_LAUNCH_GUNSHOT2_SOUND = "sounds/fireball_launch_gunshot2.ogg";
+    public final static String FIREBALL_LAUNCH_MONSTER_SOUND = "sounds/fireball_launch_monster.ogg";
+    public final static String MONSTER_ATTACK_DAMAGE_SOUND = "sounds/monster_attack_damage.ogg";
+    public final static String MONSTER_ATTACK_SANITY_SOUND = "sounds/monster_attack_sanity.ogg";
+    public final static String FIREBALL_IMPACT_SOUND = "sounds/fireball_impact.ogg";
+    public final static String FIREBALL_HIT_INVESTIGATOR_SOUND = "sounds/fireball_hit_investigator.ogg";
+    public final static String MONSTER_TOKEN_HIT_SOUND = "sounds/monster_token_hit.ogg";
+    public final static String MONSTER_HEALTH_LEAVE_SOUND = "sounds/monster_health_leave.ogg";
+    public final static String MONSTER_HEALTH_TEAR_SOUND = "sounds/monster_health_tear.ogg";
     public final static String LOCATION_BUTTON_UP = "map/button_2.png";
     public final static String LOCATION_BUTTON_DOWN = "map/button_3.png";
     public final static String CLUE_TOKEN = "token/clue.png";
@@ -731,6 +765,8 @@ public class CustomAssetManager extends AssetManager {
 
     public static void nullifyInstance() {
         soundGeneration++;
+        CardMaskedImageBuilder.disposeCache();
+        EncounterIconStyle.dispose();
         if (instance != null) {
             instance.cancelDecoding();
             instance.disposeSizedFonts();
@@ -743,6 +779,7 @@ public class CustomAssetManager extends AssetManager {
                 if (instance.isLoaded(path)) instance.unload(path);
             }
             instance.soundPaths.clear();
+            instance.dispose();
         }
         instance = null;
     }
@@ -788,14 +825,12 @@ public class CustomAssetManager extends AssetManager {
 
     public static Texture getTexture(String id) {
         String resolvedId = resolveLocalizedTextureId(id);
-        if (get().isLoaded(resolvedId)) {
-            return processTextureForUse(resolvedId, get().get(resolvedId));
-        } else {
-            get().load(resolvedId, Texture.class);
-            get().finishLoadingAsset(resolvedId);
-            Texture texture = getTexture(resolvedId);
-            return texture;
+        CustomAssetManager manager = get();
+        if (!manager.isLoaded(resolvedId)) {
+            manager.load(resolvedId, Texture.class);
+            manager.finishLoadingAsset(resolvedId);
         }
+        return processTextureForUse(resolvedId, manager.get(resolvedId, Texture.class));
     }
 
     private static String resolveLocalizedTextureId(String id) {
@@ -953,13 +988,12 @@ public class CustomAssetManager extends AssetManager {
     }
 
     private static <T> T commonLoad(String id, Class<T> clazz) {
-        if (get().isLoaded(id)) {
-            return get().get(id);
-        } else {
-            get().load(id, clazz);
-            get().finishLoadingAsset(id);
-            return commonLoad(id, clazz);
+        CustomAssetManager manager = get();
+        if (!manager.isLoaded(id)) {
+            manager.load(id, clazz);
+            manager.finishLoadingAsset(id);
         }
+        return manager.get(id, clazz);
     }
 
 

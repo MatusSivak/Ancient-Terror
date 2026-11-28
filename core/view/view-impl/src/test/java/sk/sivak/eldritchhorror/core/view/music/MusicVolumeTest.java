@@ -102,12 +102,37 @@ public class MusicVolumeTest {
         assertEquals(1f, track[0], 0.001f);
     }
 
+    @Test public void fadeOutPausesTrackAndFadeInResumesTrack() {
+        NewMusicBox box = NewMusicBox.getInstance();
+        boolean[] playingIn = {false}, playingOut = {true};
+        float[] volIn = {0f}, volOut = {1f};
+        Music inTrack = musicWithState(volIn, playingIn);
+        Music outTrack = musicWithState(volOut, playingOut);
+
+        MusicFadeInAction fadeIn = new MusicFadeInAction(inTrack, 1f);
+        MusicFadeOutAction fadeOut = new MusicFadeOutAction(outTrack, 1f);
+        fadeIn.act(0.5f);
+        assertTrue(playingIn[0]);
+        assertTrue(volIn[0] > 0f);
+
+        fadeOut.act(1f);
+        assertFalse(playingOut[0]);
+        assertEquals(0f, volOut[0], 0f);
+    }
+
     private Music music(float[] volume) {
+        return musicWithState(volume, new boolean[]{false});
+    }
+
+    private Music musicWithState(float[] volume, boolean[] playing) {
         return (Music) Proxy.newProxyInstance(Music.class.getClassLoader(), new Class[]{Music.class},
                 (p, method, args) -> {
                     if (method.getName().equals("hashCode")) return System.identityHashCode(p);
                     if (method.getName().equals("equals")) return p == args[0];
                     if (method.getName().equals("setVolume")) volume[0] = (Float) args[0];
+                    if (method.getName().equals("play")) playing[0] = true;
+                    if (method.getName().equals("pause") || method.getName().equals("stop")) playing[0] = false;
+                    if (method.getName().equals("isPlaying")) return playing[0];
                     return null;
                 });
     }

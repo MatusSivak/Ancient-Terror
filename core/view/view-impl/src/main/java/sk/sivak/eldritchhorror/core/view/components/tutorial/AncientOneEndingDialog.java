@@ -16,6 +16,7 @@ import rx.Completable;
 import rx.subjects.AsyncSubject;
 import sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager;
 import sk.sivak.eldritchhorror.core.view.utils.ButtonUtils;
+import sk.sivak.eldritchhorror.core.view.utils.SoundPlayer;
 
 import static sk.sivak.eldritchhorror.core.constants.ViewProperties.VIEWPORT_HEIGHT;
 import static sk.sivak.eldritchhorror.core.constants.ViewProperties.VIEWPORT_WIDTH;
@@ -98,12 +99,14 @@ public class AncientOneEndingDialog extends Group {
 
     private void playOpeningSound() {
         if (Gdx.audio == null) return;
+        float sfxVolume = SoundPlayer.getSfxVolume();
+        if (sfxVolume <= 0f) return;
         try {
             // Music is prepared before play on Android. SoundPool can still be
             // loading a newly created Sound when its first play is requested.
             openingSound = Gdx.audio.newMusic(Gdx.files.internal(soundPath));
             openingSound.setLooping(false);
-            openingSound.setVolume(1f);
+            openingSound.setVolume(sfxVolume);
             openingSound.play();
         } catch (RuntimeException failure) {
             // A missing audio device must not block the end-of-game controls.

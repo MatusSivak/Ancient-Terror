@@ -165,7 +165,7 @@ android {
         // aapt defaults plus authoring files that live beside the art: docs, AI prompts, Hiero settings,
         // and files the desktop build writes into its assets working dir (saves, JVM crash logs).
         ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~' +
-                ':!*.md:!*.xcf:!*.hiero:!*prompt.txt:!*prompts.json:!charset.txt' +
+                ':!*.md:!*.xcf:!*.hiero:!*.ttf:!*prompt.txt:!*prompts.json:!charset.txt' +
                 ':!save.json:!save-*:!hs_err_pid*'
     }
     defaultConfig {

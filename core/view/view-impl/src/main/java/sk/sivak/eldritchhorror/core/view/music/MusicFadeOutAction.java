@@ -21,6 +21,7 @@ public class MusicFadeOutAction extends TemporalAction {
 
     @Override
     protected void end() {
+        NewMusicBox.getInstance().pauseTrack(music);
         super.end();
     }
 }

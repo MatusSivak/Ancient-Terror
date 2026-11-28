@@ -57,7 +57,7 @@ public final class UiSounds {
         public final float volume;
 
         Cue(String name, float volume) {
-            path = "sounds/ui_" + name + ".wav";
+            path = "sounds/ui_" + name + ".ogg";
             this.volume = volume;
         }
     }

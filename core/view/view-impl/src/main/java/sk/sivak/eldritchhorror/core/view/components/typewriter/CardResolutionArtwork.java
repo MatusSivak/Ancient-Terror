@@ -28,7 +28,7 @@ public final class CardResolutionArtwork {
     private CardResolutionArtwork() {}
 
     public static String victoryTextureName(sk.sivak.eldritchhorror.core.constants.ancientone.AncientOneId ancientOne) {
-        return "ancient_one/victory/" + ancientOne.name() + ".png";
+        return "ancient_one/victory/" + ancientOne.name() + ".jpg";
     }
 
     public static String textureName(CardInfo card) {

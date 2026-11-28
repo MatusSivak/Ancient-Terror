@@ -16,8 +16,8 @@ import sk.sivak.eldritchhorror.core.view.utils.SoundPlayer;
  */
 public final class MonsterFootsteps {
     public static final String[] SOUNDS = {
-            "sounds/monster_prowl_1.wav", "sounds/monster_prowl_2.wav",
-            "sounds/monster_prowl_3.wav", "sounds/monster_prowl_4.wav"};
+            "sounds/monster_prowl_1.ogg", "sounds/monster_prowl_2.ogg",
+            "sounds/monster_prowl_3.ogg", "sounds/monster_prowl_4.ogg"};
     static final float STEP_INTERVAL = 0.38f;
     private static final float VOLUME = 0.72f;
 

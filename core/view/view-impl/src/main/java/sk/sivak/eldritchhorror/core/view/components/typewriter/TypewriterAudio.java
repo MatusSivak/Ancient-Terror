@@ -20,7 +20,7 @@ final class TypewriterAudio {
         final float volume;
         final long interval;
         Cue(String name, float volume, long interval) {
-            this.path = "sounds/typewriter_" + name + ".wav";
+            this.path = "sounds/typewriter_" + name + ".ogg";
             this.volume = volume;
             this.interval = interval;
         }
@@ -53,7 +53,7 @@ final class TypewriterAudio {
         played = false;
         previousKey = -1;
         for (int i = 0; i < keys.length; i++) {
-            keys[i] = loader.apply("sounds/typewriter_key_" + (i + 1) + ".wav");
+            keys[i] = loader.apply("sounds/typewriter_key_" + (i + 1) + ".ogg");
             ready &= keys[i] != null;
         }
         for (Cue cue : CUES) {

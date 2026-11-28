@@ -21,6 +21,7 @@ public class MusicFadeInAction extends TemporalAction {
 
     @Override
     protected void begin() {
+        NewMusicBox.getInstance().resumeTrack(music);
         super.begin();
     }
 

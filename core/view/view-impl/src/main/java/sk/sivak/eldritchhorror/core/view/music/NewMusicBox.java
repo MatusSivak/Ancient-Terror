@@ -30,6 +30,8 @@ public class NewMusicBox {
 
     private Stack<String> musicInfoStack;
     private FastForwardAction<?> ongoingFadeAction;
+    private Music fadingOutMusic;
+    private Music fadingInMusic;
 
     private final Map<String, Music> preloadedMusicMap;
 
@@ -145,6 +147,21 @@ public class NewMusicBox {
         music.setVolume(fadeVolume * volume * duckMultiplier);
     }
 
+    void pauseTrack(Music music) {
+        if (music == null) {
+            return;
+        }
+        setTrackVolume(music, 0f);
+        music.pause();
+    }
+
+    void resumeTrack(Music music) {
+        if (music == null) {
+            return;
+        }
+        music.play();
+    }
+
     public void changeMusic(String newTrack) {
         if (!musicInfoStack.isEmpty() && musicInfoStack.peek().equals(newTrack)) {
             return;
@@ -152,13 +169,18 @@ public class NewMusicBox {
 
         resetOngoingFadeAction();
         Music newMusic = findMusic(newTrack);
+        resumeTrack(newMusic);
+        fadingInMusic = newMusic;
         if (!musicInfoStack.isEmpty()) {
+            Music previousMusic = findMusic(musicInfoStack.peek());
+            fadingOutMusic = previousMusic != newMusic ? previousMusic : null;
             ongoingFadeAction = new FastForwardAction<>(Actions.parallel(
-                    new MusicFadeOutAction(findMusic(musicInfoStack.peek()), FADE_OUT_DURATION),
+                    new MusicFadeOutAction(previousMusic, FADE_OUT_DURATION),
                     new MusicFadeInAction(newMusic, FADE_IN_DURATION)
             ));
             InfoStage.addActionToInfoStage(ongoingFadeAction);
         } else {
+            fadingOutMusic = null;
             ongoingFadeAction = new FastForwardAction<>(
                     new MusicFadeInAction(newMusic, FADE_IN_DURATION));
             InfoStage.addActionToInfoStage(ongoingFadeAction);
@@ -178,12 +200,16 @@ public class NewMusicBox {
         }
         InfoStage.getFastForwardButton().unregisterAction(ongoingFadeAction);
         ongoingFadeAction.reset();
-        if (!musicInfoStack.isEmpty()) {
-            setTrackVolume(findMusic(musicInfoStack.peek()), 1f);
+        Music activeMusic = !musicInfoStack.isEmpty() ? findMusic(musicInfoStack.peek()) : fadingInMusic;
+        if (fadingOutMusic != null && fadingOutMusic != activeMusic) {
+            pauseTrack(fadingOutMusic);
         }
-        if (musicInfoStack.size() >= 2) {
-            setTrackVolume(findMusic(musicInfoStack.get(musicInfoStack.size() - 2)), 0f);
+        if (activeMusic != null) {
+            resumeTrack(activeMusic);
+            setTrackVolume(activeMusic, 1f);
         }
+        fadingOutMusic = null;
+        fadingInMusic = null;
         ongoingFadeAction = null;
     }
 
@@ -204,7 +230,6 @@ public class NewMusicBox {
         preloadedMusicMap.put(trackName, newMusic);
         setTrackVolume(newMusic, 0f);
         newMusic.setLooping(true);
-        newMusic.play();
 
         return preloadedMusicMap.get(trackName);
     }
@@ -226,8 +251,8 @@ public class NewMusicBox {
         cancelOngoingDuckFade();
         duckMultiplier = 1f;
         resetOngoingFadeAction();
-        if (!musicInfoStack.isEmpty()) {
-            setTrackVolume(findMusic(musicInfoStack.peek()), 0f);
+        for (Music music : preloadedMusicMap.values()) {
+            pauseTrack(music);
         }
         musicInfoStack.clear();
         changeMusic(TRACK_HORROR_GAME_INTRO);
