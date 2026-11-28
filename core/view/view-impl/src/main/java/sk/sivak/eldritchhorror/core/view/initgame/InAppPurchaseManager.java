@@ -105,9 +105,11 @@ public class InAppPurchaseManager {
             }
             purchaseActionRef[0] = transaction -> {
                 if (!FULL_GAME.equals(transaction.getIdentifier())) return;
-                if (transaction.isPurchased()) unlockFullGame(Gdx.app.getPreferences(PREFERENCES));
+                if (transaction.isPurchased()) {
+                    unlockFullGame(Gdx.app.getPreferences(PREFERENCES));
+                    new FirebasePurchase().recordPurchase(FULL_GAME);
+                }
                 onSub.onSuccess(transaction.isPurchased());
-                new FirebasePurchase().recordPurchase(FULL_GAME);
             };
 
             purchaseCanceledActionRef[0] = () -> onSub.onSuccess(false);

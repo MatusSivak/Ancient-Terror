@@ -223,6 +223,25 @@ public class InAppPurchaseManagerTest {
         assertTrue(values.isEmpty());
     }
 
+    @Test public void pendingPurchaseErrorDoesNotUnlockAndMapsToPendingStatus() {
+        store.errorMessage = "PENDING_PURCHASE";
+        List<Throwable> errors = new ArrayList<>();
+        new InAppPurchaseManager().purchaseFullGame().subscribe(result -> fail("Pending purchase must not unlock"), errors::add);
+        assertEquals(1, errors.size());
+        assertEquals("purchase.fullGame.pendingPayment", FullGamePurchaseDialog.errorStatusKey(errors.get(0)));
+        assertEquals("purchase.fullGame.failed", FullGamePurchaseDialog.errorStatusKey(new IllegalStateException("offline")));
+        assertEquals("purchase.fullGame.failed", FullGamePurchaseDialog.errorStatusKey(null));
+        assertTrue(values.isEmpty());
+    }
+
+    @Test public void reversedPurchaseDoesNotUnlockOrRecordPurchase() {
+        store.reversedPurchase = true;
+        Gdx.net = (Net) Proxy.newProxyInstance(getClass().getClassLoader(), new Class[]{Net.class},
+                (proxy, method, args) -> { throw new AssertionError("Unpurchased transaction must not record purchase"); });
+        assertFalse(new InAppPurchaseManager().purchaseFullGame().toBlocking().value());
+        assertTrue(values.isEmpty());
+    }
+
     private void assertUnlocked() {
         assertEquals(Collections.singletonMap("full_game", true), values);
         assertEquals(sk.sivak.eldritchhorror.core.constants.asset.AssetId.values().length, assetCount);
@@ -239,7 +258,8 @@ public class InAppPurchaseManagerTest {
     private static class FakeStore implements PurchaseManager {
         PurchaseObserver observer;
         Transaction[] restored = new Transaction[0];
-        boolean cancel, fail, unrelated;
+        boolean cancel, fail, unrelated, reversedPurchase;
+        String errorMessage;
         String requested;
         int restores;
         public String storeName() { return "test"; }
@@ -251,8 +271,13 @@ public class InAppPurchaseManagerTest {
         public void purchase(String id) {
             requested = id;
             if (cancel) observer.handlePurchaseCanceled();
+            else if (errorMessage != null) observer.handlePurchaseError(new IllegalStateException(errorMessage));
             else if (fail) observer.handlePurchaseError(new IllegalStateException("offline"));
-            else observer.handlePurchase(transaction(unrelated ? "other_product" : id));
+            else {
+                Transaction transaction = transaction(unrelated ? "other_product" : id);
+                if (reversedPurchase) transaction.setReversalTime(new Date());
+                observer.handlePurchase(transaction);
+            }
         }
     }
 }

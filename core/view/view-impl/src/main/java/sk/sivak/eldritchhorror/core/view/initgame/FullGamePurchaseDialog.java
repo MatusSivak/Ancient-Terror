@@ -113,8 +113,15 @@ public final class FullGamePurchaseDialog extends SoundDialog {
             }
         }), error -> Gdx.app.postRunnable(() -> {
             setPending(false);
-            status.setText(get("purchase.fullGame.failed"));
+            status.setText(get(errorStatusKey(error)));
         }));
+    }
+
+    static String errorStatusKey(Throwable error) {
+        if (error != null && "PENDING_PURCHASE".equals(error.getMessage())) {
+            return "purchase.fullGame.pendingPayment";
+        }
+        return "purchase.fullGame.failed";
     }
 
     private void setPending(boolean pending) {

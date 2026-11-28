@@ -16,9 +16,14 @@ def testAdMobAppId = "ca-app-pub-3940256099942544~3347511713"
 def testInterstitialAdUnitId = "ca-app-pub-3940256099942544/1033173712"
 def testRewardedAdUnitId = "ca-app-pub-3940256099942544/5224354917"
 def useTestAdMobIds = propOrDefault("USE_TEST_ADMOB_IDS", "false").toBoolean()
+def allowTestAdMobInRelease = propOrDefault("ALLOW_TEST_ADMOB_IN_RELEASE", "false").toBoolean()
+def debugUseProdAdMobIds = propOrDefault("DEBUG_USE_PROD_ADMOB_IDS", "false").toBoolean()
 def resolvedAdMobAppId = useTestAdMobIds ? testAdMobAppId : propOrDefault("ADMOB_APP_ID", testAdMobAppId)
 def resolvedInterstitialAdUnitId = useTestAdMobIds ? testInterstitialAdUnitId : propOrDefault("ADMOB_INTERSTITIAL_AD_UNIT_ID", testInterstitialAdUnitId)
 def resolvedRewardedAdUnitId = useTestAdMobIds ? testRewardedAdUnitId : propOrDefault("ADMOB_REWARDED_AD_UNIT_ID", testRewardedAdUnitId)
+def debugAdMobAppId = debugUseProdAdMobIds ? resolvedAdMobAppId : testAdMobAppId
+def debugInterstitialAdUnitId = debugUseProdAdMobIds ? resolvedInterstitialAdUnitId : testInterstitialAdUnitId
+def debugRewardedAdUnitId = debugUseProdAdMobIds ? resolvedRewardedAdUnitId : testRewardedAdUnitId
 def androidApplicationId = "sk.sivak.eldritchhorror.android"
 def apkVersionCode = propOrDefault("APP_VERSION_CODE", "1717").toInteger()
 if (apkVersionCode < 1 || apkVersionCode > 2100000000) {
@@ -63,6 +68,9 @@ tasks.register("verifyReleaseBillingConfig") {
 
 tasks.register("verifyReleaseAdMobConfig") {
     doLast {
+        if (allowTestAdMobInRelease) {
+            return
+        }
         if (useTestAdMobIds) {
             throw new GradleException("Release build blocked: USE_TEST_ADMOB_IDS must be false.")
         }
@@ -144,7 +152,9 @@ android {
             assets.srcDirs = ['../assets']
             jniLibs.srcDirs = ['libs']
         }
-
+        test {
+            java.srcDirs = ['src-test/java']
+        }
     }
     packaging {
         resources {
@@ -187,10 +197,10 @@ android {
     buildTypes {
         debug {
             manifestPlaceholders = [
-                    admobAppId: resolvedAdMobAppId
+                    admobAppId: debugAdMobAppId
             ]
-            buildConfigField "String", "ADMOB_INTERSTITIAL_AD_UNIT_ID", quoteString(resolvedInterstitialAdUnitId)
-            buildConfigField "String", "ADMOB_REWARDED_AD_UNIT_ID", quoteString(resolvedRewardedAdUnitId)
+            buildConfigField "String", "ADMOB_INTERSTITIAL_AD_UNIT_ID", quoteString(debugInterstitialAdUnitId)
+            buildConfigField "String", "ADMOB_REWARDED_AD_UNIT_ID", quoteString(debugRewardedAdUnitId)
             // Local checkout builds exercise the locked storefront without contacting Google Play.
             buildConfigField "boolean", "LOCAL_PURCHASES", debugLocalPurchases.toString()
             buildConfigField "boolean", "UMP_DEBUG_EEA", umpDebugEea.toString()

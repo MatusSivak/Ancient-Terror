@@ -63,16 +63,26 @@ public class JustRateThisGame {
         activity.runOnUiThread(() -> {
             String appPackage = activity.getPackageName();
             String url = "market://details?id=" + appPackage;
+            boolean opened = false;
             try {
                 activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+                opened = true;
             } catch (android.content.ActivityNotFoundException anfe) {
-                activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("http://play.google.com/store/apps/details?id=" + activity.getPackageName())));
+                try {
+                    activity.startActivity(new Intent(Intent.ACTION_VIEW,
+                            Uri.parse("https://play.google.com/store/apps/details?id=" + appPackage)));
+                    opened = true;
+                } catch (android.content.ActivityNotFoundException ignored) {
+                    // No Play Store or browser installed; leave dialog opt-out untouched.
+                }
             }
-            SharedPreferences pref = activity.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-            SharedPreferences.Editor editor = pref.edit();
-            editor.putBoolean(KEY_OPT_OUT, true);
-            editor.apply();
-            gameRated = true;
+            if (opened) {
+                SharedPreferences pref = activity.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+                SharedPreferences.Editor editor = pref.edit();
+                editor.putBoolean(KEY_OPT_OUT, true);
+                editor.apply();
+                gameRated = true;
+            }
         });
     }
 

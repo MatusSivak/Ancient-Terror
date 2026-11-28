@@ -49,7 +49,7 @@ jobs:
           echo "artifact=Ancient-Terror-debug-${version_code}-${short_sha}" >> "$GITHUB_OUTPUT"
 
       - name: Run unit tests
-        run: bash ./gradlew test --no-daemon --console=plain -PUSE_TEST_ADMOB_IDS=true
+        run: bash ./gradlew test :android:testDebugUnitTest --no-daemon --console=plain -PUSE_TEST_ADMOB_IDS=true
 
       - name: Restore original debug signing key
         env:
