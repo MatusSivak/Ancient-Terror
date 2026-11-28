@@ -1,6 +1,7 @@
 package sk.sivak.eldritchhorror.core.view.spell;
 
 import org.junit.Test;
+import sk.sivak.eldritchhorror.core.constants.asset.AssetId;
 import sk.sivak.eldritchhorror.core.constants.spell.SpellBack;
 import sk.sivak.eldritchhorror.core.constants.spell.SpellEffect;
 import sk.sivak.eldritchhorror.core.constants.spell.SpellId;
@@ -50,8 +51,23 @@ public class SpellBackFlavorTest {
             }
         }
 
-        assertEquals(68, checkedBacks);
-        assertEquals(180, allFlavors.size());
+        assertEquals(80, checkedBacks);
+        assertEquals(213, allFlavors.size());
+    }
+
+    @Test
+    public void everySpellAndAssetHasCardArtworkFile() {
+        File assetsDir = findAssetsDir();
+        if (assetsDir == null) return;
+
+        for (SpellId spellId : SpellId.values()) {
+            File file = new File(assetsDir, "card/spell/" + spellId.name() + ".jpg");
+            assertTrue("Missing spell artwork: " + file.getPath(), file.isFile() && file.length() > 0);
+        }
+        for (AssetId assetId : AssetId.values()) {
+            File file = new File(assetsDir, "card/asset/" + assetId.name() + ".jpg");
+            assertTrue("Missing asset artwork: " + file.getPath(), file.isFile() && file.length() > 0);
+        }
     }
 
     @Test

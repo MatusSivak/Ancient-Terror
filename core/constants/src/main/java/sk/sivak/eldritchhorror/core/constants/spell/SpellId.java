@@ -20,7 +20,10 @@ public enum SpellId implements CardId {
     BANISHMENT,
     STORM_OF_SPIRITS,
     ARCANE_INSIGHT,
-    INTERVENE;
+    INTERVENE,
+    ASTRAL_TRAVEL,
+    AZURE_FLAME,
+    MARKINGS_OF_ISIS;
 
     @Override
     public String asString() {

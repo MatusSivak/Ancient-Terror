@@ -92,7 +92,7 @@ public class TestData {
     }
 
     public void removeDisabledUsableAssets() {
-        IterableUtils.removeIf(usableAssets, usableAsset -> usableAsset.getCardInfo().isDisabled());
+        IterableUtils.removeIf(usableAssets, usableAsset -> !usableAsset.isIgnoreDisabled() && usableAsset.getCardInfo().isDisabled());
     }
 
     public void removeAllNonMagicalUsableAssets() {

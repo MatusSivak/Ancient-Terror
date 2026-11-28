@@ -4,6 +4,8 @@ import java8.features.util.MapUtils;
 import sk.sivak.eldritchhorror.core.constants.spell.SpellInfo;
 import sk.sivak.eldritchhorror.core.eventlistener.spell.AbstractSpellListener;
 import sk.sivak.eldritchhorror.core.eventlistener.spell.ArcaneInsightListener;
+import sk.sivak.eldritchhorror.core.eventlistener.spell.AstralTravelListener;
+import sk.sivak.eldritchhorror.core.eventlistener.spell.AzureFlameListener;
 import sk.sivak.eldritchhorror.core.eventlistener.spell.BanishmentListener;
 import sk.sivak.eldritchhorror.core.eventlistener.spell.BlessingOfIsisListener;
 import sk.sivak.eldritchhorror.core.eventlistener.spell.ClairvoyanceListener;
@@ -13,6 +15,7 @@ import sk.sivak.eldritchhorror.core.eventlistener.spell.FleshWardListener;
 import sk.sivak.eldritchhorror.core.eventlistener.spell.HealingWordsListener;
 import sk.sivak.eldritchhorror.core.eventlistener.spell.InstillBraveryListener;
 import sk.sivak.eldritchhorror.core.eventlistener.spell.InterveneListener;
+import sk.sivak.eldritchhorror.core.eventlistener.spell.MarkingsOfIsisListener;
 import sk.sivak.eldritchhorror.core.eventlistener.spell.MistsOfRelehListener;
 import sk.sivak.eldritchhorror.core.eventlistener.spell.PlumbTheVoidListener;
 import sk.sivak.eldritchhorror.core.eventlistener.spell.PoisonMistListener;
@@ -90,6 +93,15 @@ public class SpellListenerProviderImpl implements SpellListenerProvider {
                 break;
             case CONJURATION:
                 registeredListenersMap.put(spellInfo, new ConjurationListener());
+                break;
+            case ASTRAL_TRAVEL:
+                registeredListenersMap.put(spellInfo, new AstralTravelListener());
+                break;
+            case AZURE_FLAME:
+                registeredListenersMap.put(spellInfo, new AzureFlameListener());
+                break;
+            case MARKINGS_OF_ISIS:
+                registeredListenersMap.put(spellInfo, new MarkingsOfIsisListener());
                 break;
         }
         if (!registeredListenersMap.containsKey(spellInfo)) {

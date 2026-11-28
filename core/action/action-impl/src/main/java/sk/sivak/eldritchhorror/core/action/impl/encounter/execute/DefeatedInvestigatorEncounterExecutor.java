@@ -97,7 +97,7 @@ public class DefeatedInvestigatorEncounterExecutor {
                 return Single.create(onSub -> {
                     ServicePlatform.get().getGameController().gainCard(asset).subscribe(() -> {
                         ServicePlatform.get().getAssetsDeck().changeOwner(asset, activeInvestigatorId);
-                        ServicePlatform.get().getAssetListenerProvider().getAssetListener(asset.getId()).registerWithOwner(activeInvestigatorId, asset);
+                        ServicePlatform.get().getAssetListenerProvider().getAssetListener(asset.getId()).justLoadWithOwner(activeInvestigatorId, asset);
                         onSub.onSuccess(null);
                     });
                 });

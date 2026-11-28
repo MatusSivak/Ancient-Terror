@@ -13,7 +13,16 @@ public class UsableAsset {
     private int dicePoolBonus;
     private int statBonus;
     private boolean upByDefault;
+    private boolean ignoreDisabled;
     private Action0 onUseAction;
+
+    public boolean isIgnoreDisabled() {
+        return ignoreDisabled;
+    }
+
+    public void setIgnoreDisabled(boolean ignoreDisabled) {
+        this.ignoreDisabled = ignoreDisabled;
+    }
 
     public void setOnUseAction(Action0 onUseAction) {
         this.onUseAction = onUseAction;
