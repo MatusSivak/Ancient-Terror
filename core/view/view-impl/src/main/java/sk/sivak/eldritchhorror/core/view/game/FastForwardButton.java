@@ -6,9 +6,11 @@ import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.scenes.scene2d.Action;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.scenes.scene2d.ui.ImageButton;
+import com.badlogic.gdx.utils.viewport.Viewport;
 import sk.sivak.eldritchhorror.core.constants.tracker.GoogleServicesHolder;
 import sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager;
 import sk.sivak.eldritchhorror.core.view.utils.FastForwardAction;
+import sk.sivak.eldritchhorror.core.view.utils.ViewportLayout;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -32,7 +34,13 @@ public class FastForwardButton extends ImageButton {
                 getTextureRegionDrawable(FAST_FORWARD_DOWN),
                 getTextureRegionDrawable(FAST_FORWARD_DOWN));
         setSize(VIEWPORT_HEIGHT * 0.1f,VIEWPORT_HEIGHT * 0.1f);
-        setPosition(VIEWPORT_WIDTH - 5 - getWidth(), 5);
+        updateLayout();
+    }
+
+    public void updateLayout() {
+        Viewport viewport = getStage() != null ? getStage().getViewport() : null;
+        setPosition(ViewportLayout.safeRight(viewport) - 5f - getWidth(),
+                ViewportLayout.safeBottom(viewport) + 5f);
     }
 
     @Override

@@ -113,7 +113,8 @@ public final class ScreenHitEffect extends Actor {
         if (strength <= 0f) return;
         Color edge = sanity ? SANITY_EDGE : HEALTH_EDGE;
         Color glow = sanity ? SANITY_GLOW : HEALTH_GLOW;
-        float w = VIEWPORT_WIDTH + 2f * PAD, h = VIEWPORT_HEIGHT + 2f * PAD;
+        float w = (hudCamera.viewportWidth > 0 ? hudCamera.viewportWidth : VIEWPORT_WIDTH) + 2f * PAD;
+        float h = (hudCamera.viewportHeight > 0 ? hudCamera.viewportHeight : VIEWPORT_HEIGHT) + 2f * PAD;
         float x = hudCamera.position.x - w / 2f, y = hudCamera.position.y - h / 2f;
         Texture vignette = EffectTextures.vignette();
         float r = batch.getColor().r, g = batch.getColor().g, b = batch.getColor().b, a = batch.getColor().a;

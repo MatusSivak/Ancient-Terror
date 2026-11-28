@@ -19,15 +19,14 @@ import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.utils.DragListener;
-import com.badlogic.gdx.utils.viewport.FitViewport;
 import java8.features.function.Supplier;
 import java8.features.util.IterableUtils;
 import java8.features.util.MapUtils;
-import sk.sivak.eldritchhorror.core.constants.ViewProperties;
 import sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager;
 import sk.sivak.eldritchhorror.core.view.map.MapScrollListener;
 import sk.sivak.eldritchhorror.core.view.map.MapZoomListener;
 import sk.sivak.eldritchhorror.core.view.utils.FastForwardAction;
+import sk.sivak.eldritchhorror.core.view.utils.ViewportLayout;
 
 import java.util.Collection;
 import java.util.HashMap;
@@ -82,8 +81,8 @@ public class MapStage {
 
     private MapStage() {
         frameBufferSpriteBatch = new SpriteBatch();
-        curtainStage = new Stage(new FitViewport(ViewProperties.VIEWPORT_WIDTH, ViewProperties.VIEWPORT_HEIGHT));
-        stage = new Stage(new FitViewport(ViewProperties.VIEWPORT_WIDTH, ViewProperties.VIEWPORT_HEIGHT)) {
+        curtainStage = new Stage(ViewportLayout.createCenteredViewport());
+        stage = new Stage(ViewportLayout.createWorldViewport()) {
             @Override
             public void draw() {
                 int viewportWidth = getViewport().getScreenWidth();
@@ -108,8 +107,8 @@ public class MapStage {
                 Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
                 super.draw();
                 frameBuffer.end(
-                        getViewport().getLeftGutterWidth(),
-                        getViewport().getBottomGutterHeight(),
+                        getViewport().getScreenX(),
+                        getViewport().getScreenY(),
                         getViewport().getScreenWidth(),
                         getViewport().getScreenHeight());
                 TextureRegion textureRegion = new TextureRegion(frameBuffer.getColorBufferTexture());
@@ -125,12 +124,15 @@ public class MapStage {
                 );
                 getBatch().end();
 
+                frameBufferSpriteBatch.getProjectionMatrix().setToOrtho2D(
+                        0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
                 frameBufferSpriteBatch.begin();
                 frameBufferSpriteBatch.setColor(Color.WHITE);
                 frameBufferSpriteBatch.draw(textureRegion,
-                        0,
-                        0,
-                        Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+                        getViewport().getScreenX(),
+                        getViewport().getScreenY(),
+                        getViewport().getScreenWidth(),
+                        getViewport().getScreenHeight());
                 frameBufferSpriteBatch.end();
             }
         };
@@ -330,9 +332,8 @@ public class MapStage {
         } else {
             curtain = new Image(CustomAssetManager.getTexture(CustomAssetManager.PURE_WHITE_BACKGROUND));
         }
-        curtain.setPosition(-MAP_WIDTH/2f, 0);
+        ViewportLayout.fillViewport(curtain, get().curtainStage.getViewport());
         curtain.setTouchable(Touchable.disabled);
-        curtain.setSize(MAP_WIDTH * 2, MAP_HEIGHT);
         curtain.setColor(Color.BLACK);
         curtain.getColor().a = 0f;
         get().curtainLayer.addActor(curtain);
@@ -401,8 +402,8 @@ public class MapStage {
 
             OrthographicCamera camera = ((OrthographicCamera) getStage().getCamera());
             Vector3 cameraPosition = camera.position;
-            float xMultiplier = (float) VIEWPORT_WIDTH / MapStage.getStage().getViewport().getScreenWidth();
-            float yMultiplier = (float) VIEWPORT_HEIGHT / MapStage.getStage().getViewport().getScreenHeight();
+            float xMultiplier = getStage().getViewport().getWorldWidth() / getStage().getViewport().getScreenWidth();
+            float yMultiplier = getStage().getViewport().getWorldHeight() / getStage().getViewport().getScreenHeight();
             float newCameraX = cameraPosition.x + Math.round((dragStartX - x) * xMultiplier) * camera.zoom;
             float newCameraY = cameraPosition.y + Math.round((dragStartY - y) * yMultiplier) * camera.zoom;
 
@@ -413,11 +414,7 @@ public class MapStage {
             }
 
             cameraPosition.x = newCameraX;
-            if (
-                    newCameraY - camera.viewportHeight * camera.zoom / 2 >= -MAP_ALLOWED_OFFSET &&
-                            newCameraY + camera.viewportHeight * camera.zoom / 2 <= (MAP_HEIGHT + MAP_ALLOWED_OFFSET)) {
-                cameraPosition.y = newCameraY;
-            }
+            cameraPosition.y = sk.sivak.eldritchhorror.core.view.map.MapUtils.clampCameraY(camera, newCameraY);
             this.dragStartX = x;
             this.dragStartY = y;
         }
@@ -447,7 +444,11 @@ public class MapStage {
 
     public static void resize(int width, int height) {
         get().stage.getViewport().update(width, height, false);
-        get().curtainStage.getViewport().update(width, height, false);
+        ViewportLayout.updateCentered(get().curtainStage.getViewport(), width, height);
+        for (Actor curtain : get().curtainLayer.getChildren()) {
+            ViewportLayout.fillViewport(curtain, get().curtainStage.getViewport());
+        }
+        sk.sivak.eldritchhorror.core.view.map.MapUtils.fixInvalidCameraPosition();
     }
 
     public static void render(float delta) {

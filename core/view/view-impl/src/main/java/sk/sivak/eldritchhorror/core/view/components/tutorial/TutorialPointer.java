@@ -8,10 +8,13 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
+import com.badlogic.gdx.utils.viewport.ExtendViewport;
+import com.badlogic.gdx.utils.viewport.Viewport;
 import java8.features.function.Supplier;
 import sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager;
 import sk.sivak.eldritchhorror.core.view.components.card.CardTemplate;
 import sk.sivak.eldritchhorror.core.view.game.InfoStage;
+import sk.sivak.eldritchhorror.core.view.utils.ViewportLayout;
 
 /** Screen-sized guidance, even when the highlighted target lives on the zooming map. */
 public final class TutorialPointer extends Actor {
@@ -74,8 +77,14 @@ public final class TutorialPointer extends Actor {
             maxX = Math.max(maxX, point.x);
             maxY = Math.max(maxY, point.y);
         }
-        float screenWidth = getStage().getWidth(), screenHeight = getStage().getHeight();
-        if (maxX < 0 || maxY < 0 || minX > screenWidth || minY > screenHeight) return;
+        Viewport viewport = getStage().getViewport();
+        boolean centered = viewport instanceof ExtendViewport;
+        float screenLeft = centered ? ViewportLayout.left(viewport) : 0f;
+        float screenRight = centered ? ViewportLayout.right(viewport) : getStage().getWidth();
+        float screenBottom = centered ? ViewportLayout.bottom(viewport) : 0f;
+        float screenTop = centered ? ViewportLayout.top(viewport) : getStage().getHeight();
+        float screenWidth = screenRight - screenLeft, screenHeight = screenTop - screenBottom;
+        if (maxX < screenLeft || maxY < screenBottom || minX > screenRight || minY > screenTop) return;
         // Full-stage openings are permissions, not a specific next click.
         if (maxX - minX > screenWidth * .8f || maxY - minY > screenHeight * .8f) return;
         bounds.set(minX, minY, maxX - minX, maxY - minY);
@@ -85,17 +94,17 @@ public final class TutorialPointer extends Actor {
         frame(batch, bounds, 5, 2);
         batch.setColor(1f, .79f, .29f, (.72f + .28f * pulse) * parentAlpha);
         frame(batch, bounds, 2, 2);
-        if (arrow) drawArrow(batch, screenWidth, screenHeight, pulse, parentAlpha);
+        if (arrow) drawArrow(batch, screenLeft, screenRight, screenTop, pulse, parentAlpha);
         batch.setColor(savedColor);
     }
 
-    private void drawArrow(Batch batch, float screenWidth, float screenHeight, float pulse, float alpha) {
+    private void drawArrow(Batch batch, float screenLeft, float screenRight, float screenTop, float pulse, float alpha) {
         float tipX, tipY, dx, dy;
-        if (bounds.x < 110) {
+        if (bounds.x < screenLeft + 110) {
             tipX = bounds.x + bounds.width + 9; tipY = bounds.y + bounds.height / 2; dx = 1; dy = 0;
-        } else if (bounds.x + bounds.width > screenWidth - 110) {
+        } else if (bounds.x + bounds.width > screenRight - 110) {
             tipX = bounds.x - 9; tipY = bounds.y + bounds.height / 2; dx = -1; dy = 0;
-        } else if (bounds.y + bounds.height < screenHeight - 85) {
+        } else if (bounds.y + bounds.height < screenTop - 85) {
             tipX = bounds.x + bounds.width / 2; tipY = bounds.y + bounds.height + 9; dx = 0; dy = 1;
         } else {
             tipX = bounds.x + bounds.width / 2; tipY = bounds.y - 9; dx = 0; dy = -1;

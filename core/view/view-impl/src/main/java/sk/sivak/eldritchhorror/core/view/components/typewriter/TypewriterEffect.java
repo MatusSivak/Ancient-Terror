@@ -12,6 +12,7 @@ import sk.sivak.eldritchhorror.core.view.bigactors.BigActorsManager;
 import sk.sivak.eldritchhorror.core.view.game.InfoStage;
 import sk.sivak.eldritchhorror.core.view.game.OnScreenActors;
 import sk.sivak.eldritchhorror.core.view.utils.FastForwardAction;
+import sk.sivak.eldritchhorror.core.view.utils.ViewportLayout;
 
 public class TypewriterEffect {
 
@@ -39,9 +40,10 @@ public class TypewriterEffect {
             InfoStage.addBigActor(OnScreenActors.ActorKey.PAPER, typewriterView.getTable(), null, null);
         }
         Table table = typewriterView.getTable();
+        float offscreenTop = ViewportLayout.top(InfoStage.getStageSafe().getViewport());
         return Actions.sequence(
                 Actions.parallel(Actions.run(typewriterView::playPaperRemoval),
-                        Actions.moveTo(table.getX(), ViewProperties.VIEWPORT_HEIGHT, .5f, Interpolation.sineIn)),
+                        Actions.moveTo(table.getX(), offscreenTop, .5f, Interpolation.sineIn)),
                 Actions.run(() -> {
                     table.clear();
                     if (hidden) {
@@ -61,8 +63,9 @@ public class TypewriterEffect {
     private SequenceAction createHidePaperAction(CompletableSubscriber onSub) {
         Table table = typewriterView.getTable();
         typewriterView.updateTablePosition(new Vector2(table.getX(), table.getY()));
+        float offscreenBottom = ViewportLayout.bottom(InfoStage.getStageSafe().getViewport()) - table.getHeight();
         return Actions.sequence(
-                Actions.moveTo(table.getX(), -table.getHeight(), .5f, Interpolation.sineIn),
+                Actions.moveTo(table.getX(), offscreenBottom, .5f, Interpolation.sineIn),
                 Actions.run(() -> {
                     BigActorsManager.unlock(BigActorsManager.BigActorKey.PAPER);
                     BigActorsManager.displayOrHidePaper();
@@ -79,7 +82,8 @@ public class TypewriterEffect {
         }
         if (typewriterView.getTablePosition() == null) {
             Table table = typewriterView.getTable();
-            table.setPosition(ViewProperties.VIEWPORT_WIDTH - table.getWidth() - 40, - table.getHeight());
+            float offscreenBottom = ViewportLayout.bottom(InfoStage.getStageSafe().getViewport()) - table.getHeight();
+            table.setPosition(ViewProperties.VIEWPORT_WIDTH - table.getWidth() - 40, offscreenBottom);
             InfoStage.addBigActor(OnScreenActors.ActorKey.PAPER, table, null, null);
             BigActorsManager.displayOrHidePaper();
             return Actions.sequence(

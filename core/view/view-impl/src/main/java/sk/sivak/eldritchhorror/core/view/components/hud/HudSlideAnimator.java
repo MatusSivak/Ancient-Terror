@@ -21,6 +21,8 @@ import static sk.sivak.eldritchhorror.core.constants.ViewProperties.FAST_ACTION_
  */
 final class HudSlideAnimator {
     private final Actor target;
+    private final Supplier<Float> anchorXSupplier;
+    private final Supplier<Float> shownYSupplier;
     private final Supplier<Float> hiddenYSupplier;
     private final Function<Action, Action> actionWrapper;
     private boolean displayed;
@@ -29,11 +31,23 @@ final class HudSlideAnimator {
     private final List<Runnable> pendingCompletions = new ArrayList<>();
 
     HudSlideAnimator(Actor target, Supplier<Float> hiddenYSupplier) {
-        this(target, hiddenYSupplier, FastForwardAction::new);
+        this(target, target::getX, () -> 0f, hiddenYSupplier, FastForwardAction::new);
+    }
+
+    HudSlideAnimator(Actor target, Supplier<Float> anchorXSupplier, Supplier<Float> shownYSupplier,
+                     Supplier<Float> hiddenYSupplier) {
+        this(target, anchorXSupplier, shownYSupplier, hiddenYSupplier, FastForwardAction::new);
     }
 
     HudSlideAnimator(Actor target, Supplier<Float> hiddenYSupplier, Function<Action, Action> actionWrapper) {
+        this(target, target::getX, () -> 0f, hiddenYSupplier, actionWrapper);
+    }
+
+    HudSlideAnimator(Actor target, Supplier<Float> anchorXSupplier, Supplier<Float> shownYSupplier,
+                     Supplier<Float> hiddenYSupplier, Function<Action, Action> actionWrapper) {
         this.target = target;
+        this.anchorXSupplier = anchorXSupplier;
+        this.shownYSupplier = shownYSupplier;
         this.hiddenYSupplier = hiddenYSupplier;
         this.actionWrapper = actionWrapper;
         target.setVisible(false);
@@ -49,18 +63,27 @@ final class HudSlideAnimator {
 
     void syncHiddenPositionIfHidden() {
         if (!displayed && !moving) {
-            target.setY(hiddenYSupplier.get());
+            target.setPosition(anchorXSupplier.get(), hiddenYSupplier.get());
             target.setVisible(false);
+        }
+    }
+
+    void syncLayout() {
+        if (!moving) {
+            float anchorX = anchorXSupplier.get();
+            target.setPosition(anchorX, displayed ? shownYSupplier.get() : hiddenYSupplier.get());
+            target.setVisible(displayed);
         }
     }
 
     Completable slide(boolean show) {
         if (!moving && displayed == show) {
+            float anchorX = anchorXSupplier.get();
             if (show) {
-                target.setY(0f);
+                target.setPosition(anchorX, shownYSupplier.get());
                 target.setVisible(true);
             } else {
-                target.setY(hiddenYSupplier.get());
+                target.setPosition(anchorX, hiddenYSupplier.get());
                 target.setVisible(false);
             }
             return Completable.complete();
@@ -79,23 +102,26 @@ final class HudSlideAnimator {
             targetDisplayed = show;
             pendingCompletions.add(onSub::onCompleted);
 
+            float anchorX = anchorXSupplier.get();
+            float shownY = shownYSupplier.get();
             float hiddenY = hiddenYSupplier.get();
-            float destinationY = show ? 0f : hiddenY;
+            float destinationY = show ? shownY : hiddenY;
             if (show) {
+                target.setX(anchorX);
                 target.setVisible(true);
             }
-            float fullTravel = Math.max(1f, Math.abs(hiddenY));
+            float fullTravel = Math.max(1f, Math.abs(shownY - hiddenY));
             float remaining = Math.abs(destinationY - target.getY());
             float duration = FAST_ACTION_DURATION * Math.min(1f, remaining / fullTravel);
 
             MoveToAction action = new MoveToAction();
-            action.setPosition(0f, destinationY);
+            action.setPosition(anchorX, destinationY);
             action.setDuration(duration);
             action.setTarget(target);
             target.addAction(sequence(actionWrapper.apply(action), run(() -> {
                 displayed = show;
                 moving = false;
-                target.setY(destinationY);
+                target.setPosition(anchorXSupplier.get(), show ? shownYSupplier.get() : hiddenYSupplier.get());
                 if (!show) {
                     target.setVisible(false);
                 }

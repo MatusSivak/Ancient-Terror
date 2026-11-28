@@ -6,6 +6,7 @@ import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.actions.MoveToAction;
 import com.badlogic.gdx.scenes.scene2d.ui.ButtonGroup;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.utils.viewport.Viewport;
 import rx.Completable;
 import rx.Observable;
 import sk.sivak.eldritchhorror.core.constants.tracker.GoogleServicesHolder;
@@ -18,6 +19,7 @@ import sk.sivak.eldritchhorror.core.view.components.track.OmenTrack;
 import sk.sivak.eldritchhorror.core.view.components.track.TrackHud;
 import sk.sivak.eldritchhorror.core.view.utils.ButtonUtils;
 import sk.sivak.eldritchhorror.core.view.utils.FastForwardAction;
+import sk.sivak.eldritchhorror.core.view.utils.ViewportLayout;
 
 import java.util.HashSet;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -75,7 +77,7 @@ public class HudButtons {
 
     private TrackHud createTrackGroup() {
         TrackHud result = new TrackHud();
-        result.setPosition(0, VIEWPORT_HEIGHT + TrackHud.PADDING);
+        result.updateLayout();
         return result;
     }
 
@@ -125,6 +127,41 @@ public class HudButtons {
         enableEnabledButtons();
 
         InfoStage.getHudButtonsLayer().addActor(trackHud);
+        updateLayout();
+    }
+
+    public void updateLayout() {
+        if (trackHud != null) {
+            trackHud.updateLayout();
+        }
+        if (background == null || hudButtons == null) {
+            return;
+        }
+        Viewport viewport = InfoStage.getStageSafe().getViewport();
+        float safeLeft = ViewportLayout.safeLeft(viewport);
+        float hiddenLeft = ViewportLayout.left(viewport);
+        float stripBottom = ViewportLayout.safeBottom(viewport)
+                + InfoStage.getInvestigatorHud().getHeight() + BOTTOM_BONUS_PADDING;
+        float stripTop = ViewportLayout.safeTop(viewport) - trackHud.getHeight();
+        float usableHeight = Math.max(6f, stripTop - stripBottom - PADDING * 2);
+        float size = Math.min(availableSpace / 6f, usableHeight / 6f);
+        float totalStripHeight = size * 6f;
+        float stripStartY = stripBottom + Math.max(0f, usableHeight - totalStripHeight) / 2f;
+
+        background.setSize(size + 8f, totalStripHeight + PADDING * 2);
+        background.setY(stripStartY);
+        if (background.getActions().size == 0) {
+            background.setX(displayed ? safeLeft : hiddenLeft - background.getWidth() - 1f);
+        }
+
+        for (int i = 0; i < hudButtons.getButtons().size; i++) {
+            HudButton button = hudButtons.getButtons().get(i);
+            button.setSize(size, size);
+            button.setY(stripStartY + PADDING + i * size);
+            if (button.getActions().size == 0) {
+                button.setX(displayed ? safeLeft + PADDING : hiddenLeft - size * 1.5f - 1f);
+            }
+        }
     }
 
     public void uncheckAll() {
@@ -216,10 +253,13 @@ public class HudButtons {
                     onSub.onCompleted();
                 }
             };
+            Viewport viewport = InfoStage.getStageSafe().getViewport();
+            float shownX = ViewportLayout.safeLeft(viewport);
+            float hiddenLeft = ViewportLayout.left(viewport);
             if (show) {
-                moveBackgroundAction.setPosition(0, background.getY()); // 0
+                moveBackgroundAction.setPosition(shownX, background.getY());
             } else {
-                moveBackgroundAction.setPosition(-background.getWidth() - 1f, background.getY());
+                moveBackgroundAction.setPosition(hiddenLeft - background.getWidth() - 1f, background.getY());
             }
             moveBackgroundAction.setDuration(FAST_ACTION_DURATION);
             moveBackgroundAction.setTarget(background);
@@ -232,10 +272,10 @@ public class HudButtons {
             for (HudButton hudButton : hudButtons.getButtons()) {
                 MoveToAction action = new MoveToAction();
                 if (show) {
-                    action.setPosition(0, hudButton.getY()); // 3
+                    action.setPosition(shownX + PADDING, hudButton.getY());
                 } else {
                     // HudButton draws its icon at 150% of the actor's bounds.
-                    action.setPosition(-hudButton.getWidth() * 1.5f - 1f, hudButton.getY());
+                    action.setPosition(hiddenLeft - hudButton.getWidth() * 1.5f - 1f, hudButton.getY());
                 }
                 action.setDuration(FAST_ACTION_DURATION);
                 action.setTarget(hudButton);

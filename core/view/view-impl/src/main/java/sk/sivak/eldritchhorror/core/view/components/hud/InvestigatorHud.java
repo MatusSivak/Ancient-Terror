@@ -8,10 +8,12 @@ import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.VerticalGroup;
 import com.badlogic.gdx.utils.Align;
+import com.badlogic.gdx.utils.viewport.Viewport;
 import rx.Completable;
 import sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager;
 import sk.sivak.eldritchhorror.core.view.game.InfoStage;
 import sk.sivak.eldritchhorror.core.view.utils.FastForwardAction;
+import sk.sivak.eldritchhorror.core.view.utils.ViewportLayout;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -111,11 +113,27 @@ public class InvestigatorHud extends Table {
 
         padBottom(PADDING / 4);
         padLeft(PADDING / 4);
-        slideAnimator = new HudSlideAnimator(this, this::hiddenY);
+        slideAnimator = new HudSlideAnimator(this, this::anchorX, this::shownY, this::hiddenY);
+    }
+
+    private Viewport stageViewport() {
+        return getStage() != null ? getStage().getViewport() : null;
+    }
+
+    private float anchorX() {
+        return ViewportLayout.safeLeft(stageViewport());
+    }
+
+    private float shownY() {
+        return ViewportLayout.safeBottom(stageViewport());
     }
 
     private float hiddenY() {
-        return -Math.max(getHeight(), getPrefHeight()) - PADDING - 4f;
+        return ViewportLayout.bottom(stageViewport()) - Math.max(getHeight(), getPrefHeight()) - PADDING - 4f;
+    }
+
+    public void updateLayout() {
+        slideAnimator.syncLayout();
     }
 
     public float getHudPadding() {
@@ -218,12 +236,12 @@ public class InvestigatorHud extends Table {
                 getPrefHeight());
 
         batch.draw(pureWhiteTexture,
-                ticketBar.getX(), getY(),
+                getX() + ticketBar.getX(), getY(),
                 ticketBar.getPrefWidth(),
                 getPrefHeight());
 
         batch.draw(pureWhiteTexture,
-                clueFocusGroup.getX() - miniPadding, getY(),
+                getX() + clueFocusGroup.getX() - miniPadding, getY(),
                 Math.max(focusBar.getPrefWidth() + 2 * miniPadding, clueBar.getPrefWidth() + 2 * miniPadding),
                 getPrefHeight());
 

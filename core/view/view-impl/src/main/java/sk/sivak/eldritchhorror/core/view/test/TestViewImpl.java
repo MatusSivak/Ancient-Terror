@@ -670,7 +670,8 @@ public class TestViewImpl implements TestView {
             Vector2 mapCoordinates = stand.localToStageCoordinates(new Vector2(stand.getWidth() / 2f, stand.getHeight() / 2f));
             Vector2 screen = MapStage.getStage().stageToScreenCoordinates(mapCoordinates);
             Vector2 info = InfoStage.getStageSafe().screenToStageCoordinates(screen);
-            boolean onScreen = info.x >= 0 && info.x <= VIEWPORT_WIDTH && info.y >= 0 && info.y <= VIEWPORT_HEIGHT;
+            boolean onScreen = sk.sivak.eldritchhorror.core.view.utils.ViewportLayout.isOnScreen(
+                    InfoStage.getStageSafe().getViewport(), info.x, info.y);
             if (onScreen && (best == null || Math.abs(info.x - VIEWPORT_WIDTH / 2f) < Math.abs(best.x - VIEWPORT_WIDTH / 2f))) {
                 best = info;
             }

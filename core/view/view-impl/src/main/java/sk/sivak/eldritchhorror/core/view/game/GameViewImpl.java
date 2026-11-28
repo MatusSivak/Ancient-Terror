@@ -17,7 +17,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Scaling;
-import com.badlogic.gdx.utils.viewport.FitViewport;
 import java8.features.function.Supplier;
 import rx.Completable;
 import rx.Single;
@@ -90,6 +89,7 @@ import sk.sivak.eldritchhorror.core.view.utils.AncientTerrorMenuStyles;
 import sk.sivak.eldritchhorror.core.view.utils.BackgroundUtils;
 import sk.sivak.eldritchhorror.core.view.utils.FastForwardAction;
 import sk.sivak.eldritchhorror.core.view.utils.LostInTimeAndSpaceHelper;
+import sk.sivak.eldritchhorror.core.view.utils.ViewportLayout;
 
 import java.util.LinkedList;
 import java.util.List;
@@ -137,6 +137,8 @@ public class GameViewImpl implements Screen, GameView {
     private RestartGameAction restartGameAction;
     private boolean screenInitialized;
     private Runnable removeOnRewardedAdLoadedListener = () -> {};
+    private Runnable removeSafeAreaListener = () -> {};
+    private TextButton skipTutorialButton;
 
 
     public GameViewImpl() {
@@ -176,8 +178,10 @@ public class GameViewImpl implements Screen, GameView {
         InfoStage.displayFastForwardButton();
         screenInitialized = true;
         checkIfTutorialWasPassed();
-        backgroundStage = new Stage(new FitViewport(VIEWPORT_WIDTH, VIEWPORT_HEIGHT));
+        backgroundStage = new Stage(ViewportLayout.createCenteredViewport());
         backgroundUtils = new BackgroundUtils(backgroundStage, controller);
+        removeSafeAreaListener.run();
+        removeSafeAreaListener = ViewportLayout.addSafeAreaListener(this::updateSkipTutorialPosition);
         MapUtils.resetCamera();
         Gdx.input.setInputProcessor(new InputMultiplexer(getStageSafe(), MapStage.getStage(),
                 new BackKeyHandler(() -> InfoStage.getMenuButton().handleBackKey())));
@@ -203,8 +207,7 @@ public class GameViewImpl implements Screen, GameView {
         investigatorView = new InvestigatorView(controller);
 
         Image backgroundImage = new Image(getTextureRegionDrawable(SPACE));
-        backgroundImage.setScaling(Scaling.fill);
-        backgroundImage.setSize(ViewProperties.VIEWPORT_WIDTH, ViewProperties.VIEWPORT_HEIGHT);
+        ViewportLayout.coverViewport(backgroundImage, backgroundStage.getViewport());
         backgroundStage.addActor(backgroundImage);
 
         NewMusicBox.getInstance().changeMusic(NewMusicBox.PREPARE_BOARD_OR_TYPEWRITER);
@@ -243,10 +246,17 @@ public class GameViewImpl implements Screen, GameView {
                     restartGameAction.justRestartGame();
                 });
             });
-            skipTutorial.setPosition(VIEWPORT_WIDTH - skipTutorial.getWidth() - 8f,
-                    VIEWPORT_HEIGHT - skipTutorial.getHeight() - 8f);
+            skipTutorialButton = skipTutorial;
             InfoStage.getStageSafe().addActor(skipTutorial);
+            updateSkipTutorialPosition();
         }
+    }
+
+    private void updateSkipTutorialPosition() {
+        if (skipTutorialButton == null || skipTutorialButton.getStage() == null) return;
+        skipTutorialButton.setPosition(
+                ViewportLayout.safeRight(skipTutorialButton.getStage().getViewport()) - skipTutorialButton.getWidth() - 8f,
+                ViewportLayout.safeTop(skipTutorialButton.getStage().getViewport()) - skipTutorialButton.getHeight() - 8f);
     }
 
     private void initRestartButton() {
@@ -273,7 +283,7 @@ public class GameViewImpl implements Screen, GameView {
         Image curtain = new Image(CustomAssetManager.getTexture(PURE_WHITE_BACKGROUND));
         curtain.setTouchable(Touchable.disabled);
         curtain.setColor(new Color(0,0,0,1f));
-        curtain.setSize(VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
+        ViewportLayout.fillViewport(curtain, getStageSafe().getViewport());
         curtain.addAction(Actions.sequence(
                 Actions.alpha(0,3),
                 Actions.removeActor()
@@ -310,7 +320,7 @@ public class GameViewImpl implements Screen, GameView {
         noiseEffect = new NoiseEffect();
         noiseEffect.setTouchable(Touchable.disabled);
         noiseEffect.getColor().a = 0.20f;
-        noiseEffect.setBounds(0, 0, VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
+        ViewportLayout.fillViewport(noiseEffect, getStageSafe().getViewport());
         InfoStage.getNoiseEffectLayer().addActor(noiseEffect);
     }
 
@@ -803,9 +813,19 @@ public class GameViewImpl implements Screen, GameView {
 
     @Override
     public void resize(int width, int height) {
-        backgroundStage.getViewport().update(width, height, false);
-        getStageSafe().getViewport().update(width, height, false);
+        ViewportLayout.updateCentered(backgroundStage.getViewport(), width, height);
+        for (Actor bg : backgroundStage.getActors()) {
+            if (bg instanceof Image) {
+                if (BackgroundUtils.PANNING_BACKGROUND_NAME.equals(bg.getName())) {
+                    ViewportLayout.coverViewportSize((Image) bg, backgroundStage.getViewport());
+                } else {
+                    ViewportLayout.coverViewport((Image) bg, backgroundStage.getViewport());
+                }
+            }
+        }
+        InfoStage.resize(width, height);
         MapStage.resize(width, height);
+        updateSkipTutorialPosition();
     }
 
     @Override
@@ -1187,6 +1207,8 @@ public class GameViewImpl implements Screen, GameView {
         TutorialNarrationPlayer.stopAndClear();
         removeOnRewardedAdLoadedListener.run();
         removeOnRewardedAdLoadedListener = () -> {};
+        removeSafeAreaListener.run();
+        removeSafeAreaListener = () -> {};
     }
 
     public void setChangeScreenHandler(ChangeScreenHandler changeScreenHandler) {

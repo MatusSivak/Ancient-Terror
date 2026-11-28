@@ -17,6 +17,8 @@ import sk.sivak.eldritchhorror.core.constants.asset.AssetInfo;
 import sk.sivak.eldritchhorror.core.constants.artifact.ArtifactInfo;
 import sk.sivak.eldritchhorror.core.constants.condition.ConditionInfo;
 import sk.sivak.eldritchhorror.core.constants.spell.SpellInfo;
+import sk.sivak.eldritchhorror.core.view.game.InfoStage;
+import sk.sivak.eldritchhorror.core.view.utils.ViewportLayout;
 
 import static sk.sivak.eldritchhorror.core.constants.ViewProperties.*;
 
@@ -41,9 +43,7 @@ public final class CardResolutionArtwork {
 
     static Image create(Texture texture) {
         Image image = new Image(texture);
-        image.setScaling(Scaling.fill);
-        image.setSize(VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
-        image.setOrigin(Align.center);
+        ViewportLayout.coverViewport(image, InfoStage.getStageSafe().getViewport());
         image.setName("card-resolution-background");
         image.getColor().a = 0f;
         // Same slow push-in as encounter backgrounds.

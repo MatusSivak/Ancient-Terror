@@ -10,7 +10,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.ImageButton;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
-import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
 import rx.functions.Action0;
@@ -18,12 +17,14 @@ import rx.subjects.PublishSubject;
 import sk.sivak.eldritchhorror.core.constants.tracker.GoogleServicesHolder;
 import sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager;
 import sk.sivak.eldritchhorror.core.view.components.action.SelectActionComponent;
+import sk.sivak.eldritchhorror.core.view.components.effect.NoiseEffect;
 import sk.sivak.eldritchhorror.core.view.components.hud.InvestigatorHud;
 import sk.sivak.eldritchhorror.core.view.components.skill.ImproveSkillComponent;
 import sk.sivak.eldritchhorror.core.view.components.table.LabelTable;
 import sk.sivak.eldritchhorror.core.view.draganddrop.impl.SourceTargetGroup;
 import sk.sivak.eldritchhorror.core.view.utils.FastForwardAction;
 import sk.sivak.eldritchhorror.core.view.utils.PromptStyle;
+import sk.sivak.eldritchhorror.core.view.utils.ViewportLayout;
 
 import static com.badlogic.gdx.scenes.scene2d.actions.Actions.sequence;
 import static sk.sivak.eldritchhorror.core.constants.ViewProperties.*;
@@ -56,9 +57,10 @@ public class InfoStage {
     private float bottomHeight = 5;
     private PublishSubject<Actor> addSmallActorSubject;
     private final PublishSubject<Actor> hideActorSubject;
+    private final Runnable removeSafeAreaListener;
 
     public InfoStage() {
-        stage = new Stage(new FitViewport(VIEWPORT_WIDTH, VIEWPORT_HEIGHT));
+        stage = new Stage(ViewportLayout.createCenteredViewport());
         addSmallActorSubject = PublishSubject.create();
         hideActorSubject = PublishSubject.create();
         grayBackground = createGrayBackground();
@@ -116,11 +118,44 @@ public class InfoStage {
         stage.addActor(noiseEffectLayer);
 
         supressTextOnLabel = !GoogleServicesHolder.isTutorialPassed();
+        updateLayout();
+        removeSafeAreaListener = ViewportLayout.addSafeAreaListener(this::updateLayout);
+    }
+
+    public static void resize(int width, int height) {
+        ViewportLayout.updateCentered(get().stage.getViewport(), width, height);
+        get().updateLayout();
+    }
+
+    private void updateLayout() {
+        investigatorHud.updateLayout();
+        fastForwardButton.updateLayout();
+        menuButton.updateLayout();
+        if (HudButtons.getInstance() != null) {
+            HudButtons.getInstance().updateLayout();
+        }
+        if (label.getWidth() > 0f) {
+            label.setPosition(VIEWPORT_WIDTH / 2f - label.getWidth() / 2f,
+                    ViewportLayout.safeTop(stage.getViewport()) - label.getHeight() - PromptStyle.PAD_Y - 8f);
+            grayBackground.setPosition(label.getX() - PromptStyle.PAD_X,
+                    label.getY() - PromptStyle.PAD_Y);
+        }
+        for (Actor bg : cardResolutionBackgrounds.getChildren()) {
+            if (bg instanceof Image) {
+                ViewportLayout.coverViewport((Image) bg, stage.getViewport());
+            }
+        }
+        for (Actor actor : noiseEffectLayer.getChildren()) {
+            if (actor instanceof NoiseEffect) {
+                ((NoiseEffect) actor).syncBounds();
+            }
+        }
     }
 
     public static void displayFastForwardButton() {
         if (GoogleServicesHolder.isTutorialPassed()) {
             get().stage.addActor(get().fastForwardButton);
+            get().fastForwardButton.updateLayout();
         }
     }
 
@@ -128,6 +163,7 @@ public class InfoStage {
         if (GoogleServicesHolder.isTutorialPassed()) {
             get().stage.addActor(get().menuButton);
             get().menuButton.setSkinProperty(skin);
+            get().menuButton.updateLayout();
         }
     }
 
@@ -340,7 +376,8 @@ public class InfoStage {
         label.setWrap(true);
         label.setWidth(width);
         label.setHeight(label.getPrefHeight());
-        label.setPosition(VIEWPORT_WIDTH / 2 - width / 2, VIEWPORT_HEIGHT - label.getHeight() - PromptStyle.PAD_Y - 8);
+        label.setPosition(VIEWPORT_WIDTH / 2f - width / 2f,
+                ViewportLayout.safeTop(get().stage.getViewport()) - label.getHeight() - PromptStyle.PAD_Y - 8f);
 
         AlphaAction alphaActionIn = new AlphaAction();
         alphaActionIn.setActor(label);
@@ -538,6 +575,7 @@ public class InfoStage {
     }
 
     private void dispose() {
+        removeSafeAreaListener.run();
         stage.clear();
         stage.dispose();
     }

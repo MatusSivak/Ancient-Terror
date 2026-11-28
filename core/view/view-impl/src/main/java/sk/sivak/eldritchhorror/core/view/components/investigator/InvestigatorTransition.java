@@ -101,17 +101,9 @@ public class InvestigatorTransition extends Group {
             if (getStage() == null) return true;
             int indexOfClosestActor = findIndexOfClosestActor(allActors);
             Actor actor = allActors.get(indexOfClosestActor);
-            Vector2 stageCoords = actor.localToStageCoordinates(new Vector2(actor.getWidth()/2,actor.getHeight()/2));
-
-            Vector2 coordinates = MapStage.getStage().getViewport().project(stageCoords);
-            coordinates.sub(new Vector2(
-                    MapStage.getStage().getViewport().getLeftGutterWidth(),
-                    MapStage.getStage().getViewport().getBottomGutterHeight()));
-            coordinates.y = getStage().getViewport().getScreenHeight() + getStage().getViewport().getBottomGutterHeight() - coordinates.y; // ???
-            coordinates.x += getStage().getViewport().getLeftGutterWidth();
-
-
-            Vector2 vector2 = getStage().screenToStageCoordinates(coordinates);
+            Vector2 stageCoords = actor.localToStageCoordinates(new Vector2(actor.getWidth() / 2f, actor.getHeight() / 2f));
+            Vector2 screenCoords = MapStage.getStage().stageToScreenCoordinates(stageCoords);
+            Vector2 vector2 = getStage().screenToStageCoordinates(screenCoords);
 
             setPosition(vector2.x - InvestigatorTransition.this.getWidth()/2f,
                     vector2.y - InvestigatorTransition.this.getHeight()/2);

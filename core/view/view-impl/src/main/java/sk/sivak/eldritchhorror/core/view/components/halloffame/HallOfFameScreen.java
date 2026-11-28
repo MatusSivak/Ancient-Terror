@@ -14,7 +14,9 @@ import com.badlogic.gdx.scenes.scene2d.actions.RepeatAction;
 import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.utils.Align;
-import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.gdx.utils.Scaling;
+import com.badlogic.gdx.utils.viewport.ExtendViewport;
+import com.badlogic.gdx.utils.viewport.Viewport;
 import sk.sivak.eldritchhorror.core.constants.firebase.HallOfFameData;
 import sk.sivak.eldritchhorror.core.constants.ancientone.AncientOneId;
 import sk.sivak.eldritchhorror.core.view.ScreenType;
@@ -26,6 +28,7 @@ import sk.sivak.eldritchhorror.core.view.utils.AncientTerrorMenuStyles;
 import sk.sivak.eldritchhorror.core.view.utils.ButtonUtils;
 import sk.sivak.eldritchhorror.core.view.utils.MyMoveToAction;
 import sk.sivak.eldritchhorror.core.view.utils.UiText;
+import sk.sivak.eldritchhorror.core.view.utils.ViewportLayout;
 
 import java.text.DateFormat;
 import java.util.Date;
@@ -42,36 +45,60 @@ public class HallOfFameScreen implements Screen {
     private static final Color TEXT = Color.valueOf("E5DFCC");
     private static final Color MUTED = Color.valueOf("BEB69F");
     private Stage stage;
+    private Image background;
+    private Table root;
     private ScrollPane recordsScroll;
     private ScrollPane detailsScroll;
     private Table detailsTable;
     private Button selectedRow;
     private ChangeScreenHandler changeScreenHandler;
     private String initializedLanguage;
+    private Runnable removeSafeAreaListener = () -> {};
 
     @Override
     public void show() {
         if (stage != null && !UiText.getLanguage().equals(initializedLanguage)) dispose();
         if (stage == null) {
             initializedLanguage = UiText.getLanguage();
-            stage = new Stage(new FitViewport(VIEWPORT_WIDTH, VIEWPORT_HEIGHT));
-            Image background = new Image(CustomAssetManager.getTexture(SPLASH));
-            background.setSize(VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
+            stage = new Stage(new ExtendViewport(VIEWPORT_WIDTH, VIEWPORT_HEIGHT));
+            ViewportLayout.updateOrigin(stage.getViewport(), Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+            background = new Image(CustomAssetManager.getTexture(SPLASH));
+            background.setScaling(Scaling.fill);
+            background.setSize(stage.getWidth(), stage.getHeight());
             background.setOrigin(Align.center);
             background.setScale(1.25f);
             background.addAction(Actions.repeat(RepeatAction.FOREVER, new MyMoveToAction(
                     new Vector2(0, 0), () -> randomPointInRectangle(new Vector2(0, 0),
-                    VIEWPORT_WIDTH * 0.25f, VIEWPORT_HEIGHT * 0.25f), 30f, 1.25f)));
+                    stage.getWidth() * 0.25f, stage.getHeight() * 0.25f), 30f, 1.25f)));
             stage.addActor(background);
             new ThunderEffect(background).execute();
             initTable();
+            removeSafeAreaListener.run();
+            removeSafeAreaListener = ViewportLayout.addSafeAreaListener(this::updateLayout);
         }
-        stage.getViewport().update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
+        ViewportLayout.updateOrigin(stage.getViewport(), Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        updateLayout();
         Gdx.input.setInputProcessor(new InputMultiplexer(stage, new BackKeyHandler(() -> changeScreenHandler.changeScreen(ScreenType.INIT_GAME))));
     }
 
+    private void updateLayout() {
+        if (stage == null) return;
+        if (background != null) {
+            background.setSize(stage.getWidth(), stage.getHeight());
+            background.setOrigin(Align.center);
+        }
+        if (root != null) {
+            Viewport viewport = stage.getViewport();
+            root.pad(12f + ViewportLayout.insetTop(viewport),
+                    12f + ViewportLayout.insetLeft(viewport),
+                    12f + ViewportLayout.insetBottom(viewport),
+                    12f + ViewportLayout.insetRight(viewport));
+            root.invalidateHierarchy();
+        }
+    }
+
     private void initTable() {
-        Table root = new Table();
+        root = new Table();
         root.setFillParent(true);
         root.pad(12f);
         root.add(label(get("init.hallOfFame"), 0.5f, GOLD)).colspan(2).height(48f).row();
@@ -268,14 +295,21 @@ public class HallOfFameScreen implements Screen {
     }
 
     @Override public void resize(int width, int height) {
-        if (stage != null) stage.getViewport().update(width, height, true);
+        if (stage != null) {
+            ViewportLayout.updateOrigin(stage.getViewport(), width, height);
+            updateLayout();
+        }
     }
     @Override public void pause() { }
     @Override public void resume() { }
     @Override public void hide() { }
     @Override public void dispose() {
+        removeSafeAreaListener.run();
+        removeSafeAreaListener = () -> {};
         if (stage != null) stage.dispose();
         stage = null;
+        background = null;
+        root = null;
         selectedRow = null;
     }
 

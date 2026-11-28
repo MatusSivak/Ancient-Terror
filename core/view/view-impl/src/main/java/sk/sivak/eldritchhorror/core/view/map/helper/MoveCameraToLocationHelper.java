@@ -89,7 +89,8 @@ public class MoveCameraToLocationHelper {
         } else {
             float zoomOutDuration = (moveToAction.getDuration() - zoomDuration) / 2;
             float zoomInDuration = moveToAction.getDuration() - zoomOutDuration;
-            float zoomOutEnd = camera.zoom + zoomOutDuration * CAMERA_ZOOM_SPEED;
+            float zoomOutEnd = Math.min(camera.zoom + zoomOutDuration * CAMERA_ZOOM_SPEED,
+                    sk.sivak.eldritchhorror.core.view.map.MapUtils.maxZoom(camera));
             ZoomAction zoomOutAction = new ZoomAction(cameraActor, camera.zoom, zoomOutEnd, zoomOutDuration);
             ZoomAction zoomInAction = new ZoomAction(cameraActor, zoomOutEnd, targetZoom, zoomInDuration);
             cameraActor.addAction(new FastForwardAction(

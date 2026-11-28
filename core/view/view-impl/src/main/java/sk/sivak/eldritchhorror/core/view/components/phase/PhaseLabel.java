@@ -13,6 +13,7 @@ import sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager;
 import sk.sivak.eldritchhorror.core.view.game.HudButtons;
 import sk.sivak.eldritchhorror.core.view.game.InfoStage;
 import sk.sivak.eldritchhorror.core.view.utils.FastForwardAction;
+import sk.sivak.eldritchhorror.core.view.utils.ViewportLayout;
 
 import static com.badlogic.gdx.scenes.scene2d.actions.Actions.*;
 
@@ -48,7 +49,7 @@ public class PhaseLabel extends Image {
 
     private void display(CompletableSubscriber onSub) {
         Image curtain = new Image(CustomAssetManager.getTexture(CustomAssetManager.PURE_WHITE_BACKGROUND));
-        curtain.setSize(ViewProperties.VIEWPORT_WIDTH, ViewProperties.VIEWPORT_HEIGHT);
+        ViewportLayout.fillViewport(curtain, getStage() != null ? getStage().getViewport() : InfoStage.getStageSafe().getViewport());
         curtain.setColor(Color.BLACK);
         curtain.getColor().a = 0f;
         getParent().addActorBefore(this, curtain);

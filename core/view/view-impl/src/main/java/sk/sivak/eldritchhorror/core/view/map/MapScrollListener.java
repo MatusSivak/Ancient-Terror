@@ -23,12 +23,7 @@ public class MapScrollListener extends ClickListener {
         } else {
             newZoom = camera.zoom / 1.1f;
         }
-        if (newZoom * camera.viewportHeight > (MAP_HEIGHT + MAP_ALLOWED_OFFSET)) {
-            newZoom = (MAP_HEIGHT + MAP_ALLOWED_OFFSET) / camera.viewportHeight;
-        }
-        if (newZoom * camera.viewportWidth > MAP_WIDTH) {
-            newZoom = MAP_WIDTH / camera.viewportWidth;
-        }
+        newZoom = Math.min(newZoom, MapUtils.maxZoom(camera));
         camera.zoom = newZoom;
 
         MapUtils.fixInvalidCameraPosition();

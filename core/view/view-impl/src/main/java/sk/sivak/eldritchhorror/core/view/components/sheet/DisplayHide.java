@@ -16,6 +16,7 @@ import sk.sivak.eldritchhorror.core.view.game.InfoStage;
 import sk.sivak.eldritchhorror.core.view.game.OnScreenActors;
 import sk.sivak.eldritchhorror.core.view.utils.FastForwardAction;
 import sk.sivak.eldritchhorror.core.view.utils.UiSounds;
+import sk.sivak.eldritchhorror.core.view.utils.ViewportLayout;
 
 import static sk.sivak.eldritchhorror.core.constants.ViewProperties.VIEWPORT_WIDTH;
 
@@ -102,7 +103,7 @@ public class DisplayHide {
             if (bigActorKey == BigActorsManager.BigActorKey.ANCIENT_ONE) {
                 backdrop = new Image(CustomAssetManager.getTextureRegionDrawable(CustomAssetManager.PURE_WHITE_BACKGROUND));
                 backdrop.setColor(0f, 0f, 0f, 0.45f);
-                backdrop.setSize(VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
+                ViewportLayout.fillViewport(backdrop, InfoStage.getStageSafe().getViewport());
                 actor.getParent().addActorBefore(actor, backdrop);
                 ButtonUtils.addClickListener(backdrop, () -> {
                     if (displayed && actor.getTouchable() == Touchable.enabled) {
@@ -110,7 +111,8 @@ public class DisplayHide {
                     }
                 });
             }
-            actor.setPosition(getDisplayedX(), -actor.getHeight());
+            float offscreenBottom = ViewportLayout.bottom(InfoStage.getStageSafe().getViewport()) - actor.getHeight();
+            actor.setPosition(getDisplayedX(), offscreenBottom);
             actor.setOrigin(actor.getWidth() / 2, actor.getHeight() / 2);
             if (centeredZoom) {
                 actor.setPosition(getDisplayedX(), displayedY);
@@ -167,10 +169,11 @@ public class DisplayHide {
             UiSounds.transition(UiSounds.sheetCue(bigActorKey, false));
             actor.setTouchable(Touchable.disabled);
             actor.setOrigin(actor.getWidth() / 2, actor.getHeight() / 2);
+            float offscreenBottom = ViewportLayout.bottom(InfoStage.getStageSafe().getViewport()) - actor.getHeight();
             actor.addAction(Actions.sequence(
                     new FastForwardAction(Actions.scaleTo(0.33f, 0.33f, 0.5f, Interpolation.swingIn)), // zoom
                     new FastForwardAction(Actions.parallel(
-                            Actions.moveTo(getDisplayedX(), -actor.getHeight(), 0.5f, Interpolation.linear),
+                            Actions.moveTo(getDisplayedX(), offscreenBottom, 0.5f, Interpolation.linear),
                             Actions.scaleTo(0f, 0f, 0.5f, Interpolation.linear)
                     )),
                     Actions.run(() -> {

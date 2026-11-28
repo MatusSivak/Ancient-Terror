@@ -39,6 +39,7 @@ import static sk.sivak.eldritchhorror.core.view.map.helper.MoveCameraToLocationH
 import static sk.sivak.eldritchhorror.core.view.utils.RectangleUtils.randomPointInRectangle;
 
 public class BackgroundUtils {
+    public static final String PANNING_BACKGROUND_NAME = "panning-background";
     private static final Object FADING_OUT = new Object();
 
     private static final float COMBAT_BRIGHTNESS = 0.58f;
@@ -55,11 +56,18 @@ public class BackgroundUtils {
     public void toLostInTimeAndSpaceBackground() {
         NewMusicBox.getInstance().changeMusic(NewMusicBox.PREPARE_BOARD_OR_TYPEWRITER);
         Image newBackground = toBackground(LOST_IN_TIME_AND_SPACE);
+        newBackground.setName(PANNING_BACKGROUND_NAME);
         newBackground.setScale(1.25f);
-        float width = ViewProperties.VIEWPORT_WIDTH * newBackground.getScaleX() - ViewProperties.VIEWPORT_WIDTH;
-        float height = ViewProperties.VIEWPORT_HEIGHT * newBackground.getScaleY() - ViewProperties.VIEWPORT_HEIGHT;
-        MyMoveToAction moveToAction = new MyMoveToAction(new Vector2(0, 0),
-                () -> randomPointInRectangle(new Vector2(width / 2f, height / 2f), width, height), 30f, 1.25f);
+        float baseLeft = ViewportLayout.left(backgroundStage.getViewport());
+        float baseBottom = ViewportLayout.bottom(backgroundStage.getViewport());
+        MyMoveToAction moveToAction = new MyMoveToAction(new Vector2(baseLeft, baseBottom),
+                () -> {
+                    float left = ViewportLayout.left(backgroundStage.getViewport());
+                    float bottom = ViewportLayout.bottom(backgroundStage.getViewport());
+                    float panWidth = ViewportLayout.width(backgroundStage.getViewport()) * 0.25f;
+                    float panHeight = ViewportLayout.height(backgroundStage.getViewport()) * 0.25f;
+                    return randomPointInRectangle(new Vector2(left, bottom), panWidth, panHeight);
+                }, 30f, 1.25f);
         newBackground.addAction(Actions.repeat(RepeatAction.FOREVER,
                 moveToAction));
     }
@@ -67,7 +75,7 @@ public class BackgroundUtils {
     public Completable showLocationBackground(LocationId locationId, List<InvestigatorBasics> investigatorsAtLocation) {
         Consumer<Image> imageConsumer = image -> {
             NewMusicBox.getInstance().changeMusic(NewMusicBox.PREPARE_BOARD_OR_TYPEWRITER);
-            image.setOrigin(ViewProperties.VIEWPORT_WIDTH / 2f, ViewProperties.VIEWPORT_HEIGHT / 2f);
+            image.setOrigin(Align.center);
             scaleDownBackground(image);
         };
         return showBackground(
@@ -240,9 +248,7 @@ public class BackgroundUtils {
         if (backgroundName.equals(CustomAssetManager.ENCOUNTER_COMBAT) || backgroundName.startsWith("encounter/background/combat_")) {
             newBackground.setColor(COMBAT_BRIGHTNESS, COMBAT_BRIGHTNESS, COMBAT_BRIGHTNESS, 1f);
         }
-        newBackground.setScaling(Scaling.fit);
-        newBackground.setSize(ViewProperties.VIEWPORT_WIDTH, ViewProperties.VIEWPORT_HEIGHT);
-        newBackground.setOrigin(Align.center);
+        ViewportLayout.coverViewport(newBackground, backgroundStage.getViewport());
         newBackground.getColor().a = 0f;
         newBackground.addAction(Actions.alpha(1f, duration));
         backgroundStage.addActor(newBackground);

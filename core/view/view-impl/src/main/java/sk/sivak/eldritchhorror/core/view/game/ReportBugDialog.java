@@ -46,7 +46,7 @@ public class ReportBugDialog extends SoundDialog {
         setResizable(false);
         pad(26, 30, 26, 30);
         getTitleTable().setVisible(false);
-        float width = Math.min(560, InfoStage.getStageSafe().getWidth() - 80);
+        float width = Math.min(560, sk.sivak.eldritchhorror.core.constants.ViewProperties.VIEWPORT_WIDTH - 80);
         getContentTable().defaults().width(width).left();
         // Keep the heading in the layout, safely below the decorative top frame.
         Label heading = new Label(get("reportBug.title").trim(), new Label.LabelStyle(

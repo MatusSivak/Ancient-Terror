@@ -24,29 +24,43 @@ public class MapUtils {
         MapUtils.cameraPositionFixEnabled = true;
     }
 
-    static void fixInvalidCameraPosition() {
+    public static float maxZoom(OrthographicCamera camera) {
+        float maxZoomX = MAP_WIDTH / camera.viewportWidth;
+        float maxZoomY = (MAP_HEIGHT + MAP_ALLOWED_OFFSET) / camera.viewportHeight;
+        return Math.min(maxZoomX, maxZoomY);
+    }
+
+    public static float clampCameraY(OrthographicCamera camera, float y) {
+        float halfHeight = camera.zoom * camera.viewportHeight / 2f;
+        float minY = halfHeight - MAP_ALLOWED_OFFSET;
+        float maxY = MAP_HEIGHT + MAP_ALLOWED_OFFSET - halfHeight;
+        if (minY > maxY) {
+            return MAP_HEIGHT / 2f;
+        }
+        return Math.max(minY, Math.min(maxY, y));
+    }
+
+    public static void fixInvalidCameraPosition() {
         if (!cameraPositionFixEnabled) {
             return;
         }
         OrthographicCamera camera = MapStage.getCamera();
-        if (camera.position.y + (camera.zoom * camera.viewportHeight / 2) > MAP_HEIGHT + MAP_ALLOWED_OFFSET) {
-            camera.position.y = MAP_HEIGHT + MAP_ALLOWED_OFFSET - (camera.zoom * camera.viewportHeight / 2);
-        } else if (camera.position.y - (camera.zoom * camera.viewportHeight / 2) < -MAP_ALLOWED_OFFSET) {
-            camera.position.y = (camera.zoom * camera.viewportHeight / 2) - MAP_ALLOWED_OFFSET;
-        }
+        camera.zoom = Math.min(camera.zoom, maxZoom(camera));
+        camera.position.y = clampCameraY(camera, camera.position.y);
     }
 
     public static void resetCamera() {
-        MapStage.getCamera().zoom = MAP_WIDTH / MapStage.getCamera().viewportWidth;
-        MapStage.getCamera().position.y = MAP_HEIGHT / 2;
-        MapStage.getCamera().position.x = MAP_WIDTH / 2;
+        OrthographicCamera camera = MapStage.getCamera();
+        camera.zoom = maxZoom(camera);
+        camera.position.y = MAP_HEIGHT / 2f;
+        camera.position.x = MAP_WIDTH / 2f;
     }
 
     public static Completable showWholeWorld() {
         return Completable.create(onSub -> {
             MoveCameraToLocationHelper.moveCameraToPosition(new Vector2(MAP_WIDTH / 2f, MAP_HEIGHT / 2f),
                     onSub,
-                    MAP_WIDTH / MapStage.getCamera().viewportWidth, NORMAL_ACTION_DURATION);
+                    maxZoom(MapStage.getCamera()), NORMAL_ACTION_DURATION);
         });
     }
 

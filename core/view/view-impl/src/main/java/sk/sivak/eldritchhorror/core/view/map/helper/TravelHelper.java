@@ -72,8 +72,11 @@ public class TravelHelper {
         float zoomY = (bounds.getHeight() + BORDER) / MapStage.getCamera().viewportHeight;
         float zoomX = (bounds.getWidth() + BORDER) / MapStage.getCamera().viewportWidth;
 
+        float zoom = Math.min(Math.max(zoomX, zoomY),
+                sk.sivak.eldritchhorror.core.view.map.MapUtils.maxZoom(MapStage.getCamera()));
+
         Completable.create(onComplete -> {
-            MoveCameraToLocationHelper.moveCameraToPosition(new Vector2(bounds.centerX(), bounds.centerY()), onComplete, Math.max(zoomX, zoomY));
+            MoveCameraToLocationHelper.moveCameraToPosition(new Vector2(bounds.centerX(), bounds.centerY()), onComplete, zoom);
         }).subscribe();
         showLocationButtons(subscriber, allConnectionPositions);
         if (optional) {
@@ -208,7 +211,8 @@ public class TravelHelper {
         } else {
             float zoomY = (bounds.getHeight() + BORDER) / MapStage.getCamera().viewportHeight;
             float zoomX = (bounds.getWidth() + BORDER) / MapStage.getCamera().viewportWidth;
-            zoom = Math.max(zoomX, zoomY);
+            zoom = Math.min(Math.max(zoomX, zoomY),
+                    sk.sivak.eldritchhorror.core.view.map.MapUtils.maxZoom(MapStage.getCamera()));
         }
 
 

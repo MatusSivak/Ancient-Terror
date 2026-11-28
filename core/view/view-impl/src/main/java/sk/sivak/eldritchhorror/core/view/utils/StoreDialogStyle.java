@@ -9,7 +9,12 @@ import com.badlogic.gdx.scenes.scene2d.ui.Window;
 import com.badlogic.gdx.scenes.scene2d.utils.BaseDrawable;
 import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
 import com.badlogic.gdx.utils.Align;
+import com.badlogic.gdx.utils.viewport.ExtendViewport;
+import com.badlogic.gdx.utils.viewport.Viewport;
 import sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager;
+
+import static sk.sivak.eldritchhorror.core.constants.ViewProperties.VIEWPORT_HEIGHT;
+import static sk.sivak.eldritchhorror.core.constants.ViewProperties.VIEWPORT_WIDTH;
 
 /** Shared look for the store-like dialogs (full-game offer, rating and video rewards). */
 public final class StoreDialogStyle {
@@ -68,11 +73,13 @@ public final class StoreDialogStyle {
     /** Scales and centers a transform-enabled dialog so the whole frame stays inside the viewport. */
     public static void fitToStage(Dialog dialog) {
         if (dialog.getStage() == null) return;
-        float scale = Math.min(1f, Math.min(dialog.getStage().getWidth() * 0.88f / dialog.getWidth(),
-                dialog.getStage().getHeight() * 0.88f / dialog.getHeight()));
+        Viewport viewport = dialog.getStage().getViewport();
+        float availW = viewport instanceof ExtendViewport ? VIEWPORT_WIDTH : dialog.getStage().getWidth();
+        float availH = viewport instanceof ExtendViewport ? VIEWPORT_HEIGHT : dialog.getStage().getHeight();
+        float scale = Math.min(1f, Math.min(availW * 0.88f / dialog.getWidth(),
+                availH * 0.88f / dialog.getHeight()));
         dialog.setOrigin(0f, 0f);
         dialog.setScale(scale);
-        dialog.setPosition((dialog.getStage().getWidth() - dialog.getWidth() * scale) / 2f,
-                (dialog.getStage().getHeight() - dialog.getHeight() * scale) / 2f);
+        ViewportLayout.centerOnStage(dialog, dialog.getStage());
     }
 }

@@ -19,7 +19,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.utils.Align;
-import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.kotcrab.vis.ui.VisUI;
 import sk.sivak.eldritchhorror.core.constants.ViewProperties;
 import sk.sivak.eldritchhorror.core.constants.artifact.ArtifactId;
@@ -38,6 +37,7 @@ import sk.sivak.eldritchhorror.core.view.handler.ChangeScreenHandler;
 import sk.sivak.eldritchhorror.core.view.utils.AncientTerrorMenuStyles;
 import sk.sivak.eldritchhorror.core.view.utils.ButtonUtils;
 import sk.sivak.eldritchhorror.core.view.utils.MyMoveToAction;
+import sk.sivak.eldritchhorror.core.view.utils.ViewportLayout;
 
 import java.util.Arrays;
 import java.util.LinkedList;
@@ -51,6 +51,7 @@ import static sk.sivak.eldritchhorror.core.view.utils.UiText.get;
 
 public class CombatScreen implements Screen {
     private Stage stage;
+    private Image background;
     private Label fpsLabel;
 
     private List<AssetId> unlockedAssets = new LinkedList<>();
@@ -78,16 +79,21 @@ public class CombatScreen implements Screen {
         if (!VisUI.isLoaded()) {
             VisUI.load();
         }
-        stage = new Stage(new FitViewport(VIEWPORT_WIDTH, VIEWPORT_HEIGHT));
-        Image background = new Image(CustomAssetManager.getTexture(SPLASH));
-        background.setSize(VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
-        background.setOrigin(Align.center);
+        stage = new Stage(ViewportLayout.createCenteredViewport());
+        background = new Image(CustomAssetManager.getTexture(SPLASH));
+        ViewportLayout.coverViewport(background, stage.getViewport());
 
         background.setScale(1.25f);
-        float width = ViewProperties.VIEWPORT_WIDTH * background.getScaleX() - ViewProperties.VIEWPORT_WIDTH;
-        float height = ViewProperties.VIEWPORT_HEIGHT * background.getScaleY() - ViewProperties.VIEWPORT_HEIGHT;
-        MyMoveToAction moveToAction = new MyMoveToAction(new Vector2(0, 0),
-                () -> randomPointInRectangle(new Vector2(0, 0), width, height), 30f, 1.25f);
+        float baseLeft = ViewportLayout.left(stage.getViewport());
+        float baseBottom = ViewportLayout.bottom(stage.getViewport());
+        MyMoveToAction moveToAction = new MyMoveToAction(new Vector2(baseLeft, baseBottom),
+                () -> {
+                    float left = ViewportLayout.left(stage.getViewport());
+                    float bottom = ViewportLayout.bottom(stage.getViewport());
+                    return randomPointInRectangle(new Vector2(left, bottom),
+                            ViewportLayout.width(stage.getViewport()) * 0.25f,
+                            ViewportLayout.height(stage.getViewport()) * 0.25f);
+                }, 30f, 1.25f);
         background.addAction(Actions.repeat(RepeatAction.FOREVER,
                 moveToAction));
         stage.addActor(background);
@@ -227,7 +233,10 @@ public class CombatScreen implements Screen {
 
     @Override
     public void resize(int width, int height) {
-        stage.getViewport().update(width, height, false);
+        ViewportLayout.updateCentered(stage.getViewport(), width, height);
+        if (background != null) {
+            ViewportLayout.coverViewportSize(background, stage.getViewport());
+        }
     }
 
     @Override

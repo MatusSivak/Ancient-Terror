@@ -24,6 +24,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Window;
 import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Align;
+import com.badlogic.gdx.utils.viewport.Viewport;
 import sk.sivak.eldritchhorror.core.constants.AdHandler;
 import sk.sivak.eldritchhorror.core.constants.tracker.GoogleServicesHolder;
 import sk.sivak.eldritchhorror.core.view.utils.AncientTerrorMenuStyles;
@@ -31,6 +32,7 @@ import sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager;
 import sk.sivak.eldritchhorror.core.view.music.NewMusicBox;
 import sk.sivak.eldritchhorror.core.view.utils.ButtonUtils;
 import sk.sivak.eldritchhorror.core.view.utils.SoundPlayer;
+import sk.sivak.eldritchhorror.core.view.utils.ViewportLayout;
 
 import static sk.sivak.eldritchhorror.core.constants.ViewProperties.VIEWPORT_HEIGHT;
 import static sk.sivak.eldritchhorror.core.constants.ViewProperties.VIEWPORT_WIDTH;
@@ -53,12 +55,18 @@ public class MenuButton extends ImageButton {
                 getTextureRegionDrawable("icon/menu.png"),
                 getTextureRegionDrawable("icon/menu.png"));
         setSize(VIEWPORT_HEIGHT * 0.1f, VIEWPORT_HEIGHT * 0.1f);
-        setPosition(VIEWPORT_WIDTH - 5 - getWidth(), VIEWPORT_HEIGHT - 5 - getHeight());
+        updateLayout();
 
         preferences = Gdx.app.getPreferences("AncientTerror.xml");
         ButtonUtils.addClickListener(this, () -> {
             openMenu();
         });
+    }
+
+    public void updateLayout() {
+        Viewport viewport = getStage() != null ? getStage().getViewport() : null;
+        setPosition(ViewportLayout.safeRight(viewport) - 5f - getWidth(),
+                ViewportLayout.safeTop(viewport) - 5f - getHeight());
     }
 
     /**
@@ -150,13 +158,15 @@ public class MenuButton extends ImageButton {
         dialog.getContentTable().row();
 
         dialog.show(InfoStage.getStageSafe());
-        // Scale the entire packed menu so its artwork, buttons and text fill the viewport height.
-        float menuScale = InfoStage.getStageSafe().getHeight() / dialog.getHeight();
+        // Scale the entire packed menu so its artwork, buttons and text fill the logical viewport height.
+        float menuScale = VIEWPORT_HEIGHT / dialog.getHeight();
         dialog.setTransform(true);
         dialog.setOrigin(0f, 0f);
         dialog.setScale(menuScale);
         dialog.setKeepWithinStage(false);
-        dialog.setPosition((InfoStage.getStageSafe().getWidth() - dialog.getWidth() * menuScale) / 2f, 0f);
+        dialog.setPosition(
+                (VIEWPORT_WIDTH - dialog.getWidth() * menuScale) / 2f,
+                (VIEWPORT_HEIGHT - dialog.getHeight() * menuScale) / 2f);
 
 
         ButtonUtils.addClickListener(vibrationOnButton, () -> {

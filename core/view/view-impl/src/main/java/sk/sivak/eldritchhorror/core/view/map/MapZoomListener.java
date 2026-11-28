@@ -55,8 +55,8 @@ public class MapZoomListener extends ActorGestureListener {
             this.dragStartY = calculateY();
         }
 
-        float xMultiplier = (float) VIEWPORT_WIDTH / MapStage.getStage().getViewport().getScreenWidth();
-        float yMultiplier = (float) VIEWPORT_HEIGHT / MapStage.getStage().getViewport().getScreenHeight();
+        float xMultiplier = MapStage.getStage().getViewport().getWorldWidth() / MapStage.getStage().getViewport().getScreenWidth();
+        float yMultiplier = MapStage.getStage().getViewport().getWorldHeight() / MapStage.getStage().getViewport().getScreenHeight();
 
         float distanceX = Math.abs(Gdx.app.getInput().getX(0) - Gdx.app.getInput().getX(1));
         distanceX *= xMultiplier;
@@ -71,14 +71,8 @@ public class MapZoomListener extends ActorGestureListener {
             initialDistanceForCalculation = newDistance;
         }
 
-        float newZoom = initialZoom * (initialDistanceForCalculation/newDistance);
-
-        if (newZoom * MapStage.getCamera().viewportHeight > (MAP_HEIGHT + MAP_ALLOWED_OFFSET)) {
-            newZoom = (MAP_HEIGHT + MAP_ALLOWED_OFFSET) / MapStage.getCamera().viewportHeight;
-        }
-        if (newZoom * MapStage.getCamera().viewportWidth > MAP_WIDTH) {
-            newZoom = MAP_WIDTH / MapStage.getCamera().viewportWidth;
-        }
+        float newZoom = Math.min(initialZoom * (initialDistanceForCalculation / newDistance),
+                MapUtils.maxZoom(MapStage.getCamera()));
         MapStage.getCamera().zoom = newZoom;
         moveCamera();
         MapUtils.fixInvalidCameraPosition();
@@ -101,8 +95,8 @@ public class MapZoomListener extends ActorGestureListener {
         float y = calculateY();
         OrthographicCamera camera = (OrthographicCamera) MapStage.getStage().getCamera();
         Vector3 cameraPosition = camera.position;
-        float xMultiplier = (float) VIEWPORT_WIDTH / MapStage.getStage().getViewport().getScreenWidth();
-        float yMultiplier = (float) VIEWPORT_HEIGHT / MapStage.getStage().getViewport().getScreenHeight();
+        float xMultiplier = MapStage.getStage().getViewport().getWorldWidth() / MapStage.getStage().getViewport().getScreenWidth();
+        float yMultiplier = MapStage.getStage().getViewport().getWorldHeight() / MapStage.getStage().getViewport().getScreenHeight();
         float newCameraX = cameraPosition.x + Math.round((dragStartX - x) * xMultiplier) * camera.zoom;
         float newCameraY = cameraPosition.y + Math.round((dragStartY - y) * yMultiplier) * camera.zoom;
 
@@ -113,11 +107,7 @@ public class MapZoomListener extends ActorGestureListener {
         }
 
         cameraPosition.x = newCameraX;
-        if (
-                newCameraY - camera.viewportHeight * camera.zoom / 2 >= -MAP_ALLOWED_OFFSET &&
-                        newCameraY + camera.viewportHeight * camera.zoom / 2 <= (MAP_HEIGHT + MAP_ALLOWED_OFFSET)) {
-            cameraPosition.y = newCameraY;
-        }
+        cameraPosition.y = MapUtils.clampCameraY(camera, newCameraY);
         this.dragStartX = x;
         this.dragStartY = y;
     }

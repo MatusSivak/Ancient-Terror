@@ -63,6 +63,35 @@ public class HudSlideAnimatorTest {
         assertTrue(hud.isVisible());
     }
 
+    @Test public void respectsDynamicScreenEdgeAnchorsAndSyncsOnResize() {
+        float[] anchorX = {-120f};
+        float[] shownY = {0f};
+        float[] hiddenY = {-72f};
+        Actor hud = new Actor();
+        hud.setPosition(anchorX[0], hiddenY[0]);
+        HudSlideAnimator animator = new HudSlideAnimator(hud,
+                () -> anchorX[0], () -> shownY[0], () -> hiddenY[0], action -> action);
+
+        animator.slide(true).subscribe();
+        step(hud, 1.0f);
+        assertEquals(-120f, hud.getX(), 0.01f);
+        assertEquals(0f, hud.getY(), 0.01f);
+        assertTrue(hud.isVisible());
+
+        // Simulate display cutout inset change / resize while HUD is visible.
+        anchorX[0] = -65f;
+        shownY[0] = -90f;
+        animator.syncLayout();
+        assertEquals(-65f, hud.getX(), 0.01f);
+        assertEquals(-90f, hud.getY(), 0.01f);
+
+        animator.slide(false).subscribe();
+        step(hud, 1.0f);
+        assertEquals(-65f, hud.getX(), 0.01f);
+        assertEquals(-72f, hud.getY(), 0.01f);
+        assertFalse(hud.isVisible());
+    }
+
     private static void step(Actor actor, float totalSeconds) {
         for (float t = 0f; t < totalSeconds; t += 0.05f) {
             actor.act(0.05f);
