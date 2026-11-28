@@ -5,10 +5,9 @@ import sk.sivak.eldritchhorror.core.constants.condition.AbstractConditionBack;
 public class CursedConditionBack4 extends AbstractConditionBack {
 
     public CursedConditionBack4() {
-        title = "Cosmic Instability";
-        flavorText = "When planets and stars align, " +
-                "the eclipsed star becomes a portal to another world. " +
-                "Looking at such an eclipse can transport one's mind through the depths of the cosmos.";
+        title = "Blood Eclipse";
+        flavorText = "A bruised halo forms around the moon, pulling at your pulse like a tide. " +
+                "Under a crimson sky, the boundary between worlds grows paper-thin.";
         effectText = "If the Omen is on the red space of the track,\n" +
                 "[#BAD]you are Devoured.[]\n" +
                 "If the Omen is not on the red space of the track,\n" +

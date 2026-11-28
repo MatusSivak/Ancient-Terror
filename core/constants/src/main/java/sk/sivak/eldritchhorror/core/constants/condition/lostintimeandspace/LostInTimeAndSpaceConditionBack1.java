@@ -5,9 +5,9 @@ import sk.sivak.eldritchhorror.core.constants.condition.AbstractConditionBack;
 public class LostInTimeAndSpaceConditionBack1 extends AbstractConditionBack {
 
     public LostInTimeAndSpaceConditionBack1() {
-        title = "Swarming Masses";
-        flavorText = "Among a swirling mass of stars, you discover swarms of alien beings that feast upon one another without hesitation. " +
-                "You try to find your way home without being noticed.";
+        title = "The Shattered Tide";
+        flavorText = "You drift past colossal shards of frozen glass under a sky of burned-out suns, watching pale winged silhouettes wheel around a faint tear leading home. " +
+                "One careless motion will draw the whole flock through the breach behind you.";
         effectText = "Test Observation-1. If you pass,\n" +
                 "[#GOOD]place your Investigator on a space of your choice.[]\n" +
                 "If you fail, [#BAD]spawn 1 Gate and resolve a Monster Surge on that space.[]\n" +

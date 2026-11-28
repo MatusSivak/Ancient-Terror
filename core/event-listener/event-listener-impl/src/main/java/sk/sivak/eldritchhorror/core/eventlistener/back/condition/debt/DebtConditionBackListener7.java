@@ -32,7 +32,7 @@ public class DebtConditionBackListener7 extends AbstractConditionBackListener{
                     });
                 },
                 () -> {
-                    ServicePlatform.get().getEncounterService().typeFlavor("A fragment of your soul is ripped away.");
+                    ServicePlatform.get().getEncounterService().typeFlavor("A jagged hollow opens inside your mind.");
                     confirmInfos(
                             "[#BAD]Lose 3 Sanity[]",
                             "[#GOOD]Discard this card[]").subscribe(() -> {

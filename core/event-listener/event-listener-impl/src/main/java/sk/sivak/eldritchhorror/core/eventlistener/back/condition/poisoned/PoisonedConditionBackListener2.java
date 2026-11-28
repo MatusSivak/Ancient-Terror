@@ -56,7 +56,7 @@ public class PoisonedConditionBackListener2 extends AbstractConditionBackListene
 
     private void onFail() {
         ServicePlatform.get().getService().hold();
-        ServicePlatform.get().getEncounterService().typeFlavor("Those around you fear the illness to be contagious.");
+        ServicePlatform.get().getEncounterService().typeFlavor("A horrified companion backs away, fearing the contagion.");
         TypewriterUtils.confirmInfos("[#BAD]Discard one Ally[]").subscribe(() -> {
             ServicePlatform.get().getService().hold();
             ServicePlatform.get().getEncounterService().finishTypewriterPaper();

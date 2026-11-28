@@ -45,7 +45,7 @@ public class DetainedConditionBackListener2 extends AbstractConditionBackListene
     }
 
     private void onFail() {
-        ServicePlatform.get().getEncounterService().typeFlavor("They beat you and leave you to die.");
+        ServicePlatform.get().getEncounterService().typeFlavor("The interrogators drag you into the cellar and leave you broken in the dark.");
         TypewriterUtils.confirmInfos(
                 "[#BAD]Lose two Health[]",
                 "[#BAD]Lose two Sanity[]",

@@ -5,9 +5,9 @@ import sk.sivak.eldritchhorror.core.constants.condition.AbstractConditionBack;
 public class DetainedConditionBack4 extends AbstractConditionBack {
 
     public DetainedConditionBack4() {
-        title = "Starvation";
-        flavorText = "\"The food is poison\" a fellow prisoner whispers, \"Don't eat it.\" " +
-                "You will surely starve to death if you do not give your captors the information they're seeking.";
+        title = "Hard Labor";
+        flavorText = "Rather than answer your demand for a lawyer, the warden chains you to a coal detail in the freezing yard. " +
+                "Unless you give them the names they want, your body will have to endure the punishment.";
         effectText = "[#BAD]Spend 1 Clue[] or test Strength-1. If you fail,\n" +
                 "[#BAD]lose 3 Health\n" +
                 "and gain an Internal Injury Condition.[]\n" +

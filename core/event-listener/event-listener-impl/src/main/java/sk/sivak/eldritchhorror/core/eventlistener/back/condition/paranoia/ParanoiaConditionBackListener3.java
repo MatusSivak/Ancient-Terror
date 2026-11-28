@@ -53,7 +53,7 @@ public class ParanoiaConditionBackListener3 extends AbstractConditionBackListene
         if (ServicePlatform.get().getLocationMap().getLocationInfo(currentLocationId).getLocationType() == LocationType.CITY) {
 
             ServicePlatform.get().getService().hold();
-            ServicePlatform.get().getEncounterService().typeFlavor("The presence of other people erodes your reason.");
+            ServicePlatform.get().getEncounterService().typeFlavor("The press of watching strangers frays your mind.");
             TypewriterUtils.confirmInfos("[#BAD]Lose two Sanity[]").subscribe(() -> {
                 ServicePlatform.get().getService().hold();
                 ServicePlatform.get().getEncounterService().finishTypewriterPaper();

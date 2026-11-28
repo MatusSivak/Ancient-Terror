@@ -36,7 +36,7 @@ public class DebtConditionBackListener8 extends AbstractConditionBackListener{
 
     private void advanceDoom() {
         ServicePlatform.get().getService().hold();
-        ServicePlatform.get().getEncounterService().typeFlavor("The ticking noise begins to hypnotize you.");
+        ServicePlatform.get().getEncounterService().typeFlavor("The swinging obsidian fob drags you into a dark trance.");
         TypewriterUtils.confirmInfos(
                 "[#BAD]Advance Doom[]",
                 "[#GOOD]Discard this card[]").subscribe(() -> {

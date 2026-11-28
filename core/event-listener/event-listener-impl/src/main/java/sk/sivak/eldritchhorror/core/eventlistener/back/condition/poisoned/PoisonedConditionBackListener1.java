@@ -60,7 +60,7 @@ public class PoisonedConditionBackListener1 extends AbstractConditionBackListene
             });
         } else {
             ServicePlatform.get().getService().hold();
-            ServicePlatform.get().getEncounterService().typeFlavor("You cannot afford the antidote");
+            ServicePlatform.get().getEncounterService().typeFlavor("Your purse falls short of the apothecary's fee for the antidote.");
             TypewriterUtils.noYesQuestion("[#BAD]Gain a Debt Condition[] to [#GOOD]Discard this card?[]", this::onNotGainDebt, this::onGainDebt);
             ServicePlatform.get().getService().release();
         }

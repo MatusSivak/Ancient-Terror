@@ -39,7 +39,7 @@ public class BackInjuryConditionBackListener1 extends AbstractConditionBackListe
                     ServicePlatform.get().getTokenService().loseHealth(2);
                     ServicePlatform.get().getTokenService().loseSanity(2);
                     ServicePlatform.get().getEncounterService().showTypewriterPaper(false);
-                    ServicePlatform.get().getEncounterService().typeFlavor(" \nIn the morning, you discover your back has been scarred with ancient hieroglyphs.");
+                    ServicePlatform.get().getEncounterService().typeFlavor(" \nAt daybreak, a mirror reveals blistered geometric runes burned along your spine.");
                     TypewriterUtils.displayTestConditionButton(Stat.LORE, -1, getConditionInfo(), () -> {
                         TypewriterUtils.confirmInfos(
                                 "[#GOOD]Gain one Clue[]",

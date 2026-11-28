@@ -5,10 +5,9 @@ import sk.sivak.eldritchhorror.core.constants.condition.AbstractConditionBack;
 public class CursedConditionBack7 extends AbstractConditionBack {
 
     public CursedConditionBack7() {
-        title = "Karmic Justice";
-        flavorText = "Perhaps you are not so forsaken. " +
-                "You feel that the dark forces that have hounded you have now dissipated. " +
-                "You do not question this sudden good fortune.";
+        title = "Broken Hex";
+        flavorText = "A sudden crack echoes from your jacket pocket as an unseen knot finally snaps. " +
+                "The leaden dread lifts from your chest, leaving only clean night air.";
         effectText = "[#GOOD]Discard this Card.[]";
     }
 }

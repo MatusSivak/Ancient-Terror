@@ -56,7 +56,7 @@ public class ParanoiaConditionBackListener2 extends AbstractConditionBackListene
             AssetInfo randomItem = ServicePlatform.get().getAssetDeck().findFirst(AssetTrait.ITEM);
             ServicePlatform.get().getGameService().gainAsset(randomItem);
             ServicePlatform.get().getEncounterService().showTypewriterPaper(false);
-            ServicePlatform.get().getEncounterService().typeFlavor("You must hide from the authorities.");
+            ServicePlatform.get().getEncounterService().typeFlavor("Slip past the pursuing constables before they corner you.");
             ServicePlatform.get().getEncounterService().typeInfo("Roll at least "+randomItem.getCost()+" success(es).");
             TypewriterUtils.displayTestConditionButton(Stat.OBSERVATION, getConditionInfo(), testData -> {
                 if (testData.getScore() < randomItem.getCost()) {

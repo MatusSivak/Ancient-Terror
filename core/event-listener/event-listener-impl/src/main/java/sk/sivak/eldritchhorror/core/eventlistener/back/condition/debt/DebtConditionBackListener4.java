@@ -33,7 +33,7 @@ public class DebtConditionBackListener4 extends AbstractConditionBackListener{
                     });
                 },
                 () -> {
-                    ServicePlatform.get().getEncounterService().typeFlavor("You have no recollection of your actions.");
+                    ServicePlatform.get().getEncounterService().typeFlavor("The pale smoke wipes the following days from your memory.");
                     confirmInfos(
                             "[#BAD]Gain an Amnesia Condition[]",
                             "[#GOOD]Discard this card[]").subscribe(() -> {

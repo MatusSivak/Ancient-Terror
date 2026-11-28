@@ -5,10 +5,10 @@ import sk.sivak.eldritchhorror.core.constants.condition.AbstractConditionBack;
 public class LostInTimeAndSpaceConditionBack4 extends AbstractConditionBack {
 
     public LostInTimeAndSpaceConditionBack4() {
-        title = "Guide From The Void";
+        title = "The Meridian Ferryman";
 
-        flavorText = "The silhouette of a man towers before you, standing behind a veil of shimmering stars. " +
-                "You hear the being's voice in your mind, offering an escape from this emptiness.";
+        flavorText = "A lantern-lit skiff glides out of the starless dark, its faceless boatman holding out a charred ledger and an iron pen. " +
+                "One signature buys gentle passage to any shore on Earth; refusing means hurling yourself into the tearing wake.";
 
         effectText = "You may gain a [#BAD]Dark Pact Condition[] to\n" +
                 "[#GOOD]place your Investigator on a space of your choice.[]\n" +

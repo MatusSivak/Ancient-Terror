@@ -5,10 +5,9 @@ import sk.sivak.eldritchhorror.core.constants.condition.AbstractConditionBack;
 public class HeadInjuryConditionBack3 extends AbstractConditionBack {
 
     public HeadInjuryConditionBack3() {
-        title = "Brain Damage";
-        flavorText = "Ever since that blow to your head, " +
-                "you have not been able to grasp the words necessary to communicate with others " +
-                "nor have you retained your manual dexterity nor your memories.";
+        title = "Shattered Discipline";
+        flavorText = "A dull throbbing settles behind your forehead, dulling every reflex you spent years honing. " +
+                "Names slip off your tongue, steady hands begin to shake, and lessons once second nature dissolve like chalk in the rain.";
         effectText = "[#BAD]Lose 1 Sanity\n" +
                 "and discard all of your Improvements.[]\n" +
                 "[#GOOD]Then discard this card.[]";

@@ -5,10 +5,10 @@ import sk.sivak.eldritchhorror.core.constants.condition.AbstractConditionBack;
 public class LostInTimeAndSpaceConditionBack3 extends AbstractConditionBack {
 
     public LostInTimeAndSpaceConditionBack3() {
-        title = "Replaced by Another";
+        title = "The Borrowed Shadow";
 
-        flavorText = "In the space between worlds, you encounter a being that can change its shape. " +
-                "The creature seems fascinated with you and asks you countless questions.";
+        flavorText = "Out of the silver mist steps a gray-faced traveler wearing your coat, your posture, and the timbre of your voice. " +
+                "It offers a safe road home in exchange for your memories, testing every word you speak for a crack in your poise.";
 
         effectText = "Test Influence-1. If you pass,\n" +
                 "[#GOOD]place your Investigator on a space of your choice.[]\n" +

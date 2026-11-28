@@ -5,9 +5,9 @@ import sk.sivak.eldritchhorror.core.constants.condition.AbstractConditionBack;
 public class DetainedConditionBack1 extends AbstractConditionBack {
 
     public DetainedConditionBack1() {
-        title = "Contaminated Water";
-        flavorText = "Your captors question you for days without food or water. " +
-                "The only source of water you can find in your cell comes from a rusty pipe in the wall.";
+        title = "Stagnant Cistern";
+        flavorText = "Locked in a damp basement cell with no rations, thirst drives you toward a corroded tap dripping oily condensation. " +
+                "Strange iridescent streaks swirl across the tin cup as you study it.";
 
         effectText = "[#BAD]Spend 1 Clue[] or test Observation-1. If you fail,\n" +
                 "[#BAD]gain a Poisoned Condition\n" +

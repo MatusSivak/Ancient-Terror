@@ -5,11 +5,9 @@ import sk.sivak.eldritchhorror.core.constants.condition.AbstractConditionBack;
 public class DebtConditionBack6 extends AbstractConditionBack {
 
     public DebtConditionBack6() {
-        title = "Debt Collector";
-        flavorText = "The man in the silk suit hands you a large stack of papers. " +
-                "\"I believe you'll find this offer quite reasonable.\" " +
-                "His smile reminds you of a shark. " +
-                "It's clear that he will not take \"no\" for an answer.";
+        title = "Seizure Notice";
+        flavorText = "A fast-talking broker arrives flanked by two bailiffs and slaps a stamped writ onto your trunk. " +
+                "Unless you can talk him into an extension, he intends to cart off your finest equipment.";
         effectText = "Test Influence. If you fail,\n" +
                 "[#BAD]discard 2 Item possessions.[]\n" +
                 "[#GOOD]Then discard this card.[]";

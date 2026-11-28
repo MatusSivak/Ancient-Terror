@@ -57,7 +57,7 @@ public class PoisonedConditionBackListener4 extends AbstractConditionBackListene
 
     private void onFail() {
         ServicePlatform.get().getService().hold();
-        ServicePlatform.get().getEncounterService().typeFlavor("The infection continues to erode your knowledge of the arcane.");
+        ServicePlatform.get().getEncounterService().typeFlavor("The blight blots a forbidden rite from your memory.");
         TypewriterUtils.confirmInfos("[#BAD]Discard one Spell[]").subscribe(() -> {
             ServicePlatform.get().getService().hold();
             ServicePlatform.get().getEncounterService().finishTypewriterPaper();

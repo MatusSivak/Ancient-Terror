@@ -5,9 +5,9 @@ import sk.sivak.eldritchhorror.core.constants.condition.AbstractConditionBack;
 public class BlessedConditionBack6 extends AbstractConditionBack {
 
     public BlessedConditionBack6() {
-        title = "Visions of Hypnos";
-        flavorText = "In your dreams, a handsome youth shows you visions of faraway places " +
-                "and the secrets that are hidden there.";
+        title = "Lucid Dreaming";
+        flavorText = "In a crystal-clear slumber, you walk through dusty archives and forgotten ruins halfway across the globe. " +
+                "When morning arrives, every page and street map remains vivid in your mind.";
         effectText = "[#GOOD]Gain 2 Clues.\n" +
                 "Then flip this card.[]";
     }

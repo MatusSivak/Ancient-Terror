@@ -5,9 +5,9 @@ import sk.sivak.eldritchhorror.core.constants.condition.AbstractConditionBack;
 public class DebtConditionBack3 extends AbstractConditionBack {
 
     public DebtConditionBack3() {
-        title = "Hitmen";
-        flavorText = "You see now that it was no ordinary bank you borrowed from. " +
-                "Some armed men confront you and demand that you repay what you owe.";
+        title = "Rough Collection";
+        flavorText = "Three thugs with brass knuckles step out from behind the coal chute, blocking both ends of the lane. " +
+                "They have orders to take the balance out of your hide.";
         effectText = "Test Strength. If you fail,\n" +
                 "[#BAD]lose 3 Health.[]\n" +
                 "[#GOOD]Then discard this card.[]";

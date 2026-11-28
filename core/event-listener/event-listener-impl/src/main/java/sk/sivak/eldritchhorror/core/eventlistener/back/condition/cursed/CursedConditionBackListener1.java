@@ -26,7 +26,7 @@ public class CursedConditionBackListener1 extends AbstractCursedConditionBackLis
         LocationInfo locationInfo = ServicePlatform.get().getLocationMap().getLocationInfo(currentLocationId);
 
         if (locationInfo.getLocationType() == LocationType.WILDERNESS) {
-            ServicePlatform.get().getEncounterService().typeFlavor("There's no escape from the serpents.");
+            ServicePlatform.get().getEncounterService().typeFlavor("The swarming vipers close in from every side.");
             TypewriterUtils.confirmInfos("[#BAD]You are Devoured[]").subscribe(() -> {
                 ServicePlatform.get().getEncounterService().hold();
                 ServicePlatform.get().getEncounterService().finishTypewriterPaper();
@@ -34,7 +34,7 @@ public class CursedConditionBackListener1 extends AbstractCursedConditionBackLis
                 ServicePlatform.get().getEncounterService().release();
             });
         } else {
-            ServicePlatform.get().getEncounterService().typeFlavor("One of the serpents bites you.");
+            ServicePlatform.get().getEncounterService().typeFlavor("A stray fang pierces your ankle.");
             TypewriterUtils.confirmInfos(
                     "[#BAD]Gain a Poisoned Condition[]",
                     "[#GOOD]Discard this card[]").subscribe(() -> {

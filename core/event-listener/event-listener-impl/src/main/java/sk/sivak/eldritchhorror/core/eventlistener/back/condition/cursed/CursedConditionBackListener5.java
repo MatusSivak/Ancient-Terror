@@ -25,7 +25,7 @@ public class CursedConditionBackListener5 extends AbstractCursedConditionBackLis
         LocationInfo locationInfo = ServicePlatform.get().getLocationMap().getLocationInfo(currentLocationId);
 
         if (locationInfo.getLocationType() == LocationType.SEA) {
-            ServicePlatform.get().getEncounterService().typeFlavor("Your body begins to change horribly into a fish-like creature.");
+            ServicePlatform.get().getEncounterService().typeFlavor("The abyssal transformation claims you completely.");
             TypewriterUtils.confirmInfos("[#BAD]You are Devoured[]").subscribe(() -> {
                 ServicePlatform.get().getEncounterService().hold();
                 ServicePlatform.get().getEncounterService().finishTypewriterPaper();
@@ -33,7 +33,7 @@ public class CursedConditionBackListener5 extends AbstractCursedConditionBackLis
                 ServicePlatform.get().getEncounterService().release();
             });
         } else {
-            ServicePlatform.get().getEncounterService().typeFlavor("Your body begins to change horribly into a fish-like creature. The change cripples you.");
+            ServicePlatform.get().getEncounterService().typeFlavor("The violent spasm tears through your body.");
             TypewriterUtils.confirmInfos(
                     "[#BAD]Lose three Health[]",
                     "[#GOOD]Discard this card[]").subscribe(() -> {

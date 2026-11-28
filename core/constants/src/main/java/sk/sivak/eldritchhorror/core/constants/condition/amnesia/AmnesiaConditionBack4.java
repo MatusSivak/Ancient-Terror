@@ -5,11 +5,9 @@ import sk.sivak.eldritchhorror.core.constants.condition.AbstractConditionBack;
 public class AmnesiaConditionBack4 extends AbstractConditionBack {
 
     public AmnesiaConditionBack4() {
-        title = "Forbidden Words";
-        flavorText = "So much misfortune cannot be the side effect of simple bad luck. " +
-                "Your recent string of failures must be due to a hex of some kind. " +
-                "The markings you discover on your body confirms your suspicions. " +
-                "At some point, you spoke the forbidden words.";
+        title = "The Broken Charm";
+        flavorText = "You wake with chalk dust under your fingernails and the splintered halves of an old ward in your pocket. " +
+                "Whatever blight that talisman kept at bay has settled squarely onto your shoulders.";
         effectText = "[#BAD]Gain a Cursed Condition.[]\n" +
                 "[#GOOD]Then discard this card.[]";
     }

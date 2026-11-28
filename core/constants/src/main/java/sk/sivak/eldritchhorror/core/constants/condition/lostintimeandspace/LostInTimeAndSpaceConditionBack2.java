@@ -5,10 +5,10 @@ import sk.sivak.eldritchhorror.core.constants.condition.AbstractConditionBack;
 public class LostInTimeAndSpaceConditionBack2 extends AbstractConditionBack {
 
     public LostInTimeAndSpaceConditionBack2() {
-        title = "Strange Worlds";
+        title = "Crooked Geometry";
 
-        flavorText = "You wander from one strange world to another, always at the edge of existence. " +
-                "You believe it is possible to open a portal that can return you to the real world.";
+        flavorText = "You stand upon a desolate terrace of black basalt where impossible angles bend the starlight into spiral corridors. " +
+                "Scratching a half-remembered formula into the dust, you attempt to fold the geometry back toward home.";
 
         effectText = "Test Lore-1. If you pass,\n" +
                 "[#GOOD]place your investigator on a space of your choice.[]\n" +

@@ -5,10 +5,9 @@ import sk.sivak.eldritchhorror.core.constants.condition.AbstractConditionBack;
 public class DarkPactConditionBack1 extends AbstractConditionBack {
 
     public DarkPactConditionBack1() {
-        title = "All is Lost";
-        flavorText = "The agreement you made seemed necessary at the time, " +
-                "but now you regret signing that pact. " +
-                "The sinister beings have come to claim what is yours: blood, knowledge, and hope.";
+        title = "Stripped to the Bone";
+        flavorText = "The bailiff of your bargain arrives at the stroke of three with an empty leather valise. " +
+                "By sunrise, your belongings, your hard-won skills, and nearly all your vitality have been collected as interest.";
         effectText = "[#BAD]Discard all of your possessions\n" +
                 "and Improvements\n" +
                 "and lose all but 1 Health\n" +

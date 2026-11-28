@@ -5,9 +5,9 @@ import sk.sivak.eldritchhorror.core.constants.condition.AbstractConditionBack;
 public class BlessedConditionBack4 extends AbstractConditionBack {
 
     public BlessedConditionBack4() {
-        title = "Favored";
-        flavorText = "The Elder Gods hold you in high regards. " +
-                "At any given moment, you feel as though you could accomplish any goal with ease.";
+        title = "Fortune's Ward";
+        flavorText = "Every locked door yields a half-turn sooner, and every narrow escape breaks cleanly your way. " +
+                "Some unseen providence has tipped the scales in favor of your circle.";
         effectText = "[#GOOD]You or another investigator\n" +
                 "gain Boon Condition.\n" +
                 "Then flip this card.[]";
