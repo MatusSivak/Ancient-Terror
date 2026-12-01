@@ -14,6 +14,8 @@ public class CardDuplicator {
             duplicate = CardTemplate.buildCard(cardTemplate.getSpellInfo());
         } else if (cardTemplate.getArtifactInfo() != null) {
             duplicate = CardTemplate.buildCard(cardTemplate.getArtifactInfo());
+        } else if (cardTemplate.getSkillInfo() != null) {
+            duplicate = CardTemplate.buildCard(cardTemplate.getSkillInfo());
         } else if (cardTemplate.getTokenCardInfo() != null) {
             if (cardTemplate.getTokenCardInfo().isClue()) {
                 duplicate = CardTemplate.buildClueCard();

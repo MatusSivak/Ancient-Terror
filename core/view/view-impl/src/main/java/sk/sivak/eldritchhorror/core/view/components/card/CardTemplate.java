@@ -544,6 +544,10 @@ public class CardTemplate extends WidgetGroup {
         return artifactInfo;
     }
 
+    public SkillInfo getSkillInfo() {
+        return skillInfo;
+    }
+
     public Completable disable() {
         return Completable.create(onSub -> {
             GameplaySounds.play(GameplaySounds.Cue.CARD_DISABLE);
