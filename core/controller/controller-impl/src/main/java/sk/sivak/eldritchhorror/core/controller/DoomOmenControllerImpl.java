@@ -2,6 +2,7 @@ package sk.sivak.eldritchhorror.core.controller;
 
 import rx.Completable;
 import rx.Single;
+import sk.sivak.eldritchhorror.core.constants.location.LocationId;
 import sk.sivak.eldritchhorror.core.constants.omen.OmenColor;
 import sk.sivak.eldritchhorror.core.constants.omen.OmenId;
 import sk.sivak.eldritchhorror.core.constants.omen.OmenInfo;
@@ -66,5 +67,10 @@ public class DoomOmenControllerImpl implements DoomOmenController {
     @Override
     public void justAddTokensToOmenTrack(OmenId omenId, int tokensCount) {
         doomOmenView.justAddTokensToOmenTrack(omenId, tokensCount);
+    }
+
+    @Override
+    public void launchDoomGateFireballs(LocationId gateLocation) {
+        doomOmenView.launchDoomGateFireballs(gateLocation);
     }
 }

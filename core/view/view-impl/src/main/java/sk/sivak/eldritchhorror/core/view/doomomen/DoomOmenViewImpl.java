@@ -5,6 +5,7 @@ import rx.Completable;
 import rx.Single;
 import rx.SingleSubscriber;
 import sk.sivak.eldritchhorror.core.constants.ViewProperties;
+import sk.sivak.eldritchhorror.core.constants.location.LocationId;
 import sk.sivak.eldritchhorror.core.constants.omen.OmenId;
 import sk.sivak.eldritchhorror.core.constants.omen.OmenInfo;
 import sk.sivak.eldritchhorror.core.constants.tracker.GoogleServicesHolder;
@@ -17,6 +18,7 @@ import sk.sivak.eldritchhorror.core.view.components.track.DoomTrackWidget;
 import sk.sivak.eldritchhorror.core.view.components.track.OmenTrack;
 import sk.sivak.eldritchhorror.core.view.game.HudButtons;
 import sk.sivak.eldritchhorror.core.view.game.InfoStage;
+import sk.sivak.eldritchhorror.core.view.map.helper.DoomMeteorService;
 import sk.sivak.eldritchhorror.core.view.utils.FastForwardAction;
 
 import static sk.sivak.eldritchhorror.core.constants.tracker.AnalyticsCategory.DOOM_CHANGED;
@@ -35,12 +37,24 @@ public class DoomOmenViewImpl implements DoomOmenView {
 
     @Override
     public Completable retreatDoom(int positiveAmount) {
+        DoomMeteorService.retreatCraters(positiveAmount);
         return advanceOrRetreatDoom(get("doom.retreating"), positiveAmount);
     }
 
     @Override
     public Completable advanceDoom(int negativeAmount) {
-        return advanceOrRetreatDoom(get("doom.advancing"), negativeAmount);
+        String text = get("doom.advancing");
+        int steps = Math.abs(negativeAmount);
+        if (steps <= 0) {
+            return advanceOrRetreatDoom(text, negativeAmount);
+        }
+        return Completable.create(onSub -> {
+            InfoStage.displayTextDontHide(text);
+            int remainingDoom = Math.max(0, HudButtons.getDoomTrack().getCurrentDoom() + negativeAmount);
+            DoomMeteorService.playMeteorStrike(steps, remainingDoom)
+                    .andThen(advanceOrRetreatDoom(text, negativeAmount))
+                    .subscribe(onSub::onCompleted, onSub::onError);
+        });
     }
 
     private Completable advanceOrRetreatDoom(String text, int amount) {
@@ -175,6 +189,11 @@ public class DoomOmenViewImpl implements DoomOmenView {
         for (int i = 0; i < tokensCount; i++) {
             HudButtons.getOmenTrack().justAddTokensToOmen(omenId, tokensCount);
         }
+    }
+
+    @Override
+    public void launchDoomGateFireballs(LocationId gateLocation) {
+        DoomMeteorService.launchOmenGateFireballs(gateLocation);
 
     }
 }

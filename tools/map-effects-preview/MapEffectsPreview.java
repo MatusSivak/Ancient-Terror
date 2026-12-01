@@ -441,28 +441,24 @@ public class MapEffectsPreview extends ApplicationAdapter {
                 Pixmap base = mode == 0 ? readMap() : null;
                 if (mode == 1) FastForwardAction.turnOn();
                 int impactFrame = -1;
-                float headY = Float.MAX_VALUE;
                 boolean shook = false;
                 for (int frame = 0; frame < 200; frame++) {
                     stage.act(1f / 60);
                     if (mode == 2) {
-                        require(sky.getChildren().size == 0, "Loading a gate launched a comet");
+                        require(sky.getChildren().size == 0, "Loading a gate launched a rift");
                         continue;
                     }
-                    MapImpactComet comet = sky.getChildren().size > 0 && sky.getChildren().first() instanceof MapImpactComet
-                            ? (MapImpactComet) sky.getChildren().first() : null;
+                    MapDimensionalRift rift = sky.getChildren().size > 0 && sky.getChildren().first() instanceof MapDimensionalRift
+                            ? (MapDimensionalRift) sky.getChildren().first() : null;
                     if (impactFrame < 0 && starts.get() == 0) {
-                        require(comet != null && !comet.hasImpacted(), "Comet vanished before impact");
-                        for (Actor gate : gates.getChildren()) require(gate.getColor().a == 0, "Gate opened before impact");
-                        float y = comet.getMapLightCenter(new Vector2()).y;
-                        require(y < headY && y > position.y, "Comet must fall toward the location");
-                        headY = y;
-                        if (mode == 0 && (frame == 8 || frame == 24 || frame == 38)) draw("gate-comet-" + frame);
+                        require(rift != null && !rift.hasOpened(), "Dimensional rift vanished before opening");
+                        for (Actor gate : gates.getChildren()) require(gate.getColor().a == 0, "Gate opened before rift");
+                        if (mode == 0 && (frame == 8 || frame == 24 || frame == 36)) draw("gate-rift-" + frame);
                     } else if (impactFrame < 0) {
                         impactFrame = frame;
                         require(starts.get() == 1 && MapStage.getSpawnEffectLayer().getChildren().size == 3,
-                                "Impact sound and ground smoke are not synchronized");
-                        require(mode == 1 || frame > 30, "Comet hit too early");
+                                "Rift sound and ground smoke are not synchronized");
+                        require(mode == 1 || frame > 30, "Rift opened too early");
                     }
                     float dx = MapStage.getCamera().position.x - cameraX, dy = MapStage.getCamera().position.y - cameraY;
                     if (Math.abs(dx) > .5f || Math.abs(dy) > .5f) {

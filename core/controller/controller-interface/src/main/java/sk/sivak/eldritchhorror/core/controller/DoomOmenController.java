@@ -2,6 +2,7 @@ package sk.sivak.eldritchhorror.core.controller;
 
 import rx.Completable;
 import rx.Single;
+import sk.sivak.eldritchhorror.core.constants.location.LocationId;
 import sk.sivak.eldritchhorror.core.constants.omen.OmenColor;
 import sk.sivak.eldritchhorror.core.constants.omen.OmenId;
 import sk.sivak.eldritchhorror.core.constants.omen.OmenInfo;
@@ -26,4 +27,6 @@ public interface DoomOmenController {
     Single<OmenId> selectNewOmen();
 
     void justAddTokensToOmenTrack(OmenId omenId, int tokensCount);
+
+    void launchDoomGateFireballs(LocationId gateLocation);
 }

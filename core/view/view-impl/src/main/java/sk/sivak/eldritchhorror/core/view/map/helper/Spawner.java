@@ -30,10 +30,10 @@ import static sk.sivak.eldritchhorror.core.constants.ViewProperties.NORMAL_ACTIO
  */
 public class Spawner {
 
-    /** GATE: a comet crashes into the location and the token grows out of the impact. */
+    /** GATE: a dimensional rift tears open on the location and the gate blooms out of it. */
     public enum SpawnStyle { DROP, INVESTIGATOR, MONSTER, CLUE, EXPEDITION, STORM, GATE }
 
-    private static final float GATE_IMPACT_SHAKE = 9f;
+    private static final float GATE_RIFT_SHAKE = 8f;
 
     private static AlphaAction createAlphaAction(float finalAlpha) {
         AlphaAction alphaAction = new AlphaAction();
@@ -73,7 +73,7 @@ public class Spawner {
                 Runnable contact = () -> {
                     if (!sounded[0]) {
                         sounded[0] = true;
-                        if (style == SpawnStyle.GATE) MapCameraShake.impact(GATE_IMPACT_SHAKE);
+                        if (style == SpawnStyle.GATE) MapCameraShake.impact(GATE_RIFT_SHAKE);
                         if (onSpawn != null) onSpawn.run();
                     }
                 };
@@ -160,36 +160,36 @@ public class Spawner {
     private TemporalAction createImpactAction(Actor token, Runnable contact) {
         float rotation = token.getRotation();
         float alpha = token.getColor().a;
-        Color tint = token instanceof NewGateAnimatedImage ? ((NewGateAnimatedImage) token).getLightColor() : Color.ORANGE;
+        Color tint = token instanceof NewGateAnimatedImage ? ((NewGateAnimatedImage) token).getLightColor() : Color.CYAN;
         MapStage.getSkyEffectLayer().addActor(
-                new MapImpactComet(token.getX() + token.getOriginX(), token.getY() + token.getOriginY(), tint));
+                new MapDimensionalRift(token.getX() + token.getOriginX(), token.getY() + token.getOriginY(), tint));
         token.setScale(0f);
         token.getColor().a = 0f;
-        float flight = MapImpactComet.flightTime();
+        float open = MapDimensionalRift.openTime();
         float growth = .8f * NORMAL_ACTION_DURATION;
-        return new TemporalAction(flight + growth) {
-            private boolean impacted;
+        return new TemporalAction(open + growth) {
+            private boolean opened;
 
             @Override protected void update(float percent) {
                 float time = percent * getDuration();
-                if (time < flight) return;
-                impact();
-                // The gate tears open from the crater, overshooting a little before it settles.
-                float growing = Math.min(1f, (time - flight) / growth);
+                if (time < open) return;
+                openRift();
+                // The gate blooms out of the torn rift, overshooting slightly before it settles.
+                float growing = Math.min(1f, (time - open) / growth);
                 token.setScale(MathUtils.lerp(.1f, 1f, Interpolation.swingOut.apply(growing)));
                 token.setRotation(rotation - 140f * (1f - Interpolation.pow2Out.apply(growing)));
                 token.getColor().a = alpha * Math.min(1f, growing / .2f);
             }
 
-            private void impact() {
-                if (impacted) return;
-                impacted = true;
+            private void openRift() {
+                if (opened) return;
+                opened = true;
                 MapStage.getSpawnEffectLayer().addActor(new MapSpawnEffect(token));
                 contact.run();
             }
 
             @Override protected void end() {
-                impact();
+                openRift();
                 token.setScale(1f);
                 token.setRotation(rotation);
                 token.getColor().a = alpha;

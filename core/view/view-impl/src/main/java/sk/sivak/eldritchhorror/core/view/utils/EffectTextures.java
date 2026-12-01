@@ -8,7 +8,7 @@ import com.badlogic.gdx.math.MathUtils;
 /** Soft white sprites for additive effects, generated once and reloaded after a GL context loss. */
 public final class EffectTextures {
 
-    private static Texture glow, ring, vignette;
+    private static Texture glow, ring, vignette, crater;
 
     private EffectTextures() {
     }
@@ -44,13 +44,54 @@ public final class EffectTextures {
         return vignette;
     }
 
+    /** A jagged scorched impact crater with a dark basin, raised rocky rim, and charred fallout halo. */
+    public static Texture crater() {
+        if (crater == null) {
+            int size = 128;
+            Pixmap pixmap = new Pixmap(size, size, Pixmap.Format.RGBA8888);
+            for (int y = 0; y < size; y++) {
+                for (int x = 0; x < size; x++) {
+                    float dx = (x + .5f) / size * 2f - 1f;
+                    float dy = (y + .5f) / size * 2f - 1f;
+                    float angle = MathUtils.atan2(dy, dx);
+                    // Organic irregular rim using harmonics of the angle.
+                    float wobble = 1f
+                            + .07f * MathUtils.sin(angle * 3f + .4f)
+                            + .05f * MathUtils.cos(angle * 5f - 1.1f)
+                            + .03f * MathUtils.sin(angle * 9f + 2.2f);
+                    float r = (float) Math.sqrt(dx * dx + dy * dy) / wobble;
+                    if (r >= 1f) continue;
+
+                    // Scorched outer fallout halo.
+                    float scorch = 1f - smoothstep(.38f, 1f, r);
+                    // Raised rocky rim around r ~= 0.56.
+                    float rimDist = (r - .56f) / .11f;
+                    float rim = (float) Math.exp(-rimDist * rimDist);
+                    // Deep charred depression inside r < 0.52.
+                    float basin = 1f - smoothstep(.34f, .54f, r);
+                    // Subtle directional shading (light from top-left) so the rim reads with depth.
+                    float lightDir = MathUtils.clamp((-dx - dy) * .65f, -1f, 1f);
+                    float shade = .22f + .16f * rim * (lightDir * .65f + .5f) - .15f * basin;
+                    float cr = MathUtils.clamp(shade * 1.05f, .04f, .46f);
+                    float cg = MathUtils.clamp(shade * .90f, .03f, .38f);
+                    float cb = MathUtils.clamp(shade * .82f, .03f, .34f);
+                    float alpha = MathUtils.clamp(basin * .92f + rim * .78f + scorch * .58f, 0f, .96f);
+                    pixmap.setColor(cr, cg, cb, alpha);
+                    pixmap.drawPixel(x, y);
+                }
+            }
+            crater = managed(pixmap);
+        }
+        return crater;
+    }
+
     public static void dispose() {
-        for (Texture texture : new Texture[]{glow, ring, vignette}) {
+        for (Texture texture : new Texture[]{glow, ring, vignette, crater}) {
             if (texture == null) continue;
             texture.getTextureData().consumePixmap().dispose();
             texture.dispose();
         }
-        glow = ring = vignette = null;
+        glow = ring = vignette = crater = null;
     }
 
     private static float smoothstep(float from, float to, float value) {

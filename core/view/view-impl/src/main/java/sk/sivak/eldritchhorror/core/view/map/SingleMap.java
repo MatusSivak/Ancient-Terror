@@ -64,7 +64,10 @@ public class SingleMap extends Image {
         Group sky = MapStage.getSkyEffectLayer();
         float skyStrength = alpha * sky.getColor().a;
         boolean litSky = skyStrength > 0f && sky.isVisible() && sky.getChildren().size > 0;
-        if ((!litGates && !litStands && !litSky) || shaderFailed) return;
+        Group craters = MapStage.getCraterLayer();
+        float craterStrength = alpha * craters.getColor().a;
+        boolean litCraters = craterStrength > 0f && craters.isVisible() && craters.getChildren().size > 0;
+        if ((!litGates && !litStands && !litSky && !litCraters) || shaderFailed) return;
         if (gateShader == null) {
             gateShader = LitImage.compileLightingShader(GATE_LIGHT);
             shaderFailed = gateShader == null;
@@ -90,6 +93,15 @@ public class SingleMap extends Image {
                 actor.localToParentCoordinates(center.set(actor.getWidth() / 2f, actor.getHeight() / 2f));
                 float radius = actor.getWidth() * actor.getScaleX() * LIGHT_RADIUS_IN_GATE_WIDTHS;
                 drawLight(batch, gate.getLightColor(), gateStrength * level * actor.getColor().a, radius);
+            }
+        }
+        if (litCraters) {
+            // Molten doom craters warm the surrounding map terrain.
+            for (Actor actor : craters.getChildren()) {
+                if (!(actor instanceof MapLightSource) || !actor.isVisible()) continue;
+                MapLightSource source = (MapLightSource) actor;
+                source.getMapLightCenter(center);
+                drawLight(batch, source.getMapLightColor(), craterStrength * source.getMapLightStrength(), source.getMapLightRadius());
             }
         }
         if (litSky) {

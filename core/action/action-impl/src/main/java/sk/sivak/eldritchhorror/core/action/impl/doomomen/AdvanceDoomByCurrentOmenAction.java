@@ -25,6 +25,9 @@ public class AdvanceDoomByCurrentOmenAction extends AbstractHookableAction<OmenI
                 .getSpawnedGates(omenColor.toGateColor());
         ServicePlatform.get().getService().hold();
         for (LocationId gate : gatesRepresentingCurrentOmen) {
+            ServicePlatform.get().getService().addEventCommand(in -> {
+                ServicePlatform.get().getDoomOmenController().launchDoomGateFireballs(gate);
+            });
             ServicePlatform.get().getService().moveCameraToLocation(gate);
             Question<Object> question = new Question<>();
             question.setOptions(Collections.singletonList(new Question.Option<>("OK", Boolean.TRUE)));

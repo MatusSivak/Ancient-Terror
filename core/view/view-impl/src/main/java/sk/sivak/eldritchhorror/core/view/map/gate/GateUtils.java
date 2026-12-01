@@ -24,7 +24,7 @@ public class GateUtils {
         return spawnGate(gateInfo, omenColor, null, false);
     }
 
-    /** A comet crashes into the location (shaking the camera) and the gate opens in the crater; {@code onSpawn} runs at impact. */
+    /** A dimensional rift tears open at the location and the gate blooms out; {@code onSpawn} runs as it opens. */
     public static Completable spawnGate(GateInfo gateInfo, OmenColor omenColor, Runnable onSpawn) {
         return spawnGate(gateInfo, omenColor, onSpawn, true);
     }

@@ -63,6 +63,8 @@ public class MapStage {
     private Group stormLayer;
     private Group vortexLayer;
     private Group mapLayer;
+    /** Persistent doom meteor craters drawn directly on the map below all tokens. */
+    private final Group craterLayer = new Group();
     private final Group spawnEffectLayer = new Group();
     /** Comets and impact flashes above every token; see {@link #getSkyEffectLayer()}. */
     private final Group skyEffectLayer = new Group();
@@ -261,6 +263,8 @@ public class MapStage {
         mapShadowLayer.setTouchable(Touchable.disabled);
 
         stage.addActor(mapLayer);
+        craterLayer.setTouchable(Touchable.disabled);
+        stage.addActor(craterLayer);
         spawnEffectLayer.setTouchable(Touchable.disabled);
         stage.addActor(spawnEffectLayer);
         stage.addActor(expeditionLayer);
@@ -464,6 +468,7 @@ public class MapStage {
                 Actions.touchable(visibility? Touchable.enabled : Touchable.disabled)
         );
         get().mapLayer.addAction(actionSupplier.get());
+        get().craterLayer.addAction(Actions.alpha(visibility ? 1f : 0f, 1f));
         get().spawnEffectLayer.addAction(Actions.alpha(visibility ? 1f : 0f, 1f));
         get().skyEffectLayer.addAction(Actions.alpha(visibility ? 1f : 0f, 1f));
         get().expeditionLayer.addAction(actionSupplier.get());
@@ -483,6 +488,10 @@ public class MapStage {
 
     public static Group getMapLayer() {
         return get().mapLayer;
+    }
+
+    public static Group getCraterLayer() {
+        return get().craterLayer;
     }
 
     public static Group getSpawnEffectLayer() {
@@ -601,6 +610,7 @@ public class MapStage {
     }
 
     public static void clearIdActorMap() {
+        get().craterLayer.clear();
         get().spawnEffectLayer.clear();
         get().skyEffectLayer.clear();
         for (List<Actor> actors : get().idActorMap.values()) {

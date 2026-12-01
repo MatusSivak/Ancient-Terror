@@ -2,6 +2,7 @@ package sk.sivak.eldritchhorror.core.view;
 
 import rx.Completable;
 import rx.Single;
+import sk.sivak.eldritchhorror.core.constants.location.LocationId;
 import sk.sivak.eldritchhorror.core.constants.omen.OmenId;
 import sk.sivak.eldritchhorror.core.constants.omen.OmenInfo;
 
@@ -23,4 +24,6 @@ public interface DoomOmenView {
     Single<OmenId> selectNewOmen();
 
     void justAddTokensToOmenTrack(OmenId omenId, int tokensCount);
+
+    void launchDoomGateFireballs(LocationId gateLocation);
 }
