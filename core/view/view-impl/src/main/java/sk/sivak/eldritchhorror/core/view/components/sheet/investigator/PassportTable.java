@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -121,6 +122,7 @@ public class PassportTable extends Table {
                 .width(CharacterSheetWidgets.panelWidth(topPanels, 0.23f));
 
         Table sheet = new Table();
+        sheet.setTouchable(Touchable.enabled);
         sheet.top();
         sheet.add(topPanels).growX().minHeight(220).padBottom(8).row();
         sheet.add(CharacterSheetWidgets.section(specialTable)).growX();
@@ -132,7 +134,17 @@ public class PassportTable extends Table {
                 }
             }
         });
-        add(new FittedCharacterSheet(sheet)).width(700).height(400);
+        FittedCharacterSheet fittedSheet = new FittedCharacterSheet(sheet);
+        fittedSheet.setTouchable(Touchable.enabled);
+        fittedSheet.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                if (!SkillButtonsTable.isInsideSkillButton(event.getTarget()) && event.getTarget() == fittedSheet) {
+                    UiSounds.userAction(PassportTable.this::onClickOutsideCard);
+                }
+            }
+        });
+        add(fittedSheet).width(700).height(400);
 
         buttons = new InvestigatorSheetButtons() {
             @Override
@@ -330,7 +342,7 @@ public class PassportTable extends Table {
     private void addHitImage() {
         hitImage = new Image(CustomAssetManager.getTextureRegion(CustomAssetManager.PURE_WHITE_BACKGROUND));
         addActor(hitImage);
-        hitImage.setBounds(-getX(), -getY(), VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
+        hitImage.setBounds(-VIEWPORT_WIDTH, -VIEWPORT_HEIGHT, VIEWPORT_WIDTH * 3f, VIEWPORT_HEIGHT * 3f);
         hitImage.getColor().a = 0;
         addClickListener(hitImage, this::onClickOutsideCard);
     }
@@ -338,7 +350,9 @@ public class PassportTable extends Table {
     @Override
     protected void positionChanged() {
         super.positionChanged();
-        hitImage.setBounds(-getX(), -getY(), VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
+        if (hitImage != null) {
+            hitImage.setBounds(-VIEWPORT_WIDTH, -VIEWPORT_HEIGHT, VIEWPORT_WIDTH * 3f, VIEWPORT_HEIGHT * 3f);
+        }
     }
 
     @Override
