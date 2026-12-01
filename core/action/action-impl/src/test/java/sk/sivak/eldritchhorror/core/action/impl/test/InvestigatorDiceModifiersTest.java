@@ -67,5 +67,25 @@ public class InvestigatorDiceModifiersTest {
         assertEquals(2,InvestigatorDiceModifiers.adjust(2,InvestigatorId.THE_PRIEST,false,new BlessedCondition()));
         assertEquals(2,InvestigatorDiceModifiers.adjust(2,InvestigatorId.THE_NUN,true,new BlessedCondition()));
     }
+
+    @Test public void shuffledFavoredFateSkillWorksForAnyInvestigatorAndNotWithoutSkill() {
+        InvestigatorInfo spyInfo = mock(InvestigatorInfo.class, (name, args) -> InvestigatorId.THE_SPY);
+        InvestigatorRead spyWithSkill = mock(InvestigatorRead.class, (name, args) -> {
+            if (name.equals("getInfo")) return spyInfo;
+            if (name.equals("getSkills")) return Collections.singletonList(sk.sivak.eldritchhorror.core.constants.skill.SkillId.THE_NUN_ABILITY);
+            if (name.equals("hasSkill")) return args[0] == sk.sivak.eldritchhorror.core.constants.skill.SkillId.THE_NUN_ABILITY;
+            return false;
+        });
+        assertEquals(5, InvestigatorDiceModifiers.adjust(4, spyWithSkill, new BlessedCondition()));
+
+        InvestigatorInfo nunInfo = mock(InvestigatorInfo.class, (name, args) -> InvestigatorId.THE_NUN);
+        InvestigatorRead nunWithoutSkill = mock(InvestigatorRead.class, (name, args) -> {
+            if (name.equals("getInfo")) return nunInfo;
+            if (name.equals("getSkills")) return Collections.singletonList(sk.sivak.eldritchhorror.core.constants.skill.SkillId.THE_SPY_ABILITY);
+            if (name.equals("hasSkill")) return args[0] == sk.sivak.eldritchhorror.core.constants.skill.SkillId.THE_SPY_ABILITY;
+            return false;
+        });
+        assertEquals(4, InvestigatorDiceModifiers.adjust(4, nunWithoutSkill, new BlessedCondition()));
+    }
 }
 

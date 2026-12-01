@@ -48,9 +48,10 @@ public final class InvestigatorDiceModifiers {
         if (investigator == null) {
             return value;
         }
-        boolean hasFavoredFate = investigator.getSkills() != null && !investigator.getSkills().isEmpty()
+        List<SkillId> skills = investigator.getSkills();
+        boolean hasFavoredFate = skills != null && skills.size() > 0
                 ? investigator.hasSkill(SkillId.THE_NUN_ABILITY)
-                : investigator.getInfo().getInvestigatorId() == InvestigatorId.THE_NUN;
+                : investigator.getInfo() != null && investigator.getInfo().getInvestigatorId() == InvestigatorId.THE_NUN;
         if (hasFavoredFate && !investigator.isLostInTimeAndSpace() && condition != null
                 && (condition.getTraits().contains(ConditionTrait.BOON) || condition.getTraits().contains(ConditionTrait.BANE))) {
             return Math.min(6, value + 1);
