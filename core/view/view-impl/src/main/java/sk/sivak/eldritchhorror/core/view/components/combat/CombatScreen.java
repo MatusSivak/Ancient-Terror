@@ -32,6 +32,7 @@ import sk.sivak.eldritchhorror.core.view.components.table.ArtifactsCollectionTab
 import sk.sivak.eldritchhorror.core.view.components.table.AssetsCollectionTable;
 import sk.sivak.eldritchhorror.core.view.components.table.CardsCollectionTable;
 import sk.sivak.eldritchhorror.core.view.components.table.ConditionsCollectionTable;
+import sk.sivak.eldritchhorror.core.view.components.table.SkillsCollectionTable;
 import sk.sivak.eldritchhorror.core.view.components.table.SpellsCollectionTable;
 import sk.sivak.eldritchhorror.core.view.handler.ChangeScreenHandler;
 import sk.sivak.eldritchhorror.core.view.utils.AncientTerrorMenuStyles;
@@ -103,7 +104,8 @@ public class CombatScreen implements Screen {
         TextButton buttonArtifacts = buildButton(get("combat.artifacts"));
         TextButton buttonSpells = buildButton(get("combat.spells"));
         TextButton buttonConditions = buildButton(get("combat.conditions"));
-        new ButtonGroup<TextButton>(buttonAssets, buttonArtifacts, buttonSpells, buttonConditions);
+        TextButton buttonSkills = buildButton(get("combat.skills"));
+        new ButtonGroup<TextButton>(buttonAssets, buttonArtifacts, buttonSpells, buttonConditions, buttonSkills);
 
         Table buttonsTable = new Table();
         buttonsTable.pad(15);
@@ -134,8 +136,9 @@ public class CombatScreen implements Screen {
             table.setDiscovered(discoveredConditions);
             initNewTable(table);
         });
+        ButtonUtils.addClickListener(buttonSkills, () -> initNewTable(new SkillsCollectionTable()));
 
-        for (TextButton button : new TextButton[]{buttonAssets, buttonArtifacts, buttonSpells, buttonConditions}) {
+        for (TextButton button : new TextButton[]{buttonAssets, buttonArtifacts, buttonSpells, buttonConditions, buttonSkills}) {
             buttonsTable.add(button).width(175f).height(50f).padBottom(8f).row();
         }
 

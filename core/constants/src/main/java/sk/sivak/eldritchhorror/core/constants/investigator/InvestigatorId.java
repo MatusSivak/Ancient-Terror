@@ -34,6 +34,11 @@ public enum InvestigatorId {
     THE_DILETTANTE,
     THE_SALESMAN;
 
+    /** Investigators unlocked by the full-game In-App Purchase. */
+    public boolean isPremium() {
+        return ordinal() >= THE_BOOTLEGGER.ordinal();
+    }
+
     @Override
     public String toString() {
         if (this == THE_EX_CONVICT) {

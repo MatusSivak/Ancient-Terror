@@ -16,6 +16,8 @@ import sk.sivak.eldritchhorror.core.constants.card.CardInfo;
 import sk.sivak.eldritchhorror.core.constants.card.Trait;
 import sk.sivak.eldritchhorror.core.constants.condition.ConditionInfo;
 import sk.sivak.eldritchhorror.core.constants.spell.SpellInfo;
+import sk.sivak.eldritchhorror.core.view.components.skill.SkillInfo;
+import sk.sivak.eldritchhorror.core.view.components.skill.SkillTrait;
 import sk.sivak.eldritchhorror.core.view.utils.FastForwardAction;
 import sk.sivak.eldritchhorror.core.view.utils.GameplaySounds;
 
@@ -43,12 +45,15 @@ public class CardTemplate extends WidgetGroup {
 
     public static final int CARD_WIDTH = 1191;
     public static final int CARD_HEIGHT = 1254;
+    // TODO replace with per-skill artwork
+    private static final String SKILL_PLACEHOLDER_PICTURE = "card/skill/placeholder.jpg";
 
     private ArtifactInfo artifactInfo;
     private ConditionInfo conditionInfo;
     private SpellInfo spellInfo;
     private AssetInfo assetInfo;
     private TokenCardInfo tokenCardInfo;
+    private SkillInfo skillInfo;
 
     private Image foreground;
     private Image unavailableShade;
@@ -257,6 +262,8 @@ public class CardTemplate extends WidgetGroup {
             return buildCard(((SpellInfo) cardInfo));
         } else if (cardInfo instanceof ArtifactInfo) {
             return buildCard(((ArtifactInfo) cardInfo));
+        } else if (cardInfo instanceof SkillInfo) {
+            return buildCard(((SkillInfo) cardInfo));
         } else if (cardInfo instanceof TokenCardInfo) {
             if (((TokenCardInfo) cardInfo).isShipTicket()) {
                 return buildShipTicketCard();
@@ -348,6 +355,24 @@ public class CardTemplate extends WidgetGroup {
         return cardTemplate;
     }
 
+    public static CardTemplate buildCard(SkillInfo skillInfo) {
+        boolean action = skillInfo.getTrait() == SkillTrait.ACTION;
+        CardTemplate cardTemplate = new CardTemplate(SKILL_PLACEHOLDER_PICTURE,
+                skillInfo.getName(),
+                Color.valueOf(action ? "7A2E26" : "2F4A66"),
+                Color.valueOf(action ? "F4E6DC" : "E3EAF2"),
+                Color.valueOf(action ? "D9C2B4" : "BFCAD6"),
+                null,
+                skillInfo.getTraits(),
+                Color.valueOf(action ? "7A2E26" : "2F4A66"),
+                skillInfo.getDescription(),
+                Color.valueOf(action ? "24140F" : "141B24"),
+                null,
+                skillInfo.isDisabled());
+        cardTemplate.skillInfo = skillInfo;
+        return cardTemplate;
+    }
+
     public static CardTemplate buildClueCard() {
         CardTemplate cardTemplate = new CardTemplate("card/special/clue.jpg",
                 get("card.clue.title"),
@@ -419,6 +444,8 @@ public class CardTemplate extends WidgetGroup {
             return getTokenCardInfo();
         } else if (getArtifactInfo() != null) {
             return getArtifactInfo();
+        } else if (skillInfo != null) {
+            return skillInfo;
         } else {
             throw new IllegalArgumentException();
         }

@@ -1,0 +1,90 @@
+package sk.sivak.eldritchhorror.core.view.components.skill;
+
+import sk.sivak.eldritchhorror.core.constants.card.CardId;
+import sk.sivak.eldritchhorror.core.constants.card.CardIdUtils;
+import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
+
+public enum SkillId implements CardId {
+    THE_BOUNTY_HUNTER_ACTION(InvestigatorId.THE_BOUNTY_HUNTER, SkillTrait.ACTION),
+    THE_BOUNTY_HUNTER_ABILITY(InvestigatorId.THE_BOUNTY_HUNTER, SkillTrait.ABILITY),
+    THE_SPY_ACTION(InvestigatorId.THE_SPY, SkillTrait.ACTION),
+    THE_SPY_ABILITY(InvestigatorId.THE_SPY, SkillTrait.ABILITY),
+    THE_SAILOR_ACTION(InvestigatorId.THE_SAILOR, SkillTrait.ACTION),
+    THE_SAILOR_ABILITY(InvestigatorId.THE_SAILOR, SkillTrait.ABILITY),
+    THE_ASTRONOMER_ACTION(InvestigatorId.THE_ASTRONOMER, SkillTrait.ACTION),
+    THE_ASTRONOMER_ABILITY(InvestigatorId.THE_ASTRONOMER, SkillTrait.ABILITY),
+    THE_ENTERTAINER_ACTION(InvestigatorId.THE_ENTERTAINER, SkillTrait.ACTION),
+    THE_ENTERTAINER_ABILITY(InvestigatorId.THE_ENTERTAINER, SkillTrait.ABILITY),
+    THE_SOLDIER_ACTION(InvestigatorId.THE_SOLDIER, SkillTrait.ACTION),
+    THE_SOLDIER_ABILITY(InvestigatorId.THE_SOLDIER, SkillTrait.ABILITY),
+    THE_REDEEMED_CULTIST_ACTION(InvestigatorId.THE_REDEEMED_CULTIST, SkillTrait.ACTION),
+    THE_REDEEMED_CULTIST_ABILITY(InvestigatorId.THE_REDEEMED_CULTIST, SkillTrait.ABILITY),
+    THE_EX_CONVICT_ACTION(InvestigatorId.THE_EX_CONVICT, SkillTrait.ACTION),
+    THE_EX_CONVICT_ABILITY(InvestigatorId.THE_EX_CONVICT, SkillTrait.ABILITY),
+    THE_EXPEDITION_LEADER_ACTION(InvestigatorId.THE_EXPEDITION_LEADER, SkillTrait.ACTION),
+    THE_EXPEDITION_LEADER_ABILITY(InvestigatorId.THE_EXPEDITION_LEADER, SkillTrait.ABILITY),
+    THE_MUSICIAN_ACTION(InvestigatorId.THE_MUSICIAN, SkillTrait.ACTION),
+    THE_MUSICIAN_ABILITY(InvestigatorId.THE_MUSICIAN, SkillTrait.ABILITY),
+    THE_POLITICIAN_ACTION(InvestigatorId.THE_POLITICIAN, SkillTrait.ACTION),
+    THE_POLITICIAN_ABILITY(InvestigatorId.THE_POLITICIAN, SkillTrait.ABILITY),
+    THE_PSYCHIC_ACTION(InvestigatorId.THE_PSYCHIC, SkillTrait.ACTION),
+    THE_PSYCHIC_ABILITY(InvestigatorId.THE_PSYCHIC, SkillTrait.ABILITY),
+    THE_MARTIAL_ARTIST_ACTION(InvestigatorId.THE_MARTIAL_ARTIST, SkillTrait.ACTION),
+    THE_MARTIAL_ARTIST_ABILITY(InvestigatorId.THE_MARTIAL_ARTIST, SkillTrait.ABILITY),
+    THE_SHAMAN_ACTION(InvestigatorId.THE_SHAMAN, SkillTrait.ACTION),
+    THE_SHAMAN_ABILITY(InvestigatorId.THE_SHAMAN, SkillTrait.ABILITY),
+    THE_ROOKIE_COP_ACTION(InvestigatorId.THE_ROOKIE_COP, SkillTrait.ACTION),
+    THE_ROOKIE_COP_ABILITY(InvestigatorId.THE_ROOKIE_COP, SkillTrait.ABILITY),
+    THE_ACTRESS_ACTION(InvestigatorId.THE_ACTRESS, SkillTrait.ACTION),
+    THE_ACTRESS_ABILITY(InvestigatorId.THE_ACTRESS, SkillTrait.ABILITY),
+    THE_BOOTLEGGER_ACTION(InvestigatorId.THE_BOOTLEGGER, SkillTrait.ACTION),
+    THE_BOOTLEGGER_ABILITY(InvestigatorId.THE_BOOTLEGGER, SkillTrait.ABILITY),
+    THE_HANDYMAN_ACTION(InvestigatorId.THE_HANDYMAN, SkillTrait.ACTION),
+    THE_HANDYMAN_ABILITY(InvestigatorId.THE_HANDYMAN, SkillTrait.ABILITY),
+    THE_VIOLINIST_ACTION(InvestigatorId.THE_VIOLINIST, SkillTrait.ACTION),
+    THE_VIOLINIST_ABILITY(InvestigatorId.THE_VIOLINIST, SkillTrait.ABILITY),
+    THE_WAITRESS_ACTION(InvestigatorId.THE_WAITRESS, SkillTrait.ACTION),
+    THE_WAITRESS_ABILITY(InvestigatorId.THE_WAITRESS, SkillTrait.ABILITY),
+    THE_BUTLER_ACTION(InvestigatorId.THE_BUTLER, SkillTrait.ACTION),
+    THE_BUTLER_ABILITY(InvestigatorId.THE_BUTLER, SkillTrait.ABILITY),
+    THE_PRIEST_ACTION(InvestigatorId.THE_PRIEST, SkillTrait.ACTION),
+    THE_PRIEST_ABILITY(InvestigatorId.THE_PRIEST, SkillTrait.ABILITY),
+    THE_NUN_ACTION(InvestigatorId.THE_NUN, SkillTrait.ACTION),
+    THE_NUN_ABILITY(InvestigatorId.THE_NUN, SkillTrait.ABILITY),
+    THE_EXPLORER_ACTION(InvestigatorId.THE_EXPLORER, SkillTrait.ACTION),
+    THE_EXPLORER_ABILITY(InvestigatorId.THE_EXPLORER, SkillTrait.ABILITY),
+    THE_REPORTER_ACTION(InvestigatorId.THE_REPORTER, SkillTrait.ACTION),
+    THE_REPORTER_ABILITY(InvestigatorId.THE_REPORTER, SkillTrait.ABILITY),
+    THE_PROFESSOR_ACTION(InvestigatorId.THE_PROFESSOR, SkillTrait.ACTION),
+    THE_PROFESSOR_ABILITY(InvestigatorId.THE_PROFESSOR, SkillTrait.ABILITY),
+    THE_DILETTANTE_ACTION(InvestigatorId.THE_DILETTANTE, SkillTrait.ACTION),
+    THE_DILETTANTE_ABILITY(InvestigatorId.THE_DILETTANTE, SkillTrait.ABILITY),
+    THE_SALESMAN_ACTION(InvestigatorId.THE_SALESMAN, SkillTrait.ACTION),
+    THE_SALESMAN_ABILITY(InvestigatorId.THE_SALESMAN, SkillTrait.ABILITY);
+
+    private final InvestigatorId investigatorId;
+    private final SkillTrait trait;
+
+    SkillId(InvestigatorId investigatorId, SkillTrait trait) {
+        this.investigatorId = investigatorId;
+        this.trait = trait;
+    }
+
+    public InvestigatorId getInvestigatorId() {
+        return investigatorId;
+    }
+
+    public SkillTrait getTrait() {
+        return trait;
+    }
+
+    /** Key part shared with the investigator i18n keys, e.g. {@code the_bounty_hunter.action}. */
+    public String getKeySuffix() {
+        return investigatorId.name().toLowerCase() + "." + trait.name().toLowerCase();
+    }
+
+    @Override
+    public String asString() {
+        return CardIdUtils.asString(this);
+    }
+}
