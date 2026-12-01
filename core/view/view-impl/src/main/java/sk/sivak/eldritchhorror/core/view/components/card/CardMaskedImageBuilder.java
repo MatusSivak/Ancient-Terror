@@ -197,8 +197,8 @@ public class CardMaskedImageBuilder {
             case THE_EXPLORER: return new Vector2(252, 139);
             case THE_DILETTANTE: return new Vector2(256, 166);
             case THE_SALESMAN: return new Vector2(239, 136);
-            case THE_DOCTOR: return new Vector2(256, 140);
-            case THE_AVIATOR: return new Vector2(256, 140);
+            case THE_DOCTOR: return new Vector2(258, 175);
+            case THE_AVIATOR: return new Vector2(266, 210);
             default: return new Vector2(256, 136);
         }
     }

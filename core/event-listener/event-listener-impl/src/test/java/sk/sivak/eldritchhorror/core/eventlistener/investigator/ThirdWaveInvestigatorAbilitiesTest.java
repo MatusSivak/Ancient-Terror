@@ -97,7 +97,7 @@ public class ThirdWaveInvestigatorAbilitiesTest {
         assertEquals(1, restElsewhere.getHealthGained());
         assertEquals(1, restElsewhere.getSanityGained());
 
-        // Aviator's Aerial Recon grants 1 Focus on a Travel action.
+        // Aviator's Aerial Recon grants 1 Focus after arriving via a Travel action (without interrupting Travel).
         ActionButtonData travelButton = (ActionButtonData) Proxy.newProxyInstance(
                 getClass().getClassLoader(),
                 new Class[]{ActionButtonData.class},
@@ -108,6 +108,11 @@ public class ThirdWaveInvestigatorAbilitiesTest {
                 new Class[]{ActionPhaseAction.class},
                 (proxy, method, args) -> "getActionButtonData".equals(method.getName()) ? travelButton : null);
         events.fireBeforeEvent(BeforeAfterEvent.EXECUTE_ACTION, travelAction);
+        assertEquals(0, focusGained[0]);
+        events.fireAfterEvent(BeforeAfterEvent.TRAVEL_TO_LOCATION, InvestigatorId.THE_AVIATOR);
+        assertEquals(1, focusGained[0]);
+        // Second step via ticket in the same Travel action does not grant a second Focus.
+        events.fireAfterEvent(BeforeAfterEvent.TRAVEL_TO_LOCATION, InvestigatorId.THE_AVIATOR);
         assertEquals(1, focusGained[0]);
     }
 }
