@@ -30,6 +30,6 @@ public abstract class AbstractSkillActionListener<T extends AbstractActionPhaseA
 
     @Override
     protected String getTexturePath() {
-        return "investigator/" + getSkillId().getInvestigatorId().name() + ".png";
+        return getSkillId().getPicturePath();
     }
 }

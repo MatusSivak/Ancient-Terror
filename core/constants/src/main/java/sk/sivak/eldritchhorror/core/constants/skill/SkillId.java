@@ -71,10 +71,19 @@ public enum SkillId implements CardId {
     THE_AVIATOR_ABILITY(InvestigatorId.THE_AVIATOR, SkillTrait.ABILITY);
 
     private final InvestigatorId investigatorId;
+    private final String keySuffix;
     private final SkillTrait trait;
 
     SkillId(InvestigatorId investigatorId, SkillTrait trait) {
         this.investigatorId = investigatorId;
+        this.keySuffix = investigatorId.name().toLowerCase() + "." + trait.name().toLowerCase();
+        this.trait = trait;
+    }
+
+    /** Constructor for standalone/neutral skills (e.g. encounter rewards) not tied to an investigator. */
+    SkillId(String keySuffix, SkillTrait trait) {
+        this.investigatorId = null;
+        this.keySuffix = keySuffix;
         this.trait = trait;
     }
 
@@ -82,27 +91,33 @@ public enum SkillId implements CardId {
         return investigatorId;
     }
 
+    public boolean isInvestigatorSkill() {
+        return investigatorId != null;
+    }
+
     public SkillTrait getTrait() {
         return trait;
     }
 
-    /** Key part shared with the investigator i18n keys, e.g. {@code the_bounty_hunter.action}. */
+    /** Key part shared with i18n keys, e.g. {@code the_bounty_hunter.action}. */
     public String getKeySuffix() {
-        return investigatorId.name().toLowerCase() + "." + trait.name().toLowerCase();
+        return keySuffix;
     }
 
     public static final String PLACEHOLDER_PICTURE = "card/skill/placeholder.jpg";
 
     public String getNameKey() {
-        return "skill." + getKeySuffix() + ".name";
+        return "skill." + keySuffix + ".name";
     }
 
     public String getDescriptionKey() {
-        return "investigator.special." + getKeySuffix();
+        return investigatorId != null
+                ? "investigator.special." + keySuffix
+                : "skill." + keySuffix + ".description";
     }
 
     public String getPicturePath() {
-        return PLACEHOLDER_PICTURE;
+        return "card/skill/" + name() + ".jpg";
     }
 
     public static List<SkillId> startingSkills(InvestigatorId investigatorId) {

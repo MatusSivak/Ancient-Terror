@@ -47,9 +47,30 @@ public class CardTemplate extends WidgetGroup {
     public static final int CARD_WIDTH = 1191;
     public static final int CARD_HEIGHT = 1254;
     public static final String SKILL_PLACEHOLDER_PICTURE = SkillId.PLACEHOLDER_PICTURE;
+    private static final java.util.concurrent.ConcurrentHashMap<String, String> RESOLVED_SKILL_PICTURES =
+            new java.util.concurrent.ConcurrentHashMap<>();
 
     public static String getSkillPicturePath(SkillId skillId) {
-        return skillId == null ? SKILL_PLACEHOLDER_PICTURE : skillId.getPicturePath();
+        if (skillId == null) {
+            return SKILL_PLACEHOLDER_PICTURE;
+        }
+        return resolveSkillPicturePath(skillId.getPicturePath());
+    }
+
+    public static String resolveSkillPicturePath(String path) {
+        if (path == null) {
+            return SKILL_PLACEHOLDER_PICTURE;
+        }
+        if (Gdx.files == null) {
+            return path;
+        }
+        String cached = RESOLVED_SKILL_PICTURES.get(path);
+        if (cached != null) {
+            return cached;
+        }
+        String resolved = Gdx.files.internal(path).exists() ? path : SKILL_PLACEHOLDER_PICTURE;
+        RESOLVED_SKILL_PICTURES.put(path, resolved);
+        return resolved;
     }
 
     private ArtifactInfo artifactInfo;

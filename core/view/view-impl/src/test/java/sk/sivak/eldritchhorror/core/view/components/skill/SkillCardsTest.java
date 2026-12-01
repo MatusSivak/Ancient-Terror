@@ -1,6 +1,8 @@
 package sk.sivak.eldritchhorror.core.view.components.skill;
 
 import org.junit.Test;
+import java.awt.image.BufferedImage;
+import javax.imageio.ImageIO;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
 import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 import sk.sivak.eldritchhorror.core.constants.skill.SkillTrait;
@@ -25,6 +27,25 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 public class SkillCardsTest {
+
+    @Test
+    public void everySkillHasItsOwnCompactCardArtwork() throws Exception {
+        File assetsDir = findAssetsDir();
+        assertNotNull("Project assets directory must be available", assetsDir);
+        Set<String> paths = new HashSet<>();
+        for (SkillId skillId : SkillId.values()) {
+            String path = skillId.getPicturePath();
+            assertTrue("Shared artwork path for " + skillId, paths.add(path));
+            assertFalse("Placeholder for " + skillId, SkillId.PLACEHOLDER_PICTURE.equals(path));
+            File file = new File(assetsDir, path);
+            assertTrue("Missing artwork for " + skillId, file.isFile());
+            assertTrue("Oversized artwork for " + skillId, file.length() <= 150_000);
+            BufferedImage image = ImageIO.read(file);
+            assertNotNull("Unreadable artwork for " + skillId, image);
+            assertEquals("Width for " + skillId, 700, image.getWidth());
+            assertEquals("Height for " + skillId, 340, image.getHeight());
+        }
+    }
 
     @Test
     public void everyInvestigatorHasExactlyOneActionAndOneAbility() {

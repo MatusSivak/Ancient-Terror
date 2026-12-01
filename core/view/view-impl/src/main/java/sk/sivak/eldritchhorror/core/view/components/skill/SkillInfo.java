@@ -30,7 +30,7 @@ public class SkillInfo implements CardInfo {
 
     @Override
     public String getName() {
-        return get("skill." + id.getKeySuffix() + ".name");
+        return get(id.getNameKey());
     }
 
     @Override
@@ -42,7 +42,7 @@ public class SkillInfo implements CardInfo {
 
     @Override
     public String getDescription() {
-        return get("investigator.special." + id.getKeySuffix());
+        return get(id.getDescriptionKey());
     }
 
     @Override

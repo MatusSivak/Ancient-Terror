@@ -1,5 +1,6 @@
 package sk.sivak.eldritchhorror.core.view.components.skill;
 
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Interpolation;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
@@ -9,11 +10,17 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import com.badlogic.gdx.utils.Align;
 import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 import sk.sivak.eldritchhorror.core.view.components.card.CardTemplate;
 import sk.sivak.eldritchhorror.core.view.draganddrop.impl.CardClickListener;
+import sk.sivak.eldritchhorror.core.view.utils.SelectionPanelStyle;
 import sk.sivak.eldritchhorror.core.view.utils.UiSounds;
+
+import java.util.List;
 
 import static com.badlogic.gdx.scenes.scene2d.actions.Actions.alpha;
 import static com.badlogic.gdx.scenes.scene2d.actions.Actions.parallel;
@@ -21,7 +28,9 @@ import static com.badlogic.gdx.scenes.scene2d.actions.Actions.sequence;
 import static sk.sivak.eldritchhorror.core.constants.ViewProperties.FADING_EFFECT_DURATION;
 import static sk.sivak.eldritchhorror.core.constants.ViewProperties.VIEWPORT_HEIGHT;
 import static sk.sivak.eldritchhorror.core.constants.ViewProperties.VIEWPORT_WIDTH;
+import static sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager.NEW_FONT_SOURCE_SERIF_4;
 import static sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager.PURE_WHITE_BACKGROUND;
+import static sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager.getBitmapFontNew;
 import static sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager.getTextureRegionDrawable;
 import static sk.sivak.eldritchhorror.core.view.components.card.CardTemplate.CARD_HEIGHT;
 import static sk.sivak.eldritchhorror.core.view.components.card.CardTemplate.CARD_WIDTH;
@@ -36,14 +45,21 @@ public final class SkillCardZoomOverlay extends Group {
     private static final float DURATION = FADING_EFFECT_DURATION / 1.5f;
     private static final float BACKDROP_ALPHA = 0.58f;
     private static final float MIN_START_SCALE = 0.03f;
+    private static final float SWIPE_THRESHOLD = 65f;
+    private static final float NAV_BUTTON_SIZE = 64f;
+    private static final float NAV_BUTTON_GAP = 26f;
 
     private final Image backdrop;
+    private final Table prevButton;
+    private final Table nextButton;
     private CardTemplate activeCard;
     private Actor activeSource;
     private float anchorX;
     private float anchorY;
     private float anchorScaleX;
     private float anchorScaleY;
+    private float touchDownStageX;
+    private boolean swiped;
     private boolean closing;
 
     private SkillCardZoomOverlay(SkillId skillId, Actor source) {
@@ -56,9 +72,61 @@ public final class SkillCardZoomOverlay extends Group {
         addActor(backdrop);
 
         backdrop.addAction(alpha(BACKDROP_ALPHA, DURATION, Interpolation.sine));
+
+        float halfCardWidth = (CARD_WIDTH * CardClickListener.SCALE_AMOUNT) / 2f;
+        float navY = (VIEWPORT_HEIGHT - NAV_BUTTON_SIZE) / 2f - 6f;
+        prevButton = createNavButton("<", -1);
+        prevButton.setBounds(VIEWPORT_WIDTH / 2f - halfCardWidth - NAV_BUTTON_GAP - NAV_BUTTON_SIZE, navY, NAV_BUTTON_SIZE, NAV_BUTTON_SIZE);
+        nextButton = createNavButton(">", 1);
+        nextButton.setBounds(VIEWPORT_WIDTH / 2f + halfCardWidth + NAV_BUTTON_GAP, navY, NAV_BUTTON_SIZE, NAV_BUTTON_SIZE);
+        addActor(prevButton);
+        addActor(nextButton);
+
         zoomIn(skillId, source);
+        updateNavButtonsVisibility();
 
         addListener(new ClickListener() {
+            @Override
+            public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
+                event.stop();
+                touchDownStageX = event.getStageX();
+                swiped = false;
+                return super.touchDown(event, x, y, pointer, button);
+            }
+
+            @Override
+            public void touchUp(InputEvent event, float x, float y, int pointer, int button) {
+                float dx = event.getStageX() - touchDownStageX;
+                if (!closing && Math.abs(dx) >= SWIPE_THRESHOLD && getSiblingButtons().size() > 1) {
+                    swiped = true;
+                    stepSibling(dx < 0f ? 1 : -1);
+                }
+                super.touchUp(event, x, y, pointer, button);
+            }
+
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                event.stop();
+                if (swiped) {
+                    swiped = false;
+                    return;
+                }
+                handleClick(event.getStageX(), event.getStageY());
+            }
+        });
+    }
+
+    private Table createNavButton(String symbol, int delta) {
+        Table btn = new Table();
+        btn.setBackground(SelectionPanelStyle.panel("241B16CC", "C8A96EFF", 5f, 4f));
+        btn.setTouchable(Touchable.enabled);
+        Label label = new Label(symbol, new Label.LabelStyle(
+                getBitmapFontNew(NEW_FONT_SOURCE_SERIF_4, 40), new Color(0xf2e5caff)));
+        label.setAlignment(Align.center);
+        btn.add(label).center();
+        btn.getColor().a = 0f;
+        btn.addAction(alpha(0.9f, DURATION, Interpolation.sine));
+        btn.addListener(new ClickListener() {
             @Override
             public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
                 event.stop();
@@ -68,9 +136,50 @@ public final class SkillCardZoomOverlay extends Group {
             @Override
             public void clicked(InputEvent event, float x, float y) {
                 event.stop();
-                handleClick(event.getStageX(), event.getStageY());
+                if (!closing) {
+                    UiSounds.userAction(() -> stepSibling(delta));
+                }
             }
         });
+        return btn;
+    }
+
+    private List<SkillButtonsTable.SkillButton> getSiblingButtons() {
+        SkillButtonsTable.SkillButton current = SkillButtonsTable.findSkillButton(activeSource);
+        if (current == null || current.getOwnerTable() == null) {
+            return java.util.Collections.emptyList();
+        }
+        return current.getOwnerTable().getButtons();
+    }
+
+    private void updateNavButtonsVisibility() {
+        boolean visible = !closing && getSiblingButtons().size() > 1;
+        prevButton.setVisible(visible);
+        nextButton.setVisible(visible);
+        if (visible) {
+            prevButton.toFront();
+            nextButton.toFront();
+        }
+    }
+
+    private void stepSibling(int delta) {
+        List<SkillButtonsTable.SkillButton> siblings = getSiblingButtons();
+        if (siblings.size() <= 1) {
+            return;
+        }
+        int currentIndex = -1;
+        for (int i = 0; i < siblings.size(); i++) {
+            if (siblings.get(i).getIconActor() == activeSource) {
+                currentIndex = i;
+                break;
+            }
+        }
+        if (currentIndex < 0) {
+            return;
+        }
+        int nextIndex = (currentIndex + delta + siblings.size()) % siblings.size();
+        SkillButtonsTable.SkillButton next = siblings.get(nextIndex);
+        switchTo(next.getSkillId(), next.getIconActor());
     }
 
     private void handleClick(float stageX, float stageY) {
@@ -144,6 +253,7 @@ public final class SkillCardZoomOverlay extends Group {
     private void switchTo(SkillId nextSkillId, Actor nextSource) {
         zoomOutCard(activeCard, activeSource, anchorX, anchorY, anchorScaleX, anchorScaleY, null);
         zoomIn(nextSkillId, nextSource);
+        updateNavButtonsVisibility();
     }
 
     private static void zoomOutCard(CardTemplate card, Actor source,
@@ -261,6 +371,10 @@ public final class SkillCardZoomOverlay extends Group {
             return;
         }
         UiSounds.play(UiSounds.Cue.CARD_CLOSE);
+        prevButton.clearActions();
+        prevButton.addAction(alpha(0f, DURATION, Interpolation.sine));
+        nextButton.clearActions();
+        nextButton.addAction(alpha(0f, DURATION, Interpolation.sine));
         backdrop.clearActions();
         backdrop.addAction(alpha(0f, DURATION, Interpolation.sine));
         zoomOutCard(activeCard, activeSource, anchorX, anchorY, anchorScaleX, anchorScaleY, this::remove);

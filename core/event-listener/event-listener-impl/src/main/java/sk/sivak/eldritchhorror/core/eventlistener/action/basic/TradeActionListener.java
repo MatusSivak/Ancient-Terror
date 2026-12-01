@@ -46,7 +46,7 @@ public class TradeActionListener extends AbstractActionPhaseListener<TradeAction
 
     @Override
     protected boolean isDisabled() {
-        if (getInvestigators().getActiveInvestigatorId() == InvestigatorId.THE_BUTLER
+        if (hasActiveInvestigatorSkill(sk.sivak.eldritchhorror.core.constants.skill.SkillId.THE_BUTLER_ACTION)
                 && sk.sivak.eldritchhorror.core.eventlistener.action.character.TheButlerActionListener.hasTraded()) {
             disabledReason = "You already performed a Trade action this round.";
             return true;

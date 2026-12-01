@@ -4,6 +4,7 @@ import sk.sivak.eldritchhorror.core.action.ServicePlatform;
 import sk.sivak.eldritchhorror.core.constants.condition.ConditionInfo;
 import sk.sivak.eldritchhorror.core.constants.condition.ConditionTrait;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 import sk.sivak.eldritchhorror.core.constants.test.TestFlavorType;
 import sk.sivak.eldritchhorror.core.model.InvestigatorRead;
 import sk.sivak.eldritchhorror.core.constants.test.DiceRoll;
@@ -24,7 +25,7 @@ public final class InvestigatorDiceModifiers {
             if (source == null && ServicePlatform.get().getTestFlavor() != null
                     && ServicePlatform.get().getTestFlavor().getFlavorType() == TestFlavorType.CONDITION)
                 source = ServicePlatform.get().getTestFlavor().getFlavorData();
-            if (adjust(1, investigator.getInfo().getInvestigatorId(), investigator.isLostInTimeAndSpace(), source) == 1)
+            if (adjust(1, investigator, source) == 1)
                 return Completable.complete();
             List<DiceRoll> adjusted = new ArrayList<>();
             for (DiceRoll raw : dice) {
@@ -41,6 +42,20 @@ public final class InvestigatorDiceModifiers {
                 }
             });
         });
+    }
+
+    public static int adjust(int value, InvestigatorRead investigator, ConditionInfo condition) {
+        if (investigator == null) {
+            return value;
+        }
+        boolean hasFavoredFate = investigator.getSkills() != null && !investigator.getSkills().isEmpty()
+                ? investigator.hasSkill(SkillId.THE_NUN_ABILITY)
+                : investigator.getInfo().getInvestigatorId() == InvestigatorId.THE_NUN;
+        if (hasFavoredFate && !investigator.isLostInTimeAndSpace() && condition != null
+                && (condition.getTraits().contains(ConditionTrait.BOON) || condition.getTraits().contains(ConditionTrait.BANE))) {
+            return Math.min(6, value + 1);
+        }
+        return value;
     }
 
     public static int adjust(int value, InvestigatorId investigator, boolean offBoard, ConditionInfo condition) {

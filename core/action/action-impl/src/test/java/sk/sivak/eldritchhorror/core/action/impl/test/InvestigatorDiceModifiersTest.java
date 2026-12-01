@@ -33,8 +33,11 @@ public class InvestigatorDiceModifiersTest {
     @Test public void activeMaryStillGetsConditionFlavorBonus() {
         ServicePlatform platform = ServicePlatform.get();
         InvestigatorInfo info = mock(InvestigatorInfo.class, (name, args) -> InvestigatorId.THE_NUN);
-        InvestigatorWrite investigator = mock(InvestigatorWrite.class, (name, args) ->
-                name.equals("getInfo") ? info : false);
+        InvestigatorWrite investigator = mock(InvestigatorWrite.class, (name, args) -> {
+            if (name.equals("getInfo")) return info;
+            if (name.equals("getSkills")) return Collections.emptyList();
+            return false;
+        });
         platform.setInvestigators(mock(InvestigatorsWrite.class, (name, args) -> investigator));
         platform.setTestFlavor(mock(TestFlavorWrite.class, (name, args) ->
                 name.equals("getFlavorType") ? TestFlavorType.CONDITION : new BlessedCondition()));

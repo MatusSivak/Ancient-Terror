@@ -91,6 +91,9 @@ public class ActionButton extends ImageButton {
 
     private void initIcon(ActionButtonData actionButtonData, boolean circularMask) {
         String texturePath = actionButtonData.getTexturePath();
+        if (texturePath != null && texturePath.startsWith("card/skill/")) {
+            texturePath = sk.sivak.eldritchhorror.core.view.components.card.CardTemplate.resolveSkillPicturePath(texturePath);
+        }
         if (actionButtonData.getActionButtonId() == ActionButtonData.ActionButtonId.INVESTIGATOR
                 && texturePath != null && texturePath.startsWith("investigator/")) {
             icon = new Image(buildMaskedInvestigatorTextureRegion(texturePath, circularMask));

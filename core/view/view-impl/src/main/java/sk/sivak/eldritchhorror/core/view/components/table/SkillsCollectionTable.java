@@ -21,20 +21,26 @@ public class SkillsCollectionTable extends CardsCollectionTable<SkillId, SkillIn
             if (s1.getTrait() != s2.getTrait()) {
                 return s1.getTrait().compareTo(s2.getTrait());
             }
-            if (getUnlocked().contains(s1.getId()) && !getUnlocked().contains(s2.getId())) {
-                return -1;
+            boolean unlocked1 = getUnlocked().contains(s1.getId());
+            boolean unlocked2 = getUnlocked().contains(s2.getId());
+            if (unlocked1 != unlocked2) {
+                return unlocked1 ? -1 : 1;
             }
-            if (!getUnlocked().contains(s1.getId()) && getUnlocked().contains(s2.getId())) {
-                return 1;
+            boolean discovered1 = getDiscovered().contains(s1.getId());
+            boolean discovered2 = getDiscovered().contains(s2.getId());
+            if (discovered1 != discovered2) {
+                return discovered1 ? -1 : 1;
             }
-            return 0;
+            String name1 = s1.getName() != null ? s1.getName() : "";
+            String name2 = s2.getName() != null ? s2.getName() : "";
+            return String.CASE_INSENSITIVE_ORDER.compare(name1, name2);
         });
         setPreviousInitValue(null);
         setValueProvider(SkillInfo::getTrait);
         setLabelNameFunction(trait -> get("cardsCollection.skills." + trait.name().toLowerCase()));
         setCardInfoToIdFunction(SkillInfo::getId);
 
-        // Skills of unlocked investigators are always revealed.
+        // Skills of unlocked investigators (and standalone reward skills) are unlocked.
         setUnlocked(unlockedSkills());
         setDiscovered(Arrays.asList(SkillId.values()));
     }
@@ -43,7 +49,7 @@ public class SkillsCollectionTable extends CardsCollectionTable<SkillId, SkillIn
         boolean premiumUnlocked = InAppPurchaseManager.areBonusInvestigatorsAvailable();
         List<SkillId> unlocked = new LinkedList<>();
         for (SkillId skillId : SkillId.values()) {
-            if (premiumUnlocked || !skillId.getInvestigatorId().isPremium()) {
+            if (premiumUnlocked || !skillId.isInvestigatorSkill() || !skillId.getInvestigatorId().isPremium()) {
                 unlocked.add(skillId);
             }
         }
