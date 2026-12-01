@@ -30,10 +30,11 @@ public class ThePriestActionListener extends AbstractActionPhaseListener<ThePrie
     @Override protected String getTexturePath() { return "investigator/THE_PRIEST.png"; }
     protected class CharacterAction extends AbstractActionPhaseAction {
         @Override public void execute() {
+            InvestigatorId actorId = getInvestigators().getActiveInvestigatorId();
             SelectCardData select = new SelectCardData();
             select.setTitleText("Choose a Boon to give");
             select.setHideText("Show Boon Conditions");
-            select.setAvailableCards(transferableBoons());
+            select.setAvailableCards(transferableBoons(actorId));
             ServicePlatform.get().getCardService().selectSingleCard(select).subscribe(card -> {
                 if (card == null) { ServicePlatform.get().getService().convertToNull(); return; }
                 ConditionInfo boon = (ConditionInfo) card;
@@ -42,22 +43,38 @@ public class ThePriestActionListener extends AbstractActionPhaseListener<ThePrie
                 List<Question.Option<InvestigatorId>> options = new ArrayList<>();
                 for (InvestigatorRead investigator : getInvestigators().getOnBoardInvestigators()) {
                     InvestigatorId id = investigator.getInfo().getInvestigatorId();
-                    if (canReceive(id, boon)) options.add(new Question.Option<>(investigator.getInfo().getInvestigatorName(), id));
+                    if (canReceive(actorId, id, boon)) options.add(new Question.Option<>(investigator.getInfo().getInvestigatorName(), id));
                 }
                 question.setOptions(options);
-                ServicePlatform.get().getGameService().ask(question).subscribe(answer ->
-                    ServicePlatform.get().getService().transferCondition(InvestigatorId.THE_PRIEST, answer.getResponseData(), boon));
+                ServicePlatform.get().getGameService().ask(question).subscribe(answer -> {
+                    InvestigatorId targetId = answer.getResponseData();
+                    ServicePlatform.get().getService().hold();
+                    ServicePlatform.get().getService().transferCondition(actorId, targetId, boon);
+                    InvestigatorRead target = getInvestigators().getInvestigator(targetId);
+                    if (target != null && target.getCurrentSanity() < target.getInfo().getMaxSanity()) {
+                        ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(targetId);
+                        ServicePlatform.get().getInvestigatorService().showActiveInvestigator(false);
+                        ServicePlatform.get().getTokenService().gainSanity(1);
+                        ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(actorId);
+                        ServicePlatform.get().getInvestigatorService().showActiveInvestigator(false);
+                    }
+                    ServicePlatform.get().getService().convertToNull();
+                    ServicePlatform.get().getService().release();
+                });
             });
         }
     }
-    private boolean canReceive(InvestigatorId id, ConditionInfo boon) {
-        return id != InvestigatorId.THE_PRIEST && !ServicePlatform.get().getConditionsDeck().hasCondition(id, boon.getId());
+    private boolean canReceive(InvestigatorId actorId, InvestigatorId id, ConditionInfo boon) {
+        return id != actorId && !ServicePlatform.get().getConditionsDeck().hasCondition(id, boon.getId());
     }
     private List<ConditionInfo> transferableBoons() {
+        return transferableBoons(getInvestigators().getActiveInvestigatorId());
+    }
+    private List<ConditionInfo> transferableBoons(InvestigatorId actorId) {
         List<ConditionInfo> result = new ArrayList<>();
-        for (ConditionInfo boon : ServicePlatform.get().getConditionsDeck().getCondition(InvestigatorId.THE_PRIEST, ConditionTrait.BOON)) {
+        for (ConditionInfo boon : ServicePlatform.get().getConditionsDeck().getCondition(actorId, ConditionTrait.BOON)) {
             for (InvestigatorRead investigator : getInvestigators().getOnBoardInvestigators()) {
-                if (canReceive(investigator.getInfo().getInvestigatorId(), boon)) { result.add(boon); break; }
+                if (canReceive(actorId, investigator.getInfo().getInvestigatorId(), boon)) { result.add(boon); break; }
             }
         }
         return result;

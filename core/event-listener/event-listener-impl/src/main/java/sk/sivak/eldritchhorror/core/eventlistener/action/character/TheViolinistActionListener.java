@@ -6,6 +6,7 @@ import sk.sivak.eldritchhorror.core.constants.action.ActionButtonData;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
 import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 import sk.sivak.eldritchhorror.core.constants.investigator.Stat;
+import sk.sivak.eldritchhorror.core.constants.question.Question;
 import sk.sivak.eldritchhorror.core.eventlistener.EventListenerImpl;
 import sk.sivak.eldritchhorror.core.eventlistener.ServicePlatform;
 import sk.sivak.eldritchhorror.core.eventlistener.action.AbstractActionPhaseAction;
@@ -19,7 +20,8 @@ public class TheViolinistActionListener extends AbstractActionPhaseListener<TheV
 
     private static final Logger logger = LogManager.getLogger(TheViolinistActionListener.class);
 
-    private boolean enoughCluesOrFocus = false;
+    private boolean enoughClueAndFocus = false;
+    private boolean enoughTwoFocus = false;
 
     public void registerInitActionButtonListener() {
         ServicePlatform.get().getEventQueue().addDirectEventListener(
@@ -47,8 +49,11 @@ public class TheViolinistActionListener extends AbstractActionPhaseListener<TheV
         if (!isVisible()) {
             return;
         }
-        ServicePlatform.get().getTokenService().canSpend(1,1,0,0).subscribe(spendData -> {
-            enoughCluesOrFocus = spendData.hasEnough();
+        ServicePlatform.get().getTokenService().canSpend(1, 1, 0, 0).subscribe(spendData -> {
+            enoughClueAndFocus = spendData.hasEnough();
+        });
+        ServicePlatform.get().getTokenService().canSpend(0, 2, 0, 0).subscribe(spendData -> {
+            enoughTwoFocus = spendData.hasEnough();
         });
     }
 
@@ -79,12 +84,8 @@ public class TheViolinistActionListener extends AbstractActionPhaseListener<TheV
 
     @Override
     protected boolean isDisabled() {
-        if (!enoughCluesOrFocus) {
-            if (getActiveInvestigator().getFocusTokens() <= 0) {
-                disabledReason = "You don't have a Focus.";
-            } else {
-                disabledReason = "You don't have a Clue.";
-            }
+        if (!enoughClueAndFocus && !enoughTwoFocus) {
+            disabledReason = "You need 1 Clue + 1 Focus, or 2 Focus.";
             return true;
         }
         return false;
@@ -122,9 +123,31 @@ public class TheViolinistActionListener extends AbstractActionPhaseListener<TheV
 
         @Override
         public void execute() {
-            ServicePlatform.get().getService().hold();
-            ServicePlatform.get().getTokenService().spend(1,1,0,0).subscribe(spendData -> {
+            if (enoughClueAndFocus && enoughTwoFocus) {
+                Question<Boolean> question = new Question<>();
+                question.setTitle("Spend 1 Clue + 1 Focus, or 2 Focus?");
+                question.setPortraitBeforeTitle(getInvestigators().getActiveInvestigatorId());
+                question.setOptions(java.util.Arrays.asList(
+                        new Question.Option<>("1 Clue + 1 Focus", true, 0x008000ff),
+                        new Question.Option<>("2 Focus", false, 0x004080ff)
+                ));
+                ServicePlatform.get().getGameService().ask(question).subscribe(answer -> {
+                    if (Boolean.TRUE.equals(answer.getResponseData())) {
+                        spendAndImprove(1, 1);
+                    } else {
+                        spendAndImprove(0, 2);
+                    }
+                });
+            } else if (enoughClueAndFocus) {
+                spendAndImprove(1, 1);
+            } else {
+                spendAndImprove(0, 2);
+            }
+        }
 
+        private void spendAndImprove(int clues, int focus) {
+            ServicePlatform.get().getService().hold();
+            ServicePlatform.get().getTokenService().spend(clues, focus, 0, 0).subscribe(spendData -> {
                 if (!spendData.hasEnough()) {
                     ServicePlatform.get().getService().hold();
                     ServicePlatform.get().getBasicActionService().addFreeAction();

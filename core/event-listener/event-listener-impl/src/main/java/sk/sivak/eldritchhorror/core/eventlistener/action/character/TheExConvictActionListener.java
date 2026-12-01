@@ -76,7 +76,7 @@ public class TheExConvictActionListener extends AbstractActionPhaseListener<TheE
 
     @Override
     protected boolean isDisabled() {
-        if (isItemOrTrinketNotPresent(ServicePlatform.get().getAssetDeck().getAssets(InvestigatorId.THE_EX_CONVICT))) {
+        if (isItemOrTrinketNotPresent(ServicePlatform.get().getAssetDeck().getAssets(getInvestigators().getActiveInvestigatorId()))) {
             disabledReason = "You don't own any Items or Trinkets";
             return true;
         }
@@ -123,7 +123,7 @@ public class TheExConvictActionListener extends AbstractActionPhaseListener<TheE
         public void execute() {
             logger.info("Executing the ex convict action...");
 
-            List<AssetInfo> assets = ServicePlatform.get().getAssetDeck().getAssets(InvestigatorId.THE_EX_CONVICT);
+            List<AssetInfo> assets = ServicePlatform.get().getAssetDeck().getAssets(getInvestigators().getActiveInvestigatorId());
             SelectCardData selectCardData = new SelectCardData();
             selectCardData.setHideText("Display assets?");
             selectCardData.setTitleText("Select Item or Trinket to discard");
@@ -134,8 +134,9 @@ public class TheExConvictActionListener extends AbstractActionPhaseListener<TheE
 
         private void onSelectedCardToDiscard(CardInfo cardToDiscard) {
             this.assetToDiscard = ((AssetInfo) cardToDiscard);
+            int maxBonus = getActiveInvestigator().getFocusTokens() > 0 ? 2 : 1;
             itemsOrTrinkets = findItemsOrTrinkets(ServicePlatform.get().getAssetDeck().getReserve());
-            itemsOrTrinkets = Stream.collectToList(itemsOrTrinkets, itemOrTrinket -> itemOrTrinket.getCost() <= assetToDiscard.getCost() + 1);
+            itemsOrTrinkets = Stream.collectToList(itemsOrTrinkets, itemOrTrinket -> itemOrTrinket.getCost() <= assetToDiscard.getCost() + maxBonus);
 
             if (itemsOrTrinkets.size() == 0) {
                 showNothingWithinValue();
@@ -195,9 +196,13 @@ public class TheExConvictActionListener extends AbstractActionPhaseListener<TheE
         }
 
         private void onSelectedCardToGain(CardInfo cardToGain) {
+            AssetInfo gainedAsset = (AssetInfo) cardToGain;
             ServicePlatform.get().getService().hold();
+            if (gainedAsset.getCost() > assetToDiscard.getCost() + 1) {
+                ServicePlatform.get().getTokenService().loseFocus();
+            }
             showDiscardInfo();
-            ServicePlatform.get().getGameService().gainAsset((AssetInfo) cardToGain);
+            ServicePlatform.get().getGameService().gainAsset(gainedAsset);
             ServicePlatform.get().getCardService().refillReserve();
             ServicePlatform.get().getGameService().convertToNull();
             ServicePlatform.get().getService().release();
@@ -214,7 +219,7 @@ public class TheExConvictActionListener extends AbstractActionPhaseListener<TheE
         }
 
         private void onDiscardAssetConfirm() {
-            ServicePlatform.get().getService().discardAssetFromInvestigator(InvestigatorId.THE_EX_CONVICT, assetToDiscard, false);
+            ServicePlatform.get().getService().discardAssetFromInvestigator(getInvestigators().getActiveInvestigatorId(), assetToDiscard, false);
         }
     }
 }

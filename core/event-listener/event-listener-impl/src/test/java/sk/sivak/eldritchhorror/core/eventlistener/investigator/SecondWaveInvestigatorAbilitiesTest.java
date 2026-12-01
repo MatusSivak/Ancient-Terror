@@ -69,6 +69,7 @@ public class SecondWaveInvestigatorAbilitiesTest {
             if (method.equals("gainClueFromPool")) clues.add((InvestigatorId) args[0]);
             return null;
         }));
+        ServicePlatform.get().setBasicActionService(proxy(sk.sivak.eldritchhorror.core.service.BasicActionService.class, (method, args) -> null));
         ServicePlatform.get().setInvestigatorService(proxy(InvestigatorService.class, (method, args) -> {
             if (method.equals("improveSkill")) improvements++;
             return null;
@@ -93,10 +94,10 @@ public class SecondWaveInvestigatorAbilitiesTest {
         new TheProfessorInitListener().onNotify(InvestigatorId.THE_PROFESSOR);
         new TheDilettanteInitListener().onNotify(InvestigatorId.THE_DILETTANTE);
         new TheSalesmanInitListener().onNotify(InvestigatorId.THE_SALESMAN);
-        assertEquals(Collections.singletonList(AssetId.LUCKY_TALISMAN), assets.get(InvestigatorId.THE_REPORTER));
+        assertEquals(Collections.singletonList(AssetId.NEWSPAPER_REPORT), assets.get(InvestigatorId.THE_REPORTER));
         assertEquals(Collections.singletonList(AssetId.ANCIENT_TOME), assets.get(InvestigatorId.THE_PROFESSOR));
         assertEquals(Arrays.asList(AssetId.DOT_25_AUTOMATIC, AssetId.FINE_JEWELRY), assets.get(InvestigatorId.THE_DILETTANTE));
-        assertEquals(Collections.singletonList(AssetId.WINCHESTER_RIFLE), assets.get(InvestigatorId.THE_SALESMAN));
+        assertEquals(Arrays.asList(AssetId.POCKET_WATCH, AssetId.DOT_18_DERRINGER), assets.get(InvestigatorId.THE_SALESMAN));
         assertEquals(Collections.singletonList(ConditionId.CURSED), gainedConditions);
         assertEquals(Collections.singletonList(InvestigatorId.THE_SALESMAN), clues);
     }

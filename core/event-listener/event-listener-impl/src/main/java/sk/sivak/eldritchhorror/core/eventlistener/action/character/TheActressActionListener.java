@@ -31,11 +31,11 @@ public class TheActressActionListener extends AbstractActionPhaseListener<TheAct
             return null;
         }
         StringBuilder stringBuilder = new StringBuilder();
-        InvestigatorRead actress = ServicePlatform.get().getInvestigators().getInvestigator(InvestigatorId.THE_ACTRESS);
+        InvestigatorRead actor = getActiveInvestigator();
         for (Stat stat : Stat.values()) {
             stringBuilder.append(stat.prettyString());
             stringBuilder.append(" (");
-            stringBuilder.append(actress.getStatBonus(stat));
+            stringBuilder.append(actor.getStatBonus(stat));
             stringBuilder.append(")\n");
         }
         return stringBuilder.toString();
@@ -59,10 +59,10 @@ public class TheActressActionListener extends AbstractActionPhaseListener<TheAct
 
     @Override
     protected boolean isDisabled() {
-        InvestigatorRead actress = ServicePlatform.get().getInvestigators().getInvestigator(InvestigatorId.THE_ACTRESS);
+        InvestigatorRead actor = getActiveInvestigator();
         int totalStatBonuses = 0;
         for (Stat stat : Stat.values()) {
-            totalStatBonuses += actress.getStatBonus(stat);
+            totalStatBonuses += actor.getStatBonus(stat);
         }
         if (totalStatBonuses == 0) {
             disabledReason = "No Skill improved.";
@@ -103,6 +103,9 @@ public class TheActressActionListener extends AbstractActionPhaseListener<TheAct
                 ServicePlatform.get().getService().hold();
                 ServicePlatform.get().getService().convertTo(Stat.class, () -> null);
                 ServicePlatform.get().getInvestigatorService().improveSkill(null);
+                if (getActiveInvestigator().getFocusTokens() < 2) {
+                    ServicePlatform.get().getTokenService().gainFocus();
+                }
                 ServicePlatform.get().getService().addEventCommand(this::afterSkillImprovement);
                 ServicePlatform.get().getService().release();
             });
@@ -111,23 +114,23 @@ public class TheActressActionListener extends AbstractActionPhaseListener<TheAct
         }
 
         private void afterSkillImprovement(Stat improvedSkill) {
-            InvestigatorRead actress = ServicePlatform.get().getInvestigators().getInvestigator(InvestigatorId.THE_ACTRESS);
+            InvestigatorRead actor = getActiveInvestigator();
             int remainingStatBonuses = 0;
             for (Stat stat : Stat.values()) {
                 if (stat == improvedSkill) {
                     continue;
                 }
-                remainingStatBonuses += actress.getStatBonus(stat);
+                remainingStatBonuses += actor.getStatBonus(stat);
             }
             if (remainingStatBonuses == 0) {
                 return;
             }
-            if (actress.getStatBonus(improvedSkill) == 2) {
+            if (actor.getStatBonus(improvedSkill) == 2) {
                 return; // OK
             }
             Question<Boolean> question = new Question<>();
             question.setOptions(Question.Option.noYesOptions);
-            question.setPortraitBeforeTitle(InvestigatorId.THE_ACTRESS);
+            question.setPortraitBeforeTitle(actor.getInfo().getInvestigatorId());
             question.setTitle("Spend one more Skill Improvement?");
             ServicePlatform.get().getGameService().ask(question).subscribe(answer -> {
                 if (answer.getResponseData()) { // OK

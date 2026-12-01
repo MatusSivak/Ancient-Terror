@@ -35,7 +35,7 @@ public class TheEntertainerActionListener extends AbstractActionPhaseListener<Th
     protected String getAdditionalInfo() {
 
         if (!isDisabled()) {
-            Set<ActionPhaseAction> performedActions = ServicePlatform.get().getPerformedActions().getPerformedActions(InvestigatorId.THE_ENTERTAINER);
+            Set<ActionPhaseAction> performedActions = ServicePlatform.get().getPerformedActions().getPerformedActions(getInvestigators().getActiveInvestigatorId());
             StringBuilder result = new StringBuilder();
             for (ActionPhaseAction performedAction : performedActions) {
                 result.append(performedAction.getName().replace('\n', ' '));
@@ -64,7 +64,7 @@ public class TheEntertainerActionListener extends AbstractActionPhaseListener<Th
 
     @Override
     protected boolean isDisabled() {
-        Set<ActionPhaseAction> performedActions = ServicePlatform.get().getPerformedActions().getPerformedActions(InvestigatorId.THE_ENTERTAINER);
+        Set<ActionPhaseAction> performedActions = ServicePlatform.get().getPerformedActions().getPerformedActions(getInvestigators().getActiveInvestigatorId());
         if (performedActions.isEmpty()) {
             disabledReason = "You haven't performed any action this round.";
             return true;
@@ -97,7 +97,8 @@ public class TheEntertainerActionListener extends AbstractActionPhaseListener<Th
         @Override
         public void execute() {
             logger.info("Executing the entertainer action...");
-            ServicePlatform.get().getEventQueue().addBeforeEventListener(new BeforeFilterPerformedActionsListener(), BeforeAfterEvent.FILTER_PERFORMED_ACTIONS);
+            InvestigatorId actorId = getInvestigators().getActiveInvestigatorId();
+            ServicePlatform.get().getEventQueue().addBeforeEventListener(new BeforeFilterPerformedActionsListener(actorId), BeforeAfterEvent.FILTER_PERFORMED_ACTIONS);
             ServicePlatform.get().getGameService().justPerformAction();
 
         }
@@ -105,14 +106,20 @@ public class TheEntertainerActionListener extends AbstractActionPhaseListener<Th
 
     private class BeforeFilterPerformedActionsListener extends EventListenerImpl<CollectAvailableActionsData> {
 
+        private final InvestigatorId actorId;
+
+        private BeforeFilterPerformedActionsListener(InvestigatorId actorId) {
+            this.actorId = actorId;
+        }
+
         @Override
         public void onNotify(CollectAvailableActionsData eventData) {
-            if (getActiveInvestigator().getInfo().getInvestigatorId() != InvestigatorId.THE_ENTERTAINER) {
+            if (getActiveInvestigator().getInfo().getInvestigatorId() != actorId) {
                 return;
             }
             LinkedList<ActionPhaseAction> backupActions = new LinkedList<>(eventData.getActionPhaseActions());
             List<ActionPhaseAction> actionPhaseActions = eventData.getActionPhaseActions();
-            Set<ActionPhaseAction> performedActions = ServicePlatform.get().getPerformedActions().getPerformedActions(InvestigatorId.THE_ENTERTAINER);
+            Set<ActionPhaseAction> performedActions = ServicePlatform.get().getPerformedActions().getPerformedActions(actorId);
 
             IterableUtils.removeIf(actionPhaseActions, actionPhaseAction -> !performedActions.contains(actionPhaseAction));
             IterableUtils.removeIf(actionPhaseActions, actionPhaseAction -> actionPhaseAction == action);

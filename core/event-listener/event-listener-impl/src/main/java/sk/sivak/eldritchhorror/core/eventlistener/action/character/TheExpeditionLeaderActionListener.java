@@ -120,7 +120,7 @@ public class TheExpeditionLeaderActionListener extends AbstractActionPhaseListen
         public void execute() {
             logger.info("Executing the expedition leader action...");
 
-            ServicePlatform.get().getTestService().test(Stat.INFLUENCE,0,JUST_ONE).subscribe(this::onTestResult);
+            ServicePlatform.get().getTestService().test(Stat.OBSERVATION, 0, JUST_ONE).subscribe(this::onTestResult);
 
 
         }

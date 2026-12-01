@@ -45,7 +45,7 @@ public class TheActressInitListener extends AbstractInvestigatorInitListener {
         getEventQueue().addDirectEventListener(theActressPassiveListener, DirectEvent.REGISTER_BONUS_DICE);
 
         getService().hold();
-        getService().gainAssetFromDeck(getInvestigatorId(), AssetId.DOT_18_DERRINGER);
+        getService().gainAssetFromDeck(getInvestigatorId(), AssetId.FINE_CLOTHES);
         getService().convertFromTo(GainAssetFromDeckData.class, InvestigatorId.class, (in) -> eventData);
         getService().registerNewInvestigatorAction(getInvestigatorId());
         getService().release();
@@ -71,7 +71,9 @@ public class TheActressInitListener extends AbstractInvestigatorInitListener {
 
         @Override
         public void onNotify(Void eventData) {
-            ServicePlatform.get().getInvestigators().getInvestigator(InvestigatorId.THE_ACTRESS).setPassiveAbilityDisabled(false);
+            for (InvestigatorRead owner : getAbilityOwners()) {
+                owner.setPassiveAbilityDisabled(false);
+            }
         }
 
         @Override
@@ -116,41 +118,42 @@ public class TheActressInitListener extends AbstractInvestigatorInitListener {
 
         @Override
         public void onNotify(TestData eventData) {
-            if (!isOnSpaceWithActressLeader()) {
-                return;
-            }
-            if (ServicePlatform.get().getInvestigators().getInvestigator(InvestigatorId.THE_ACTRESS).isPassiveAbilityDisabled()) {
+            InvestigatorRead owner = findAvailableOwnerOnActiveSpace();
+            if (owner == null) {
                 return;
             }
 
-            askQuestion().subscribe(answer -> {
+            askQuestion(owner.getInfo().getInvestigatorId()).subscribe(answer -> {
                 if (!answer.getResponseData()) {
                     ServicePlatform.get().getService().convertTo(TestData.class, () -> eventData);
                     return;
                 }
                 eventData.setAdditionalDicesCount(eventData.getAdditionalDicesCount() + 1);
-                ServicePlatform.get().getInvestigators().getInvestigator(InvestigatorId.THE_ACTRESS).setPassiveAbilityDisabled(true);
+                owner.setPassiveAbilityDisabled(true);
                 ServicePlatform.get().getService().convertTo(TestData.class, () -> eventData);
             });
         }
 
-        private Single<Answer<Boolean, Object>> askQuestion() {
+        private Single<Answer<Boolean, Object>> askQuestion(InvestigatorId ownerId) {
             Question<Boolean> question = new Question<>();
 
             question.setTitle("Roll additional die? (Once per round)");
-            question.setPortraitBeforeTitle(InvestigatorId.THE_ACTRESS);
+            question.setPortraitBeforeTitle(ownerId);
             question.setOptions(Question.Option.noYesOptions);
             return ServicePlatform.get().getGameService().ask(question);
         }
 
 
-        private boolean isOnSpaceWithActressLeader() {
+        private InvestigatorRead findAvailableOwnerOnActiveSpace() {
             InvestigatorsRead investigators = ServicePlatform.get().getInvestigators();
-            InvestigatorRead theActress = investigators.getInvestigator(InvestigatorId.THE_ACTRESS);
-            LocationId theActressLocation = theActress.getCurrentLocationId();
             LocationId activeInvestigatorLocation = investigators.getActiveInvestigator().getCurrentLocationId();
-
-            return theActressLocation == activeInvestigatorLocation;
+            for (InvestigatorRead owner : getAbilityOwners()) {
+                if (owner != null && !owner.isPassiveAbilityDisabled()
+                        && owner.getCurrentLocationId() == activeInvestigatorLocation) {
+                    return owner;
+                }
+            }
+            return null;
         }
 
         @Override

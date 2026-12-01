@@ -73,7 +73,7 @@ public class TheBountyHunterInitListener extends AbstractInvestigatorInitListene
             Question<Boolean> question = new Question<>();
 
             question.setTitle("Gain 1 Focus for defeating a Monster.");
-            question.setPortraitBeforeTitle(InvestigatorId.THE_BOUNTY_HUNTER);
+            question.setPortraitBeforeTitle(getActiveInvestigatorId());
             question.setOptions(Collections.singletonList(
                     new Question.Option<>("OK", true)
 

@@ -84,7 +84,8 @@ public class TheMusicianActionListener extends AbstractActionPhaseListener<TheMu
     protected boolean isNotRecommended() {
         InvestigatorRead activeInvestigator = getInvestigators().getActiveInvestigator();
         boolean canActiveGainSanity = activeInvestigator.getCurrentSanity() < activeInvestigator.getInfo().getMaxSanity();
-        if (findOtherInvestigatorsOnThisSpace().isEmpty() && !canActiveGainSanity) {
+        boolean canActiveGainFocus = !canActiveGainSanity && activeInvestigator.getFocusTokens() < 2;
+        if (findOtherInvestigatorsOnThisSpace().isEmpty() && !canActiveGainSanity && !canActiveGainFocus) {
             notRecommendedReason = "Sanity of Investigators on this space is full.";
             return true;
         }
@@ -106,8 +107,17 @@ public class TheMusicianActionListener extends AbstractActionPhaseListener<TheMu
         @Override
         public void execute() {
             logger.info("Executing the musician action...");
+            InvestigatorRead activeInvestigator = getInvestigators().getActiveInvestigator();
+            boolean alreadyFullSanity = activeInvestigator.getCurrentSanity() >= activeInvestigator.getInfo().getMaxSanity();
+            InvestigatorId actorId = getInvestigators().getActiveInvestigatorId();
             ServicePlatform.get().getService().hold();
-            ServicePlatform.get().getTokenService().gainSanity(1);
+            if (alreadyFullSanity) {
+                if (activeInvestigator.getFocusTokens() < 2) {
+                    ServicePlatform.get().getTokenService().gainFocus();
+                }
+            } else {
+                ServicePlatform.get().getTokenService().gainSanity(1);
+            }
             boolean investigatorChanged = false;
             for (InvestigatorRead investigatorRead : findOtherInvestigatorsOnThisSpace()) {
                 investigatorChanged = true;
@@ -116,9 +126,9 @@ public class TheMusicianActionListener extends AbstractActionPhaseListener<TheMu
                 ServicePlatform.get().getTokenService().gainSanity(1);
             }
             if (investigatorChanged) {
-                ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(InvestigatorId.THE_MUSICIAN);
+                ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(actorId);
                 ServicePlatform.get().getService().addEventCommand(in -> {
-                    if (ServicePlatform.get().getPerformedActions().canPerformAction(InvestigatorId.THE_MUSICIAN)) {
+                    if (ServicePlatform.get().getPerformedActions().canPerformAction(actorId)) {
                         ServicePlatform.get().getInvestigatorService().showActiveInvestigator(false);
                     }
                 });

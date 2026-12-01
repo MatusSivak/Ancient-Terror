@@ -5,6 +5,9 @@ import org.apache.log4j.LogManager;
 import org.apache.log4j.Logger;
 import sk.sivak.eldritchhorror.core.constants.action.ActionButtonData;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
+import sk.sivak.eldritchhorror.core.constants.location.LocationId;
+import sk.sivak.eldritchhorror.core.constants.location.LocationInfo;
+import sk.sivak.eldritchhorror.core.constants.location.LocationType;
 import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 import sk.sivak.eldritchhorror.core.constants.monster.MonsterInfo;
 import sk.sivak.eldritchhorror.core.constants.monster.NonEpicMonsterId;
@@ -86,6 +89,14 @@ public class TheSpyActionListener extends AbstractActionPhaseListener<TheSpyActi
             logger.info("Executing spy action...");
             ServicePlatform.get().getService().hold();
             ServicePlatform.get().getTokenService().gainClueFromPool();
+            LocationId currentLocationId = getActiveInvestigator().getCurrentLocationId();
+            LocationInfo locationInfo = currentLocationId != null
+                    ? ServicePlatform.get().getLocationMap().getLocationInfo(currentLocationId)
+                    : null;
+            if (locationInfo != null && locationInfo.getLocationType() == LocationType.CITY
+                    && getActiveInvestigator().getFocusTokens() < 2) {
+                ServicePlatform.get().getTokenService().gainFocus();
+            }
             ServicePlatform.get().getTokenService().convertToNull();
             ServicePlatform.get().getService().release();
 

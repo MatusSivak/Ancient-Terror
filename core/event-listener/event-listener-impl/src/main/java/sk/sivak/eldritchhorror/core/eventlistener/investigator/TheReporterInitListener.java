@@ -23,7 +23,7 @@ public class TheReporterInitListener extends AbstractInvestigatorInitListener {
     @Override protected void initInvestigator() {
         justRegisterListeners();
         getService().hold();
-        getService().gainAssetFromDeck(getInvestigatorId(), AssetId.LUCKY_TALISMAN);
+        getService().gainAssetFromDeck(getInvestigatorId(), AssetId.NEWSPAPER_REPORT);
         getService().gainConditionFromDeck(getInvestigatorId(), ConditionId.CURSED);
         registerStartingImprovement();
         getService().convertTo(Object.class, () -> eventData);

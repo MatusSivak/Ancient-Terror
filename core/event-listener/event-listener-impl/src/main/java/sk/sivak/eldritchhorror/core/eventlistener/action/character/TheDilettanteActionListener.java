@@ -47,17 +47,18 @@ public class TheDilettanteActionListener extends AbstractActionPhaseListener<The
 
     protected class CharacterAction extends AbstractActionPhaseAction {
         @Override public void execute() {
+            InvestigatorId actorId = getInvestigators().getActiveInvestigatorId();
             List<InvestigatorId> shoppers = shoppers();
-            if (shoppers.size() == 1 && shoppers.get(0) == InvestigatorId.THE_DILETTANTE) {
-                acquireAssets(InvestigatorId.THE_DILETTANTE);
+            if (shoppers.size() == 1 && shoppers.get(0) == actorId) {
+                acquireAssets(actorId, actorId);
                 return;
             }
             InvestigatorRestriction restriction = new InvestigatorRestriction(true);
             restriction.addAllowedInvestigators(shoppers);
-            ServicePlatform.get().getInvestigatorService().selectInvestigator(restriction).subscribe(this::acquireAssets);
+            ServicePlatform.get().getInvestigatorService().selectInvestigator(restriction).subscribe(shopper -> acquireAssets(shopper, actorId));
         }
 
-        private void acquireAssets(InvestigatorId shopper) {
+        private void acquireAssets(InvestigatorId shopper, InvestigatorId actorId) {
             ServicePlatform.get().getService().hold();
             ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(shopper);
             ServicePlatform.get().getInvestigatorService().showActiveInvestigator(true);
@@ -68,7 +69,7 @@ public class TheDilettanteActionListener extends AbstractActionPhaseListener<The
                     .subscribe(testData -> {
                         ServicePlatform.get().getService().hold();
                         ServicePlatform.get().getCardService().acquireAssets(testData.getScore());
-                        ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(InvestigatorId.THE_DILETTANTE);
+                        ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(actorId);
                         ServicePlatform.get().getInvestigatorService().showActiveInvestigator(true);
                         ServicePlatform.get().getService().convertToNull();
                         ServicePlatform.get().getService().release();

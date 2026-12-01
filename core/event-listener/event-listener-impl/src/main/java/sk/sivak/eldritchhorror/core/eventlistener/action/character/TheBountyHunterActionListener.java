@@ -85,7 +85,7 @@ public class TheBountyHunterActionListener extends AbstractActionPhaseListener<T
         @Override
         public void execute() {
             logger.info("Executing The Bounty Hunter Action...");
-            ServicePlatform.get().getTestService().test(Stat.INFLUENCE, 0, JUST_ONE).subscribe(this::afterTest);
+            ServicePlatform.get().getTestService().test(Stat.OBSERVATION, 0, JUST_ONE).subscribe(this::afterTest);
         }
 
         private void afterTest(TestData testData) {

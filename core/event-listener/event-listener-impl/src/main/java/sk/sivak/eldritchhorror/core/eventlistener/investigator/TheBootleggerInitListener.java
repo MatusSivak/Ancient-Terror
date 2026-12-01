@@ -74,7 +74,7 @@ public class TheBootleggerInitListener extends AbstractInvestigatorInitListener 
             Question<Object> question = new Question<>();
             question.setOptions(Question.Option.okOption);
             question.setTitle("Bootlegger cannot be forced to discard this asset.");
-            question.setPortraitBeforeTitle(InvestigatorId.THE_BOOTLEGGER);
+            question.setPortraitBeforeTitle(getActiveInvestigatorId());
             ServicePlatform.get().getGameService().ask(question).subscribe(ok -> {
                 ServicePlatform.get().getService().hold();
                 ServicePlatform.get().getGameService().sewCard(eventData.getAssetInfo());
@@ -112,7 +112,7 @@ public class TheBootleggerInitListener extends AbstractInvestigatorInitListener 
             Question<Object> question = new Question<>();
             question.setOptions(Question.Option.okOption);
             question.setTitle("Bootlegger cannot be forced to discard this artifact.");
-            question.setPortraitBeforeTitle(InvestigatorId.THE_BOOTLEGGER);
+            question.setPortraitBeforeTitle(getActiveInvestigatorId());
             ServicePlatform.get().getGameService().ask(question).subscribe(ok -> {
                 ServicePlatform.get().getService().hold();
                 ServicePlatform.get().getGameService().sewCard(eventData.getArtifactInfo());

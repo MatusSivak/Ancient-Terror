@@ -93,7 +93,7 @@ public class TheRedeemedCultistActionListener extends AbstractActionPhaseListene
         @Override
         public void execute() {
             Question<Boolean> question = new Question<>();
-            question.setPortraitBeforeTitle(InvestigatorId.THE_REDEEMED_CULTIST);
+            question.setPortraitBeforeTitle(getInvestigators().getActiveInvestigatorId());
             question.setTitle("Move Cultist?");
             question.setOptions(Arrays.asList(
                     new Question.Option<>("No", false, 0x800000ff),
@@ -116,7 +116,7 @@ public class TheRedeemedCultistActionListener extends AbstractActionPhaseListene
                 });
             } else {
                 Question<Boolean> question = new Question<>();
-                question.setPortraitBeforeTitle(InvestigatorId.THE_REDEEMED_CULTIST);
+                question.setPortraitBeforeTitle(getInvestigators().getActiveInvestigatorId());
                 question.setTitle("Discard all Monsters?");
                 question.setOptions(Arrays.asList(
                         new Question.Option<>("No", false, 0x800000ff),

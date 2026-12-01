@@ -177,6 +177,13 @@ public class Investigator implements InvestigatorWrite {
     }
 
     @Override
+    public void forgetSkill(SkillId skillId) {
+        if (skillId != null) {
+            skills.remove(skillId);
+        }
+    }
+
+    @Override
     public void setSkills(List<SkillId> skills) {
         this.skills.clear();
         if (skills != null) {

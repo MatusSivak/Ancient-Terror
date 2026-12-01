@@ -24,7 +24,8 @@ public class TheSalesmanInitListener extends AbstractInvestigatorInitListener {
     @Override protected void initInvestigator() {
         justRegisterListeners();
         getService().hold();
-        getService().gainAssetFromDeck(getInvestigatorId(), AssetId.WINCHESTER_RIFLE);
+        getService().gainAssetFromDeck(getInvestigatorId(), AssetId.POCKET_WATCH);
+        getService().gainAssetFromDeck(getInvestigatorId(), AssetId.DOT_18_DERRINGER);
         ServicePlatform.get().getTokenService().gainClueFromPool(getInvestigatorId());
         getService().convertTo(Object.class, () -> eventData);
         getService().registerNewInvestigatorAction(getInvestigatorId());

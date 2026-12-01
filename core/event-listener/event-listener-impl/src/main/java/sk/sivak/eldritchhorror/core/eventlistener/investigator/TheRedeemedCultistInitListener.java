@@ -8,6 +8,7 @@ import sk.sivak.eldritchhorror.core.constants.displayasset.DisplayAssetResponseT
 import sk.sivak.eldritchhorror.core.constants.displayasset.ShowCardRequest;
 import sk.sivak.eldritchhorror.core.constants.displayasset.ShowCardResponse;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
+import sk.sivak.eldritchhorror.core.constants.monster.NonEpicMonsterId;
 import sk.sivak.eldritchhorror.core.constants.question.Answer;
 import sk.sivak.eldritchhorror.core.constants.question.Question;
 import sk.sivak.eldritchhorror.core.constants.spell.SpellId;
@@ -26,6 +27,7 @@ import java.util.Collections;
 public class TheRedeemedCultistInitListener extends AbstractInvestigatorInitListener {
 
     private ReduceHorrorListener reduceHorrorListener;
+    private DefeatCultistListener defeatCultistListener;
 
     @Override
     protected InvestigatorId getInvestigatorId() {
@@ -34,8 +36,7 @@ public class TheRedeemedCultistInitListener extends AbstractInvestigatorInitList
 
     @Override
     protected void initInvestigator() {
-        reduceHorrorListener = new ReduceHorrorListener();
-        getEventQueue().addBeforeEventListener(reduceHorrorListener, BeforeAfterEvent.UPDATE_MONSTER_HORROR);
+        justRegisterListeners();
         getService().hold();
         getService().gainSpellFromDeck(getInvestigatorId(), SpellId.WITHER);
         getService().gainAssetFromDeck(getInvestigatorId(), AssetId.ARCANE_MANUSCRIPTS);
@@ -47,13 +48,44 @@ public class TheRedeemedCultistInitListener extends AbstractInvestigatorInitList
     @Override
     public void justRegisterListeners() {
         reduceHorrorListener = new ReduceHorrorListener();
+        defeatCultistListener = new DefeatCultistListener();
         getEventQueue().addBeforeEventListener(reduceHorrorListener, BeforeAfterEvent.UPDATE_MONSTER_HORROR);
+        getEventQueue().addAfterEventListener(defeatCultistListener, BeforeAfterEvent.DEFEAT_MONSTER);
     }
 
     @Override
     public void unregisterInvestigator() {
         getEventQueue().unregisterListener(reduceHorrorListener);
+        getEventQueue().unregisterListener(defeatCultistListener);
         getEventQueue().unregisterListener(this);
+    }
+
+    private class DefeatCultistListener extends EventListenerImpl<DefeatMonsterData> {
+
+        @Override
+        public void onNotify(DefeatMonsterData eventData) {
+            if (!isActiveInvestigatorWithAbility()) {
+                return;
+            }
+            if (eventData.getMonsterInfo() == null || eventData.getMonsterInfo().getMonsterId() != NonEpicMonsterId.CULTIST) {
+                return;
+            }
+            Question<Boolean> question = new Question<>();
+            question.setTitle("Gain 1 Clue for defeating a Cultist.");
+            question.setPortraitBeforeTitle(getActiveInvestigatorId());
+            question.setOptions(Collections.singletonList(new Question.Option<>("OK", true)));
+            ServicePlatform.get().getGameService().ask(question).subscribe(answer -> {
+                ServicePlatform.get().getService().hold();
+                ServicePlatform.get().getTokenService().gainClueFromPool();
+                ServicePlatform.get().getService().convertTo(DefeatMonsterData.class, () -> eventData);
+                ServicePlatform.get().getService().release();
+            });
+        }
+
+        @Override
+        public Class<DefeatMonsterData> getDataClass() {
+            return DefeatMonsterData.class;
+        }
     }
 
     private class ReduceHorrorListener extends EventListenerImpl<CombatData> {
@@ -88,7 +120,7 @@ public class TheRedeemedCultistInitListener extends AbstractInvestigatorInitList
             Question<Boolean> question = new Question<>();
 
             question.setTitle("Reduce the Horror of Monsters you encounter to 1.");
-            question.setPortraitBeforeTitle(InvestigatorId.THE_REDEEMED_CULTIST);
+            question.setPortraitBeforeTitle(getActiveInvestigatorId());
             question.setOptions(Collections.singletonList(
                     new Question.Option<>("OK", true)
 

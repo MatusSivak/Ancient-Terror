@@ -4,6 +4,7 @@ import sk.sivak.eldritchhorror.core.constants.asset.AssetId;
 import sk.sivak.eldritchhorror.core.constants.condition.ConditionId;
 import sk.sivak.eldritchhorror.core.constants.condition.ConditionInfo;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
+import sk.sivak.eldritchhorror.core.constants.location.PathType;
 import sk.sivak.eldritchhorror.core.constants.question.Question;
 import sk.sivak.eldritchhorror.core.eventlistener.EventListenerImpl;
 import sk.sivak.eldritchhorror.core.eventlistener.ServicePlatform;
@@ -82,7 +83,7 @@ public class TheDilettanteInitListener extends AbstractInvestigatorInitListener 
         String ownerName = ServicePlatform.get().getInvestigators().getInvestigator(owner).getInfo().getInvestigatorName();
         getService().hold();
         Question<Boolean> question = new Question<>();
-        question.setTitle("Vivienne Harcourt: " + ownerName + " may discard the Debt Condition. (Once per round)");
+        question.setTitle("Vivienne Harcourt: " + ownerName + " may discard the Debt Condition and gain 1 Ship Ticket. (Once per round)");
         question.setPortraitBeforeTitle(getInvestigatorId());
         question.setOptions(Question.Option.noYesOptions);
         ServicePlatform.get().getGameService().ask(question).subscribe(answer -> {
@@ -90,6 +91,14 @@ public class TheDilettanteInitListener extends AbstractInvestigatorInitListener 
             if (answer.getResponseData()) {
                 jenny.setPassiveAbilityDisabled(true);
                 getService().discardConditionFromInvestigator(owner, debt);
+                InvestigatorId previousActive = ServicePlatform.get().getInvestigators().getActiveInvestigatorId();
+                if (previousActive != owner) {
+                    ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(owner);
+                }
+                ServicePlatform.get().getBasicActionService().gainTravelTicket(PathType.SHIP);
+                if (previousActive != null && previousActive != owner) {
+                    ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(previousActive);
+                }
             }
             getService().convertTo(dataClass, () -> data);
             getService().release();

@@ -67,7 +67,7 @@ public class TheAstronomerActionListener extends AbstractActionPhaseListener<The
         if (!isVisible()) {
             return;
         }
-        ServicePlatform.get().getTokenService().canSpend(2,0,0,0).subscribe(spendData -> {
+        ServicePlatform.get().getTokenService().canSpend(1, 1, 0, 0).subscribe(spendData -> {
             enoughClues = spendData.hasEnough();
         });
     }
@@ -123,7 +123,7 @@ public class TheAstronomerActionListener extends AbstractActionPhaseListener<The
             return true;
         }
         if (!enoughClues) {
-            disabledReason = "You do not have enough Clues.";
+            disabledReason = "You need 1 Clue and 1 Focus.";
             return true;
         }
         return false;
@@ -153,7 +153,7 @@ public class TheAstronomerActionListener extends AbstractActionPhaseListener<The
 
         @Override
         public void execute() {
-            ServicePlatform.get().getTokenService().spend(2,0,0,0).subscribe(this::onSpend);
+            ServicePlatform.get().getTokenService().spend(1, 1, 0, 0).subscribe(this::onSpend);
         }
 
         private void onSpend(SpendData spendData) {
@@ -185,7 +185,7 @@ public class TheAstronomerActionListener extends AbstractActionPhaseListener<The
         private void onMonsterSelect(MonsterInfo monsterInfo) {
             ServicePlatform.get().getService().hold();
             ServicePlatform.get().getMonsterService().discardMonster(monsterInfo);
-            if (ServicePlatform.get().getPerformedActions().canPerformAction(InvestigatorId.THE_ASTRONOMER)) {
+            if (ServicePlatform.get().getPerformedActions().canPerformAction(getInvestigators().getActiveInvestigatorId())) {
                 ServicePlatform.get().getInvestigatorService().showActiveInvestigator(true);
             }
             ServicePlatform.get().getService().convertToNull();

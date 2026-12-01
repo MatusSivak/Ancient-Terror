@@ -37,7 +37,7 @@ public class TheMusicianInitListener extends AbstractInvestigatorInitListener {
         theMusicianPassiveListener = new TheMusicianPassiveListener();
         getEventQueue().addDirectEventListener(theMusicianPassiveListener, DirectEvent.REGISTER_BONUS_DICE);
         getService().hold();
-        getService().gainSpellFromDeck(getInvestigatorId(), SpellId.SHRIVELING);
+        getService().gainSpellFromDeck(getInvestigatorId(), SpellId.INSTILL_BRAVERY);
         ServicePlatform.get().getTokenService().gainClueFromPool(InvestigatorId.THE_MUSICIAN);
 
         getService().convertTo(InvestigatorId.class, () -> eventData);
@@ -75,7 +75,7 @@ public class TheMusicianInitListener extends AbstractInvestigatorInitListener {
             Question<Boolean> question = new Question<>();
 
             question.setTitle("During Combat Encounters, roll additional die");
-            question.setPortraitBeforeTitle(InvestigatorId.THE_MUSICIAN);
+            question.setPortraitBeforeTitle(getAbilityOwnerId());
             question.setOptions(Collections.singletonList(
                     new Question.Option<>("OK", true)
 
@@ -89,13 +89,16 @@ public class TheMusicianInitListener extends AbstractInvestigatorInitListener {
                 return false;
             }
             InvestigatorsRead investigators = ServicePlatform.get().getInvestigators();
-            InvestigatorRead theMusician = investigators.getInvestigator(InvestigatorId.THE_MUSICIAN);
-            LocationId theMusicianLocation = theMusician.getCurrentLocationId();
             LocationId activeInvestigatorLocation = investigators.getActiveInvestigator().getCurrentLocationId();
-            if (theMusicianLocation == null) {
+            if (activeInvestigatorLocation == null) {
                 return false;
             }
-            return theMusicianLocation == activeInvestigatorLocation;
+            for (InvestigatorRead owner : getAbilityOwners()) {
+                if (owner != null && owner.getCurrentLocationId() == activeInvestigatorLocation) {
+                    return true;
+                }
+            }
+            return false;
         }
 
         @Override

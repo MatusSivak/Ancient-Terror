@@ -37,5 +37,7 @@ public interface InvestigatorWrite extends InvestigatorRead {
 
     void learnSkill(SkillId skillId);
 
+    void forgetSkill(SkillId skillId);
+
     void setSkills(List<SkillId> skills);
 }

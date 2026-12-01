@@ -26,6 +26,7 @@ import java.util.List;
 public class ThePoliticianInitListener extends AbstractInvestigatorInitListener {
 
     private boolean investigatorChanged = false;
+    private InvestigatorId givingInvestigatorId;
     private boolean registeringAssets = false;
     private AssetInfo lastAsset;
     private List<AssetInfo> selectedAssets;
@@ -119,17 +120,18 @@ public class ThePoliticianInitListener extends AbstractInvestigatorInitListener 
                 return;
             }
 
+            InvestigatorId ownerId = getActiveInvestigatorId();
             ShowCardRequest showCardRequest = new ShowCardRequest();
             showCardRequest.setHideType(HideType.INVENTORY_ON_NO);
             showCardRequest.setAssetInfo(eventData.getAssetInfo());
             showCardRequest.setAssetOriginType(AssetOriginType.CENTER);
             showCardRequest.setDisplayAssetResponseType(DisplayAssetResponseType.YES_NO);
-            showCardRequest.setPortraitBeforeTitle(InvestigatorId.THE_POLITICIAN);
+            showCardRequest.setPortraitBeforeTitle(ownerId);
             showCardRequest.setTitle("Give "+eventData.getAssetInfo().getName()+" to another investigator?");
             ServicePlatform.get().getGameService().showCard(showCardRequest).subscribe(response -> {
                 if (ShowCardResponse.YES.equals(response)) {
-                    ServicePlatform.get().getInvestigatorService().selectInvestigator(new InvestigatorRestriction(false).addDisabledInvestigator(InvestigatorId.THE_POLITICIAN))
-                            .subscribe(investigatorId -> onSelect(investigatorId, eventData));
+                    ServicePlatform.get().getInvestigatorService().selectInvestigator(new InvestigatorRestriction(false).addDisabledInvestigator(ownerId))
+                            .subscribe(investigatorId -> onSelect(ownerId, investigatorId, eventData));
                 } else {
                     eventData.setConfirmRequired(false);
                     ServicePlatform.get().getService().convertTo(GainCardData.class, () -> eventData);
@@ -138,8 +140,9 @@ public class ThePoliticianInitListener extends AbstractInvestigatorInitListener 
         }
 
 
-        private void onSelect(InvestigatorId investigatorId, GainCardData eventData) {
+        private void onSelect(InvestigatorId ownerId, InvestigatorId investigatorId, GainCardData eventData) {
             investigatorChanged = true;
+            givingInvestigatorId = ownerId;
             ServicePlatform.get().getService().hold();
             ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(investigatorId);
             ServicePlatform.get().getInvestigatorService().showActiveInvestigator(true);
@@ -176,9 +179,11 @@ public class ThePoliticianInitListener extends AbstractInvestigatorInitListener 
 
         private void changeBackToPolitician(GainedCardData eventData, CardInfo cardToGain) {
             investigatorChanged = false;
+            InvestigatorId returnTo = givingInvestigatorId != null ? givingInvestigatorId : getAbilityOwnerId();
+            givingInvestigatorId = null;
             ServicePlatform.get().getService().hold();
-            ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(InvestigatorId.THE_POLITICIAN);
-            boolean canPerformAction = ServicePlatform.get().getPerformedActions().canPerformAction(InvestigatorId.THE_POLITICIAN);
+            ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(returnTo);
+            boolean canPerformAction = ServicePlatform.get().getPerformedActions().canPerformAction(returnTo);
             if (cardToGain != lastAsset || canPerformAction) {
                 ServicePlatform.get().getInvestigatorService().showActiveInvestigator(true);
             } else {

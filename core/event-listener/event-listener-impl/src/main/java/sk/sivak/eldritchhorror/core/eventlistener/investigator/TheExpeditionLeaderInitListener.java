@@ -37,7 +37,7 @@ public class TheExpeditionLeaderInitListener extends AbstractInvestigatorInitLis
         theExpeditionLeaderPassiveListener = new TheExpeditionLeaderPassiveListener();
         getEventQueue().addDirectEventListener(theExpeditionLeaderPassiveListener, DirectEvent.REGISTER_BONUS_DICE);
         getService().hold();
-        getService().gainAssetFromDeck(getInvestigatorId(), AssetId.HIRED_MUSCLE);
+        getService().gainAssetFromDeck(getInvestigatorId(), AssetId.EXPEDITION_GUIDE);
         getService().convertTo(InvestigatorId.class, () -> eventData);
         getService().registerNewInvestigatorAction(getInvestigatorId());
         getService().release();
@@ -73,7 +73,7 @@ public class TheExpeditionLeaderInitListener extends AbstractInvestigatorInitLis
             Question<Boolean> question = new Question<>();
 
             question.setTitle("On a wilderness space, roll additional die.");
-            question.setPortraitBeforeTitle(InvestigatorId.THE_EXPEDITION_LEADER);
+            question.setPortraitBeforeTitle(getAbilityOwnerId());
             question.setOptions(Collections.singletonList(
                     new Question.Option<>("OK", true)
 
@@ -84,15 +84,17 @@ public class TheExpeditionLeaderInitListener extends AbstractInvestigatorInitLis
 
         private boolean isOnWildernessSpaceWithExpeditionLeader() {
             InvestigatorsRead investigators = ServicePlatform.get().getInvestigators();
-            InvestigatorRead theExpeditionLeader = investigators.getInvestigator(InvestigatorId.THE_EXPEDITION_LEADER);
-            LocationId theExpeditionLeaderLocation = theExpeditionLeader.getCurrentLocationId();
             LocationId activeInvestigatorLocation = investigators.getActiveInvestigator().getCurrentLocationId();
-
-            if (theExpeditionLeaderLocation != activeInvestigatorLocation) {
+            if (activeInvestigatorLocation == null) {
                 return false;
             }
-            LocationInfo locationInfo = ServicePlatform.get().getLocationMap().getLocationInfo(theExpeditionLeaderLocation);
-            return locationInfo.getLocationType() == LocationType.WILDERNESS;
+            for (InvestigatorRead owner : getAbilityOwners()) {
+                if (owner != null && owner.getCurrentLocationId() == activeInvestigatorLocation) {
+                    LocationInfo locationInfo = ServicePlatform.get().getLocationMap().getLocationInfo(activeInvestigatorLocation);
+                    return locationInfo.getLocationType() == LocationType.WILDERNESS;
+                }
+            }
+            return false;
         }
 
         @Override

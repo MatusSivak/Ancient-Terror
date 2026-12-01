@@ -32,22 +32,22 @@ public class TheProfessorActionListener extends AbstractActionPhaseListener<TheP
         return investigator.getInfo().getBaseStat(stat) + investigator.getStatBonus(stat);
     }
 
-    private List<Stat> teachableSkills(InvestigatorRead student) {
-        InvestigatorRead professor = getInvestigators().getInvestigator(InvestigatorId.THE_PROFESSOR);
+    private List<Stat> teachableSkills(InvestigatorRead teacher, InvestigatorRead student) {
         List<Stat> result = new ArrayList<>();
         for (Stat stat : Stat.values()) {
-            if (student.getStatBonus(stat) < 2 && value(professor, stat) >= value(student, stat)) result.add(stat);
+            if (student.getStatBonus(stat) < 2 && value(teacher, stat) >= value(student, stat)) result.add(stat);
         }
         return result;
     }
 
     private List<InvestigatorId> students() {
-        InvestigatorRead professor = getInvestigators().getInvestigator(InvestigatorId.THE_PROFESSOR);
+        InvestigatorRead teacher = getActiveInvestigator();
+        InvestigatorId teacherId = teacher.getInfo().getInvestigatorId();
         List<InvestigatorId> result = new ArrayList<>();
         for (InvestigatorRead investigator : getInvestigators().getOnBoardInvestigators()) {
             InvestigatorId id = investigator.getInfo().getInvestigatorId();
-            if (id == InvestigatorId.THE_PROFESSOR || investigator.getCurrentLocationId() != professor.getCurrentLocationId()) continue;
-            if (!teachableSkills(investigator).isEmpty()) result.add(id);
+            if (id == teacherId || investigator.getCurrentLocationId() != teacher.getCurrentLocationId()) continue;
+            if (!teachableSkills(teacher, investigator).isEmpty()) result.add(id);
         }
         return result;
     }
@@ -59,28 +59,33 @@ public class TheProfessorActionListener extends AbstractActionPhaseListener<TheP
 
     protected class CharacterAction extends AbstractActionPhaseAction {
         @Override public void execute() {
+            InvestigatorId teacherId = getInvestigators().getActiveInvestigatorId();
             InvestigatorRestriction restriction = new InvestigatorRestriction(true);
             restriction.addAllowedInvestigators(students());
-            restriction.addDisabledInvestigator(InvestigatorId.THE_PROFESSOR);
-            ServicePlatform.get().getInvestigatorService().selectInvestigator(restriction).subscribe(this::teach);
+            restriction.addDisabledInvestigator(teacherId);
+            ServicePlatform.get().getInvestigatorService().selectInvestigator(restriction).subscribe(studentId -> teach(teacherId, studentId));
         }
 
-        private void teach(InvestigatorId studentId) {
+        private void teach(InvestigatorId teacherId, InvestigatorId studentId) {
+            InvestigatorRead teacher = getInvestigators().getInvestigator(teacherId);
             InvestigatorRead student = getInvestigators().getInvestigator(studentId);
             ServicePlatform.get().getService().hold();
             ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(studentId);
             ServicePlatform.get().getInvestigatorService().showActiveInvestigator(true);
             Question<Stat> question = new Question<>();
             question.setTitle(student.getInfo().getInvestigatorName() + ": choose a skill to improve");
-            question.setPortraitBeforeTitle(InvestigatorId.THE_PROFESSOR);
+            question.setPortraitBeforeTitle(teacherId);
             List<Question.Option<Stat>> options = new ArrayList<>();
-            for (Stat stat : teachableSkills(student)) options.add(new Question.Option<>(statName(stat), stat));
+            for (Stat stat : teachableSkills(teacher, student)) options.add(new Question.Option<>(statName(stat), stat));
             question.setOptions(options);
             ServicePlatform.get().getGameService().ask(question).subscribe(answer -> {
                 ServicePlatform.get().getService().hold();
                 ServicePlatform.get().getInvestigatorService().improveSkill(answer.getResponseData());
-                ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(InvestigatorId.THE_PROFESSOR);
+                ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(teacherId);
                 ServicePlatform.get().getInvestigatorService().showActiveInvestigator(true);
+                if (getInvestigators().getInvestigator(teacherId).getFocusTokens() < 2) {
+                    ServicePlatform.get().getTokenService().gainFocus();
+                }
                 ServicePlatform.get().getService().convertToNull();
                 ServicePlatform.get().getService().release();
             });

@@ -5,6 +5,7 @@ import org.apache.log4j.Logger;
 import sk.sivak.eldritchhorror.core.constants.action.ActionButtonData;
 import sk.sivak.eldritchhorror.core.constants.asset.AssetInfo;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
+import sk.sivak.eldritchhorror.core.constants.question.Question;
 import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 import sk.sivak.eldritchhorror.core.constants.trade.TradeData;
 import sk.sivak.eldritchhorror.core.eventlistener.ServicePlatform;
@@ -33,9 +34,10 @@ public class ThePsychicActionListener extends AbstractActionPhaseListener<ThePsy
             return null;
         }
 
+        InvestigatorId actorId = getInvestigators().getActiveInvestigatorId();
         StringBuilder sb = new StringBuilder();
         for (InvestigatorRead investigator : ServicePlatform.get().getInvestigators().getOnBoardInvestigators()) {
-            if (investigator.getInfo().getInvestigatorId() == InvestigatorId.THE_PSYCHIC) {
+            if (investigator.getInfo().getInvestigatorId() == actorId) {
                 continue;
             }
             sb.append(investigator.getInfo().getInvestigatorId().toString());
@@ -70,11 +72,13 @@ public class ThePsychicActionListener extends AbstractActionPhaseListener<ThePsy
             return true;
         }
         int ownedClues = 0;
+        int ownedFocus = 0;
         for (InvestigatorRead onBoardInvestigator : ServicePlatform.get().getInvestigators().getOnBoardInvestigators()) {
             ownedClues += ServicePlatform.get().getCluePool().getClueCount(onBoardInvestigator.getInfo().getInvestigatorId());
+            ownedFocus += onBoardInvestigator.getFocusTokens();
         }
-        if (ownedClues == 0) {
-            disabledReason = "No one owns any Clue.";
+        if (ownedClues == 0 && ownedFocus == 0) {
+            disabledReason = "No one owns any Clue or Focus.";
             return true;
         }
         return false;
@@ -104,29 +108,79 @@ public class ThePsychicActionListener extends AbstractActionPhaseListener<ThePsy
 
         @Override
         public void execute() {
+            InvestigatorId actorId = getInvestigators().getActiveInvestigatorId();
             InvestigatorRestriction restriction = new InvestigatorRestriction(true);
-            restriction.addDisabledInvestigator(InvestigatorId.THE_PSYCHIC);
-            if (!hasClue(InvestigatorId.THE_PSYCHIC)) {
-                // select only investigators that have clue and not me
+            restriction.addDisabledInvestigator(actorId);
+            if (!hasClueOrFocus(actorId)) {
                 for (InvestigatorRead otherInvestigator : ServicePlatform.get().getInvestigators().getOnBoardInvestigators()) {
-                    if (hasClue(otherInvestigator.getInfo().getInvestigatorId())) {
+                    if (hasClueOrFocus(otherInvestigator.getInfo().getInvestigatorId())) {
                         continue;
                     }
                     restriction.addDisabledInvestigator(otherInvestigator.getInfo().getInvestigatorId());
                 }
             }
             ServicePlatform.get().getInvestigatorService().selectInvestigator(restriction)
-                    .subscribe(this::tradeWithSelectedInvestigator);
+                    .subscribe(targetId -> onSelectedTarget(actorId, targetId));
 
             logger.info("Executing psychic action...");
         }
 
-        private void tradeWithSelectedInvestigator(InvestigatorId targetInvestigatorId) {
-            int sourceClues = ServicePlatform.get().getCluePool().getClueCount(InvestigatorId.THE_PSYCHIC);
+        private void onSelectedTarget(InvestigatorId actorId, InvestigatorId targetInvestigatorId) {
+            int sourceClues = ServicePlatform.get().getCluePool().getClueCount(actorId);
+            int targetClues = ServicePlatform.get().getCluePool().getClueCount(targetInvestigatorId);
+            InvestigatorRead actor = ServicePlatform.get().getInvestigators().getInvestigator(actorId);
+            InvestigatorRead target = ServicePlatform.get().getInvestigators().getInvestigator(targetInvestigatorId);
+            boolean canTradeClues = sourceClues > 0 || targetClues > 0;
+            boolean canGiveFocus = actor.getFocusTokens() > 0 && target.getFocusTokens() < 2;
+            boolean canTakeFocus = target.getFocusTokens() > 0 && actor.getFocusTokens() < 2;
+
+            if (!canGiveFocus && !canTakeFocus) {
+                tradeWithSelectedInvestigator(actorId, targetInvestigatorId);
+                return;
+            }
+            Question<String> question = new Question<>();
+            question.setTitle("Trade Clues or transfer Focus?");
+            question.setPortraitBeforeTitle(actorId);
+            java.util.List<Question.Option<String>> options = new java.util.ArrayList<>();
+            if (canTradeClues) {
+                options.add(new Question.Option<>("Trade Clues", "CLUES", 0x008000ff));
+            }
+            if (canGiveFocus) {
+                options.add(new Question.Option<>("Give 1 Focus", "GIVE_FOCUS", 0x004080ff));
+            }
+            if (canTakeFocus) {
+                options.add(new Question.Option<>("Take 1 Focus", "TAKE_FOCUS", 0x004080ff));
+            }
+            question.setOptions(options);
+            ServicePlatform.get().getGameService().ask(question).subscribe(answer -> {
+                String choice = answer.getResponseData();
+                if ("CLUES".equals(choice)) {
+                    tradeWithSelectedInvestigator(actorId, targetInvestigatorId);
+                } else if ("GIVE_FOCUS".equals(choice)) {
+                    transferFocus(actorId, targetInvestigatorId, actorId);
+                } else if ("TAKE_FOCUS".equals(choice)) {
+                    transferFocus(targetInvestigatorId, actorId, actorId);
+                }
+            });
+        }
+
+        private void transferFocus(InvestigatorId fromId, InvestigatorId toId, InvestigatorId actorId) {
+            ServicePlatform.get().getService().hold();
+            ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(fromId);
+            ServicePlatform.get().getTokenService().loseFocus();
+            ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(toId);
+            ServicePlatform.get().getTokenService().gainFocus();
+            ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(actorId);
+            ServicePlatform.get().getService().convertToNull();
+            ServicePlatform.get().getService().release();
+        }
+
+        private void tradeWithSelectedInvestigator(InvestigatorId actorId, InvestigatorId targetInvestigatorId) {
+            int sourceClues = ServicePlatform.get().getCluePool().getClueCount(actorId);
             int targetClues = ServicePlatform.get().getCluePool().getClueCount(targetInvestigatorId);
             TradeData tradeData = new TradeData();
 
-            tradeData.setSourceInvestigatorId(InvestigatorId.THE_PSYCHIC);
+            tradeData.setSourceInvestigatorId(actorId);
             TradeData.TokenTrading sourceTokenTrading = new TradeData.TokenTrading();
             TradeData.Tokens sourceBeforeTrade = new TradeData.Tokens();
             sourceBeforeTrade.setClues(sourceClues);
@@ -147,7 +201,11 @@ public class ThePsychicActionListener extends AbstractActionPhaseListener<ThePsy
         }
     }
 
-    private boolean hasClue(InvestigatorId investigatorId) {
-        return ServicePlatform.get().getCluePool().getClueCount(investigatorId) > 0;
+    private boolean hasClueOrFocus(InvestigatorId investigatorId) {
+        if (ServicePlatform.get().getCluePool().getClueCount(investigatorId) > 0) {
+            return true;
+        }
+        InvestigatorRead investigator = ServicePlatform.get().getInvestigators().getInvestigator(investigatorId);
+        return investigator != null && investigator.getFocusTokens() > 0;
     }
 }

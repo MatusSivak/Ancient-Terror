@@ -92,6 +92,9 @@ public class TheShamanActionListener extends AbstractActionPhaseListener<TheSham
                 ServicePlatform.get().getService().hold();
                 ServicePlatform.get().getInvestigatorService().putGateToTop(selectedGate);
                 ServicePlatform.get().getInvestigatorService().putGateToBottom(topTwoGates.get(0));
+                if (getActiveInvestigator().getFocusTokens() < 2) {
+                    ServicePlatform.get().getTokenService().gainFocus();
+                }
                 ServicePlatform.get().getService().convertToNull();
                 ServicePlatform.get().getService().release();
             });

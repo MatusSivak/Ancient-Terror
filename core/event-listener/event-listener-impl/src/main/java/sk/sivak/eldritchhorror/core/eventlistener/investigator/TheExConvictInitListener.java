@@ -91,7 +91,7 @@ public class TheExConvictInitListener extends AbstractInvestigatorInitListener {
         private Single<Answer<Boolean, Object>> askQuestion(boolean safeReroll) {
             Question<Boolean> question = new Question<>();
             question.setTitle("Reroll dice with value 1?");
-            question.setPortraitBeforeTitle(InvestigatorId.THE_EX_CONVICT);
+            question.setPortraitBeforeTitle(getActiveInvestigatorId());
             question.setOptions(Arrays.asList(
                     new Question.Option<>("No", false, 0x800000ff),
                     new Question.Option<>("Yes", true, 0x008000ff).autoAcceptFreeReroll(safeReroll)

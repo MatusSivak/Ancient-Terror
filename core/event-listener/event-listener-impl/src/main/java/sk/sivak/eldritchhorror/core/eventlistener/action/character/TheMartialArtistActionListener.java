@@ -115,46 +115,23 @@ public class TheMartialArtistActionListener extends AbstractActionPhaseListener<
 
         private void onAnswerTokenType(Answer<String, Object> answer) {
             this.tokenType = answer.getResponseData();
-            int maxCanSpend;
-            int maxCanRecover;
-            InvestigatorRead activeInvestigator = ServicePlatform.get().getInvestigators().getActiveInvestigator();
-            if (HEALTH.equals(tokenType)) {
-                maxCanSpend = activeInvestigator.getCurrentHealth() - 1;
-                maxCanRecover = activeInvestigator.getInfo().getMaxSanity() - activeInvestigator.getCurrentSanity();
-            } else {
-                maxCanSpend = activeInvestigator.getCurrentSanity() - 1;
-                maxCanRecover = activeInvestigator.getInfo().getMaxHealth() - activeInvestigator.getCurrentHealth();
-            }
-
-            LinkedList<Question.Option<Integer>> options = new LinkedList<>();
-            for (int i = 1; i <= Math.min(maxCanSpend, maxCanRecover); i++) {
-                options.add(new Question.Option<>(""+i, i, HEALTH.equals(tokenType) ? 0x800000ff : 0x000080ff));
-            }
-            Question<Integer> question = new Question<>();
-            question.setOptions(options);
-            question.setTitle("How many "+tokenType+" do you want to spend?");
-            ServicePlatform.get().getGameService().ask(question).subscribe(this::onAnswerAmount);
-        }
-
-        private void onAnswerAmount(Answer<Integer, Object> answer) {
-            this.amount = answer.getResponseData();
+            this.amount = 1;
             if (HEALTH.equals(tokenType)) {
                 ServicePlatform.get().getTokenService()
-                        .spend(0,0, amount,0).subscribe(this::onSpend);
+                        .spend(0, 0, 1, 0).subscribe(this::onSpend);
             } else {
                 ServicePlatform.get().getTokenService()
-                        .spend(0,0, 0,amount).subscribe(this::onSpend);
+                        .spend(0, 0, 0, 1).subscribe(this::onSpend);
             }
-
         }
 
         private void onSpend(SpendData spendData) {
             ServicePlatform.get().getService().hold();
             spendData.pay();
             if (HEALTH.equals(tokenType)) {
-                ServicePlatform.get().getTokenService().gainSanity(amount);
+                ServicePlatform.get().getTokenService().gainSanity(2);
             } else {
-                ServicePlatform.get().getTokenService().gainHealth(amount);
+                ServicePlatform.get().getTokenService().gainHealth(2);
             }
             ServicePlatform.get().getService().convertToNull();
             ServicePlatform.get().getService().release();

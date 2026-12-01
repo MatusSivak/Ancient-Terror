@@ -294,15 +294,19 @@ public class EventListenerProviderImpl implements EventListenerProvider {
 
     @Override
     public void registerSkillAbilityListener(sk.sivak.eldritchhorror.core.constants.skill.SkillId skillId) {
-        if (skillId == null || skillId.getTrait() != sk.sivak.eldritchhorror.core.constants.skill.SkillTrait.ABILITY) {
+        if (skillId == null || skillId.getTrait() != sk.sivak.eldritchhorror.core.constants.skill.SkillTrait.ABILITY
+                || !skillId.isInvestigatorSkill()) {
             return;
         }
-        findEventListener(skillId.getInvestigatorId()).justRegisterListeners();
+        AbstractInvestigatorInitListener listener = findEventListener(skillId.getInvestigatorId());
+        listener.unregisterInvestigator();
+        listener.justRegisterListeners();
     }
 
     @Override
     public void unregisterSkillAbilityListener(sk.sivak.eldritchhorror.core.constants.skill.SkillId skillId) {
-        if (skillId == null || skillId.getTrait() != sk.sivak.eldritchhorror.core.constants.skill.SkillTrait.ABILITY) {
+        if (skillId == null || skillId.getTrait() != sk.sivak.eldritchhorror.core.constants.skill.SkillTrait.ABILITY
+                || !skillId.isInvestigatorSkill()) {
             return;
         }
         findEventListener(skillId.getInvestigatorId()).unregisterInvestigator();

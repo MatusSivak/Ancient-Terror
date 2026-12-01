@@ -64,37 +64,49 @@ public class TheWaitressInitListener extends AbstractInvestigatorInitListener {
             if (eventData.getStat() != Stat.LORE) {
                 return;
             }
-            ServicePlatform.get().getTokenService().canSpend(0,0,1,0).subscribe(canSpend -> {
-                if (!canSpend.hasEnough()) {
-                    ServicePlatform.get().getService().convertTo(TestData.class, () -> eventData);
-                    return;
-                }
-                askQuestion().subscribe(answer -> {
-                    if (!answer.getResponseData()) {
+            ServicePlatform.get().getTokenService().canSpend(0, 0, 1, 0).subscribe(canSpendHealth -> {
+                ServicePlatform.get().getTokenService().canSpend(0, 1, 0, 0).subscribe(canSpendFocus -> {
+                    if (!canSpendHealth.hasEnough() && !canSpendFocus.hasEnough()) {
                         ServicePlatform.get().getService().convertTo(TestData.class, () -> eventData);
                         return;
                     }
-                    ServicePlatform.get().getTokenService().spend(0,0,1,0).subscribe(spendData -> {
-                        if (!spendData.hasEnough()) {
+                    askQuestion(canSpendHealth.hasEnough(), canSpendFocus.hasEnough()).subscribe(answer -> {
+                        String choice = answer.getResponseData();
+                        if ("NONE".equals(choice)) {
                             ServicePlatform.get().getService().convertTo(TestData.class, () -> eventData);
                             return;
                         }
-                        eventData.setAdditionalDicesCount(eventData.getAdditionalDicesCount() + 2);
-                        ServicePlatform.get().getService().hold();
-                        spendData.pay();
-                        ServicePlatform.get().getService().convertTo(TestData.class, () -> eventData);
-                        ServicePlatform.get().getService().release();
+                        int focusCost = "FOCUS".equals(choice) ? 1 : 0;
+                        int healthCost = "HEALTH".equals(choice) ? 1 : 0;
+                        ServicePlatform.get().getTokenService().spend(0, focusCost, healthCost, 0).subscribe(spendData -> {
+                            if (!spendData.hasEnough()) {
+                                ServicePlatform.get().getService().convertTo(TestData.class, () -> eventData);
+                                return;
+                            }
+                            eventData.setAdditionalDicesCount(eventData.getAdditionalDicesCount() + 2);
+                            ServicePlatform.get().getService().hold();
+                            spendData.pay();
+                            ServicePlatform.get().getService().convertTo(TestData.class, () -> eventData);
+                            ServicePlatform.get().getService().release();
+                        });
                     });
                 });
             });
         }
 
-        private Single<Answer<Boolean, Object>> askQuestion() {
-            Question<Boolean> question = new Question<>();
-
-            question.setTitle("Spend one Health to roll two additional dice?");
-            question.setPortraitBeforeTitle(InvestigatorId.THE_WAITRESS);
-            question.setOptions(Question.Option.noYesOptions);
+        private Single<Answer<String, Object>> askQuestion(boolean canHealth, boolean canFocus) {
+            Question<String> question = new Question<>();
+            question.setTitle("Spend 1 Health or 1 Focus to roll 2 additional dice?");
+            question.setPortraitBeforeTitle(getActiveInvestigatorId());
+            java.util.List<Question.Option<String>> options = new java.util.ArrayList<>();
+            options.add(new Question.Option<>("No", "NONE", 0x800000ff));
+            if (canHealth) {
+                options.add(new Question.Option<>("1 Health", "HEALTH", 0x008000ff));
+            }
+            if (canFocus) {
+                options.add(new Question.Option<>("1 Focus", "FOCUS", 0x008000ff));
+            }
+            question.setOptions(options);
             return ServicePlatform.get().getGameService().ask(question);
         }
 

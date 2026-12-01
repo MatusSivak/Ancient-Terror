@@ -83,7 +83,7 @@ public class TheShamanInitListener extends AbstractInvestigatorInitListener {
             Question<Boolean> question = new Question<>();
 
             question.setTitle("Move to a Clue or a Gate?");
-            question.setPortraitBeforeTitle(InvestigatorId.THE_SHAMAN);
+            question.setPortraitBeforeTitle(getActiveInvestigatorId());
             question.setOptions(Question.Option.noYesOptions);
             ServicePlatform.get().getGameService().ask(question).subscribe(answer -> onAnswer(eventData, answer, availableLocations));
         }

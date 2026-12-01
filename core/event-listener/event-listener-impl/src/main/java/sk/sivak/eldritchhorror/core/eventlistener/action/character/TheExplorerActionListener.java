@@ -3,7 +3,9 @@ package sk.sivak.eldritchhorror.core.eventlistener.action.character;
 import sk.sivak.eldritchhorror.core.constants.action.ActionButtonData;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
 import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
+import sk.sivak.eldritchhorror.core.constants.location.LocationId;
 import sk.sivak.eldritchhorror.core.constants.location.LocationInfo;
+import sk.sivak.eldritchhorror.core.constants.location.LocationType;
 import sk.sivak.eldritchhorror.core.constants.location.PathType;
 import sk.sivak.eldritchhorror.core.eventlistener.ServicePlatform;
 import sk.sivak.eldritchhorror.core.eventlistener.action.AbstractActionPhaseAction;
@@ -32,6 +34,19 @@ public class TheExplorerActionListener extends AbstractActionPhaseListener<TheEx
             travel.setConnectionRestrictions(connections());
             ServicePlatform.get().getService().hold();
             ServicePlatform.get().getBasicActionService().moveSpaces(travel, 1);
+            ServicePlatform.get().getService().addEventCommand(in -> {
+                LocationId destination = getActiveInvestigator().getCurrentLocationId();
+                LocationInfo destInfo = destination != null
+                        ? ServicePlatform.get().getLocationMap().getLocationInfo(destination)
+                        : null;
+                if (destInfo != null && destInfo.getLocationType() == LocationType.WILDERNESS
+                        && getActiveInvestigator().getFocusTokens() < 2) {
+                    ServicePlatform.get().getService().hold();
+                    ServicePlatform.get().getTokenService().gainFocus();
+                    ServicePlatform.get().getService().convertToNull();
+                    ServicePlatform.get().getService().release();
+                }
+            });
             ServicePlatform.get().getBasicActionService().addFreeAction();
             ServicePlatform.get().getGameService().justPerformAction();
             ServicePlatform.get().getService().release();

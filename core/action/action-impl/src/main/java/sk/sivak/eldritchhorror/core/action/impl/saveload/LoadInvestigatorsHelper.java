@@ -1,14 +1,12 @@
 package sk.sivak.eldritchhorror.core.action.impl.saveload;
 
 import sk.sivak.eldritchhorror.core.action.ServicePlatform;
+import sk.sivak.eldritchhorror.core.action.impl.investigator.SkillLifecycleHelper;
 import sk.sivak.eldritchhorror.core.constants.artifact.ArtifactInfo;
 import sk.sivak.eldritchhorror.core.constants.asset.AssetInfo;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
 import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
-import sk.sivak.eldritchhorror.core.constants.skill.SkillTrait;
 import sk.sivak.eldritchhorror.core.constants.spell.SpellInfo;
-import sk.sivak.eldritchhorror.core.eventlistener.action.ActionPhaseListener;
-import sk.sivak.eldritchhorror.core.eventtype.BeforeAfterEvent;
 import sk.sivak.eldritchhorror.core.model.InvestigatorRead;
 import sk.sivak.eldritchhorror.core.model.save.InvestigatorsSaveDataRead;
 import sk.sivak.eldritchhorror.core.model.save.SaveDataRead;
@@ -31,14 +29,7 @@ public class LoadInvestigatorsHelper {
                 if (!registeredSkills.add(skillId)) {
                     continue;
                 }
-                if (skillId.getTrait() == SkillTrait.ABILITY) {
-                    ServicePlatform.get().getEventListenerProvider().registerSkillAbilityListener(skillId);
-                } else if (skillId.getTrait() == SkillTrait.ACTION) {
-                    ActionPhaseListener actionListener = ServicePlatform.get().getActionListenerProvider().getSkillActionListener(skillId);
-                    if (actionListener != null) {
-                        ServicePlatform.get().getEventQueue().addBeforeEventListener(actionListener, BeforeAfterEvent.FIND_ACTIONS);
-                    }
-                }
+                SkillLifecycleHelper.registerSkill(skillId);
             }
         }
         ServicePlatform.get().getPerformedActions().clearPerformedActionsMap();

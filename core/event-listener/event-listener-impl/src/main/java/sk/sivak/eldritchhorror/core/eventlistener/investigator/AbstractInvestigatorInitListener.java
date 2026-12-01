@@ -71,6 +71,31 @@ public abstract class AbstractInvestigatorInitListener extends EventListenerImpl
         return investigators.getActiveInvestigatorId() == getInvestigatorId();
     }
 
+    protected boolean hasAbilitySkill(InvestigatorId investigatorId) {
+        if (investigatorId == null) {
+            return false;
+        }
+        InvestigatorRead investigator = ServicePlatform.get().getInvestigators().getInvestigator(investigatorId);
+        return investigator != null ? hasAbilitySkill(investigator) : investigatorId == getInvestigatorId();
+    }
+
+    protected InvestigatorRead getAbilityOwner() {
+        List<? extends InvestigatorRead> owners = getAbilityOwners();
+        return owners.isEmpty() ? null : owners.get(0);
+    }
+
+    protected InvestigatorId ownerId(InvestigatorRead owner) {
+        return owner != null && owner.getInfo() != null ? owner.getInfo().getInvestigatorId() : getInvestigatorId();
+    }
+
+    protected InvestigatorId getAbilityOwnerId() {
+        return ownerId(getAbilityOwner());
+    }
+
+    protected InvestigatorId getActiveInvestigatorId() {
+        return ServicePlatform.get().getInvestigators().getActiveInvestigatorId();
+    }
+
     protected List<? extends InvestigatorRead> getAbilityOwners() {
         InvestigatorsRead investigators = ServicePlatform.get().getInvestigators();
         SkillId abilitySkill = getAbilitySkillId();

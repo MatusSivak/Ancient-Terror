@@ -41,7 +41,7 @@ public class TheSpyInitListener extends AbstractInvestigatorInitListener {
         getEventQueue().addBeforeEventListener(beforeRerollUsingClue, BeforeAfterEvent.REROLL_USING_CLUE);
 
         getService().hold();
-        getService().gainAssetFromDeck(getInvestigatorId(), AssetId.DOT_45_AUTOMATIC);
+        getService().gainAssetFromDeck(getInvestigatorId(), AssetId.INTELLIGENCE_REPORT);
         getService().convertFromTo(GainAssetFromDeckData.class, InvestigatorId.class, (in) -> eventData);
         getService().registerNewInvestigatorAction(getInvestigatorId());
         getService().release();
@@ -87,7 +87,7 @@ public class TheSpyInitListener extends AbstractInvestigatorInitListener {
 
             Question<Boolean> question = new Question<>();
             question.setTitle("Reroll two dice with Clue?");
-            question.setPortraitBeforeTitle(InvestigatorId.THE_SPY);
+            question.setPortraitBeforeTitle(getAbilityOwnerId());
 
             wantsToUseSpecialAsked = true;
             eventData.setQuestion(question);
@@ -95,13 +95,16 @@ public class TheSpyInitListener extends AbstractInvestigatorInitListener {
 
         private boolean isOnSpaceWithSpy() {
             InvestigatorsRead investigators = ServicePlatform.get().getInvestigators();
-            InvestigatorRead theSpy = investigators.getInvestigator(InvestigatorId.THE_SPY);
-            LocationId theSpyLocation = theSpy.getCurrentLocationId();
-            if (theSpyLocation == null) {
+            LocationId activeInvestigatorLocation = investigators.getActiveInvestigator().getCurrentLocationId();
+            if (activeInvestigatorLocation == null) {
                 return false;
             }
-            LocationId activeInvestigatorLocation = investigators.getActiveInvestigator().getCurrentLocationId();
-            return theSpyLocation == activeInvestigatorLocation;
+            for (InvestigatorRead owner : getAbilityOwners()) {
+                if (owner != null && owner.getCurrentLocationId() == activeInvestigatorLocation) {
+                    return true;
+                }
+            }
+            return false;
         }
 
         @Override

@@ -2,22 +2,18 @@ package sk.sivak.eldritchhorror.core.view.components.skill;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
-import com.badlogic.gdx.scenes.scene2d.ui.Container;
-import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
-import com.badlogic.gdx.scenes.scene2d.ui.Stack;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
-import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.utils.Align;
-import com.badlogic.gdx.utils.Scaling;
 import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 import sk.sivak.eldritchhorror.core.constants.skill.SkillTrait;
-import sk.sivak.eldritchhorror.core.view.components.card.CardMaskedImageBuilder;
 import sk.sivak.eldritchhorror.core.view.components.card.CardTemplate;
 import sk.sivak.eldritchhorror.core.view.utils.SelectionPanelStyle;
 import sk.sivak.eldritchhorror.core.view.utils.UiSounds;
@@ -25,35 +21,45 @@ import sk.sivak.eldritchhorror.core.view.utils.UiSounds;
 import java.util.Collections;
 import java.util.List;
 
-import static sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager.ACTION_BUTTON_CARD_MASK;
-import static sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager.ACTION_BUTTON_CARD_MASK_SHADOW;
-import static sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager.ACTION_BUTTON_ENABLED_NORMAL;
-import static sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager.ACTION_BUTTON_ENABLED_PRESSED;
 import static sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager.NEW_FONT_SOURCE_SERIF_4;
+import static sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager.PURE_WHITE_BACKGROUND;
 import static sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager.getBitmapFontNew;
+import static sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager.getTexture;
 import static sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager.getTextureAsync;
 import static sk.sivak.eldritchhorror.core.view.utils.UiText.get;
 
 /**
- * Displays an investigator's owned skills as clickable buttons (with icon, name, and Action/Ability accent).
- * Clicking any button opens the full zoomed Skill card.
+ * Displays an investigator's owned skills as clickable banner buttons showing the skill's
+ * title, trait, and subtle cropped card artwork. Clicking any button opens the full zoomed Skill card.
  */
 public class SkillButtonsTable extends Table {
 
-    private static final Color NAME_INK = new Color(0xf2e5caff);
-    private static final Color ACTION_TRAIT_COLOR = new Color(0xf2b5a5ff);
-    private static final Color ABILITY_TRAIT_COLOR = new Color(0xa8cce8ff);
+    private static final Color NAME_INK = new Color(0xf7ecd4ff);
+    private static final Color ACTION_TRAIT_COLOR = new Color(0xf4baaaff);
+    private static final Color ABILITY_TRAIT_COLOR = new Color(0xb4d6f2ff);
+    private static final Color ACTION_ACCENT = new Color(0xc95d4bff);
+    private static final Color ABILITY_ACCENT = new Color(0x6098ccff);
+    private static final Color ACTION_SCRIM = new Color(0x220e0cc2);
+    private static final Color ABILITY_SCRIM = new Color(0x0d1824c2);
+    private static final Color ACTION_SCRIM_PRESSED = new Color(0x361814a8);
+    private static final Color ABILITY_SCRIM_PRESSED = new Color(0x162a3ea8);
 
     private final int columns;
-    private final float iconSize;
+    private final float buttonWidth;
+    private final float buttonHeight;
     private final float nameFontSize;
     private final float traitFontSize;
     private final boolean assignTutorialNames;
     private final java.util.List<SkillButton> buttons = new java.util.ArrayList<>();
 
-    public SkillButtonsTable(int columns, float iconSize, float nameFontSize, float traitFontSize, boolean assignTutorialNames) {
+    public SkillButtonsTable(int columns, float buttonHeight, float nameFontSize, float traitFontSize, boolean assignTutorialNames) {
+        this(columns, 0f, buttonHeight, nameFontSize, traitFontSize, assignTutorialNames);
+    }
+
+    public SkillButtonsTable(int columns, float buttonWidth, float buttonHeight, float nameFontSize, float traitFontSize, boolean assignTutorialNames) {
         this.columns = Math.max(1, columns);
-        this.iconSize = iconSize;
+        this.buttonWidth = buttonWidth;
+        this.buttonHeight = buttonHeight;
         this.nameFontSize = nameFontSize;
         this.traitFontSize = traitFontSize;
         this.assignTutorialNames = assignTutorialNames;
@@ -76,7 +82,7 @@ public class SkillButtonsTable extends Table {
             if (skillId == null) {
                 continue;
             }
-            SkillButton button = new SkillButton(this, skillId, iconSize, nameFontSize, traitFontSize);
+            SkillButton button = new SkillButton(this, skillId, buttonHeight, nameFontSize, traitFontSize);
             buttons.add(button);
             if (assignTutorialNames) {
                 if (skillId.getTrait() == SkillTrait.ACTION && !assignedActionTutorial) {
@@ -89,19 +95,28 @@ public class SkillButtonsTable extends Table {
             }
             boolean lastInRow = (col == columns - 1) || (i == safeSkills.size() - 1);
             boolean lastRow = (i / columns) == ((safeSkills.size() - 1) / columns);
-            add(button)
-                    .growX()
-                    .uniformX()
-                    .minWidth(0)
-                    .padRight(lastInRow ? 0f : 8f)
-                    .padBottom(lastRow ? 0f : 8f);
+            if (buttonWidth > 0f) {
+                add(button)
+                        .width(buttonWidth)
+                        .height(buttonHeight)
+                        .padRight(lastInRow ? 0f : 8f)
+                        .padBottom(lastRow ? 0f : 8f);
+            } else {
+                add(button)
+                        .growX()
+                        .uniformX()
+                        .minWidth(0)
+                        .minHeight(buttonHeight)
+                        .padRight(lastInRow ? 0f : 8f)
+                        .padBottom(lastRow ? 0f : 8f);
+            }
             col++;
             if (col >= columns) {
                 col = 0;
                 row();
             }
         }
-        if (col > 0 && safeSkills.size() > columns) {
+        if (buttonWidth <= 0f && col > 0 && safeSkills.size() > columns) {
             while (col < columns) {
                 add().growX().uniformX().minWidth(0);
                 col++;
@@ -127,77 +142,39 @@ public class SkillButtonsTable extends Table {
     }
 
     static final class SkillButton extends Table {
-        private static final float CUTOUT_SCALE = 0.85f;
-        private static final float CUTOUT_ASPECT = 320f / 340f;
-        private static final float PRESSED_ICON_SCALE = 0.92f;
+        private static final float BORDER_INSET = 2f;
+        private static final float ACCENT_WIDTH = 4f;
 
         private final SkillButtonsTable ownerTable;
         private final SkillId skillId;
-        private final Stack iconBadge;
-        private TextureRegionDrawable normalFrameDrawable;
-        private TextureRegionDrawable pressedFrameDrawable;
+        private final boolean action;
+        private Texture artwork;
+        private boolean pressed;
 
-        SkillButton(SkillButtonsTable ownerTable, SkillId skillId, float iconSize, float nameFontSize, float traitFontSize) {
+        SkillButton(SkillButtonsTable ownerTable, SkillId skillId, float minHeight, float nameFontSize, float traitFontSize) {
             this.ownerTable = ownerTable;
             this.skillId = skillId;
-            boolean action = skillId.getTrait() == SkillTrait.ACTION;
-            String fill = action ? "3A1B18D8" : "192938D8";
-            String border = action ? "A64C3EFF" : "527DA3FF";
-            String pressedFill = action ? "4F2622E8" : "233A4FE8";
-            String pressedBorder = action ? "D47A6AFF" : "7CB0DCFF";
-            com.badlogic.gdx.scenes.scene2d.utils.Drawable normalBg = SelectionPanelStyle.panel(fill, border, 5f, 8f);
-            com.badlogic.gdx.scenes.scene2d.utils.Drawable pressedBg = SelectionPanelStyle.panel(pressedFill, pressedBorder, 5f, 8f);
+            this.action = skillId.getTrait() == SkillTrait.ACTION;
+
+            String fill = action ? "341714E0" : "152433E0";
+            String border = action ? "B55A4BFF" : "5C8AB5FF";
+            String pressedFill = action ? "4A211CE8" : "1E344AE8";
+            String pressedBorder = action ? "E5A482FF" : "8DC2F0FF";
+            Drawable normalBg = SelectionPanelStyle.panel(fill, border, 3f, 0f);
+            Drawable pressedBg = SelectionPanelStyle.panel(pressedFill, pressedBorder, 3f, 0f);
             setBackground(normalBg);
             setTouchable(Touchable.enabled);
+            pad(8f, 16f, 8f, 14f);
             left();
 
-            Image frame = new Image();
-            frame.setScaling(Scaling.fit);
-            getTextureAsync(ACTION_BUTTON_ENABLED_NORMAL).subscribe(frameTexture -> {
-                Runnable applyFrame = () -> {
-                    normalFrameDrawable = new TextureRegionDrawable(new TextureRegion(frameTexture));
-                    frame.setDrawable(normalFrameDrawable);
-                };
+            getTextureAsync(CardTemplate.getSkillPicturePath(skillId)).subscribe(texture -> {
+                Runnable applyArt = () -> artwork = texture;
                 if (Gdx.app != null) {
-                    Gdx.app.postRunnable(applyFrame);
+                    Gdx.app.postRunnable(applyArt);
                 } else {
-                    applyFrame.run();
+                    applyArt.run();
                 }
             });
-            getTextureAsync(ACTION_BUTTON_ENABLED_PRESSED).subscribe(frameTexture -> {
-                Runnable applyPressed = () -> pressedFrameDrawable = new TextureRegionDrawable(new TextureRegion(frameTexture));
-                if (Gdx.app != null) {
-                    Gdx.app.postRunnable(applyPressed);
-                } else {
-                    applyPressed.run();
-                }
-            });
-
-            Image cutout = new Image();
-            cutout.setScaling(Scaling.fit);
-            getTextureAsync(ACTION_BUTTON_CARD_MASK).subscribe(mask ->
-                    getTextureAsync(ACTION_BUTTON_CARD_MASK_SHADOW).subscribe(shadow ->
-                            getTextureAsync(CardTemplate.getSkillPicturePath(skillId)).subscribe(texture -> {
-                                Runnable applyCutout = () -> cutout.setDrawable(
-                                        new TextureRegionDrawable(CardMaskedImageBuilder.buildMaskedTextureRegion(texture)));
-                                if (Gdx.app != null) {
-                                    Gdx.app.postRunnable(applyCutout);
-                                } else {
-                                    applyCutout.run();
-                                }
-                            })));
-
-            float cutoutHeight = iconSize * CUTOUT_SCALE;
-            float cutoutWidth = cutoutHeight * CUTOUT_ASPECT;
-            Container<Image> cutoutHolder = new Container<>(cutout);
-            cutoutHolder.size(cutoutWidth, cutoutHeight).align(Align.center);
-
-            iconBadge = new Stack();
-            iconBadge.setTransform(true);
-            iconBadge.setOrigin(iconSize / 2f, iconSize / 2f);
-            iconBadge.add(frame);
-            iconBadge.add(cutoutHolder);
-            add(iconBadge).size(iconSize, iconSize).padRight(10f);
 
             SkillInfo info = new SkillInfo(skillId);
             Table textColumn = new Table();
@@ -210,7 +187,7 @@ public class SkillButtonsTable extends Table {
             nameLabel.setAlignment(Align.left);
             textColumn.add(nameLabel).growX().minWidth(0).left().row();
 
-            Label traitLabel = new Label(get(skillId.getTrait().getLocalizationKey()), new Label.LabelStyle(
+            Label traitLabel = new Label(get(skillId.getTrait().getLocalizationKey()).toUpperCase(), new Label.LabelStyle(
                     getBitmapFontNew(NEW_FONT_SOURCE_SERIF_4, 40),
                     action ? ACTION_TRAIT_COLOR : ABILITY_TRAIT_COLOR));
             traitLabel.setFontScale(traitFontSize / 40f);
@@ -220,14 +197,9 @@ public class SkillButtonsTable extends Table {
             add(textColumn).growX().minWidth(0).left();
 
             addListener(new ClickListener() {
-                private void setPressedVisual(boolean pressed) {
-                    setBackground(pressed ? pressedBg : normalBg);
-                    iconBadge.setScale(pressed ? PRESSED_ICON_SCALE : 1f);
-                    if (pressed && pressedFrameDrawable != null) {
-                        frame.setDrawable(pressedFrameDrawable);
-                    } else if (!pressed && normalFrameDrawable != null) {
-                        frame.setDrawable(normalFrameDrawable);
-                    }
+                private void setPressedVisual(boolean isPressed) {
+                    pressed = isPressed;
+                    setBackground(isPressed ? pressedBg : normalBg);
                 }
 
                 @Override
@@ -255,9 +227,57 @@ public class SkillButtonsTable extends Table {
                 public void clicked(InputEvent event, float x, float y) {
                     event.stop();
                     setPressedVisual(false);
-                    UiSounds.userAction(() -> SkillCardZoomOverlay.show(getStage(), skillId, iconBadge));
+                    UiSounds.userAction(() -> SkillCardZoomOverlay.show(getStage(), skillId, SkillButton.this));
                 }
             });
+        }
+
+        @Override
+        protected void drawBackground(Batch batch, float parentAlpha, float x, float y) {
+            super.drawBackground(batch, parentAlpha, x, y);
+
+            float innerX = x + BORDER_INSET;
+            float innerY = y + BORDER_INSET;
+            float innerW = Math.max(0f, getWidth() - BORDER_INSET * 2f);
+            float innerH = Math.max(0f, getHeight() - BORDER_INSET * 2f);
+            if (innerW <= 0f || innerH <= 0f) {
+                return;
+            }
+
+            Color prevColor = batch.getColor().cpy();
+            if (artwork != null) {
+                int texW = artwork.getWidth();
+                int texH = artwork.getHeight();
+                float targetAspect = innerW / innerH;
+                float texAspect = (float) texW / (float) texH;
+                int srcW = texW;
+                int srcH = texH;
+                int srcX = 0;
+                int srcY = 0;
+                if (texAspect > targetAspect) {
+                    srcW = Math.max(1, Math.round(texH * targetAspect));
+                    srcX = (texW - srcW) / 2;
+                } else {
+                    srcH = Math.max(1, Math.round(texW / targetAspect));
+                    srcY = Math.round((texH - srcH) * 0.35f);
+                }
+                batch.setColor(1f, 1f, 1f, parentAlpha);
+                batch.draw(artwork, innerX, innerY, innerW, innerH, srcX, srcY, srcW, srcH, false, false);
+
+                Texture white = getTexture(PURE_WHITE_BACKGROUND);
+                Color scrim = pressed
+                        ? (action ? ACTION_SCRIM_PRESSED : ABILITY_SCRIM_PRESSED)
+                        : (action ? ACTION_SCRIM : ABILITY_SCRIM);
+                batch.setColor(scrim.r, scrim.g, scrim.b, scrim.a * parentAlpha);
+                batch.draw(white, innerX, innerY, innerW, innerH);
+            }
+
+            Texture white = getTexture(PURE_WHITE_BACKGROUND);
+            Color accent = action ? ACTION_ACCENT : ABILITY_ACCENT;
+            batch.setColor(accent.r, accent.g, accent.b, accent.a * parentAlpha);
+            batch.draw(white, innerX, innerY, Math.min(ACCENT_WIDTH, innerW), innerH);
+
+            batch.setColor(prevColor);
         }
 
         SkillButtonsTable getOwnerTable() {
@@ -269,7 +289,7 @@ public class SkillButtonsTable extends Table {
         }
 
         Actor getIconActor() {
-            return iconBadge;
+            return this;
         }
     }
 }

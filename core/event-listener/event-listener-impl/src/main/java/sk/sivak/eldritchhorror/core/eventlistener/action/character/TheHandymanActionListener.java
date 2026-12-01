@@ -42,8 +42,9 @@ public class TheHandymanActionListener extends AbstractActionPhaseListener<TheHa
         return sb.toString();
     }
 
-    private List<AssetInfo> findOneCostAssets(List<AssetInfo> reserve) {
-        return Stream.collectToList(reserve, assetInfo -> assetInfo.getCost() == 1);
+    private List<AssetInfo> findEligibleAssets(List<AssetInfo> reserve) {
+        int maxCost = getActiveInvestigator().getFocusTokens() > 0 ? 2 : 1;
+        return Stream.collectToList(reserve, assetInfo -> assetInfo.getCost() <= maxCost);
     }
 
     @Override
@@ -92,18 +93,18 @@ public class TheHandymanActionListener extends AbstractActionPhaseListener<TheHa
         @Override
         public void execute() {
             List<AssetInfo> reserve = ServicePlatform.get().getAssetDeck().getReserve();
-            List<AssetInfo> oneCostAssets = findOneCostAssets(reserve);
+            List<AssetInfo> eligibleAssets = findEligibleAssets(reserve);
 
-            if (oneCostAssets.isEmpty()) {
+            if (eligibleAssets.isEmpty()) {
                 discardOneAsset(reserve);
             } else {
                 Question<Boolean> question = new Question<>();
-                question.setPortraitBeforeTitle(InvestigatorId.THE_HANDYMAN);
+                question.setPortraitBeforeTitle(getInvestigators().getActiveInvestigatorId());
                 Question.SelectComponentsTableData<AssetInfo> tableData = new Question.SelectComponentsTableData<>();
                 tableData.setType(Question.SelectComponentsTableType.CARDS);
-                tableData.setAvailableKeys(oneCostAssets);
+                tableData.setAvailableKeys(eligibleAssets);
                 question.setSelectComponentsTableData(tableData);
-                question.setTitle("Gain one Asset?");
+                question.setTitle("Gain one Asset? (Value 2 costs 1 Focus)");
                 question.setOptions(Question.Option.noYesOptions);
                 ServicePlatform.get().getGameService().<Boolean, CardInfo>ask(question).subscribe(answer -> {
                     if (!answer.getResponseData()) {
@@ -121,7 +122,7 @@ public class TheHandymanActionListener extends AbstractActionPhaseListener<TheHa
         private void onPickAssetFromReserve(CardInfo selectedAsset) {
             if (selectedAsset == null) {
                 SelectCardData selectCardData = new SelectCardData();
-                selectCardData.setAvailableCards(findOneCostAssets(ServicePlatform.get().getAssetDeck().getReserve()));
+                selectCardData.setAvailableCards(findEligibleAssets(ServicePlatform.get().getAssetDeck().getReserve()));
                 selectCardData.setHideText("Display Reserve?");
                 selectCardData.setTitleText("Select Asset");
                 ServicePlatform.get().getCardService().selectSingleCard(selectCardData).subscribe(this::onSelectedCardToGain);
@@ -131,8 +132,12 @@ public class TheHandymanActionListener extends AbstractActionPhaseListener<TheHa
         }
 
         private void onSelectedCardToGain(CardInfo cardToGain) {
+            AssetInfo asset = (AssetInfo) cardToGain;
             ServicePlatform.get().getService().hold();
-            ServicePlatform.get().getGameService().gainAsset((AssetInfo) cardToGain);
+            if (asset.getCost() >= 2) {
+                ServicePlatform.get().getTokenService().loseFocus();
+            }
+            ServicePlatform.get().getGameService().gainAsset(asset);
             ServicePlatform.get().getCardService().refillReserve();
             ServicePlatform.get().getGameService().convertToNull();
             ServicePlatform.get().getService().release();
@@ -140,7 +145,7 @@ public class TheHandymanActionListener extends AbstractActionPhaseListener<TheHa
 
         private void discardOneAsset(List<AssetInfo> reserve) {
             Question<Object> question = new Question<>();
-            question.setPortraitBeforeTitle(InvestigatorId.THE_HANDYMAN);
+            question.setPortraitBeforeTitle(getInvestigators().getActiveInvestigatorId());
             Question.SelectComponentsTableData<AssetInfo> tableData = new Question.SelectComponentsTableData<>();
             tableData.setType(Question.SelectComponentsTableType.CARDS);
             tableData.setAvailableKeys(reserve);

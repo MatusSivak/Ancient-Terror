@@ -53,7 +53,7 @@ public class TheAviatorActionListener extends AbstractActionPhaseListener<TheAvi
 
     @Override
     protected boolean isDisabled() {
-        disabledReason = "No City space within 2 spaces.";
+        disabledReason = "No City or Sea space within 2 spaces.";
         return reachableCities().isEmpty();
     }
 
@@ -100,7 +100,8 @@ public class TheAviatorActionListener extends AbstractActionPhaseListener<TheAvi
                     distance.put(neighbor, depth + 1);
                     queue.add(neighbor);
                     LocationInfo neighborInfo = map.getLocationInfo(neighbor);
-                    if (neighborInfo != null && neighborInfo.getLocationType() == LocationType.CITY) {
+                    if (neighborInfo != null && (neighborInfo.getLocationType() == LocationType.CITY
+                            || neighborInfo.getLocationType() == LocationType.SEA)) {
                         cities.add(neighbor);
                     }
                 }

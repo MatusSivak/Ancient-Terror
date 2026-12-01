@@ -98,7 +98,7 @@ public class TheBootleggerActionListener extends AbstractActionPhaseListener<The
 
             if (canActiveInvestigatorMove) {
                 if (findMovableInvestigators().size() == 1) {
-                    moveActiveInvestigator();
+                    moveActiveInvestigator(true);
                 } else {
                     startAskingQuestions();
                 }
@@ -108,25 +108,42 @@ public class TheBootleggerActionListener extends AbstractActionPhaseListener<The
 
         }
 
-        private void moveActiveInvestigator() {
+        private void moveActiveInvestigator(boolean movedAlone) {
             TravelData travelData = new TravelData(false);
             travelData.setConnectionRestrictions(findConnections());
 
             ServicePlatform.get().getService().hold();
             ServicePlatform.get().getBasicActionService().moveSpaces(travelData, 1);
-            ServicePlatform.get().getService().convertToNull();
+            if (movedAlone) {
+                Question<PathType> ticketQuestion = new Question<>();
+                ticketQuestion.setTitle("Gain 1 Train or Ship Ticket?");
+                ticketQuestion.setPortraitBeforeTitle(getInvestigators().getActiveInvestigatorId());
+                ticketQuestion.setOptions(java.util.Arrays.asList(
+                        new Question.Option<>("Train Ticket", PathType.TRAIN, 0x008000ff),
+                        new Question.Option<>("Ship Ticket", PathType.SHIP, 0x004080ff)
+                ));
+                ServicePlatform.get().getGameService().ask(ticketQuestion).subscribe(answer -> {
+                    ServicePlatform.get().getService().hold();
+                    ServicePlatform.get().getBasicActionService().gainTravelTicket(answer.getResponseData());
+                    ServicePlatform.get().getService().convertToNull();
+                    ServicePlatform.get().getService().release();
+                });
+            } else {
+                ServicePlatform.get().getService().convertToNull();
+            }
             ServicePlatform.get().getService().release();
         }
 
         private void selectAndMoveAnotherInvestigator() {
+            InvestigatorId actorId = getInvestigators().getActiveInvestigatorId();
             InvestigatorRestriction investigatorRestriction = new InvestigatorRestriction(true);
             investigatorRestriction.addAllowedInvestigators(findOtherMovableInvestigators());
             ServicePlatform.get().getInvestigatorService().selectInvestigator(investigatorRestriction).subscribe(investigatorId -> {
                 ServicePlatform.get().getService().hold();
                 ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(investigatorId);
                 ServicePlatform.get().getInvestigatorService().showActiveInvestigator(false);
-                moveActiveInvestigator();
-                ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(InvestigatorId.THE_BOOTLEGGER);
+                moveActiveInvestigator(false);
+                ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(actorId);
                 ServicePlatform.get().getInvestigatorService().showActiveInvestigator(false);
                 ServicePlatform.get().getService().convertToNull();
                 ServicePlatform.get().getService().release();
@@ -134,15 +151,16 @@ public class TheBootleggerActionListener extends AbstractActionPhaseListener<The
         }
 
         private void startAskingQuestions() {
+            InvestigatorId actorId = getInvestigators().getActiveInvestigatorId();
             Question<Boolean> question = new Question<>();
             question.setTitle("Do you want to travel?");
-            question.setPortraitBeforeTitle(InvestigatorId.THE_BOOTLEGGER);
+            question.setPortraitBeforeTitle(actorId);
             question.setOptions(Question.Option.noYesOptions);
             ServicePlatform.get().getGameService().ask(question).subscribe(wantsToTravel -> {
                 if (wantsToTravel.getResponseData()) {
                     Question<Boolean> question2 = new Question<>();
                     question2.setTitle("Take another investigator with you?");
-                    question2.setPortraitBeforeTitle(InvestigatorId.THE_BOOTLEGGER);
+                    question2.setPortraitBeforeTitle(actorId);
                     if (findOtherMovableInvestigators().size() > 1) {
                         Question.SelectComponentsTableData<InvestigatorId> selectComponentsTableData = new Question.SelectComponentsTableData<>();
                         selectComponentsTableData.setType(Question.SelectComponentsTableType.INVESTIGATORS);
@@ -156,7 +174,7 @@ public class TheBootleggerActionListener extends AbstractActionPhaseListener<The
                         } else if (takeAnotherInvestigator.getResponseData() && takeAnotherInvestigator.getAdditionalData() != null) {
                             moveWithAnotherInvestigator(takeAnotherInvestigator.getAdditionalData());
                         } else {
-                            moveActiveInvestigator();
+                            moveActiveInvestigator(true);
                         }
                     });
                 } else {
@@ -172,12 +190,13 @@ public class TheBootleggerActionListener extends AbstractActionPhaseListener<The
         }
 
         private void moveWithAnotherInvestigator(InvestigatorId anotherInvestigatorId) {
+            InvestigatorId actorId = getInvestigators().getActiveInvestigatorId();
             List<LocationId> availableLocations = Stream.collectToList(Stream.map(findConnections(), LocationInfo.Connection::getLocationId));
             ServicePlatform.get().getGameService().selectLocation(new SelectLocationData(availableLocations)).subscribe(locationId -> {
                 ServicePlatform.get().getService().hold();
-                ServicePlatform.get().getInvestigatorService().removeInvestigatorFromPlace(InvestigatorId.THE_BOOTLEGGER);
+                ServicePlatform.get().getInvestigatorService().removeInvestigatorFromPlace(actorId);
                 ServicePlatform.get().getInvestigatorService().removeInvestigatorFromPlace(anotherInvestigatorId);
-                ServicePlatform.get().getInvestigatorService().spawnInvestigator(InvestigatorId.THE_BOOTLEGGER, locationId);
+                ServicePlatform.get().getInvestigatorService().spawnInvestigator(actorId, locationId);
                 ServicePlatform.get().getInvestigatorService().spawnInvestigator(anotherInvestigatorId, locationId);
                 ServicePlatform.get().getService().convertToNull();
                 ServicePlatform.get().getService().release();
@@ -202,9 +221,10 @@ public class TheBootleggerActionListener extends AbstractActionPhaseListener<The
     }
 
     private List<InvestigatorId> findOtherMovableInvestigators() {
+        InvestigatorId actorId = getInvestigators().getActiveInvestigatorId();
         List<? extends InvestigatorRead> movableInvestigators = findMovableInvestigators();
         IterableUtils.removeIf(movableInvestigators,
-                investigator -> investigator.getInfo().getInvestigatorId() == InvestigatorId.THE_BOOTLEGGER);
+                investigator -> investigator.getInfo().getInvestigatorId() == actorId);
         return Stream.collectToList(Stream.map(movableInvestigators,
                 investigator -> investigator.getInfo().getInvestigatorId()));
     }

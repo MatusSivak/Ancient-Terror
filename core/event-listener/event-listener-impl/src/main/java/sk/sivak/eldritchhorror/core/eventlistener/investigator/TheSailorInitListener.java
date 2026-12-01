@@ -73,7 +73,7 @@ public class TheSailorInitListener extends AbstractInvestigatorInitListener {
             Question<Boolean> question = new Question<>();
 
             question.setTitle("On a sea space, roll additional die");
-            question.setPortraitBeforeTitle(InvestigatorId.THE_SAILOR);
+            question.setPortraitBeforeTitle(getAbilityOwnerId());
             question.setOptions(Collections.singletonList(
                     new Question.Option<>("OK", true)
 
@@ -84,18 +84,17 @@ public class TheSailorInitListener extends AbstractInvestigatorInitListener {
 
         private boolean isOnSeaSpaceWithSailor() {
             InvestigatorsRead investigators = ServicePlatform.get().getInvestigators();
-            InvestigatorRead theSailor = investigators.getInvestigator(InvestigatorId.THE_SAILOR);
-            LocationId theSailorLocation = theSailor.getCurrentLocationId();
             LocationId activeInvestigatorLocation = investigators.getActiveInvestigator().getCurrentLocationId();
-
-            if (theSailorLocation != activeInvestigatorLocation) {
+            if (activeInvestigatorLocation == null) {
                 return false;
             }
-            if (theSailorLocation == null) {
-                return false;
+            for (InvestigatorRead owner : getAbilityOwners()) {
+                if (owner != null && owner.getCurrentLocationId() == activeInvestigatorLocation) {
+                    LocationInfo locationInfo = ServicePlatform.get().getLocationMap().getLocationInfo(activeInvestigatorLocation);
+                    return locationInfo.getLocationType() == LocationType.SEA;
+                }
             }
-            LocationInfo locationInfo = ServicePlatform.get().getLocationMap().getLocationInfo(theSailorLocation);
-            return locationInfo.getLocationType() == LocationType.SEA;
+            return false;
         }
 
         @Override

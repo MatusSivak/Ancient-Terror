@@ -65,7 +65,7 @@ public class SelectMultipleInvestigators {
         quoteLabel.setFontScale(0.25f);
         quoteLabel.getStyle().fontColor = Color.valueOf("AFA990");
         quoteLabel.setAlignment(Align.topLeft);
-        skillButtonsTable = new SkillButtonsTable(1, 46f, 15f, 12f, false);
+        skillButtonsTable = new SkillButtonsTable(1, 56f, 16f, 11f, false);
 
         investigatorName = new Label(get("investigator.previewTitle"), new Label.LabelStyle(
                 CustomAssetManager.getBitmapFontNew(CustomAssetManager.NEW_FONT_SOURCE_SERIF_4),

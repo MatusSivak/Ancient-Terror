@@ -83,24 +83,30 @@ public class TheEntertainerInitListener extends AbstractInvestigatorInitListener
                 updateMap(eventData.getTokenAmountMap());
             } else {
                 askQuestion().subscribe(answer -> {
-                    updateMap(eventData.getTokenAmountMap());
+                    int remaining = updateMap(eventData.getTokenAmountMap());
+                    ServicePlatform.get().getService().hold();
+                    if (remaining == 0 && ServicePlatform.get().getInvestigators().getActiveInvestigator().getFocusTokens() < 2) {
+                        ServicePlatform.get().getTokenService().gainFocus();
+                    }
                     ServicePlatform.get().getService().convertTo(SpendData.class, () -> eventData);
-
+                    ServicePlatform.get().getService().release();
                 });
             }
         }
 
 
-        private void updateMap(Map<TokenType, Integer> tokenMap) {
+        private int updateMap(Map<TokenType, Integer> tokenMap) {
             Integer sanityRequired = tokenMap.get(TokenType.SANITY);
-            tokenMap.put(TokenType.SANITY, sanityRequired - 1);
+            int remaining = Math.max(0, sanityRequired - 1);
+            tokenMap.put(TokenType.SANITY, remaining);
+            return remaining;
         }
 
         private Single<Answer<Boolean, Object>> askQuestion() {
             Question<Boolean> question = new Question<>();
 
             question.setTitle("Spend 1 fewer Sanity as part of Spell effect");
-            question.setPortraitBeforeTitle(InvestigatorId.THE_ENTERTAINER);
+            question.setPortraitBeforeTitle(getActiveInvestigatorId());
             question.setOptions(Arrays.asList(
                     new Question.Option<>("OK", true)
             ));
@@ -127,8 +133,14 @@ public class TheEntertainerInitListener extends AbstractInvestigatorInitListener
                 return;
             }
             askQuestion().subscribe(answer -> {
-                eventData.setAmount(Math.max(0, eventData.getAmount()-1));
+                int remaining = Math.max(0, eventData.getAmount() - 1);
+                eventData.setAmount(remaining);
+                ServicePlatform.get().getService().hold();
+                if (remaining == 0 && ServicePlatform.get().getInvestigators().getActiveInvestigator().getFocusTokens() < 2) {
+                    ServicePlatform.get().getTokenService().gainFocus();
+                }
                 ServicePlatform.get().getService().convertTo(LoseTokenData.class, () -> eventData);
+                ServicePlatform.get().getService().release();
             });
         }
 
@@ -136,7 +148,7 @@ public class TheEntertainerInitListener extends AbstractInvestigatorInitListener
             Question<Boolean> question = new Question<>();
 
             question.setTitle("Lose 1 fewer Sanity as part of Spell effect");
-            question.setPortraitBeforeTitle(InvestigatorId.THE_ENTERTAINER);
+            question.setPortraitBeforeTitle(getActiveInvestigatorId());
             question.setOptions(Arrays.asList(
                     new Question.Option<>("OK", true)
             ));

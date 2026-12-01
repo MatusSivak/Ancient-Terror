@@ -7,6 +7,8 @@ import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
 import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 import sk.sivak.eldritchhorror.core.constants.location.LocationId;
 import sk.sivak.eldritchhorror.core.constants.location.LocationInfo;
+import sk.sivak.eldritchhorror.core.constants.location.PathType;
+import sk.sivak.eldritchhorror.core.constants.question.Question;
 import sk.sivak.eldritchhorror.core.eventlistener.ServicePlatform;
 import sk.sivak.eldritchhorror.core.eventlistener.action.AbstractActionPhaseAction;
 import sk.sivak.eldritchhorror.core.eventlistener.action.AbstractActionPhaseListener;
@@ -87,8 +89,24 @@ public class TheSailorActionListener extends AbstractActionPhaseListener<TheSail
             logger.info("Executing the sailor action...");
             ServicePlatform.get().getService().hold();
             ServicePlatform.get().getBasicActionService().moveSpaces(travelData, 1);
-            ServicePlatform.get().getBasicActionService().addFreeAction();
-            ServicePlatform.get().getGameService().justPerformAction();
+            Question<Boolean> question = new Question<>();
+            question.setTitle("Perform 1 additional action or gain 1 Ship Ticket?");
+            question.setPortraitBeforeTitle(getInvestigators().getActiveInvestigatorId());
+            question.setOptions(java.util.Arrays.asList(
+                    new Question.Option<>("Extra Action", true, 0x008000ff),
+                    new Question.Option<>("Ship Ticket", false, 0x004080ff)
+            ));
+            ServicePlatform.get().getGameService().ask(question).subscribe(answer -> {
+                ServicePlatform.get().getService().hold();
+                if (Boolean.TRUE.equals(answer.getResponseData())) {
+                    ServicePlatform.get().getBasicActionService().addFreeAction();
+                    ServicePlatform.get().getGameService().justPerformAction();
+                } else {
+                    ServicePlatform.get().getBasicActionService().gainTravelTicket(PathType.SHIP);
+                    ServicePlatform.get().getService().convertToNull();
+                }
+                ServicePlatform.get().getService().release();
+            });
             ServicePlatform.get().getService().release();
         }
     }

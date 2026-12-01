@@ -107,6 +107,9 @@ public class TheRookieCopActionListener extends AbstractActionPhaseListener<TheR
             LocationId currentLocationId = ServicePlatform.get().getInvestigators().getActiveInvestigator().getCurrentLocationId();
             ServicePlatform.get().getService().hold();
             ServicePlatform.get().getMonsterService().moveMonster(monsterInfo, currentLocationId);
+            if (ServicePlatform.get().getInvestigators().getActiveInvestigator().getFocusTokens() < 2) {
+                ServicePlatform.get().getTokenService().gainFocus();
+            }
             ServicePlatform.get().getService().convertToNull();
             ServicePlatform.get().getService().release();
         }

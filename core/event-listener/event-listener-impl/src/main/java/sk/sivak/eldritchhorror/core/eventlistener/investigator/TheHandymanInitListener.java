@@ -38,7 +38,7 @@ public class TheHandymanInitListener extends AbstractInvestigatorInitListener {
         getEventQueue().addBeforeEventListener(beforeRerollUsingFocus, BeforeAfterEvent.REROLL_USING_FOCUS);
 
         getService().hold();
-        getService().gainAssetFromDeck(InvestigatorId.THE_HANDYMAN, AssetId.BLUNDERBUSS);
+        getService().gainAssetFromDeck(InvestigatorId.THE_HANDYMAN, AssetId.LANTERN);
         getService().convertTo(Object.class, () -> eventData);
         getService().registerNewInvestigatorAction(getInvestigatorId());
         getService().release();
@@ -84,7 +84,7 @@ public class TheHandymanInitListener extends AbstractInvestigatorInitListener {
 
             Question<Boolean> question = new Question<>();
             question.setTitle("Reroll two dice with Focus?");
-            question.setPortraitBeforeTitle(InvestigatorId.THE_HANDYMAN);
+            question.setPortraitBeforeTitle(getAbilityOwnerId());
 
             wantsToUseSpecialAsked = true;
             eventData.setQuestion(question);
@@ -92,13 +92,16 @@ public class TheHandymanInitListener extends AbstractInvestigatorInitListener {
 
         private boolean isOnSpaceWithHandyman() {
             InvestigatorsRead investigators = ServicePlatform.get().getInvestigators();
-            InvestigatorRead theHandyman = investigators.getInvestigator(InvestigatorId.THE_HANDYMAN);
-            LocationId theHandymanLocation = theHandyman.getCurrentLocationId();
-            if (theHandymanLocation == null) {
+            LocationId activeInvestigatorLocation = investigators.getActiveInvestigator().getCurrentLocationId();
+            if (activeInvestigatorLocation == null) {
                 return false;
             }
-            LocationId activeInvestigatorLocation = investigators.getActiveInvestigator().getCurrentLocationId();
-            return theHandymanLocation == activeInvestigatorLocation;
+            for (InvestigatorRead owner : getAbilityOwners()) {
+                if (owner != null && owner.getCurrentLocationId() == activeInvestigatorLocation) {
+                    return true;
+                }
+            }
+            return false;
         }
 
         @Override

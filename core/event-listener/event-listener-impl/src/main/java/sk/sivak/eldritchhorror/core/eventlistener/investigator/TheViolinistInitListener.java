@@ -66,7 +66,7 @@ public class TheViolinistInitListener extends AbstractInvestigatorInitListener {
             Question<Object> question = new Question<>();
 
             question.setTitle("Gain one Clue and one Focus.");
-            question.setPortraitBeforeTitle(InvestigatorId.THE_VIOLINIST);
+            question.setPortraitBeforeTitle(getActiveInvestigatorId());
             question.setOptions(Question.Option.okOption);
             ServicePlatform.get().getGameService().ask(question).subscribe(answer -> onAnswer(eventData));
         }

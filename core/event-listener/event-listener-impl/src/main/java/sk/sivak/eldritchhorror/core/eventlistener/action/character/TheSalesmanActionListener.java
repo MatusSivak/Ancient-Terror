@@ -31,7 +31,7 @@ public class TheSalesmanActionListener extends AbstractActionPhaseListener<TheSa
             disabledReason = "No one to trade with.";
             return true;
         }
-        disabledReason = "No one has Item or Trinket possessions to trade.";
+        disabledReason = "No one has Items, Trinkets, or Tickets to trade.";
         return partners().isEmpty();
     }
     @Override protected boolean isNotRecommended() { return false; }
@@ -65,43 +65,57 @@ public class TheSalesmanActionListener extends AbstractActionPhaseListener<TheSa
         }
     }
 
+    private boolean hasTickets(InvestigatorId investigatorId) {
+        InvestigatorRead investigator = getInvestigators().getInvestigator(investigatorId);
+        return investigator != null && (investigator.getTrainTickets() > 0 || investigator.getShipTickets() > 0);
+    }
+
     private List<InvestigatorId> partners() {
+        InvestigatorId actorId = getInvestigators().getActiveInvestigatorId();
+        boolean actorHasTickets = hasTickets(actorId);
         List<InvestigatorId> result = new ArrayList<>();
         for (InvestigatorRead investigator : getInvestigators().getOnBoardInvestigators()) {
             InvestigatorId id = investigator.getInfo().getInvestigatorId();
-            if (id == InvestigatorId.THE_SALESMAN) continue;
-            List<CardInfo> source = tradeableCards(InvestigatorId.THE_SALESMAN);
+            if (id == actorId) continue;
+            List<CardInfo> source = tradeableCards(actorId);
             List<CardInfo> target = tradeableCards(id);
             filterOutCardsWithSameId(source, target);
-            if (!source.isEmpty() || !target.isEmpty()) result.add(id);
+            if (!source.isEmpty() || !target.isEmpty() || actorHasTickets || hasTickets(id)) result.add(id);
         }
         return result;
     }
 
-    private static TradeData.TokenTrading emptyTokens() {
+    private TradeData.TokenTrading ticketTokens(InvestigatorId investigatorId) {
+        InvestigatorRead investigator = getInvestigators().getInvestigator(investigatorId);
         TradeData.TokenTrading tokenTrading = new TradeData.TokenTrading();
-        tokenTrading.setBeforeTrade(new TradeData.Tokens());
+        TradeData.Tokens tokens = new TradeData.Tokens();
+        if (investigator != null) {
+            tokens.setTrainTickets(investigator.getTrainTickets());
+            tokens.setShipTickets(investigator.getShipTickets());
+        }
+        tokenTrading.setBeforeTrade(tokens);
         return tokenTrading;
     }
 
     protected class CharacterAction extends AbstractActionPhaseAction {
         @Override public void execute() {
+            InvestigatorId actorId = getInvestigators().getActiveInvestigatorId();
             InvestigatorRestriction restriction = new InvestigatorRestriction(true);
             restriction.addAllowedInvestigators(partners());
-            restriction.addDisabledInvestigator(InvestigatorId.THE_SALESMAN);
-            ServicePlatform.get().getInvestigatorService().selectInvestigator(restriction).subscribe(this::trade);
+            restriction.addDisabledInvestigator(actorId);
+            ServicePlatform.get().getInvestigatorService().selectInvestigator(restriction).subscribe(targetId -> trade(actorId, targetId));
         }
 
-        private void trade(InvestigatorId targetId) {
-            List<CardInfo> sourceCards = tradeableCards(InvestigatorId.THE_SALESMAN);
+        private void trade(InvestigatorId actorId, InvestigatorId targetId) {
+            List<CardInfo> sourceCards = tradeableCards(actorId);
             List<CardInfo> targetCards = tradeableCards(targetId);
             filterOutCardsWithSameId(sourceCards, targetCards);
             TradeData tradeData = new TradeData();
-            tradeData.setSourceInvestigatorId(InvestigatorId.THE_SALESMAN);
-            tradeData.setSourceTokenTrading(emptyTokens());
+            tradeData.setSourceInvestigatorId(actorId);
+            tradeData.setSourceTokenTrading(ticketTokens(actorId));
             tradeData.setSourceCards(sourceCards);
             tradeData.setTargetInvestigatorId(targetId);
-            tradeData.setTargetTokenTrading(emptyTokens());
+            tradeData.setTargetTokenTrading(ticketTokens(targetId));
             tradeData.setTargetCards(targetCards);
             ServicePlatform.get().getBasicActionService().psychicAction(tradeData);
         }

@@ -6,12 +6,14 @@ import sk.sivak.eldritchhorror.core.constants.action.ActionButtonData;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
 import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 import sk.sivak.eldritchhorror.core.constants.location.LocationId;
+import sk.sivak.eldritchhorror.core.constants.location.LocationInfo;
 import sk.sivak.eldritchhorror.core.constants.monster.MonsterInfo;
 import sk.sivak.eldritchhorror.core.eventlistener.ServicePlatform;
 import sk.sivak.eldritchhorror.core.eventlistener.action.AbstractActionPhaseAction;
 import sk.sivak.eldritchhorror.core.eventlistener.action.AbstractActionPhaseListener;
 import sk.sivak.eldritchhorror.core.eventtype.SelectMonsterData;
 
+import java.util.LinkedList;
 import java.util.List;
 
 /**
@@ -25,12 +27,31 @@ public class TheSoldierActionListener extends AbstractActionPhaseListener<TheSol
         name = "Attack\nMonster";
     }
 
+    private List<MonsterInfo> getTargetableMonsters() {
+        LocationId currentLocationId = getActiveInvestigator().getCurrentLocationId();
+        List<MonsterInfo> monsters = new LinkedList<>();
+        List<MonsterInfo> here = ServicePlatform.get().getMonsterCup().getMonstersAtLocation(currentLocationId);
+        if (here != null) {
+            monsters.addAll(here);
+        }
+        LocationInfo locationInfo = ServicePlatform.get().getLocationMap().getLocationInfo(currentLocationId);
+        if (locationInfo != null && locationInfo.getConnections() != null) {
+            for (LocationInfo.Connection connection : locationInfo.getConnections()) {
+                List<MonsterInfo> adjacent = ServicePlatform.get().getMonsterCup().getMonstersAtLocation(connection.getLocationId());
+                if (adjacent != null) {
+                    monsters.addAll(adjacent);
+                }
+            }
+        }
+        return monsters;
+    }
+
     @Override
     protected String getAdditionalInfo() {
         if (isDisabled()) {
             return null;
         }
-        List<MonsterInfo> monstersAtLocation = ServicePlatform.get().getMonsterCup().getMonstersAtLocation(getActiveInvestigator().getCurrentLocationId());
+        List<MonsterInfo> monstersAtLocation = getTargetableMonsters();
         StringBuilder sb = new StringBuilder();
         for (MonsterInfo monsterAtLocation : monstersAtLocation) {
             sb
@@ -61,9 +82,9 @@ public class TheSoldierActionListener extends AbstractActionPhaseListener<TheSol
 
     @Override
     protected boolean isDisabled() {
-        List<MonsterInfo> monstersAtLocation = ServicePlatform.get().getMonsterCup().getMonstersAtLocation(getActiveInvestigator().getCurrentLocationId());
+        List<MonsterInfo> monstersAtLocation = getTargetableMonsters();
         if (monstersAtLocation == null || monstersAtLocation.isEmpty()) {
-            disabledReason = "There are no Monsters here.";
+            disabledReason = "There are no Monsters here or adjacent.";
             return true;
         }
         return false;
@@ -94,8 +115,7 @@ public class TheSoldierActionListener extends AbstractActionPhaseListener<TheSol
         @Override
         public void execute() {
             logger.info("Executing soldier action...");
-            LocationId currentLocationId = getActiveInvestigator().getCurrentLocationId();
-            List<MonsterInfo> monstersAtLocation = ServicePlatform.get().getMonsterCup().getMonstersAtLocation(currentLocationId);
+            List<MonsterInfo> monstersAtLocation = getTargetableMonsters();
             SelectMonsterData selectMonsterData = new SelectMonsterData();
             selectMonsterData.setAvailableMonsters(monstersAtLocation);
             selectMonsterData.setHideText("Display Monsters?");

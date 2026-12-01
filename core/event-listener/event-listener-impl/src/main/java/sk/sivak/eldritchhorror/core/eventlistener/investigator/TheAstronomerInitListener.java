@@ -4,6 +4,7 @@ import sk.sivak.eldritchhorror.core.constants.artifact.ArtifactId;
 import sk.sivak.eldritchhorror.core.constants.asset.AssetId;
 import sk.sivak.eldritchhorror.core.constants.condition.ConditionId;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
+import sk.sivak.eldritchhorror.core.model.InvestigatorRead;
 import sk.sivak.eldritchhorror.core.constants.question.Answer;
 import sk.sivak.eldritchhorror.core.constants.question.Question;
 import sk.sivak.eldritchhorror.core.constants.spell.SpellId;
@@ -49,7 +50,7 @@ public class TheAstronomerInitListener extends AbstractInvestigatorInitListener 
         getEventQueue().addDirectEventListener(resetSpendSuppressionListener, DirectEvent.UPDATE_SCORE_USING_ASSETS);
 
         getService().hold();
-        getService().gainSpellFromDeck(getInvestigatorId(), SpellId.FEED_THE_MIND);
+        getService().gainSpellFromDeck(getInvestigatorId(), SpellId.CLAIRVOYANCE);
         getService().convertTo(InvestigatorId.class, () -> eventData);
         getService().registerNewInvestigatorAction(getInvestigatorId());
         getService().release();
@@ -95,7 +96,9 @@ public class TheAstronomerInitListener extends AbstractInvestigatorInitListener 
 
         @Override
         public void onNotify(Void eventData) {
-            ServicePlatform.get().getInvestigators().getInvestigator(InvestigatorId.THE_ASTRONOMER).setPassiveAbilityDisabled(false);
+            for (InvestigatorRead owner : getAbilityOwners()) {
+                owner.setPassiveAbilityDisabled(false);
+            }
         }
 
         @Override
@@ -117,10 +120,11 @@ public class TheAstronomerInitListener extends AbstractInvestigatorInitListener 
 
         private Runnable getEventAction(TestData testData) {
             return () -> {
-                if (ServicePlatform.get().getInvestigators().getInvestigator(InvestigatorId.THE_ASTRONOMER).isPassiveAbilityDisabled()) {
+                if (!isActiveInvestigatorWithAbility()) {
                     return;
                 }
-                if (!isActiveInvestigatorWithAbility()) {
+                InvestigatorRead active = ServicePlatform.get().getInvestigators().getActiveInvestigator();
+                if (active == null || active.isPassiveAbilityDisabled()) {
                     return;
                 }
                 if (testData.hasReachedMinScoreToEndTest()) {
@@ -134,12 +138,12 @@ public class TheAstronomerInitListener extends AbstractInvestigatorInitListener 
                     if (spendData.hasEnough()) {
                         Question<Boolean> question = new Question<>();
                         question.setTitle("Reroll using Sanity instead of Clue? (Once per round)");
-                        question.setPortraitBeforeTitle(InvestigatorId.THE_ASTRONOMER);
+                        question.setPortraitBeforeTitle(active.getInfo().getInvestigatorId());
                         question.setOptions(Arrays.asList(
                                 new Question.Option<>("No", false, 0x800000ff),
                                 new Question.Option<>("Yes", true, 0x008000ff)
                         ));
-                        ServicePlatform.get().getGameService().ask(question).subscribe(answer -> onAnswer(answer, testData));
+                        ServicePlatform.get().getGameService().ask(question).subscribe(answer -> onAnswer(answer, testData, active));
                     } else {
                         ServicePlatform.get().getService().convertTo(TestData.class, () -> testData);
                     }
@@ -148,7 +152,7 @@ public class TheAstronomerInitListener extends AbstractInvestigatorInitListener 
         }
 
 
-        private void onAnswer(Answer<Boolean, Object> answer, TestData testData) {
+        private void onAnswer(Answer<Boolean, Object> answer, TestData testData, InvestigatorRead active) {
             if (answer.getResponseData()) {
                 ServicePlatform.get().getTokenService().spend(0,0,0,1).subscribe(spendData -> {
                     if (spendData.hasEnough()) {
@@ -157,7 +161,7 @@ public class TheAstronomerInitListener extends AbstractInvestigatorInitListener 
                         ServicePlatform.get().getTestService().findCountRerollDice(CountRerollDiceData.CountRerollDiceType.CLUE, testData);
                         ServicePlatform.get().getTestService().rerollDice();
                         ServicePlatform.get().getService().convertTo(TestData.class, () -> testData);
-                        ServicePlatform.get().getInvestigators().getInvestigator(InvestigatorId.THE_ASTRONOMER).setPassiveAbilityDisabled(true);
+                        active.setPassiveAbilityDisabled(true);
                         ServicePlatform.get().getService().release();
                     } else {
                         ServicePlatform.get().getService().convertTo(TestData.class, () -> testData);
@@ -188,10 +192,11 @@ public class TheAstronomerInitListener extends AbstractInvestigatorInitListener 
 
         private Runnable getEventAction(SpendData input) {
             return () -> {
-                if (ServicePlatform.get().getInvestigators().getInvestigator(InvestigatorId.THE_ASTRONOMER).isPassiveAbilityDisabled()) {
+                if (!isActiveInvestigatorWithAbility()) {
                     return;
                 }
-                if (!isActiveInvestigatorWithAbility()) {
+                InvestigatorRead active = ServicePlatform.get().getInvestigators().getActiveInvestigator();
+                if (active == null || active.isPassiveAbilityDisabled()) {
                     return;
                 }
                 Integer cluesRequired = input.getTokenAmountMap().get(TokenType.CLUE);
@@ -205,7 +210,7 @@ public class TheAstronomerInitListener extends AbstractInvestigatorInitListener 
                 if (input.isSilent()) {
                     onSilent(input, cluesRequired);
                 } else {
-                    onLoud(input, cluesRequired);
+                    onLoud(input, cluesRequired, active);
                 }
 
             };
@@ -217,25 +222,25 @@ public class TheAstronomerInitListener extends AbstractInvestigatorInitListener 
             input.getTokenAmountMap().put(TokenType.SANITY, sanityRequired +1);
         }
 
-        private void onLoud(SpendData input, Integer cluesRequired) {
+        private void onLoud(SpendData input, Integer cluesRequired, InvestigatorRead active) {
             Question<Boolean> question = new Question<>();
             question.setTitle("Spend 1 Sanity in place of spending 1 Clue?");
-            question.setPortraitBeforeTitle(InvestigatorId.THE_ASTRONOMER);
+            question.setPortraitBeforeTitle(active.getInfo().getInvestigatorId());
             question.setOptions(Arrays.asList(
                     new Question.Option<>("No", false, 0x800000ff),
                     new Question.Option<>("Yes", true, 0x008000ff)
             ));
-            ServicePlatform.get().getGameService().ask(question).subscribe(answer -> onAnswer(answer, input, cluesRequired));
+            ServicePlatform.get().getGameService().ask(question).subscribe(answer -> onAnswer(answer, input, cluesRequired, active));
         }
 
-        private void onAnswer(Answer<Boolean, Object> answer, SpendData input, Integer cluesRequired) {
+        private void onAnswer(Answer<Boolean, Object> answer, SpendData input, Integer cluesRequired, InvestigatorRead active) {
             ServicePlatform.get().getService().hold();
             if (answer.getResponseData()) {
                 Integer sanityRequired = input.getTokenAmountMap().get(TokenType.SANITY);
                 input.getTokenAmountMap().put(TokenType.CLUE, cluesRequired-1);
                 input.getTokenAmountMap().put(TokenType.SANITY, sanityRequired+1);
-                ServicePlatform.get().getInvestigators().getInvestigator(InvestigatorId.THE_ASTRONOMER).setPassiveAbilityDisabled(true);
-                input.addPostRevertAction(() -> ServicePlatform.get().getInvestigators().getInvestigator(InvestigatorId.THE_ASTRONOMER).setPassiveAbilityDisabled(false));
+                active.setPassiveAbilityDisabled(true);
+                input.addPostRevertAction(() -> active.setPassiveAbilityDisabled(false));
             }
             ServicePlatform.get().getGameService().convertTo(SpendData.class, () -> input);
             ServicePlatform.get().getService().release();

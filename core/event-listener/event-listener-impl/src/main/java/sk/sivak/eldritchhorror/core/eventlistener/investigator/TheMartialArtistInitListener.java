@@ -71,11 +71,11 @@ public class TheMartialArtistInitListener extends AbstractInvestigatorInitListen
             if (!isActiveInvestigatorWithAbility()) {
                 return;
             }
-            InvestigatorRead investigator = ServicePlatform.get().getInvestigators().getInvestigator(InvestigatorId.THE_MARTIAL_ARTIST);
-            if (investigator.getStatBonus(eventData) == 2) {
+            InvestigatorRead investigator = ServicePlatform.get().getInvestigators().getActiveInvestigator();
+            if (investigator == null || investigator.getStatBonus(eventData) == 2) {
                 return;
             }
-            askQuestion().subscribe(answer -> {
+            askQuestion(investigator.getInfo().getInvestigatorId()).subscribe(answer -> {
                 if (Boolean.TRUE.equals(answer.getResponseData())) {
                     ServicePlatform.get().getService().hold();
                     ServicePlatform.get().getService().addEventCommand(in -> {enabled = false;});
@@ -88,10 +88,10 @@ public class TheMartialArtistInitListener extends AbstractInvestigatorInitListen
             });
         }
 
-        private Single<Answer<Boolean, Object>> askQuestion() {
+        private Single<Answer<Boolean, Object>> askQuestion(InvestigatorId ownerId) {
             Question<Boolean> question = new Question<>();
             question.setTitle("Improve same skill again?");
-            question.setPortraitBeforeTitle(InvestigatorId.THE_MARTIAL_ARTIST);
+            question.setPortraitBeforeTitle(ownerId);
             question.setOptions(Arrays.asList(
                     new Question.Option<>("No", false, 0x800000ff),
                     new Question.Option<>("Yes", true, 0x008000ff)

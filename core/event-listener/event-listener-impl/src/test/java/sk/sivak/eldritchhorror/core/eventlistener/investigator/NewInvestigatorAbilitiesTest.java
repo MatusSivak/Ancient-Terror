@@ -95,8 +95,8 @@ public class NewInvestigatorAbilitiesTest {
                 if(deferNotice)return Single.<Answer<Object,Object>>create(subscriber -> pendingNotice=subscriber);
                 if(question.getTitle().startsWith("Edmund:"))answer.setResponseData(PathType.TRAIN);
                 else if(question.getTitle().startsWith("Use Ada"))answer.setResponseData(accept);
-                else if(question.getTitle().startsWith("Discard a Madness") && finishMadness)answer.setResponseData(null);
-                else if(question.getTitle().startsWith("Discard a Madness") && conditions.hasTrait(InvestigatorId.THE_NUN,ConditionTrait.MADNESS))
+                else if(question.getTitle().startsWith("Discard Madness") && finishMadness)answer.setResponseData(null);
+                else if(question.getTitle().startsWith("Discard Madness") && conditions.hasTrait(InvestigatorId.THE_NUN,ConditionTrait.MADNESS))
                     answer.setResponseData(InvestigatorId.THE_NUN);
                 else answer.setResponseData(question.getOptions().get(0).getValue());
                 return Single.just(answer);

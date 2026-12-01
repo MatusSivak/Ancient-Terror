@@ -47,7 +47,8 @@ public class TheRookieCopInitListener extends AbstractInvestigatorInitListener {
         getEventQueue().addBeforeEventListener(hideCombatEncountersListener, BeforeAfterEvent.DISABLE_EPIC_COMBAT_ENCOUNTERS);
 
         getService().hold();
-        getService().gainAssetFromDeck(getInvestigatorId(), AssetId.CARBINE_RIFLE);
+        getService().gainAssetFromDeck(getInvestigatorId(), AssetId.DOT_38_REVOLVER);
+        getService().gainAssetFromDeck(getInvestigatorId(), AssetId.POLICE_LEDGER);
         getService().convertFromTo(GainAssetFromDeckData.class, InvestigatorId.class, (in) -> eventData);
         getService().registerNewInvestigatorAction(getInvestigatorId());
         getService().release();
@@ -117,19 +118,23 @@ public class TheRookieCopInitListener extends AbstractInvestigatorInitListener {
                 if (ServicePlatform.get().getPerformedEncounters().hasEncounteredAnything(activeInvestigator.getInfo().getInvestigatorId())) {
                     return;
                 }
-                if (activeInvestigator.getInfo().getInvestigatorId() == InvestigatorId.THE_ROOKIE_COP) {
-                    return;
+                InvestigatorId activeId = activeInvestigator.getInfo().getInvestigatorId();
+                InvestigatorRead protector = null;
+                for (InvestigatorRead owner : getAbilityOwners()) {
+                    if (owner != null && owner.getInfo().getInvestigatorId() != activeId
+                            && owner.getCurrentLocationId() == activeInvestigator.getCurrentLocationId()) {
+                        protector = owner;
+                        break;
+                    }
                 }
-
-                LocationId rookieCopLocation = ServicePlatform.get().getInvestigators().getInvestigator(InvestigatorId.THE_ROOKIE_COP).getCurrentLocationId();
-                if (activeInvestigator.getCurrentLocationId() != rookieCopLocation) {
+                if (protector == null) {
                     return;
                 }
 
                 Question<Boolean> question = new Question<>();
                 question.setOptions(Question.Option.noYesOptions);
                 question.setTitle("Ignore Monsters?");
-                question.setPortraitBeforeTitle(InvestigatorId.THE_ROOKIE_COP);
+                question.setPortraitBeforeTitle(protector.getInfo().getInvestigatorId());
                 ServicePlatform.get().getGameService().ask(question).subscribe(answer -> withAnswer(answer, input));
             };
         }

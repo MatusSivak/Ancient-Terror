@@ -78,7 +78,7 @@ public class TheSoldierInitListener extends AbstractInvestigatorInitListener {
 
             Question<Boolean> question = new Question<>();
             question.setTitle("You cannot become Detained");
-            question.setPortraitBeforeTitle(InvestigatorId.THE_SOLDIER);
+            question.setPortraitBeforeTitle(getActiveInvestigatorId());
             question.setOptions(Collections.singletonList(
                     new Question.Option<>("OK", false)
             ));
@@ -105,12 +105,12 @@ public class TheSoldierInitListener extends AbstractInvestigatorInitListener {
             if (!eventData.isForced()) {
                 return;
             }
-            if (eventData.getInvestigatorId() != InvestigatorId.THE_SOLDIER) {
+            if (!hasAbilitySkill(eventData.getInvestigatorId())) {
                 return;
             }
             Question<Boolean> question = new Question<>();
             question.setTitle("You cannot become Delayed");
-            question.setPortraitBeforeTitle(InvestigatorId.THE_SOLDIER);
+            question.setPortraitBeforeTitle(eventData.getInvestigatorId());
             question.setOptions(Collections.singletonList(
                     new Question.Option<>("OK", false)
             ));
