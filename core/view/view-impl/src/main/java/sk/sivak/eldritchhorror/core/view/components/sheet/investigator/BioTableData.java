@@ -6,6 +6,7 @@ import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
 public class BioTableData {
     private InvestigatorId investigatorId;
     private String name;
+    private String quote;
     private String backgroundBio;
 
     private BioTableData() {
@@ -17,6 +18,10 @@ public class BioTableData {
 
     public String getName() {
         return name;
+    }
+
+    public String getQuote() {
+        return quote;
     }
 
     public String getBackgroundBio() {
@@ -47,6 +52,7 @@ public class BioTableData {
         public Builder fromInvestigatorBasics(InvestigatorBasics investigatorBasics) {
             data.investigatorId = investigatorBasics.getInvestigatorId();
             data.name = investigatorBasics.getInvestigatorName();
+            data.quote = investigatorBasics.getQuote();
             data.backgroundBio = investigatorBasics.getBio();
             return this;
         }

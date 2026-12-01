@@ -294,7 +294,7 @@ public class PassportTable extends Table {
         pad(0, 35, 50, 0);
 
         BackgroundBioTable backgroundBioTable = new BackgroundBioTable();
-        backgroundBioTable.init(bioTableData.getName(), bioTableData.getBackgroundBio());
+        backgroundBioTable.init(bioTableData.getName(), bioTableData.getQuote(), bioTableData.getBackgroundBio());
         backgroundBioTable.setOnBackgroundClick(this::onClickOutsideCard);
         add(backgroundBioTable).width(700).height(400);
 

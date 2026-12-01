@@ -258,6 +258,7 @@ public class GameControllerImpl implements GameController {
         investigatorBasics.setSkills(investigator.getSkills());
         investigatorBasics.setLostInTimeAndSpace(investigator.isLostInTimeAndSpace());
         investigatorBasics.setDelayed(investigator.isDelayed());
+        investigatorBasics.setQuote(investigator.getInfo().getQuote());
         investigatorBasics.setBio(investigator.getInfo().getBio());
         fillBaseAndBonusStats(investigator, investigatorBasics);
         for (int i = 0; i < investigator.getTrainTickets(); i++) {

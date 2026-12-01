@@ -17,6 +17,7 @@ import static sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager.
 
 public class BackgroundBioTable extends VisTable {
     private final Label name;
+    private final Label quote;
     private final Label biography;
     private final ScrollPane scrollPane;
     private Action0 onBackgroundClick;
@@ -35,6 +36,12 @@ public class BackgroundBioTable extends VisTable {
         divider.setColor(Color.valueOf("8E7953"));
         add(divider).growX().height(1).padBottom(16).row();
 
+        quote = new Label("", new Label.LabelStyle(
+                getBitmapFontNew(NEW_FONT_SOURCE_SERIF_4, 40), Color.valueOf("5B4A2E")));
+        quote.setWrap(true);
+        quote.setAlignment(Align.topLeft);
+        quote.setFontScale(0.45f);
+
         biography = new Label("", new Label.LabelStyle(
                 getBitmapFontNew(NEW_FONT_SOURCE_SERIF_4, 40), Color.valueOf("292B23")));
         biography.setWrap(true);
@@ -42,6 +49,7 @@ public class BackgroundBioTable extends VisTable {
         biography.setFontScale(0.46f);
         Table text = new Table();
         text.top().left();
+        text.add(quote).growX().padRight(14).padBottom(14).row();
         text.add(biography).growX().padRight(14);
 
         ScrollPane.ScrollPaneStyle scrollStyle = new ScrollPane.ScrollPaneStyle();
@@ -60,7 +68,15 @@ public class BackgroundBioTable extends VisTable {
     }
 
     public void init(String investigatorName, String bioBackground) {
+        init(investigatorName, null, bioBackground);
+    }
+
+    public void init(String investigatorName, String quoteText, String bioBackground) {
         name.setText(investigatorName == null ? "" : investigatorName);
+        String cleanedQuote = quoteText == null ? "" : quoteText
+                .replace("\r\n", "\n").replaceAll("\\s*\\n\\s*", " ").trim();
+        quote.setText(cleanedQuote.isEmpty() ? "" : "\"" + cleanedQuote + "\"");
+        quote.setVisible(!cleanedQuote.isEmpty());
         // Reflow legacy line breaks while keeping intentional paragraph breaks.
         biography.setText(bioBackground == null ? "" : bioBackground
                 .replace("\r\n", "\n").replaceAll("(?<!\\n)\\n(?!\\n)", " ").trim());

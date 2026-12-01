@@ -33,6 +33,7 @@ public class InvestigatorBasicsImpl implements InvestigatorBasics {
     private Map<Stat, Integer> statBonusMap = new HashMap<>();
     private String actionText;
     private String abilityText;
+    private String quote;
     private String bio;
     private boolean lostInTimeAndSpace;
     private boolean delayed;
@@ -107,7 +108,11 @@ public class InvestigatorBasicsImpl implements InvestigatorBasics {
 
     @Override
     public String getQuote() {
-        return null;
+        return quote;
+    }
+
+    public void setQuote(String quote) {
+        this.quote = quote;
     }
 
     @Override
