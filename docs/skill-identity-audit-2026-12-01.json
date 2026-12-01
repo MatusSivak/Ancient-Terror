@@ -1,0 +1,788 @@
+{
+  "date": "2026-12-01",
+  "generator": "Built-in image_gen",
+  "purpose": "Compare all 60 skill images with the canonical portrait of the investigator who starts with the skill; replace mismatches.",
+  "commonEditPrompt": "Use case: identity-preserve. Image 1 is the skill-card artwork to EDIT. Image 2 is the canonical investigator PORTRAIT, the sole authority for the main character's identity. Correct Image 1 so its leading investigator is recognizably the SAME person as Image 2: reproduce facial structure, apparent age, skin tone, hairstyle and hair color, facial hair, body build and signature clothing/colors. Do not retain the wrong face from Image 1. Preserve the skill's action, poses, objects, environment and cinematic photographic style of Image 1; keep unrelated companions intact. Render the portrait character naturally in the scene's lighting and perspective, not as a pasted portrait. Keep the wide 700:340 landscape composition and realistic photographic detail, no brush texture. No card frame, no arched portrait mask, no green or transparent margins, no text, no labels. ",
+  "identityDescriptors": {
+    "THE_BOUNTY_HUNTER": [
+      "Lead interrogator on the left / lone bounty hunter",
+      "Lean mature clean-shaven man with weathered tan skin, angular long face, silver-gray straight hair tied back, slate-blue wide-brim hat and matching long coat, cream neck scarf, leather gun belt."
+    ],
+    "THE_SPY": [
+      "Female spy on the left / woman examining evidence",
+      "Fair-skinned adult woman with sleek dark bob, sharply defined brows, burgundy cloche hat and scarf, cream trench coat."
+    ],
+    "THE_SAILOR": [
+      "Main sailor pulling rigging / holding the helm",
+      "Stout broad-shouldered middle-aged man with full thick ginger beard, navy knit cap, navy peacoat, cream cable-knit sweater."
+    ],
+    "THE_ASTRONOMER": [
+      "Astronomer on the left / leaning over chart",
+      "Elderly slender balding man with white side hair, round spectacles, pale blue shirt, purple patterned waistcoat and dark bow tie."
+    ],
+    "THE_ENTERTAINER": [
+      "Main performer onstage / central spellcaster",
+      "Adult Black woman with short curled dark hair, magenta fringed 1920s evening gown, earrings, confident expressive face. She is a singer, not a male magician."
+    ],
+    "THE_SOLDIER": [
+      "Attacking soldier on left / soldier breaking through door",
+      "Clean-shaven athletic adult man, squared jaw, short neatly cropped dark hair, olive military shirt with rolled sleeves and webbing straps; no moustache or messy curls."
+    ],
+    "THE_REDEEMED_CULTIST": [
+      "Former cultist commanding on left / face in close-up",
+      "Adult woman with dark pinned-up curly hair, pale-to-olive complexion, angular face, rust-red long coat over cream blouse and dark skirt; no moustache."
+    ],
+    "THE_EX_CONVICT": [
+      "Ex-convict on left at the exchange / man throwing dice",
+      "Large muscular bald man with full reddish-brown beard, weathered freckled arms, gray rolled-sleeve shirt, suspenders and high-waisted blue trousers."
+    ],
+    "THE_EXPEDITION_LEADER": [
+      "Leader on left shaking hands / pointing leader",
+      "Middle-aged man with dark graying hair and prominent thick moustache but no full beard, cream rolled-sleeve shirt, brown expedition waistcoat, mustard neck scarf, khaki trousers. No hat."
+    ],
+    "THE_MUSICIAN": [
+      "Trumpet player",
+      "Slender older Black man with short gray curly hair and small gray moustache, narrow face, teal double-breasted suit, cream open-neck shirt and coral pocket square. No tie."
+    ],
+    "THE_POLITICIAN": [
+      "Suited politician issuing orders / handing supplies",
+      "Heavyset older middle-aged clean-shaven man, broad round face, side-parted reddish-brown hair graying at temples, vivid navy pinstripe three-piece suit, cream tie and gold watch chain."
+    ],
+    "THE_PSYCHIC": [
+      "Main female psychic",
+      "Fair adult woman with straight platinum-blonde chin-length bob and blunt bangs, lavender satin blouse with long pearl necklaces and plum skirt."
+    ],
+    "THE_MARTIAL_ARTIST": [
+      "Martial artist",
+      "Adult East Asian woman, narrow angular face, black hair in a high tidy bun, red fitted Chinese jacket over cream tunic, dark sash and loose dark trousers."
+    ],
+    "THE_ROOKIE_COP": [
+      "Police officer",
+      "Young adult clean-shaven fair man with youthful narrow face, short curly sandy-blond hair, navy high-collared uniform, brass buttons and star badge. Show his blond hair clearly, no dark-haired middle-aged replacement."
+    ],
+    "THE_ACTRESS": [
+      "Actress at mirror / actress helping companion",
+      "Adult Black woman with warm brown complexion, sleek short dark finger waves, long elegant face, gold satin evening gown, turquoise-blue peacock feather stole, white long gloves and blue dangling earrings."
+    ],
+    "THE_BOOTLEGGER": [
+      "Main bootlegger man helping traveler",
+      "Stocky heavyset adult man with round jovial face, neatly combed dark hair, thick dark sideburns, clean upper lip, mustard-yellow rolled-sleeve shirt, green suspenders and checked gray trousers. No flat cap or brown coat."
+    ],
+    "THE_HANDYMAN": [
+      "Main craftsman",
+      "Stocky middle-aged Black man with warm brown skin, friendly round face and thick dark moustache, red work cap, bright blue work shirt and ochre leather tool apron."
+    ],
+    "THE_VIOLINIST": [
+      "Female violinist",
+      "Fair adult woman with distinctive tightly curled bright copper-red hair pinned up, fine narrow face, dark royal-blue satin gown with lace sleeves. No brunette bob or hat."
+    ],
+    "THE_WAITRESS": [
+      "Waitress",
+      "Adult woman with warm fair skin, softly curled light-brown hair, round friendly face, mint-green short-sleeve waitress uniform with white collar and white apron."
+    ],
+    "THE_PRIEST": [
+      "Priest on left / kneeling priest",
+      "Clean-shaven adult man with medium olive complexion, dark wavy side-parted hair, long angular face, plain black cassock with white clerical collar and small cross. No beard or gray hair."
+    ],
+    "THE_NUN": [
+      "Nun on left / praying nun",
+      "Young adult fair-skinned woman with smooth youthful oval face, simple traditional black habit, fitted white wimple fully covering hair, plain cross. No glasses, no exposed brown hair, no aged face."
+    ],
+    "THE_EXPLORER": [
+      "Main explorer woman",
+      "Adult fair woman with wavy ginger-auburn hair loosely tied back, light freckles, khaki rolled-sleeve expedition shirt and trousers, brown leather cross-body satchel, no hat."
+    ],
+    "THE_REPORTER": [
+      "Reporter on left / reaching for clue",
+      "Lean adult clean-shaven man with long angular face, dark slicked-back hair, rumpled slate-blue raincoat, cream shirt, loosened dark red tie, camera strap. No female reporter or hat."
+    ],
+    "THE_PROFESSOR": [
+      "Elderly professor on right / at desk",
+      "Very heavyset elderly man, bald crown with sparse white hair only at sides, round wire spectacles, bushy white eyebrows, white moustache and short squared white beard, burgundy velvet jacket and black waistcoat."
+    ],
+    "THE_DILETTANTE": [
+      "Socialite woman",
+      "Slender adult woman with a long angular fair face, straight jet-black chin-length blunt bob, tailored cobalt-blue traveling coat and simple matching cloche hat, cream blouse. No curled bob, fur, pearls or ornate feather hat."
+    ],
+    "THE_SALESMAN": [
+      "Salesman on left, not recipient/vendor",
+      "Thin older man with a long narrow face and prominent ears, receding sandy hair combed over, thin sandy moustache, no glasses, mustard-tan two-piece suit with white shirt and green tie, battered dark sample case. No fedora."
+    ],
+    "THE_DOCTOR": [
+      "Female physician, leave patient unchanged",
+      "Adult woman with angular olive face, dark glossy hair in a neat short waved bob, white physician coat over burgundy waistcoat and black high-collar blouse, brooch and stethoscope."
+    ]
+  },
+  "artwork": [
+    {
+      "id": "THE_BOUNTY_HUNTER_ACTION",
+      "name": "Interrogation",
+      "investigator": "THE_BOUNTY_HUNTER",
+      "identityReference": "assets/investigator/THE_BOUNTY_HUNTER.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_BOUNTY_HUNTER_ACTION.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-0b0228b7-91cc-41a8-a565-2577faa0186d.png",
+      "bytes": 56741,
+      "sha256": "BD989338DB6228E101C9A09D5E299605299C68BCEDD96FD77908480BFA96D8B7"
+    },
+    {
+      "id": "THE_BOUNTY_HUNTER_ABILITY",
+      "name": "Cold-Blooded",
+      "investigator": "THE_BOUNTY_HUNTER",
+      "identityReference": "assets/investigator/THE_BOUNTY_HUNTER.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_BOUNTY_HUNTER_ABILITY.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-595d48b0-a0ac-47a7-8d0c-2808efd3f179.png",
+      "bytes": 56018,
+      "sha256": "DAE9245B32DBFCEB90ABE997B0AF57136E15DA03B366633268D1A599DDFFF061"
+    },
+    {
+      "id": "THE_SPY_ACTION",
+      "name": "Meet Informant",
+      "investigator": "THE_SPY",
+      "identityReference": "assets/investigator/THE_SPY.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_SPY_ACTION.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-91a520f9-6480-4a79-b283-a849d1c13258.png",
+      "bytes": 55765,
+      "sha256": "8B50469A4EC055C6179EC80E4DBF1BF33623722FDD5160A3F2053A04FBA6FF5C"
+    },
+    {
+      "id": "THE_SPY_ABILITY",
+      "name": "Connect the Dots",
+      "investigator": "THE_SPY",
+      "identityReference": "assets/investigator/THE_SPY.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_SPY_ABILITY.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-cd23fb2f-3901-4743-a1d6-6b343059973d.png",
+      "bytes": 69626,
+      "sha256": "A44BA49A9CB9614956F15ACF2EDEFD644C7C15FCA40E2908C9E72902FE74C4F6"
+    },
+    {
+      "id": "THE_SAILOR_ACTION",
+      "name": "Hoist the Sails",
+      "investigator": "THE_SAILOR",
+      "identityReference": "assets/investigator/THE_SAILOR.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_SAILOR_ACTION.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-a7be996d-c69c-4f1b-89df-66e950683038.png",
+      "bytes": 77337,
+      "sha256": "38A807F6E792D97D944EF8FCCB730A937CFE1296101170F72DD2B899EB26E280"
+    },
+    {
+      "id": "THE_SAILOR_ABILITY",
+      "name": "Steady the Helm",
+      "investigator": "THE_SAILOR",
+      "identityReference": "assets/investigator/THE_SAILOR.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_SAILOR_ABILITY.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-47a2eed2-e593-44e8-9ba2-396e207581da.png",
+      "bytes": 70398,
+      "sha256": "0F83645B7DF83CC86FCEF6556AA5A2F7F8AAE5B29E287AE4FEFF5E2D5532C89B"
+    },
+    {
+      "id": "THE_ASTRONOMER_ACTION",
+      "name": "Banishment",
+      "investigator": "THE_ASTRONOMER",
+      "identityReference": "assets/investigator/THE_ASTRONOMER.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_ASTRONOMER_ACTION.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-22c13f15-00f6-412d-86ab-5ae6a331d7a9.png",
+      "bytes": 69584,
+      "sha256": "7AB9622BC4FEF4A98A899A6E35A4FC4ED3F0125F51A14089BD38B91E93110A1D"
+    },
+    {
+      "id": "THE_ASTRONOMER_ABILITY",
+      "name": "Maddening Insight",
+      "investigator": "THE_ASTRONOMER",
+      "identityReference": "assets/investigator/THE_ASTRONOMER.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_ASTRONOMER_ABILITY.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-e04f23cd-2361-43e2-8331-47697731354e.png",
+      "bytes": 68493,
+      "sha256": "51BDE778E12056ECFA03369BB62B796ADC866FD9EAB068E44222C73E88C9296D"
+    },
+    {
+      "id": "THE_ENTERTAINER_ACTION",
+      "name": "Encore",
+      "investigator": "THE_ENTERTAINER",
+      "identityReference": "assets/investigator/THE_ENTERTAINER.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_ENTERTAINER_ACTION.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-e2cbef22-f127-4bcd-8816-1f11b1ed2e91.png",
+      "bytes": 48294,
+      "sha256": "41D0F91C5F54E123823ECF79BC572AF0B79E9BC1D88401B969DD3D404E4A7436"
+    },
+    {
+      "id": "THE_ENTERTAINER_ABILITY",
+      "name": "Mental Fortitude",
+      "investigator": "THE_ENTERTAINER",
+      "identityReference": "assets/investigator/THE_ENTERTAINER.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_ENTERTAINER_ABILITY.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-5b05a930-ae0e-4c44-9537-6c605f00e6b7.png",
+      "bytes": 59029,
+      "sha256": "1E0597A79AD8C6508CB4A114E0CDB786B1DB7A96D716D59428A6884965A06B27"
+    },
+    {
+      "id": "THE_SOLDIER_ACTION",
+      "name": "Reckless Strike",
+      "investigator": "THE_SOLDIER",
+      "identityReference": "assets/investigator/THE_SOLDIER.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_SOLDIER_ACTION.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-60879041-5b2d-4228-80b0-705e080b63ff.png",
+      "bytes": 60864,
+      "sha256": "3B1B42DDEA329D57FF5386C453AA8C6CC2ACA9A5003CECA32F510E8D5BD8771B"
+    },
+    {
+      "id": "THE_SOLDIER_ABILITY",
+      "name": "Break Free",
+      "investigator": "THE_SOLDIER",
+      "identityReference": "assets/investigator/THE_SOLDIER.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_SOLDIER_ABILITY.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-a0ae5745-c533-4fda-8273-dff9bfa49ff8.png",
+      "bytes": 66150,
+      "sha256": "C829F9AEB47D9C4550C42304AD3EF970B1038CC28C447D4EFBC929755EC9D5E7"
+    },
+    {
+      "id": "THE_REDEEMED_CULTIST_ACTION",
+      "name": "Command Cultist",
+      "investigator": "THE_REDEEMED_CULTIST",
+      "identityReference": "assets/investigator/THE_REDEEMED_CULTIST.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_REDEEMED_CULTIST_ACTION.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-b04e520b-706d-43c0-9780-a1345c470372.png",
+      "bytes": 57656,
+      "sha256": "C3103F5076F8CD4FC2AC676247CCF5763CFBEF321CA1124903E3F0A110EF3122"
+    },
+    {
+      "id": "THE_REDEEMED_CULTIST_ABILITY",
+      "name": "Fearless Gaze",
+      "investigator": "THE_REDEEMED_CULTIST",
+      "identityReference": "assets/investigator/THE_REDEEMED_CULTIST.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_REDEEMED_CULTIST_ABILITY.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-9563ce3f-341e-41e0-b09b-eda231d6fb84.png",
+      "bytes": 38041,
+      "sha256": "6B31A0A43D4B98488BDD9FFBBBCA5BEE691B8BCF1811FBC6A052A84FAC329878"
+    },
+    {
+      "id": "THE_EX_CONVICT_ACTION",
+      "name": "Black Market Swap",
+      "investigator": "THE_EX_CONVICT",
+      "identityReference": "assets/investigator/THE_EX_CONVICT.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_EX_CONVICT_ACTION.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-cf4ddf6c-753d-484a-9046-0ed04ce1b993.png",
+      "bytes": 57473,
+      "sha256": "C4827478EDBF57267E4A704AC048209B714FB160D892D2F92B20E08DBC003F7E"
+    },
+    {
+      "id": "THE_EX_CONVICT_ABILITY",
+      "name": "Loaded Dice",
+      "investigator": "THE_EX_CONVICT",
+      "identityReference": "assets/investigator/THE_EX_CONVICT.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_EX_CONVICT_ABILITY.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-9b42fd9f-23c8-4439-9b6e-cb97ae3cde17.png",
+      "bytes": 59330,
+      "sha256": "560A0273BC68299F82BBF6BC66A22FA3F867C04F03666FE90C96899AA1E8E0AB"
+    },
+    {
+      "id": "THE_EXPEDITION_LEADER_ACTION",
+      "name": "Recruit Ally",
+      "investigator": "THE_EXPEDITION_LEADER",
+      "identityReference": "assets/investigator/THE_EXPEDITION_LEADER.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_EXPEDITION_LEADER_ACTION.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-63c3d80b-2c25-40a9-9763-26c70db66a72.png",
+      "bytes": 71795,
+      "sha256": "C4D751588C2DD06CBF804094CBA3911760AC1A63994C2A0FC7631DCF51E8FE37"
+    },
+    {
+      "id": "THE_EXPEDITION_LEADER_ABILITY",
+      "name": "Wilderness Guide",
+      "investigator": "THE_EXPEDITION_LEADER",
+      "identityReference": "assets/investigator/THE_EXPEDITION_LEADER.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_EXPEDITION_LEADER_ABILITY.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-44ddafde-bf67-411f-aa87-3b0944687ac4.png",
+      "bytes": 67456,
+      "sha256": "0CF22A71F3F8E97A1DD2CEFA62CD1492D4F17C3BF6E55D53ACCABED83DCC4A43"
+    },
+    {
+      "id": "THE_MUSICIAN_ACTION",
+      "name": "Serenade",
+      "investigator": "THE_MUSICIAN",
+      "identityReference": "assets/investigator/THE_MUSICIAN.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_MUSICIAN_ACTION.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-34fc868a-a304-47db-a4a6-ee5cd13cd67c.png",
+      "bytes": 58806,
+      "sha256": "E2924F9F92114657E9A82DC5BA13BDD55126027057DA5D8DB22D0F4665A5C7B2"
+    },
+    {
+      "id": "THE_MUSICIAN_ABILITY",
+      "name": "Battle Hymn",
+      "investigator": "THE_MUSICIAN",
+      "identityReference": "assets/investigator/THE_MUSICIAN.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_MUSICIAN_ABILITY.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-b10e35c3-9c0e-4e4a-a2a3-55b81aad8b0a.png",
+      "bytes": 55968,
+      "sha256": "E0805B3C43F6F9271F423642671A46671F11D74AE223B14A3C351DFFEC1E1378"
+    },
+    {
+      "id": "THE_POLITICIAN_ACTION",
+      "name": "Issue Orders",
+      "investigator": "THE_POLITICIAN",
+      "identityReference": "assets/investigator/THE_POLITICIAN.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_POLITICIAN_ACTION.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-5726feff-12b4-41d8-8819-80620eb1086b.png",
+      "bytes": 59439,
+      "sha256": "A4B04EAB277FD0DBDDA1ADF0003F5E0A6C7E9F1A4FDA2DA8C584C640CA743145"
+    },
+    {
+      "id": "THE_POLITICIAN_ABILITY",
+      "name": "Supply the Team",
+      "investigator": "THE_POLITICIAN",
+      "identityReference": "assets/investigator/THE_POLITICIAN.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_POLITICIAN_ABILITY.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-81744f54-24cb-4017-b6d4-189fdceebd68.png",
+      "bytes": 69273,
+      "sha256": "11AA54C98B94C56491C2A2CF7EF92AE9F24CF4CE18C829D75DFB873F18B1532B"
+    },
+    {
+      "id": "THE_PSYCHIC_ACTION",
+      "name": "Shared Visions",
+      "investigator": "THE_PSYCHIC",
+      "identityReference": "assets/investigator/THE_PSYCHIC.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_PSYCHIC_ACTION.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-9a741575-d1be-4529-9f47-22ca4dbd66aa.png",
+      "bytes": 51066,
+      "sha256": "6DF1F390FDA1C8A7CC90A854DB72DD22612A359274B9F1264FCB7E8FC2A7D610"
+    },
+    {
+      "id": "THE_PSYCHIC_ABILITY",
+      "name": "Dark Premonition",
+      "investigator": "THE_PSYCHIC",
+      "identityReference": "assets/investigator/THE_PSYCHIC.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_PSYCHIC_ABILITY.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-10997d0b-a437-4219-b041-527d8f56b436.png",
+      "bytes": 54395,
+      "sha256": "336C0DDE53B7EF66497CEB9D30B082295AAE9EB970E0F248B36CE227A74DF5E3"
+    },
+    {
+      "id": "THE_MARTIAL_ARTIST_ACTION",
+      "name": "Deep Meditation",
+      "investigator": "THE_MARTIAL_ARTIST",
+      "identityReference": "assets/investigator/THE_MARTIAL_ARTIST.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_MARTIAL_ARTIST_ACTION.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-64ce0f4c-a8f2-4dbd-8ad7-f174870622b3.png",
+      "bytes": 60367,
+      "sha256": "4CCFFEE558EE0FA651CE93BB614DF9E4066EC2553C9D2EA8722BE78E7CCC3B19"
+    },
+    {
+      "id": "THE_MARTIAL_ARTIST_ABILITY",
+      "name": "Intense Training",
+      "investigator": "THE_MARTIAL_ARTIST",
+      "identityReference": "assets/investigator/THE_MARTIAL_ARTIST.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_MARTIAL_ARTIST_ABILITY.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-79d255fc-129b-4696-9bae-a5a2ddeb1a62.png",
+      "bytes": 55871,
+      "sha256": "999CF3D3B6F00C1B363276A3885E1A656AD470099DFC9CE6A42E9104D8B0935E"
+    },
+    {
+      "id": "THE_SHAMAN_ACTION",
+      "name": "Scry the Gates",
+      "investigator": "THE_SHAMAN",
+      "identityReference": "assets/investigator/THE_SHAMAN.png",
+      "status": "retained",
+      "runtime": "assets/card/skill/THE_SHAMAN_ACTION.jpg",
+      "reason": "Existing face, apparent age, hairstyle and signature clothing already resemble the investigator.",
+      "bytes": 61752,
+      "sha256": "AD1E7E51EA3AA3C270D5BC03E97AA84D1C1E62C7B0A49567748DC16B03ADB0F1"
+    },
+    {
+      "id": "THE_SHAMAN_ABILITY",
+      "name": "Between Worlds",
+      "investigator": "THE_SHAMAN",
+      "identityReference": "assets/investigator/THE_SHAMAN.png",
+      "status": "retained",
+      "runtime": "assets/card/skill/THE_SHAMAN_ABILITY.jpg",
+      "reason": "Existing face, apparent age, hairstyle and signature clothing already resemble the investigator.",
+      "bytes": 62696,
+      "sha256": "7CFC04F3A1873FA585D8D8DFBB882D38BFF0D5A0B9771795DF530332692CBC45"
+    },
+    {
+      "id": "THE_ROOKIE_COP_ACTION",
+      "name": "Lure Monster",
+      "investigator": "THE_ROOKIE_COP",
+      "identityReference": "assets/investigator/THE_ROOKIE_COP.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_ROOKIE_COP_ACTION.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-ca838a9c-08ee-42fd-9bfa-7e91fb48cff1.png",
+      "bytes": 56836,
+      "sha256": "BCA25CB3EEA12394578C6CC72D184C72C5CF1CC321458D16704C7E9BE370599C"
+    },
+    {
+      "id": "THE_ROOKIE_COP_ABILITY",
+      "name": "Hold the Line",
+      "investigator": "THE_ROOKIE_COP",
+      "identityReference": "assets/investigator/THE_ROOKIE_COP.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_ROOKIE_COP_ABILITY.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-c3a4d191-ab07-41e3-8175-3c5bccf537df.png",
+      "bytes": 50113,
+      "sha256": "EE54358EE736C70FB30D4DEA31CC8E695A2523B109E3E58CDB4E98A7C3584C42"
+    },
+    {
+      "id": "THE_ACTRESS_ACTION",
+      "name": "Assume a New Role",
+      "investigator": "THE_ACTRESS",
+      "identityReference": "assets/investigator/THE_ACTRESS.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_ACTRESS_ACTION.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-0b092120-b6f8-4686-b952-06592999625a.png",
+      "editPrompt": "Use case: identity-preserve. Image 1 is the skill-card artwork to EDIT. Image 2 is the canonical investigator PORTRAIT, the sole authority for the main character's identity. Correct Image 1 so its leading investigator is recognizably the SAME person as Image 2: reproduce facial structure, apparent age, skin tone, hairstyle and hair color, facial hair, body build and signature clothing/colors. Do not retain the wrong face from Image 1. Preserve the skill's action, poses, objects, environment and cinematic photographic style of Image 1; keep unrelated companions intact. Render the portrait character naturally in the scene's lighting and perspective, not as a pasted portrait. Keep the wide 700:340 landscape composition and realistic photographic detail, no brush texture. No card frame, no arched portrait mask, no green or transparent margins, no text, no labels. Correct the FOREGROUND woman on the LEFT in Image 1 to be the very SAME Black actress as her reflection on the right and canonical portrait Image 2. This is ONE woman sitting at a dressing-room mirror, not two different women. Match her dark skin, glossy short black finger waves, gold satin dress, blue feather stole and long white gloves in BOTH foreground AND reflection. The right-hand reflected woman already matches Image 2; retain her and change the left-hand foreground person to match exactly. Physically consistent mirror scene. Keep dressing table, masks and warm backstage lighting. No text.",
+      "bytes": 73690,
+      "sha256": "A519E73DC587747B7087D05A7ECD52F6A25D8D453726B75CF3628C0B1E413AB4"
+    },
+    {
+      "id": "THE_ACTRESS_ABILITY",
+      "name": "Helping Hand",
+      "investigator": "THE_ACTRESS",
+      "identityReference": "assets/investigator/THE_ACTRESS.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_ACTRESS_ABILITY.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-70b41453-5f0a-4735-bb81-62cc99af2af5.png",
+      "bytes": 65912,
+      "sha256": "2B0CCF3DBED5AA9DD0956699F288429AA5FF49AB7B3F48218C6E1B02FC886755"
+    },
+    {
+      "id": "THE_BOOTLEGGER_ACTION",
+      "name": "Smuggle Aboard",
+      "investigator": "THE_BOOTLEGGER",
+      "identityReference": "assets/investigator/THE_BOOTLEGGER.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_BOOTLEGGER_ACTION.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-7a387708-457f-45bd-9180-4036006f956c.png",
+      "bytes": 62201,
+      "sha256": "39DF460FC0D0F735D4374719FB886D0FBD2FAE5833BB8B7F748EF73537DF70E7"
+    },
+    {
+      "id": "THE_BOOTLEGGER_ABILITY",
+      "name": "Nothing Left Behind",
+      "investigator": "THE_BOOTLEGGER",
+      "identityReference": "assets/investigator/THE_BOOTLEGGER.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_BOOTLEGGER_ABILITY.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-a86d3327-6669-4319-afe4-0e6600611cf9.png",
+      "bytes": 57150,
+      "sha256": "382849D96212BDF1EA9C079710F9F1DF82A20D671A6CC784C1F8FC9FF1183581"
+    },
+    {
+      "id": "THE_HANDYMAN_ACTION",
+      "name": "Scrounge Supplies",
+      "investigator": "THE_HANDYMAN",
+      "identityReference": "assets/investigator/THE_HANDYMAN.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_HANDYMAN_ACTION.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-a34461f8-745a-49f1-9a45-777a0fff6bbb.png",
+      "bytes": 65895,
+      "sha256": "E1931B06B438509BC7D5DC57C5058E8673B6E76E01EFD3BC3A61C294BA704FF8"
+    },
+    {
+      "id": "THE_HANDYMAN_ABILITY",
+      "name": "Deep Focus",
+      "investigator": "THE_HANDYMAN",
+      "identityReference": "assets/investigator/THE_HANDYMAN.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_HANDYMAN_ABILITY.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-51ebb4d3-703b-42a1-a4fb-2e20269a9ac4.png",
+      "bytes": 55827,
+      "sha256": "ECA3B1BCEDDAFB91AD48A62BBE9150DCF12414048CD8AE0A028E1E46089BEAC1"
+    },
+    {
+      "id": "THE_VIOLINIST_ACTION",
+      "name": "Focused Study",
+      "investigator": "THE_VIOLINIST",
+      "identityReference": "assets/investigator/THE_VIOLINIST.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_VIOLINIST_ACTION.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-7978e8f9-5592-444f-895c-329e0aa2a627.png",
+      "bytes": 71523,
+      "sha256": "6E1DFB316684F2B4279A4C99B7D4632F37935AD96C7DC43134287F3C9897856B"
+    },
+    {
+      "id": "THE_VIOLINIST_ABILITY",
+      "name": "Otherworldly Insight",
+      "investigator": "THE_VIOLINIST",
+      "identityReference": "assets/investigator/THE_VIOLINIST.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_VIOLINIST_ABILITY.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-b6b1f8f6-d6ef-4168-a3e2-ccca8c793ba5.png",
+      "bytes": 63798,
+      "sha256": "F98200D61832029D0F9634AA0488EECEBAA58937189186679D59D733571217DB"
+    },
+    {
+      "id": "THE_WAITRESS_ACTION",
+      "name": "Decipher Grimoire",
+      "investigator": "THE_WAITRESS",
+      "identityReference": "assets/investigator/THE_WAITRESS.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_WAITRESS_ACTION.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-3c85c034-5b8f-44b5-83ed-a240c07c5760.png",
+      "bytes": 54349,
+      "sha256": "E40D4C4AA1D7FD4616EFBA0CA82BA61EFFE39FAA525DE17BAFF91AF614E94F07"
+    },
+    {
+      "id": "THE_WAITRESS_ABILITY",
+      "name": "Blood Magic",
+      "investigator": "THE_WAITRESS",
+      "identityReference": "assets/investigator/THE_WAITRESS.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_WAITRESS_ABILITY.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-0038adae-26cd-44cf-94bb-dea040cd32ed.png",
+      "bytes": 55236,
+      "sha256": "E722D9C970E0B73F65893E363273B3B986DE54E8B5E1CC03AACB83AC042FD8CC"
+    },
+    {
+      "id": "THE_BUTLER_ACTION",
+      "name": "Swift Handoff",
+      "investigator": "THE_BUTLER",
+      "identityReference": "assets/investigator/THE_BUTLER.png",
+      "status": "retained",
+      "runtime": "assets/card/skill/THE_BUTLER_ACTION.jpg",
+      "reason": "Existing face, apparent age, hairstyle and signature clothing already resemble the investigator.",
+      "bytes": 49900,
+      "sha256": "6D8206A9A1FE587C210F0AF7F8BA3D031C65B00C91009A3C2ECE6A4E663AA9AD"
+    },
+    {
+      "id": "THE_BUTLER_ABILITY",
+      "name": "Travel Arrangements",
+      "investigator": "THE_BUTLER",
+      "identityReference": "assets/investigator/THE_BUTLER.png",
+      "status": "retained",
+      "runtime": "assets/card/skill/THE_BUTLER_ABILITY.jpg",
+      "reason": "Existing face, apparent age, hairstyle and signature clothing already resemble the investigator.",
+      "bytes": 52988,
+      "sha256": "D9EDED55BE0FC29CC64C86228127BC727C6B95A3DF49E551A7DFB4096F050D9F"
+    },
+    {
+      "id": "THE_PRIEST_ACTION",
+      "name": "Bestow Blessing",
+      "investigator": "THE_PRIEST",
+      "identityReference": "assets/investigator/THE_PRIEST.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_PRIEST_ACTION.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-bb03c5e9-11d3-40b5-b698-63877493dc07.png",
+      "bytes": 57652,
+      "sha256": "4505E16BAA1F1B507CF3E4D23CB4D7FD8F5366B6EADAB480FF0F3FEFA319EBE9"
+    },
+    {
+      "id": "THE_PRIEST_ABILITY",
+      "name": "Divine Grace",
+      "investigator": "THE_PRIEST",
+      "identityReference": "assets/investigator/THE_PRIEST.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_PRIEST_ABILITY.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-1bd5c12c-b8f1-4bdc-90b1-073b9c0c26ce.png",
+      "bytes": 58353,
+      "sha256": "3CA4082B5463B51FDBCE8B2D01A1F58359539ABF93EFBE858C60A12C357B5A62"
+    },
+    {
+      "id": "THE_NUN_ACTION",
+      "name": "Exorcism",
+      "investigator": "THE_NUN",
+      "identityReference": "assets/investigator/THE_NUN.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_NUN_ACTION.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-c0b58aff-d456-4a1d-b415-2ae9c9717713.png",
+      "bytes": 50362,
+      "sha256": "BDE006C8AB7AA840F37F8AA823DFC70AB9098BF4AEBA73D97679D9C34D91A332"
+    },
+    {
+      "id": "THE_NUN_ABILITY",
+      "name": "Favored Fate",
+      "investigator": "THE_NUN",
+      "identityReference": "assets/investigator/THE_NUN.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_NUN_ABILITY.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-add41ea6-abeb-4802-be74-e056630d3fc8.png",
+      "bytes": 41453,
+      "sha256": "172538978DEC2B054A21452588AA0C3DBA48599F6D9001FCE920D1715B1F315F"
+    },
+    {
+      "id": "THE_EXPLORER_ACTION",
+      "name": "Blaze a Trail",
+      "investigator": "THE_EXPLORER",
+      "identityReference": "assets/investigator/THE_EXPLORER.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_EXPLORER_ACTION.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-68cdccc4-ca16-406e-8086-4a8cf06fcfa3.png",
+      "bytes": 91225,
+      "sha256": "F7A7E6AB41B601CB68128E41F51981273D82398C9AD0A2A036089256AA8B087B"
+    },
+    {
+      "id": "THE_EXPLORER_ABILITY",
+      "name": "Steady Guidance",
+      "investigator": "THE_EXPLORER",
+      "identityReference": "assets/investigator/THE_EXPLORER.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_EXPLORER_ABILITY.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-61555328-23ad-4b67-8697-5ef392566812.png",
+      "bytes": 71494,
+      "sha256": "6F4F735B9C03CE703E6D5FF9EBC3A9003265771B2EBF47E94C3D0FC484765BD7"
+    },
+    {
+      "id": "THE_REPORTER_ACTION",
+      "name": "Press Connections",
+      "investigator": "THE_REPORTER",
+      "identityReference": "assets/investigator/THE_REPORTER.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_REPORTER_ACTION.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-3eb2065b-642e-4d02-8637-0a51609fcf5c.png",
+      "bytes": 68575,
+      "sha256": "781FD12C2ECC35DF1909FA0D90D699605C7CFC3CAA0E8326D7D035E1A3429375"
+    },
+    {
+      "id": "THE_REPORTER_ABILITY",
+      "name": "Cursed Bargain",
+      "investigator": "THE_REPORTER",
+      "identityReference": "assets/investigator/THE_REPORTER.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_REPORTER_ABILITY.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-1c73c5d0-e81c-4513-b658-561cc2bfb0e5.png",
+      "bytes": 54004,
+      "sha256": "239D79ACDE5311C6B2BDD5550EB79473740F810D17D8A2C3EDAB607E16AA4823"
+    },
+    {
+      "id": "THE_PROFESSOR_ACTION",
+      "name": "Mentorship",
+      "investigator": "THE_PROFESSOR",
+      "identityReference": "assets/investigator/THE_PROFESSOR.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_PROFESSOR_ACTION.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-1868e4cc-53a3-4216-b6ce-f13990c0b355.png",
+      "bytes": 61455,
+      "sha256": "6C3626140A2C3BF327AC535A934C5BE7812BBBD473076FCFAF3941C8429842C0"
+    },
+    {
+      "id": "THE_PROFESSOR_ABILITY",
+      "name": "Research Breakthrough",
+      "investigator": "THE_PROFESSOR",
+      "identityReference": "assets/investigator/THE_PROFESSOR.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_PROFESSOR_ABILITY.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-6b816d68-2af0-4fb4-932c-ce560d0ef464.png",
+      "bytes": 68304,
+      "sha256": "8AF62B93DE5B6D44099A88F33B90265530EB93891DDCECE54DDC97536E143639"
+    },
+    {
+      "id": "THE_DILETTANTE_ACTION",
+      "name": "High Society",
+      "investigator": "THE_DILETTANTE",
+      "identityReference": "assets/investigator/THE_DILETTANTE.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_DILETTANTE_ACTION.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-270dabfd-1980-4a61-8ce4-30d704ec87ce.png",
+      "bytes": 54934,
+      "sha256": "9C947883F5A3C675B02F9FB0FCEB8DAED32168B5FA464F47BBF0EA6199337C64"
+    },
+    {
+      "id": "THE_DILETTANTE_ABILITY",
+      "name": "Settle the Tab",
+      "investigator": "THE_DILETTANTE",
+      "identityReference": "assets/investigator/THE_DILETTANTE.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_DILETTANTE_ABILITY.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-3cd07219-c32b-4d2d-9d71-2079bf63b8c2.png",
+      "bytes": 47234,
+      "sha256": "A71D32EF9BBF01A1ED36E4B9DB9E3CC3B951258BB41C700F8ED456DF703C6B18"
+    },
+    {
+      "id": "THE_SALESMAN_ACTION",
+      "name": "Special Delivery",
+      "investigator": "THE_SALESMAN",
+      "identityReference": "assets/investigator/THE_SALESMAN.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_SALESMAN_ACTION.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-ced07546-21a6-4e01-9ca1-2cbbb29e6d7d.png",
+      "bytes": 63478,
+      "sha256": "DC50F6200F525BB8BFE8B0E51573F4C984C2132DF79F7BD00A0D399F021DEFE0"
+    },
+    {
+      "id": "THE_SALESMAN_ABILITY",
+      "name": "Haggle",
+      "investigator": "THE_SALESMAN",
+      "identityReference": "assets/investigator/THE_SALESMAN.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_SALESMAN_ABILITY.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-c3bc8e0b-b70a-4296-a4b6-00edfae3c30b.png",
+      "bytes": 71268,
+      "sha256": "107816D98D82BFC5B84CE8B8410EE83E2964BFB8375D1FF629C503ED9DFFF24E"
+    },
+    {
+      "id": "THE_DOCTOR_ACTION",
+      "name": "Medical Treatment",
+      "investigator": "THE_DOCTOR",
+      "identityReference": "assets/investigator/THE_DOCTOR.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_DOCTOR_ACTION.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-44d86bec-cbcb-45cc-8e8f-9f5502ee1d33.png",
+      "bytes": 61078,
+      "sha256": "91F9E0E9B395AF3AD9F812D4864DEC052D0F6327C6FC3B6F616488AAB33D5FE2"
+    },
+    {
+      "id": "THE_DOCTOR_ABILITY",
+      "name": "Restorative Care",
+      "investigator": "THE_DOCTOR",
+      "identityReference": "assets/investigator/THE_DOCTOR.png",
+      "status": "corrected",
+      "runtime": "assets/card/skill/THE_DOCTOR_ABILITY.jpg",
+      "generatedFile": "C:\\Users\\Krtko\\.codex\\generated_images\\01a23167-1bd1-7aa1-b77c-da81533f1aba\\exec-be9c5e68-1037-41b5-b5f3-6ace55fa249c.png",
+      "bytes": 62435,
+      "sha256": "6DA24EC980D4B0CDC0301E87AC49929CE0893AE3B394206100B46835C97C95EE"
+    },
+    {
+      "id": "THE_AVIATOR_ACTION",
+      "name": "Charter Flight",
+      "investigator": "THE_AVIATOR",
+      "identityReference": "assets/investigator/THE_AVIATOR.png",
+      "status": "retained",
+      "runtime": "assets/card/skill/THE_AVIATOR_ACTION.jpg",
+      "reason": "Existing side/back view, pilot clothing and silhouette match the investigator.",
+      "bytes": 63578,
+      "sha256": "FB26B2F84AEAF1B4682C27B8383AD3FA484D1D948FA87DC2C0887200325E50DB"
+    },
+    {
+      "id": "THE_AVIATOR_ABILITY",
+      "name": "Aerial Recon",
+      "investigator": "THE_AVIATOR",
+      "identityReference": "assets/investigator/THE_AVIATOR.png",
+      "status": "retained",
+      "runtime": "assets/card/skill/THE_AVIATOR_ABILITY.jpg",
+      "reason": "Existing side/back view, pilot clothing and silhouette match the investigator.",
+      "bytes": 63769,
+      "sha256": "FD6CC5CF6567835342572D563EE0683BA613DDADB2B5E40F64F16F999BF6CE2B"
+    }
+  ],
+  "validation": {
+    "cards": 60,
+    "corrected": 54,
+    "retained": 6,
+    "width": 700,
+    "height": 340,
+    "uniqueHashes": 60,
+    "visualReview": "All 60 cards compared side by side with their canonical investigator portraits."
+  }
+}
