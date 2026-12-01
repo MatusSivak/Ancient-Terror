@@ -35,8 +35,6 @@ public class SkillInfo implements CardInfo {
     public Set<Trait> getTraits() {
         Set<Trait> traits = new LinkedHashSet<>();
         traits.add(id.getTrait());
-        String professionKey = "investigator.profession." + id.getInvestigatorId().name().toLowerCase();
-        traits.add(() -> get(professionKey));
         return traits;
     }
 

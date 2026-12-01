@@ -74,7 +74,6 @@ public class SkillCardsTest {
             for (SkillId skillId : SkillId.values()) {
                 assertPresent(props, bundle, "skill." + skillId.getKeySuffix() + ".name", titleGlyphs);
                 assertPresent(props, bundle, "investigator.special." + skillId.getKeySuffix(), null);
-                assertPresent(props, bundle, "investigator.profession." + skillId.getInvestigatorId().name().toLowerCase(), traitGlyphs);
             }
         }
     }
