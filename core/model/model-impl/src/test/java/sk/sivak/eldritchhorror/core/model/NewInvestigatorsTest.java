@@ -10,16 +10,18 @@ import static org.junit.Assert.*;
 public class NewInvestigatorsTest {
     private final InvestigatorId[] added = {InvestigatorId.THE_BUTLER, InvestigatorId.THE_PRIEST, InvestigatorId.THE_NUN, InvestigatorId.THE_EXPLORER};
     private final InvestigatorId[] addedSecondWave = {InvestigatorId.THE_REPORTER, InvestigatorId.THE_PROFESSOR, InvestigatorId.THE_DILETTANTE, InvestigatorId.THE_SALESMAN};
+    private final InvestigatorId[] addedThirdWave = {InvestigatorId.THE_DOCTOR, InvestigatorId.THE_AVIATOR};
 
     @Test public void allFourRequireTheExistingBonusUnlock() {
         List<InvestigatorInfo> free = InvestigatorsHelper.initAvailableInvestigators(false);
         List<InvestigatorInfo> unlocked = InvestigatorsHelper.initAvailableInvestigators(true);
         List<? extends InvestigatorInfo> locked = InvestigatorsHelper.initLockedInvestigators();
         assertEquals(16, free.size());
-        assertEquals(28, unlocked.size());
-        assertEquals(12, locked.size());
+        assertEquals(30, unlocked.size());
+        assertEquals(14, locked.size());
         List<InvestigatorId> premium = new ArrayList<>(Arrays.asList(added));
         premium.addAll(Arrays.asList(addedSecondWave));
+        premium.addAll(Arrays.asList(addedThirdWave));
         for (InvestigatorId id : premium) {
             assertNull(find(free, id));
             assertNotNull(find(unlocked, id));

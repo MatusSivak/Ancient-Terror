@@ -1,8 +1,12 @@
-package sk.sivak.eldritchhorror.core.view.components.skill;
+package sk.sivak.eldritchhorror.core.constants.skill;
 
 import sk.sivak.eldritchhorror.core.constants.card.CardId;
 import sk.sivak.eldritchhorror.core.constants.card.CardIdUtils;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public enum SkillId implements CardId {
     THE_BOUNTY_HUNTER_ACTION(InvestigatorId.THE_BOUNTY_HUNTER, SkillTrait.ACTION),
@@ -60,7 +64,11 @@ public enum SkillId implements CardId {
     THE_DILETTANTE_ACTION(InvestigatorId.THE_DILETTANTE, SkillTrait.ACTION),
     THE_DILETTANTE_ABILITY(InvestigatorId.THE_DILETTANTE, SkillTrait.ABILITY),
     THE_SALESMAN_ACTION(InvestigatorId.THE_SALESMAN, SkillTrait.ACTION),
-    THE_SALESMAN_ABILITY(InvestigatorId.THE_SALESMAN, SkillTrait.ABILITY);
+    THE_SALESMAN_ABILITY(InvestigatorId.THE_SALESMAN, SkillTrait.ABILITY),
+    THE_DOCTOR_ACTION(InvestigatorId.THE_DOCTOR, SkillTrait.ACTION),
+    THE_DOCTOR_ABILITY(InvestigatorId.THE_DOCTOR, SkillTrait.ABILITY),
+    THE_AVIATOR_ACTION(InvestigatorId.THE_AVIATOR, SkillTrait.ACTION),
+    THE_AVIATOR_ABILITY(InvestigatorId.THE_AVIATOR, SkillTrait.ABILITY);
 
     private final InvestigatorId investigatorId;
     private final SkillTrait trait;
@@ -81,6 +89,45 @@ public enum SkillId implements CardId {
     /** Key part shared with the investigator i18n keys, e.g. {@code the_bounty_hunter.action}. */
     public String getKeySuffix() {
         return investigatorId.name().toLowerCase() + "." + trait.name().toLowerCase();
+    }
+
+    public static final String PLACEHOLDER_PICTURE = "card/skill/placeholder.jpg";
+
+    public String getNameKey() {
+        return "skill." + getKeySuffix() + ".name";
+    }
+
+    public String getDescriptionKey() {
+        return "investigator.special." + getKeySuffix();
+    }
+
+    public String getPicturePath() {
+        return PLACEHOLDER_PICTURE;
+    }
+
+    public static List<SkillId> startingSkills(InvestigatorId investigatorId) {
+        if (investigatorId == null) {
+            return Collections.emptyList();
+        }
+        List<SkillId> skills = new ArrayList<>(2);
+        for (SkillId skillId : values()) {
+            if (skillId.investigatorId == investigatorId) {
+                skills.add(skillId);
+            }
+        }
+        return skills;
+    }
+
+    public static SkillId forInvestigator(InvestigatorId investigatorId, SkillTrait trait) {
+        if (investigatorId == null || trait == null) {
+            return null;
+        }
+        for (SkillId skillId : values()) {
+            if (skillId.investigatorId == investigatorId && skillId.trait == trait) {
+                return skillId;
+            }
+        }
+        return null;
     }
 
     @Override

@@ -70,7 +70,7 @@ public class TheEntertainerInitListener extends AbstractInvestigatorInitListener
 
         @Override
         public void onNotify(SpendData eventData) {
-            if (ServicePlatform.get().getInvestigators().getActiveInvestigatorId() != InvestigatorId.THE_ENTERTAINER) {
+            if (!isActiveInvestigatorWithAbility()) {
                 return;
             }
             if (eventData.getTokenAmountMap().get(TokenType.SANITY) <= 0) {
@@ -117,7 +117,7 @@ public class TheEntertainerInitListener extends AbstractInvestigatorInitListener
 
         @Override
         public void onNotify(LoseTokenData eventData) {
-            if (ServicePlatform.get().getInvestigators().getActiveInvestigatorId() != InvestigatorId.THE_ENTERTAINER) {
+            if (!isActiveInvestigatorWithAbility()) {
                 return;
             }
             if (eventData.getAmount() <= 0) {

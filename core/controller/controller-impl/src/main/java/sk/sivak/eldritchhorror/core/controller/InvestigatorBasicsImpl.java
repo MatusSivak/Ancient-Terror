@@ -5,7 +5,10 @@ import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
 import sk.sivak.eldritchhorror.core.constants.investigator.Stat;
 import sk.sivak.eldritchhorror.core.constants.location.LocationId;
 import sk.sivak.eldritchhorror.core.constants.location.PathType;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
@@ -33,10 +36,12 @@ public class InvestigatorBasicsImpl implements InvestigatorBasics {
     private String bio;
     private boolean lostInTimeAndSpace;
     private boolean delayed;
+    private List<SkillId> skills;
 
     public InvestigatorBasicsImpl(InvestigatorId investigatorId, LocationId locationId) {
         this.investigatorId = investigatorId;
         this.locationId = locationId;
+        this.skills = new ArrayList<>(SkillId.startingSkills(investigatorId));
     }
 
     @Override
@@ -181,5 +186,14 @@ public class InvestigatorBasicsImpl implements InvestigatorBasics {
 
     public void setFocusTokens(int focusTokens) {
         this.focusTokens = focusTokens;
+    }
+
+    @Override
+    public List<SkillId> getSkills() {
+        return Collections.unmodifiableList(skills);
+    }
+
+    public void setSkills(List<SkillId> skills) {
+        this.skills = skills == null ? new ArrayList<>() : new ArrayList<>(skills);
     }
 }

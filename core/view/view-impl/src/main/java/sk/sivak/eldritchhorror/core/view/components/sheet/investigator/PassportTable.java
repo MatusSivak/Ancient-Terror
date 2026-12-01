@@ -25,6 +25,8 @@ import sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager;
 import sk.sivak.eldritchhorror.core.view.bigactors.BigActorsManager;
 import sk.sivak.eldritchhorror.core.view.components.card.CardTemplate;
 import sk.sivak.eldritchhorror.core.view.components.sheet.DisplayHide;
+import sk.sivak.eldritchhorror.core.view.components.skill.SkillButtonsTable;
+import sk.sivak.eldritchhorror.core.view.components.skill.SkillCardZoomOverlay;
 import sk.sivak.eldritchhorror.core.view.draganddrop.impl.CardClickListener;
 import sk.sivak.eldritchhorror.core.view.game.HudButtons;
 import sk.sivak.eldritchhorror.core.view.game.InfoStage;
@@ -85,8 +87,10 @@ public class PassportTable extends Table {
     }
 
     public void prepareBasicInfoTab() {
+        SkillCardZoomOverlay.dismissIfOpen(getStage());
         clear();
         activeCardListeners = Collections.emptyList();
+        addHitImage();
         padLeft(35);
         padBottom(50);
 
@@ -120,6 +124,14 @@ public class PassportTable extends Table {
         sheet.top();
         sheet.add(topPanels).growX().minHeight(220).padBottom(8).row();
         sheet.add(CharacterSheetWidgets.section(specialTable)).growX();
+        sheet.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                if (!SkillButtonsTable.isInsideSkillButton(event.getTarget())) {
+                    UiSounds.userAction(PassportTable.this::onClickOutsideCard);
+                }
+            }
+        });
         add(new FittedCharacterSheet(sheet)).width(700).height(400);
 
         buttons = new InvestigatorSheetButtons() {
@@ -134,8 +146,6 @@ public class PassportTable extends Table {
             }
         };
 
-        addHitImage();
-
         buttons.initButtons();
         buttons.highlightBasicInfo();
 
@@ -143,6 +153,7 @@ public class PassportTable extends Table {
     }
 
     public void prepareCardsTab() {
+        SkillCardZoomOverlay.dismissIfOpen(getStage());
 
         List<AssetInfo> assets = Stream.collectToList(cards, cardInfo -> cardInfo instanceof AssetInfo);
         List<AssetInfo> uniqueAssets = Collections.emptyList();
@@ -215,6 +226,9 @@ public class PassportTable extends Table {
 
     private void onClickOutsideCard() {
         if (!displayHide.isDisplayed() || BigActorsManager.isLocked()) return;
+        if (SkillCardZoomOverlay.dismissIfOpen(getStage())) {
+            return;
+        }
         for (CardClickListener listener : activeCardListeners) {
             if (listener.isZoomed()) {
                 // First outside click shrinks a zoomed card back; the next one closes the sheet.
@@ -261,6 +275,7 @@ public class PassportTable extends Table {
         return row;
     }
     private void prepareBackgroundTab() {
+        SkillCardZoomOverlay.dismissIfOpen(getStage());
         clear();
         activeCardListeners = Collections.emptyList();
         addHitImage();
@@ -357,6 +372,7 @@ public class PassportTable extends Table {
         });
 
         displayHide.setBeforeHideAction(() -> {
+            SkillCardZoomOverlay.dismissIfOpen(getStage());
             InfoStage.getInvestigatorHud().show().subscribe();
             HudButtons.getTrackHud().show().subscribe();
             if (beforeHideAction != null) {

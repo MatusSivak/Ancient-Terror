@@ -1,6 +1,7 @@
 package sk.sivak.eldritchhorror.core.eventlistener.provider;
 
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 import sk.sivak.eldritchhorror.core.eventlistener.action.ActionPhaseListener;
 
 /**
@@ -23,6 +24,8 @@ public interface ActionListenerProvider {
     ActionPhaseListener getSkipActionListener();
 
     ActionPhaseListener getInvestigatorActionListener(InvestigatorId investigatorId);
+
+    ActionPhaseListener getSkillActionListener(SkillId skillId);
 
     void init();
 }

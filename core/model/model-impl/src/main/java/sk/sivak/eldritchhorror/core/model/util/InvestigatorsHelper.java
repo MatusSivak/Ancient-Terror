@@ -65,6 +65,8 @@ public class InvestigatorsHelper {
             response.add(createProfessor());
             response.add(createDilettante());
             response.add(createSalesman());
+            response.add(createDoctor());
+            response.add(createAviator());
         }
 
         for (InvestigatorInfoImpl investigatorInfo : response) {
@@ -89,6 +91,8 @@ public class InvestigatorsHelper {
         response.add(createProfessor());
         response.add(createDilettante());
         response.add(createSalesman());
+        response.add(createDoctor());
+        response.add(createAviator());
         for (InvestigatorInfoImpl investigatorInfo : response) {
             investigatorInfo.setBio(InvestigatorBioHelper.getBio(investigatorInfo.getInvestigatorId()));
         }
@@ -205,6 +209,34 @@ public class InvestigatorsHelper {
         info.setActionText("investigator.special.the_salesman.action");
         info.setAbilityText("investigator.special.the_salesman.ability");
         info.setQuote("That is my signature on the receipt.\nI intend to find out who wrote it.");
+        return info;
+    }
+
+    private static InvestigatorInfoImpl createDoctor() {
+        InvestigatorInfoImpl info = new InvestigatorInfoImpl();
+        info.setInvestigatorId(InvestigatorId.THE_DOCTOR);
+        info.setInvestigatorName("Dr. Clara Vance");
+        info.setMaxHealth(6);
+        info.setMaxSanity(6);
+        info.setLocationId(LocationId.BUENOS_AIRES);
+        info.setStats(3, 2, 3, 2, 3);
+        info.setActionText("investigator.special.the_doctor.action");
+        info.setAbilityText("investigator.special.the_doctor.ability");
+        info.setQuote("Keep the lantern steady.\nWe are not losing anyone tonight.");
+        return info;
+    }
+
+    private static InvestigatorInfoImpl createAviator() {
+        InvestigatorInfoImpl info = new InvestigatorInfoImpl();
+        info.setInvestigatorId(InvestigatorId.THE_AVIATOR);
+        info.setInvestigatorName("Jack Halvorsen");
+        info.setMaxHealth(7);
+        info.setMaxSanity(5);
+        info.setLocationId(LocationId.SYDNEY);
+        info.setStats(1, 2, 4, 3, 3);
+        info.setActionText("investigator.special.the_aviator.action");
+        info.setAbilityText("investigator.special.the_aviator.ability");
+        info.setQuote("Give me a clear runway\nand enough fuel to outrun the dark.");
         return info;
     }
 

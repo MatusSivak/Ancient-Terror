@@ -87,7 +87,7 @@ public class ThePoliticianInitListener extends AbstractInvestigatorInitListener 
 
         @Override
         public void onNotify(ShowReserveDragAndDropOutput eventData) {
-            if (ServicePlatform.get().getInvestigators().getActiveInvestigatorId() != InvestigatorId.THE_POLITICIAN) {
+            if (!isActiveInvestigatorWithAbility()) {
                 return;
             }
             if (eventData.getSelectedAssets().isEmpty()) {

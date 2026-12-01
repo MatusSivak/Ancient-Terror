@@ -18,7 +18,10 @@ import rx.SingleSubscriber;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorInfo;
 import sk.sivak.eldritchhorror.core.constants.investigator.Stat;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 import sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager;
+import sk.sivak.eldritchhorror.core.view.components.skill.SkillButtonsTable;
+import sk.sivak.eldritchhorror.core.view.components.skill.SkillCardZoomOverlay;
 import sk.sivak.eldritchhorror.core.view.initgame.InAppPurchaseManager;
 
 import java.util.Collection;
@@ -44,7 +47,7 @@ public class SelectMultipleInvestigators {
     private TextButton confirmButton;
     private ScrollPane quotePane;
     private InvestigatorId previewedInvestigator;
-    private Label abilityLabel;
+    private SkillButtonsTable skillButtonsTable;
 
     private Image background;
 
@@ -62,12 +65,7 @@ public class SelectMultipleInvestigators {
         quoteLabel.setFontScale(0.25f);
         quoteLabel.getStyle().fontColor = Color.valueOf("AFA990");
         quoteLabel.setAlignment(Align.topLeft);
-        abilityLabel = new Label("", new Label.LabelStyle(
-                CustomAssetManager.getBitmapFontNew(CustomAssetManager.NEW_FONT_SOURCE_SERIF_4),
-                new Color(0.93f, 0.9f, 0.81f, 1f)));
-        abilityLabel.setFontScale(0.25f);
-        abilityLabel.setAlignment(Align.topLeft);
-        abilityLabel.setWrap(true);
+        skillButtonsTable = new SkillButtonsTable(1, 46f, 15f, 12f, false);
 
         investigatorName = new Label(get("investigator.previewTitle"), new Label.LabelStyle(
                 CustomAssetManager.getBitmapFontNew(CustomAssetManager.NEW_FONT_SOURCE_SERIF_4),
@@ -99,15 +97,7 @@ public class SelectMultipleInvestigators {
                 InvestigatorInfo info = investigatorIdToInfo(id);
                 previewedInvestigator = id;
                 investigatorName.setText(info.getInvestigatorName());
-                String ability = info.getAbilityText();
-                if (ability != null && ability.startsWith("investigator.")) ability = get(ability);
-                String action = info.getActionText();
-                if (action != null && action.startsWith("investigator.")) action = get(action);
-                String details = ability == null || ability.isEmpty() ? "" :
-                        "[#E8D9B0]" + get("investigator.label.ability") + "[]\n" + ability;
-                if (action != null && !action.isEmpty()) details += "\n[#E8D9B0]"
-                        + get("investigator.label.action") + "[]\n" + action;
-                abilityLabel.setText(MarkupText.replaceColoredGlyphKeywords(details));
+                skillButtonsTable.init(SkillId.startingSkills(id));
                 String firstName = info.getInvestigatorName().trim().split("\\s+")[0];
                 confirmButton.setText(get("investigator.confirmNamed", firstName));
                 quoteLabel.setText("\"" + info.getQuote() + "\"");
@@ -154,7 +144,7 @@ public class SelectMultipleInvestigators {
         detailsPanel.add(labeledStatChart).size(chartSize).row();
         Table description = new Table();
         description.top();
-        description.add(abilityLabel).growX().padBottom(14f).row();
+        description.add(skillButtonsTable).growX().minWidth(0).padBottom(14f).row();
         description.add(quoteLabel).growX().pad(10f);
         quotePane = new ScrollPane(description);
         quotePane.setScrollingDisabled(true, false);
@@ -174,16 +164,18 @@ public class SelectMultipleInvestigators {
     }
 
     public void remove() {
+        SkillCardZoomOverlay.dismissIfOpen(stage);
         if (detailsPanel != null) detailsPanel.remove();
         selectInvestigatorComponent.remove();
     }
 
     private void clearPreview() {
+        SkillCardZoomOverlay.dismissIfOpen(stage);
         previewedInvestigator = null;
         labeledStatChart.init(null);
         labeledStatChart.setVisible(false);
         investigatorName.setText(get("investigator.previewTitle"));
-        abilityLabel.setText("");
+        skillButtonsTable.init(null);
         confirmButton.setText(get("investigator.confirm"));
         quoteLabel.setText(get("investigator.previewHint"));
         confirmButton.setDisabled(true);

@@ -2,6 +2,7 @@ package sk.sivak.eldritchhorror.core.eventlistener.action.character;
 
 import sk.sivak.eldritchhorror.core.constants.action.ActionButtonData;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 import sk.sivak.eldritchhorror.core.constants.investigator.Stat;
 import sk.sivak.eldritchhorror.core.eventlistener.ServicePlatform;
 import sk.sivak.eldritchhorror.core.eventlistener.action.AbstractActionPhaseAction;
@@ -21,9 +22,10 @@ import java.util.Set;
 public class TheSalesmanActionListener extends AbstractActionPhaseListener<TheSalesmanActionListener.CharacterAction> {
     public TheSalesmanActionListener() { name = "Make a\nDeal"; }
     @Override protected String getAdditionalInfo() { return null; }
-    @Override protected String getGeneralDescription() { return getActiveInvestigator().getInfo().getActionText(); }
+    @Override protected String getGeneralDescription() { return SkillId.THE_SALESMAN_ACTION.getDescriptionKey(); }
     @Override protected CharacterAction createAction() { return new CharacterAction(); }
-    @Override protected boolean isVisible() { return getInvestigators().getActiveInvestigatorId() == InvestigatorId.THE_SALESMAN; }
+    @Override protected SkillId getSkillId() { return SkillId.THE_SALESMAN_ACTION; }
+    @Override protected boolean isVisible() { return hasActiveInvestigatorSkill(SkillId.THE_SALESMAN_ACTION); }
     @Override protected boolean isDisabled() {
         if (getInvestigators().getOnBoardInvestigators().size() < 2) {
             disabledReason = "No one to trade with.";

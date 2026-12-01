@@ -2,6 +2,7 @@ package sk.sivak.eldritchhorror.core.eventlistener.action.character;
 
 import sk.sivak.eldritchhorror.core.constants.action.ActionButtonData;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 import sk.sivak.eldritchhorror.core.constants.investigator.Stat;
 import sk.sivak.eldritchhorror.core.eventlistener.ServicePlatform;
 import sk.sivak.eldritchhorror.core.eventlistener.action.AbstractActionPhaseAction;
@@ -15,9 +16,10 @@ import java.util.List;
 public class TheProfessorActionListener extends AbstractActionPhaseListener<TheProfessorActionListener.CharacterAction> {
     public TheProfessorActionListener() { name = "Tutor"; }
     @Override protected String getAdditionalInfo() { return null; }
-    @Override protected String getGeneralDescription() { return getActiveInvestigator().getInfo().getActionText(); }
+    @Override protected String getGeneralDescription() { return SkillId.THE_PROFESSOR_ACTION.getDescriptionKey(); }
     @Override protected CharacterAction createAction() { return new CharacterAction(); }
-    @Override protected boolean isVisible() { return getInvestigators().getActiveInvestigatorId() == InvestigatorId.THE_PROFESSOR; }
+    @Override protected SkillId getSkillId() { return SkillId.THE_PROFESSOR_ACTION; }
+    @Override protected boolean isVisible() { return hasActiveInvestigatorSkill(SkillId.THE_PROFESSOR_ACTION); }
     @Override protected boolean isDisabled() {
         disabledReason = "No investigator on your space can learn from you.";
         return students().isEmpty();

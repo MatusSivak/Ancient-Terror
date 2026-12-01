@@ -2,6 +2,7 @@ package sk.sivak.eldritchhorror.core.eventlistener.action.character;
 
 import sk.sivak.eldritchhorror.core.constants.action.ActionButtonData;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 import sk.sivak.eldritchhorror.core.eventlistener.ServicePlatform;
 import sk.sivak.eldritchhorror.core.eventlistener.action.AbstractActionPhaseAction;
 import sk.sivak.eldritchhorror.core.eventlistener.action.AbstractActionPhaseListener;
@@ -10,9 +11,10 @@ import sk.sivak.eldritchhorror.core.model.InvestigatorRead;
 public class TheButlerActionListener extends AbstractActionPhaseListener<TheButlerActionListener.CharacterAction> {
     public TheButlerActionListener() { name = "Assist"; }
     @Override protected String getAdditionalInfo() { return null; }
-    @Override protected String getGeneralDescription() { return getActiveInvestigator().getInfo().getActionText(); }
+    @Override protected String getGeneralDescription() { return SkillId.THE_BUTLER_ACTION.getDescriptionKey(); }
     @Override protected CharacterAction createAction() { return new CharacterAction(); }
-    @Override protected boolean isVisible() { return getInvestigators().getActiveInvestigatorId() == InvestigatorId.THE_BUTLER; }
+    @Override protected SkillId getSkillId() { return SkillId.THE_BUTLER_ACTION; }
+    @Override protected boolean isVisible() { return hasActiveInvestigatorSkill(SkillId.THE_BUTLER_ACTION); }
     @Override protected boolean isDisabled() {
         if (hasTraded()) {
             disabledReason = "You already performed a Trade action this round.";

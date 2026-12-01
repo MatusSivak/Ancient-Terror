@@ -2,6 +2,7 @@ package sk.sivak.eldritchhorror.core.eventlistener.action.character;
 
 import sk.sivak.eldritchhorror.core.constants.action.ActionButtonData;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 import sk.sivak.eldritchhorror.core.constants.investigator.Stat;
 import sk.sivak.eldritchhorror.core.eventlistener.ServicePlatform;
 import sk.sivak.eldritchhorror.core.eventlistener.action.AbstractActionPhaseAction;
@@ -11,9 +12,10 @@ import sk.sivak.eldritchhorror.core.model.InvestigatorRead;
 public class TheReporterActionListener extends AbstractActionPhaseListener<TheReporterActionListener.CharacterAction> {
     public TheReporterActionListener() { name = "Sources"; }
     @Override protected String getAdditionalInfo() { return null; }
-    @Override protected String getGeneralDescription() { return getActiveInvestigator().getInfo().getActionText(); }
+    @Override protected String getGeneralDescription() { return SkillId.THE_REPORTER_ACTION.getDescriptionKey(); }
     @Override protected CharacterAction createAction() { return new CharacterAction(); }
-    @Override protected boolean isVisible() { return getInvestigators().getActiveInvestigatorId() == InvestigatorId.THE_REPORTER; }
+    @Override protected SkillId getSkillId() { return SkillId.THE_REPORTER_ACTION; }
+    @Override protected boolean isVisible() { return hasActiveInvestigatorSkill(SkillId.THE_REPORTER_ACTION); }
     @Override protected boolean isDisabled() {
         if (ServicePlatform.get().getAssetDeck().getReserve().isEmpty()) {
             disabledReason = "Reserve is empty.";

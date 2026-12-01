@@ -91,7 +91,8 @@ public class ActionButton extends ImageButton {
 
     private void initIcon(ActionButtonData actionButtonData, boolean circularMask) {
         String texturePath = actionButtonData.getTexturePath();
-        if (actionButtonData.getActionButtonId() == ActionButtonData.ActionButtonId.INVESTIGATOR) {
+        if (actionButtonData.getActionButtonId() == ActionButtonData.ActionButtonId.INVESTIGATOR
+                && texturePath != null && texturePath.startsWith("investigator/")) {
             icon = new Image(buildMaskedInvestigatorTextureRegion(texturePath, circularMask));
         } else if (actionButtonData.needsMask()) {
             icon = new Image(circularMask ? buildCircularMaskedTextureRegion(getTexture(texturePath))

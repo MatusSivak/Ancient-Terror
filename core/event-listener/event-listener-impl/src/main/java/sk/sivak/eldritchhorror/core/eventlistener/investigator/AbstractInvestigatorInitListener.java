@@ -7,6 +7,8 @@ import org.apache.log4j.Logger;
 import sk.sivak.eldritchhorror.core.constants.encounter.EncounterButtonData;
 import sk.sivak.eldritchhorror.core.constants.encounter.EncounterType;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillTrait;
 import sk.sivak.eldritchhorror.core.eventlistener.EventListenerImpl;
 import sk.sivak.eldritchhorror.core.eventlistener.ServicePlatform;
 import sk.sivak.eldritchhorror.core.eventtype.DirectEvent;
@@ -17,7 +19,11 @@ import sk.sivak.eldritchhorror.core.eventtype.data.encounter.ConditionEncounter;
 import sk.sivak.eldritchhorror.core.eventtype.data.encounter.DefeatedInvestigatorEncounter;
 import sk.sivak.eldritchhorror.core.eventtype.data.encounter.Encounter;
 import sk.sivak.eldritchhorror.core.model.InvestigatorRead;
+import sk.sivak.eldritchhorror.core.model.InvestigatorsRead;
 import sk.sivak.eldritchhorror.core.service.Service;
+
+import java.util.Collections;
+import java.util.List;
 
 /**
  * @author msivak
@@ -36,11 +42,54 @@ public abstract class AbstractInvestigatorInitListener extends EventListenerImpl
 
     protected abstract InvestigatorId getInvestigatorId();
 
+    protected SkillId getAbilitySkillId() {
+        return SkillId.forInvestigator(getInvestigatorId(), SkillTrait.ABILITY);
+    }
+
+    protected boolean hasAbilitySkill(InvestigatorRead investigator) {
+        if (investigator == null) {
+            return false;
+        }
+        SkillId abilitySkill = getAbilitySkillId();
+        if (abilitySkill != null && investigator.getSkills() != null && !investigator.getSkills().isEmpty()) {
+            return investigator.hasSkill(abilitySkill);
+        }
+        return investigator.getInfo() != null && investigator.getInfo().getInvestigatorId() == getInvestigatorId();
+    }
+
+    protected boolean isActiveInvestigatorWithAbility() {
+        InvestigatorsRead investigators = ServicePlatform.get().getInvestigators();
+        InvestigatorRead active = null;
+        try {
+            active = investigators.getActiveInvestigator();
+        } catch (ClassCastException ignored) {
+            // Broad Proxy mocks in unit tests may only stub getActiveInvestigatorId().
+        }
+        if (active != null) {
+            return hasAbilitySkill(active);
+        }
+        return investigators.getActiveInvestigatorId() == getInvestigatorId();
+    }
+
+    protected List<? extends InvestigatorRead> getAbilityOwners() {
+        InvestigatorsRead investigators = ServicePlatform.get().getInvestigators();
+        SkillId abilitySkill = getAbilitySkillId();
+        if (abilitySkill != null) {
+            List<? extends InvestigatorRead> owners = investigators.getInvestigatorsWithSkill(abilitySkill);
+            if (owners != null && !owners.isEmpty()) {
+                return owners;
+            }
+        }
+        InvestigatorRead fallback = investigators.getInvestigator(getInvestigatorId());
+        return fallback == null ? Collections.emptyList() : Collections.singletonList(fallback);
+    }
+
     private EventQueueRead abilityEventQueue;
 
     protected EventQueueRead getEventQueue() {
         if (abilityEventQueue == null) {
-            abilityEventQueue = new InvestigatorCardEventQueue(ServicePlatform.get().getEventQueue(), this::getInvestigatorId);
+            abilityEventQueue = new InvestigatorCardEventQueue(
+                    ServicePlatform.get().getEventQueue(), this::getInvestigatorId, this::getAbilitySkillId);
         }
         return abilityEventQueue;
     }

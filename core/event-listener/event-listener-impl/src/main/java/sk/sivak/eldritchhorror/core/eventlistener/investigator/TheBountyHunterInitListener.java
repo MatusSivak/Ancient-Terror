@@ -54,7 +54,7 @@ public class TheBountyHunterInitListener extends AbstractInvestigatorInitListene
             if (!eventData.isInCombat()) {
                 return;
             }
-            if (ServicePlatform.get().getInvestigators().getActiveInvestigatorId() != InvestigatorId.THE_BOUNTY_HUNTER) {
+            if (!isActiveInvestigatorWithAbility()) {
                 return;
             }
             if (ServicePlatform.get().getInvestigators().getActiveInvestigator().getFocusTokens() >= 2) {

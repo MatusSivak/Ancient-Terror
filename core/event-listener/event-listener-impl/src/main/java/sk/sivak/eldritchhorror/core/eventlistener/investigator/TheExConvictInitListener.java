@@ -61,7 +61,7 @@ public class TheExConvictInitListener extends AbstractInvestigatorInitListener {
 
         @Override
         public void onNotify(TestData eventData) {
-            if (ServicePlatform.get().getInvestigators().getActiveInvestigatorId() != InvestigatorId.THE_EX_CONVICT) {
+            if (!isActiveInvestigatorWithAbility()) {
                 return;
             }
             if (eventData.hasReachedMinScoreToEndTest()) {

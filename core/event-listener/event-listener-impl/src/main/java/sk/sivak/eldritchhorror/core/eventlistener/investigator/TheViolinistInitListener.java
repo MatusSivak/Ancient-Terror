@@ -59,7 +59,7 @@ public class TheViolinistInitListener extends AbstractInvestigatorInitListener {
             if (!eventData.isOtherworldEncounter()) {
                 return;
             }
-            if (ServicePlatform.get().getInvestigators().getActiveInvestigatorId() != InvestigatorId.THE_VIOLINIST) {
+            if (!isActiveInvestigatorWithAbility()) {
                 return;
             }
 

@@ -2,6 +2,8 @@ package sk.sivak.eldritchhorror.core.view.components.skill;
 
 import org.junit.Test;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillTrait;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -50,10 +52,12 @@ public class SkillCardsTest {
                 premium++;
             }
         }
-        assertEquals(12, premium);
+        assertEquals(14, premium);
         assertFalse(InvestigatorId.THE_ROOKIE_COP.isPremium());
         assertTrue(InvestigatorId.THE_BOOTLEGGER.isPremium());
         assertTrue(InvestigatorId.THE_SALESMAN.isPremium());
+        assertTrue(InvestigatorId.THE_DOCTOR.isPremium());
+        assertTrue(InvestigatorId.THE_AVIATOR.isPremium());
     }
 
     @Test

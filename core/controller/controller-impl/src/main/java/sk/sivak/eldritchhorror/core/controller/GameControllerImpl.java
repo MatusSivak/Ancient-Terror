@@ -255,6 +255,7 @@ public class GameControllerImpl implements GameController {
         investigatorBasics.setInvestigatorName(investigator.getInfo().getInvestigatorName());
         investigatorBasics.setActionText(investigator.getInfo().getActionText());
         investigatorBasics.setAbilityText(investigator.getInfo().getAbilityText());
+        investigatorBasics.setSkills(investigator.getSkills());
         investigatorBasics.setLostInTimeAndSpace(investigator.isLostInTimeAndSpace());
         investigatorBasics.setDelayed(investigator.isDelayed());
         investigatorBasics.setBio(investigator.getInfo().getBio());

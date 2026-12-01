@@ -29,7 +29,7 @@ public class ActionInfoTable extends VisTable {
 
     public void init(ActionPhaseAction actionPhaseAction) {
         clear();
-        Label actionNameLabel = createLabel(actionPhaseAction.getName().replace('\n', ' '), TITLE_COLOR);
+        Label actionNameLabel = createLabel(resolveLocalizedText(actionPhaseAction.getName()).replace('\n', ' '), TITLE_COLOR);
         actionNameLabel.setFontScale(0.48f);
         add(actionNameLabel).growX().padBottom(12f);
         row();

@@ -3,7 +3,9 @@ package sk.sivak.eldritchhorror.core.model;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorInfo;
 import sk.sivak.eldritchhorror.core.constants.investigator.Stat;
 import sk.sivak.eldritchhorror.core.constants.location.LocationId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -38,4 +40,8 @@ public interface InvestigatorRead {
     boolean isLostInTimeAndSpace();
 
     void setLostInTimeAndSpace(boolean lostInTimeAndSpace);
+
+    List<SkillId> getSkills();
+
+    boolean hasSkill(SkillId skillId);
 }

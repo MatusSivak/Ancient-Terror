@@ -32,7 +32,9 @@ public enum InvestigatorId {
     THE_REPORTER,
     THE_PROFESSOR,
     THE_DILETTANTE,
-    THE_SALESMAN;
+    THE_SALESMAN,
+    THE_DOCTOR,
+    THE_AVIATOR;
 
     /** Investigators unlocked by the full-game In-App Purchase. */
     public boolean isPremium() {

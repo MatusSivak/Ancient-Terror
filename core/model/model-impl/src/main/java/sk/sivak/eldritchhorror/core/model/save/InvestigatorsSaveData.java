@@ -3,6 +3,7 @@ package sk.sivak.eldritchhorror.core.model.save;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
 import sk.sivak.eldritchhorror.core.constants.investigator.Stat;
 import sk.sivak.eldritchhorror.core.constants.location.LocationId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 
 import java.util.HashMap;
 import java.util.LinkedList;
@@ -86,6 +87,7 @@ public class InvestigatorsSaveData implements SaveDataWrite.InvestigatorsSaveDat
         private boolean passiveAbilityDisabled;
 
         private Map<String, Integer> statBonusMap = new HashMap<>();
+        private List<SkillId> skills;
 
         public void setInvestigatorId(InvestigatorId investigatorId) {
             this.investigatorId = investigatorId;
@@ -184,6 +186,15 @@ public class InvestigatorsSaveData implements SaveDataWrite.InvestigatorsSaveDat
         @Override
         public boolean isPassiveAbilityDisabled() {
             return passiveAbilityDisabled;
+        }
+
+        @Override
+        public List<SkillId> getSkills() {
+            return skills;
+        }
+
+        public void setSkills(List<SkillId> skills) {
+            this.skills = skills;
         }
     }
 

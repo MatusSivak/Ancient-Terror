@@ -2,6 +2,7 @@ package sk.sivak.eldritchhorror.core.model;
 
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorInfo;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 
 import java.util.List;
 
@@ -44,4 +45,6 @@ public interface InvestigatorsRead {
     List<? extends InvestigatorRead> getDefeatedInvestigators();
 
     int getDefeatedOrDevouredCount();
+
+    List<? extends InvestigatorRead> getInvestigatorsWithSkill(SkillId skillId);
 }

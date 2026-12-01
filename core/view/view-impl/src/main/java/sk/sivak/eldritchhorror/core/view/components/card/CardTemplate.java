@@ -16,8 +16,9 @@ import sk.sivak.eldritchhorror.core.constants.card.CardInfo;
 import sk.sivak.eldritchhorror.core.constants.card.Trait;
 import sk.sivak.eldritchhorror.core.constants.condition.ConditionInfo;
 import sk.sivak.eldritchhorror.core.constants.spell.SpellInfo;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillTrait;
 import sk.sivak.eldritchhorror.core.view.components.skill.SkillInfo;
-import sk.sivak.eldritchhorror.core.view.components.skill.SkillTrait;
 import sk.sivak.eldritchhorror.core.view.utils.FastForwardAction;
 import sk.sivak.eldritchhorror.core.view.utils.GameplaySounds;
 
@@ -45,8 +46,11 @@ public class CardTemplate extends WidgetGroup {
 
     public static final int CARD_WIDTH = 1191;
     public static final int CARD_HEIGHT = 1254;
-    // TODO replace with per-skill artwork
-    private static final String SKILL_PLACEHOLDER_PICTURE = "card/skill/placeholder.jpg";
+    public static final String SKILL_PLACEHOLDER_PICTURE = SkillId.PLACEHOLDER_PICTURE;
+
+    public static String getSkillPicturePath(SkillId skillId) {
+        return skillId == null ? SKILL_PLACEHOLDER_PICTURE : skillId.getPicturePath();
+    }
 
     private ArtifactInfo artifactInfo;
     private ConditionInfo conditionInfo;
@@ -357,7 +361,7 @@ public class CardTemplate extends WidgetGroup {
 
     public static CardTemplate buildCard(SkillInfo skillInfo) {
         boolean action = skillInfo.getTrait() == SkillTrait.ACTION;
-        CardTemplate cardTemplate = new CardTemplate(SKILL_PLACEHOLDER_PICTURE,
+        CardTemplate cardTemplate = new CardTemplate(getSkillPicturePath(skillInfo.getId()),
                 skillInfo.getName(),
                 Color.valueOf(action ? "7A2E26" : "2F4A66"),
                 Color.valueOf(action ? "F4E6DC" : "E3EAF2"),
@@ -475,7 +479,11 @@ public class CardTemplate extends WidgetGroup {
         style.fontColor = traitsColor;
         String value = "";
         for (int i = 0; i < traits.length; i++) {
-            value += traits[i].asString();
+            if (traits[i] instanceof SkillTrait) {
+                value += get(((SkillTrait) traits[i]).getLocalizationKey());
+            } else {
+                value += traits[i].asString();
+            }
             if (i != traits.length - 1) {
                 value += " • ";
             }

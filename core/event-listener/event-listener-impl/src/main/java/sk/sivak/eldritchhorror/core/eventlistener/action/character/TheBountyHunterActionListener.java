@@ -4,6 +4,7 @@ import org.apache.log4j.LogManager;
 import org.apache.log4j.Logger;
 import sk.sivak.eldritchhorror.core.constants.action.ActionButtonData;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 import sk.sivak.eldritchhorror.core.constants.investigator.Stat;
 import sk.sivak.eldritchhorror.core.constants.question.Answer;
 import sk.sivak.eldritchhorror.core.constants.question.Question;
@@ -35,7 +36,7 @@ public class TheBountyHunterActionListener extends AbstractActionPhaseListener<T
 
     @Override
     protected String getGeneralDescription() {
-        return getActiveInvestigator().getInfo().getActionText();
+        return SkillId.THE_BOUNTY_HUNTER_ACTION.getDescriptionKey();
     }
 
     @Override
@@ -44,8 +45,9 @@ public class TheBountyHunterActionListener extends AbstractActionPhaseListener<T
     }
 
     @Override
-    protected boolean isVisible() {
-        return getInvestigators().getActiveInvestigatorId() == InvestigatorId.THE_BOUNTY_HUNTER;
+    protected SkillId getSkillId() { return SkillId.THE_BOUNTY_HUNTER_ACTION; }
+    @Override protected boolean isVisible() {
+        return hasActiveInvestigatorSkill(SkillId.THE_BOUNTY_HUNTER_ACTION);
     }
 
     @Override

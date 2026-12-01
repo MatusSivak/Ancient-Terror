@@ -3,6 +3,7 @@ package sk.sivak.eldritchhorror.core.eventlistener.action;
 import org.apache.log4j.LogManager;
 import org.apache.log4j.Logger;
 import sk.sivak.eldritchhorror.core.constants.action.ActionButtonData;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 import sk.sivak.eldritchhorror.core.eventlistener.EventListenerImpl;
 import sk.sivak.eldritchhorror.core.eventlistener.ServicePlatform;
 import sk.sivak.eldritchhorror.core.eventtype.DirectEvent;
@@ -37,15 +38,25 @@ public abstract class AbstractActionPhaseListener<T extends AbstractActionPhaseA
         if (!isVisible()) {
             return;
         }
-        action.setName(getName());
-        action.setGeneralDescription(getGeneralDescription());
-        action.setActionButtonId(getActionButtonId());
-        boolean investigatorAction = getActionButtonId() == ActionButtonData.ActionButtonId.INVESTIGATOR;
-        action.setTexturePath(investigatorAction
-                ? "investigator/" + getInvestigators().getActiveInvestigatorId().name() + ".png"
-                : getTexturePath());
-        action.setScaleDownPercentage(investigatorAction ? 1.0f : getScaleDownPercentage());
-        action.setNeedsMask(investigatorAction || getNeedsMask());
+        SkillId skillId = getSkillId();
+        if (skillId != null) {
+            action.setName(skillId.getNameKey());
+            action.setGeneralDescription(skillId.getDescriptionKey());
+            action.setActionButtonId(getActionButtonId());
+            action.setTexturePath(skillId.getPicturePath());
+            action.setScaleDownPercentage(1.0f);
+            action.setNeedsMask(true);
+        } else {
+            action.setName(getName());
+            action.setGeneralDescription(getGeneralDescription());
+            action.setActionButtonId(getActionButtonId());
+            boolean investigatorAction = getActionButtonId() == ActionButtonData.ActionButtonId.INVESTIGATOR;
+            action.setTexturePath(investigatorAction
+                    ? "investigator/" + getInvestigators().getActiveInvestigatorId().name() + ".png"
+                    : getTexturePath());
+            action.setScaleDownPercentage(investigatorAction ? 1.0f : getScaleDownPercentage());
+            action.setNeedsMask(investigatorAction || getNeedsMask());
+        }
 
         if (isDisabled()) {
             action.setDisabled(true);
@@ -68,6 +79,10 @@ public abstract class AbstractActionPhaseListener<T extends AbstractActionPhaseA
 
     protected String getName() {
         return name;
+    }
+
+    protected SkillId getSkillId() {
+        return null;
     }
 
     protected abstract String getAdditionalInfo();
@@ -152,6 +167,22 @@ public abstract class AbstractActionPhaseListener<T extends AbstractActionPhaseA
 
     protected InvestigatorRead getActiveInvestigator() {
         return getInvestigators().getActiveInvestigator();
+    }
+
+    protected boolean hasActiveInvestigatorSkill(SkillId skillId) {
+        if (skillId == null) {
+            return false;
+        }
+        InvestigatorRead active = null;
+        try {
+            active = getActiveInvestigator();
+        } catch (ClassCastException ignored) {
+            // Broad Proxy mocks in unit tests may only stub getActiveInvestigatorId().
+        }
+        if (active != null && active.getSkills() != null && !active.getSkills().isEmpty()) {
+            return active.hasSkill(skillId);
+        }
+        return getInvestigators().getActiveInvestigatorId() == skillId.getInvestigatorId();
     }
 
     @Override

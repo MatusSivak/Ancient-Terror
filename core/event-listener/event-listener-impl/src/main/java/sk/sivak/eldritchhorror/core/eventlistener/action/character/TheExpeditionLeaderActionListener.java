@@ -13,6 +13,7 @@ import sk.sivak.eldritchhorror.core.constants.displayasset.DisplayAssetResponseT
 import sk.sivak.eldritchhorror.core.constants.displayasset.HideType;
 import sk.sivak.eldritchhorror.core.constants.displayasset.ShowCardRequest;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 import sk.sivak.eldritchhorror.core.constants.investigator.Stat;
 import sk.sivak.eldritchhorror.core.constants.question.Answer;
 import sk.sivak.eldritchhorror.core.constants.question.Question;
@@ -65,7 +66,7 @@ public class TheExpeditionLeaderActionListener extends AbstractActionPhaseListen
 
     @Override
     protected String getGeneralDescription() {
-        return getActiveInvestigator().getInfo().getActionText();
+        return SkillId.THE_EXPEDITION_LEADER_ACTION.getDescriptionKey();
     }
 
     @Override
@@ -74,8 +75,9 @@ public class TheExpeditionLeaderActionListener extends AbstractActionPhaseListen
     }
 
     @Override
-    protected boolean isVisible() {
-        return getInvestigators().getActiveInvestigatorId() == InvestigatorId.THE_EXPEDITION_LEADER;
+    protected SkillId getSkillId() { return SkillId.THE_EXPEDITION_LEADER_ACTION; }
+    @Override protected boolean isVisible() {
+        return hasActiveInvestigatorSkill(SkillId.THE_EXPEDITION_LEADER_ACTION);
     }
 
     @Override

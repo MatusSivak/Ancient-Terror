@@ -4,6 +4,7 @@ import sk.sivak.eldritchhorror.core.constants.MysteryCardInfo;
 import sk.sivak.eldritchhorror.core.constants.ancientone.AncientOneInfo;
 import sk.sivak.eldritchhorror.core.constants.condition.ConditionInfo;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 import sk.sivak.eldritchhorror.core.constants.gate.GateColor;
 import sk.sivak.eldritchhorror.core.constants.location.LocationId;
 import sk.sivak.eldritchhorror.core.constants.location.LocationType;
@@ -26,6 +27,10 @@ public interface EventListenerProvider {
     void justRegisterInvestigatorListeners(InvestigatorId investigator);
 
     void unregisterInvestigatorListeners(InvestigatorId investigator);
+
+    void registerSkillAbilityListener(SkillId skillId);
+
+    void unregisterSkillAbilityListener(SkillId skillId);
 
     void registerAncientOneListeners(AncientOneInfo ancientOneInfo);
 

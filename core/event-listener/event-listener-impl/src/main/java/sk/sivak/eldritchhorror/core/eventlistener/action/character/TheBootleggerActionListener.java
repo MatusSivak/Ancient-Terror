@@ -7,6 +7,7 @@ import org.apache.log4j.Logger;
 import sk.sivak.eldritchhorror.core.constants.action.ActionButtonData;
 import sk.sivak.eldritchhorror.core.constants.condition.ConditionId;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 import sk.sivak.eldritchhorror.core.constants.location.LocationId;
 import sk.sivak.eldritchhorror.core.constants.location.LocationInfo;
 import sk.sivak.eldritchhorror.core.constants.location.PathType;
@@ -42,7 +43,7 @@ public class TheBootleggerActionListener extends AbstractActionPhaseListener<The
 
     @Override
     protected String getGeneralDescription() {
-        return getActiveInvestigator().getInfo().getActionText();
+        return SkillId.THE_BOOTLEGGER_ACTION.getDescriptionKey();
     }
 
     @Override
@@ -51,8 +52,9 @@ public class TheBootleggerActionListener extends AbstractActionPhaseListener<The
     }
 
     @Override
-    protected boolean isVisible() {
-        return getInvestigators().getActiveInvestigatorId() == InvestigatorId.THE_BOOTLEGGER;
+    protected SkillId getSkillId() { return SkillId.THE_BOOTLEGGER_ACTION; }
+    @Override protected boolean isVisible() {
+        return hasActiveInvestigatorSkill(SkillId.THE_BOOTLEGGER_ACTION);
     }
 
     @Override

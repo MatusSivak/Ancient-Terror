@@ -57,7 +57,7 @@ public class TheBootleggerInitListener extends AbstractInvestigatorInitListener 
 
         @Override
         public void onNotify(DiscardAssetFromInvestigatorData eventData) {
-            if (ServicePlatform.get().getInvestigators().getActiveInvestigatorId() != InvestigatorId.THE_BOOTLEGGER) {
+            if (!isActiveInvestigatorWithAbility()) {
                 return;
             }
             if (!eventData.isForced()) {
@@ -95,7 +95,7 @@ public class TheBootleggerInitListener extends AbstractInvestigatorInitListener 
 
         @Override
         public void onNotify(DiscardArtifactFromInvestigatorData eventData) {
-            if (ServicePlatform.get().getInvestigators().getActiveInvestigatorId() != InvestigatorId.THE_BOOTLEGGER) {
+            if (!isActiveInvestigatorWithAbility()) {
                 return;
             }
             if (!eventData.isForced()) {

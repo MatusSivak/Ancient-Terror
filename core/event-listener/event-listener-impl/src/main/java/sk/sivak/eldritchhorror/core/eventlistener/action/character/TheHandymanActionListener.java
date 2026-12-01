@@ -7,6 +7,7 @@ import sk.sivak.eldritchhorror.core.constants.action.ActionButtonData;
 import sk.sivak.eldritchhorror.core.constants.asset.AssetInfo;
 import sk.sivak.eldritchhorror.core.constants.card.CardInfo;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 import sk.sivak.eldritchhorror.core.constants.question.Question;
 import sk.sivak.eldritchhorror.core.constants.reserve.ShowReserveDragAndDropOutput;
 import sk.sivak.eldritchhorror.core.eventlistener.ServicePlatform;
@@ -47,7 +48,7 @@ public class TheHandymanActionListener extends AbstractActionPhaseListener<TheHa
 
     @Override
     protected String getGeneralDescription() {
-        return getActiveInvestigator().getInfo().getActionText();
+        return SkillId.THE_HANDYMAN_ACTION.getDescriptionKey();
     }
 
     @Override
@@ -56,8 +57,9 @@ public class TheHandymanActionListener extends AbstractActionPhaseListener<TheHa
     }
 
     @Override
-    protected boolean isVisible() {
-        return getInvestigators().getActiveInvestigatorId() == InvestigatorId.THE_HANDYMAN;
+    protected SkillId getSkillId() { return SkillId.THE_HANDYMAN_ACTION; }
+    @Override protected boolean isVisible() {
+        return hasActiveInvestigatorSkill(SkillId.THE_HANDYMAN_ACTION);
     }
 
     @Override

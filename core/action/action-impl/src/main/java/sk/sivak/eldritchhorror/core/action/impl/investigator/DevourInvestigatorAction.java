@@ -11,9 +11,12 @@ import sk.sivak.eldritchhorror.core.constants.location.FindNearestData;
 import sk.sivak.eldritchhorror.core.constants.location.LocationType;
 import sk.sivak.eldritchhorror.core.constants.phase.PhaseType;
 import sk.sivak.eldritchhorror.core.constants.question.Question;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillTrait;
 import sk.sivak.eldritchhorror.core.constants.spell.SpellInfo;
 import sk.sivak.eldritchhorror.core.eventtype.BeforeAfterEvent;
 import sk.sivak.eldritchhorror.core.eventtype.data.basic.TravelData;
+import sk.sivak.eldritchhorror.core.model.InvestigatorRead;
 import sk.sivak.eldritchhorror.core.model.InvestigatorWrite;
 
 import java.util.List;
@@ -32,7 +35,7 @@ public class DevourInvestigatorAction extends AbstractHookableAction<Object, Voi
         boolean wasActive = ServicePlatform.get().getInvestigators().getActiveInvestigatorId() == investigatorId;
         ServicePlatform.get().getService().hold();
         ServicePlatform.get().getDoomOmenService().advanceDoom();
-        ServicePlatform.get().getEventListenerProvider().unregisterInvestigatorListeners(investigatorId);
+        unregisterUnsharedAbilitySkills();
         discardAssets(investigatorId);
         discardArtifacts(investigatorId);
         discardConditions(investigatorId);
@@ -86,6 +89,29 @@ public class DevourInvestigatorAction extends AbstractHookableAction<Object, Voi
         List<ConditionInfo> conditions = ServicePlatform.get().getConditionsDeck().getConditions(activeInvestigatorId);
         for (ConditionInfo condition : conditions) {
             ServicePlatform.get().getService().discardConditionFromInvestigator(activeInvestigatorId, condition);
+        }
+    }
+
+    private void unregisterUnsharedAbilitySkills() {
+        InvestigatorRead devoured = ServicePlatform.get().getInvestigators().getInvestigator(investigatorId);
+        if (devoured == null || devoured.getSkills() == null || devoured.getSkills().isEmpty()) {
+            ServicePlatform.get().getEventListenerProvider().unregisterInvestigatorListeners(investigatorId);
+            return;
+        }
+        for (SkillId skillId : devoured.getSkills()) {
+            if (skillId.getTrait() != SkillTrait.ABILITY) {
+                continue;
+            }
+            boolean sharedByOther = false;
+            for (InvestigatorRead owner : ServicePlatform.get().getInvestigators().getInvestigatorsWithSkill(skillId)) {
+                if (owner.getInfo().getInvestigatorId() != investigatorId) {
+                    sharedByOther = true;
+                    break;
+                }
+            }
+            if (!sharedByOther) {
+                ServicePlatform.get().getEventListenerProvider().unregisterSkillAbilityListener(skillId);
+            }
         }
     }
 }

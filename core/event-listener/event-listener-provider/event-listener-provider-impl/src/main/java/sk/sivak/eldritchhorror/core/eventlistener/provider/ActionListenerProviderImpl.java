@@ -3,6 +3,8 @@ package sk.sivak.eldritchhorror.core.eventlistener.provider;
 import org.apache.log4j.LogManager;
 import org.apache.log4j.Logger;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillTrait;
 import sk.sivak.eldritchhorror.core.eventlistener.action.ActionPhaseListener;
 import sk.sivak.eldritchhorror.core.eventlistener.action.basic.*;
 import sk.sivak.eldritchhorror.core.eventlistener.action.character.*;
@@ -42,6 +44,8 @@ public class ActionListenerProviderImpl implements ActionListenerProvider {
     private TheProfessorActionListener theProfessorActionListener;
     private TheDilettanteActionListener theDilettanteActionListener;
     private TheSalesmanActionListener theSalesmanActionListener;
+    private TheDoctorActionListener theDoctorActionListener;
+    private TheAviatorActionListener theAviatorActionListener;
 
 
     private FocusActionListener focusActionListener;
@@ -90,6 +94,8 @@ public class ActionListenerProviderImpl implements ActionListenerProvider {
         theProfessorActionListener = new TheProfessorActionListener();
         theDilettanteActionListener = new TheDilettanteActionListener();
         theSalesmanActionListener = new TheSalesmanActionListener();
+        theDoctorActionListener = new TheDoctorActionListener();
+        theAviatorActionListener = new TheAviatorActionListener();
     }
 
     @Override
@@ -180,8 +186,18 @@ public class ActionListenerProviderImpl implements ActionListenerProvider {
             case THE_PROFESSOR: return theProfessorActionListener;
             case THE_DILETTANTE: return theDilettanteActionListener;
             case THE_SALESMAN: return theSalesmanActionListener;
+            case THE_DOCTOR: return theDoctorActionListener;
+            case THE_AVIATOR: return theAviatorActionListener;
         }
         logger.warn("Action listener not found for " + investigatorId);
         return null;
+    }
+
+    @Override
+    public ActionPhaseListener getSkillActionListener(SkillId skillId) {
+        if (skillId == null || skillId.getTrait() != SkillTrait.ACTION) {
+            return null;
+        }
+        return getInvestigatorActionListener(skillId.getInvestigatorId());
     }
 }

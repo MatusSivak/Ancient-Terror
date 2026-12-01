@@ -146,7 +146,8 @@ public final class FullGamePurchaseDialog extends SoundDialog {
         int portraitIndex = 0;
         for (String id : new String[]{"THE_BOOTLEGGER", "THE_HANDYMAN", "THE_VIOLINIST", "THE_WAITRESS",
                 "THE_BUTLER", "THE_PRIEST", "THE_NUN", "THE_EXPLORER",
-                "THE_REPORTER", "THE_PROFESSOR", "THE_DILETTANTE", "THE_SALESMAN"}) {
+                "THE_REPORTER", "THE_PROFESSOR", "THE_DILETTANTE", "THE_SALESMAN",
+                "THE_DOCTOR", "THE_AVIATOR"}) {
             Image portrait = new Image(CustomAssetManager.getTexture("investigator/" + id + ".png"));
             portrait.setScaling(Scaling.fit);
             portraits.add(portrait).size(40f, 61f).pad(2f);

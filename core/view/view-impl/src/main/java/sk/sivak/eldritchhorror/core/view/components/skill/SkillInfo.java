@@ -2,6 +2,8 @@ package sk.sivak.eldritchhorror.core.view.components.skill;
 
 import sk.sivak.eldritchhorror.core.constants.card.CardInfo;
 import sk.sivak.eldritchhorror.core.constants.card.Trait;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillTrait;
 
 import java.util.LinkedHashSet;
 import java.util.Set;

@@ -10,6 +10,7 @@ import sk.sivak.eldritchhorror.core.constants.displayasset.HideType;
 import sk.sivak.eldritchhorror.core.constants.displayasset.ShowCardRequest;
 import sk.sivak.eldritchhorror.core.constants.displayasset.ShowCardResponse;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 import sk.sivak.eldritchhorror.core.constants.investigator.Stat;
 import sk.sivak.eldritchhorror.core.constants.monster.MonsterInfo;
 import sk.sivak.eldritchhorror.core.constants.question.Answer;
@@ -100,7 +101,7 @@ public class TheAstronomerActionListener extends AbstractActionPhaseListener<The
 
     @Override
     protected String getGeneralDescription() {
-        return getActiveInvestigator().getInfo().getActionText();
+        return SkillId.THE_ASTRONOMER_ACTION.getDescriptionKey();
     }
 
     @Override
@@ -109,8 +110,9 @@ public class TheAstronomerActionListener extends AbstractActionPhaseListener<The
     }
 
     @Override
-    protected boolean isVisible() {
-        return getInvestigators().getActiveInvestigatorId() == InvestigatorId.THE_ASTRONOMER;
+    protected SkillId getSkillId() { return SkillId.THE_ASTRONOMER_ACTION; }
+    @Override protected boolean isVisible() {
+        return hasActiveInvestigatorSkill(SkillId.THE_ASTRONOMER_ACTION);
     }
 
     @Override

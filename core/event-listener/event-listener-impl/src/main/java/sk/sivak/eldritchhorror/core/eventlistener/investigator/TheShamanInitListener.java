@@ -69,7 +69,7 @@ public class TheShamanInitListener extends AbstractInvestigatorInitListener {
             if (!eventData.isOtherworldEncounter()) {
                 return;
             }
-            if (ServicePlatform.get().getInvestigators().getActiveInvestigatorId() != InvestigatorId.THE_SHAMAN) {
+            if (!isActiveInvestigatorWithAbility()) {
                 return;
             }
             Set<LocationId> availableLocations = new HashSet<>();

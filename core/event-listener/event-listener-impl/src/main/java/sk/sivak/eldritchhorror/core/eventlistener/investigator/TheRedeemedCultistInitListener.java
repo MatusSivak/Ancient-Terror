@@ -64,7 +64,7 @@ public class TheRedeemedCultistInitListener extends AbstractInvestigatorInitList
         @Override
         public void onNotify(CombatData eventData) {
             this.input = eventData;
-            if (ServicePlatform.get().getInvestigators().getActiveInvestigatorId() != InvestigatorId.THE_REDEEMED_CULTIST) {
+            if (!isActiveInvestigatorWithAbility()) {
                 return;
             }
             ServicePlatform.get().getService().addEventCommand(in -> {getEventAction();});

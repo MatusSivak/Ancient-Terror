@@ -66,6 +66,20 @@ public class InvestigatorBioHelper
                         "backward. Each came with a receipt bearing his signature. He honored every\n" +
                         "refund and packed the objects into his sample case. Somewhere, someone was\n" +
                         "trading on his name. Arthur wanted an explanation in person.";
+            case THE_DOCTOR:
+                return "Clara worked the night wards through two outbreaks before a patient arrived with\n" +
+                        "frostbite in July and seawater in his lungs miles from any coast. Every stitch\n" +
+                        "she closed reopened along the same geometric scar until she burned the damp\n" +
+                        "charts sewn into his coat. The hospital board ruled the case heat exhaustion.\n" +
+                        "Clara packed her surgical kit, resigned her post, and began following reports\n" +
+                        "of wounds that no textbook could explain.";
+            case THE_AVIATOR:
+                return "Jack flew mail across coastal storms until a dead-reckoning run brought him over\n" +
+                        "an island that appeared on none of his charts. His compass spun freely while\n" +
+                        "green lights rose from stone piers beneath the clouds. When he landed, his log\n" +
+                        "showed three hours missing and salt crusted along the fuselage. The airline\n" +
+                        "blamed instrument failure and grounded his route. Jack bought a battered biplane\n" +
+                        "of his own, determined to map whatever waits beyond the fog.";
             case THE_BOUNTY_HUNTER:
                 return createForBountyHunter();
             case THE_SPY:

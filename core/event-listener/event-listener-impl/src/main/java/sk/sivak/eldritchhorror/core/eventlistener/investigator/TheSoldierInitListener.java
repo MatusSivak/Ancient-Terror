@@ -72,7 +72,7 @@ public class TheSoldierInitListener extends AbstractInvestigatorInitListener {
             if (ConditionId.DETAINED != eventData.getConditionId()) {
                 return;
             }
-            if (ServicePlatform.get().getInvestigators().getActiveInvestigatorId() != InvestigatorId.THE_SOLDIER) {
+            if (!isActiveInvestigatorWithAbility()) {
                 return;
             }
 

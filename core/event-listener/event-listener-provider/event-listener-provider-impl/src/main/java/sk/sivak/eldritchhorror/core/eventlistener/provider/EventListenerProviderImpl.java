@@ -98,6 +98,8 @@ import sk.sivak.eldritchhorror.core.eventlistener.investigator.TheReporterInitLi
 import sk.sivak.eldritchhorror.core.eventlistener.investigator.TheProfessorInitListener;
 import sk.sivak.eldritchhorror.core.eventlistener.investigator.TheDilettanteInitListener;
 import sk.sivak.eldritchhorror.core.eventlistener.investigator.TheSalesmanInitListener;
+import sk.sivak.eldritchhorror.core.eventlistener.investigator.TheDoctorInitListener;
+import sk.sivak.eldritchhorror.core.eventlistener.investigator.TheAviatorInitListener;
 import sk.sivak.eldritchhorror.core.eventlistener.monster.AbstractMonsterListener;
 import sk.sivak.eldritchhorror.core.eventlistener.monster.ByakheeMonsterListener;
 import sk.sivak.eldritchhorror.core.eventlistener.monster.ColourOutOfSpaceMonsterListener;
@@ -217,6 +219,8 @@ public class EventListenerProviderImpl implements EventListenerProvider {
     private TheProfessorInitListener theProfessorInitListener;
     private TheDilettanteInitListener theDilettanteInitListener;
     private TheSalesmanInitListener theSalesmanInitListener;
+    private TheDoctorInitListener theDoctorInitListener;
+    private TheAviatorInitListener theAviatorInitListener;
 
     private TheActressInitListener theActressInitListener;
     private TheExConvictInitListener theExConvictInitListener;
@@ -238,6 +242,8 @@ public class EventListenerProviderImpl implements EventListenerProvider {
         theProfessorInitListener = new TheProfessorInitListener();
         theDilettanteInitListener = new TheDilettanteInitListener();
         theSalesmanInitListener = new TheSalesmanInitListener();
+        theDoctorInitListener = new TheDoctorInitListener();
+        theAviatorInitListener = new TheAviatorInitListener();
         theBountyHunterInitListener = new TheBountyHunterInitListener();
         theAstronomerInitListener = new TheAstronomerInitListener();
         theSpyInitListener = new TheSpyInitListener();
@@ -284,6 +290,22 @@ public class EventListenerProviderImpl implements EventListenerProvider {
     @Override
     public void unregisterInvestigatorListeners(InvestigatorId investigator) {
         findEventListener(investigator).unregisterInvestigator();
+    }
+
+    @Override
+    public void registerSkillAbilityListener(sk.sivak.eldritchhorror.core.constants.skill.SkillId skillId) {
+        if (skillId == null || skillId.getTrait() != sk.sivak.eldritchhorror.core.constants.skill.SkillTrait.ABILITY) {
+            return;
+        }
+        findEventListener(skillId.getInvestigatorId()).justRegisterListeners();
+    }
+
+    @Override
+    public void unregisterSkillAbilityListener(sk.sivak.eldritchhorror.core.constants.skill.SkillId skillId) {
+        if (skillId == null || skillId.getTrait() != sk.sivak.eldritchhorror.core.constants.skill.SkillTrait.ABILITY) {
+            return;
+        }
+        findEventListener(skillId.getInvestigatorId()).unregisterInvestigator();
     }
 
     private AbstractInvestigatorInitListener findEventListener(InvestigatorId investigator) {
@@ -372,6 +394,12 @@ public class EventListenerProviderImpl implements EventListenerProvider {
                 break;
             case THE_SALESMAN:
                 eventListener = theSalesmanInitListener;
+                break;
+            case THE_DOCTOR:
+                eventListener = theDoctorInitListener;
+                break;
+            case THE_AVIATOR:
+                eventListener = theAviatorInitListener;
                 break;
             default:
                 throw new IllegalArgumentException(investigator.name());
@@ -941,6 +969,14 @@ public class EventListenerProviderImpl implements EventListenerProvider {
             case THE_SALESMAN:
                 data.setCrippledTestStat(Stat.STRENGTH);
                 data.setInsaneTestStat(Stat.INFLUENCE);
+                break;
+            case THE_DOCTOR:
+                data.setCrippledTestStat(Stat.LORE);
+                data.setInsaneTestStat(Stat.WILL);
+                break;
+            case THE_AVIATOR:
+                data.setCrippledTestStat(Stat.OBSERVATION);
+                data.setInsaneTestStat(Stat.WILL);
                 break;
 
         }

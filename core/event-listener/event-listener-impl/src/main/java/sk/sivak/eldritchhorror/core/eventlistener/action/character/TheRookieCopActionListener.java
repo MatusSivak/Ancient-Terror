@@ -6,6 +6,7 @@ import org.apache.log4j.LogManager;
 import org.apache.log4j.Logger;
 import sk.sivak.eldritchhorror.core.constants.action.ActionButtonData;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 import sk.sivak.eldritchhorror.core.constants.location.LocationId;
 import sk.sivak.eldritchhorror.core.constants.location.LocationInfo;
 import sk.sivak.eldritchhorror.core.constants.monster.MonsterInfo;
@@ -49,7 +50,7 @@ public class TheRookieCopActionListener extends AbstractActionPhaseListener<TheR
 
     @Override
     protected String getGeneralDescription() {
-        return getActiveInvestigator().getInfo().getActionText();
+        return SkillId.THE_ROOKIE_COP_ACTION.getDescriptionKey();
     }
 
     @Override
@@ -58,8 +59,9 @@ public class TheRookieCopActionListener extends AbstractActionPhaseListener<TheR
     }
 
     @Override
-    protected boolean isVisible() {
-        return getInvestigators().getActiveInvestigatorId() == InvestigatorId.THE_ROOKIE_COP;
+    protected SkillId getSkillId() { return SkillId.THE_ROOKIE_COP_ACTION; }
+    @Override protected boolean isVisible() {
+        return hasActiveInvestigatorSkill(SkillId.THE_ROOKIE_COP_ACTION);
     }
 
     @Override

@@ -2,6 +2,7 @@ package sk.sivak.eldritchhorror.core.model.save;
 
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
 import sk.sivak.eldritchhorror.core.constants.location.LocationId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 
 import java.util.List;
 import java.util.Map;
@@ -43,6 +44,8 @@ public interface InvestigatorsSaveDataRead {
         Map<String, Integer> getStatBonusMap();
 
         boolean isPassiveAbilityDisabled();
+
+        List<SkillId> getSkills();
     }
 
     interface DefeatedInvestigatorSaveDataRead {

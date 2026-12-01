@@ -6,6 +6,7 @@ import java8.features.util.IterableUtils;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorInfo;
 import sk.sivak.eldritchhorror.core.constants.investigator.Stat;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 import sk.sivak.eldritchhorror.core.model.save.InvestigatorsSaveData;
 import sk.sivak.eldritchhorror.core.model.save.InvestigatorsSaveDataRead;
 import sk.sivak.eldritchhorror.core.model.util.InvestigatorsHelper;
@@ -294,6 +295,20 @@ public class Investigators implements InvestigatorsWrite {
     }
 
     @Override
+    public List<InvestigatorWrite> getInvestigatorsWithSkill(SkillId skillId) {
+        if (skillId == null || selectedInvestigators == null) {
+            return Collections.emptyList();
+        }
+        List<InvestigatorWrite> owners = new ArrayList<>();
+        for (InvestigatorWrite investigator : selectedInvestigators) {
+            if (investigator.hasSkill(skillId)) {
+                owners.add(investigator);
+            }
+        }
+        return owners;
+    }
+
+    @Override
     public InvestigatorsSaveData save() {
         InvestigatorsSaveData investigatorsSaveData = new InvestigatorsSaveData();
         investigatorsSaveData.setPlayedInvestigators(getPlayedInvestigators());
@@ -315,6 +330,7 @@ public class Investigators implements InvestigatorsWrite {
             savedSelectedInvestigator.setDelayed(selectedInvestigator.isDelayed());
             savedSelectedInvestigator.setLostInTimeAndSpace(selectedInvestigator.isLostInTimeAndSpace());
             savedSelectedInvestigator.setPassiveAbilityDisabled(selectedInvestigator.isPassiveAbilityDisabled());
+            savedSelectedInvestigator.setSkills(new ArrayList<>(selectedInvestigator.getSkills()));
 
             HashMap<String, Integer> saveDataBonusMap = new HashMap<>();
             for (Map.Entry<Stat, Integer> statMap : selectedInvestigator.getStatBonusMap().entrySet()) {
@@ -386,6 +402,9 @@ public class Investigators implements InvestigatorsWrite {
             investigator.setFocusTokens(savedSelectedInvestigator.getFocusTokens());
             investigator.setLostInTimeAndSpace(savedSelectedInvestigator.isLostInTimeAndSpace());
             investigator.setPassiveAbilityDisabled(savedSelectedInvestigator.isPassiveAbilityDisabled());
+            if (savedSelectedInvestigator.getSkills() != null && !savedSelectedInvestigator.getSkills().isEmpty()) {
+                investigator.setSkills(savedSelectedInvestigator.getSkills());
+            }
             if (savedSelectedInvestigator.isDelayed()) {
                 investigator.startDelayed();
             }

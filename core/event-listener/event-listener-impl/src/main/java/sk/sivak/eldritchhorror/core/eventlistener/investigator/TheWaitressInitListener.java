@@ -55,7 +55,7 @@ public class TheWaitressInitListener extends AbstractInvestigatorInitListener {
 
         @Override
         public void onNotify(TestData eventData) {
-            if (getActiveInvestigatorId() != InvestigatorId.THE_WAITRESS) {
+            if (!isActiveInvestigatorWithAbility()) {
                 return;
             }
             if (ServicePlatform.get().getTestFlavor().getFlavorType() != TestFlavorType.SPELL) {

@@ -6,6 +6,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.Align;
 import sk.sivak.eldritchhorror.core.constants.action.ActionButtonData;
+import sk.sivak.eldritchhorror.core.view.utils.UiText;
 
 import static sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager.*;
 
@@ -24,7 +25,7 @@ public class ActionButtonWithText extends Table {
         actionButton = ActionButton.build(actionButtonData);
         actionButtonCell = add(actionButton);
         row();
-        label = createLabel(actionButtonData.getActionName(), actionButtonData.isEnabled()
+        label = createLabel(resolveLocalizedText(actionButtonData.getActionName()), actionButtonData.isEnabled()
                 ? new Color(1f, 0.95f, 0.83f, 1f) : new Color(0.74f, 0.76f, 0.72f, 1f));
         textCell = add(label).height(CAPTION_HEIGHT).padTop(CAPTION_GAP);
     }
@@ -56,5 +57,14 @@ public class ActionButtonWithText extends Table {
 
     public ActionButton getActionButton() {
         return actionButton;
+    }
+
+    private static String resolveLocalizedText(String text) {
+        if (text == null || text.trim().isEmpty()) {
+            return "";
+        }
+        String localized = UiText.get(text);
+        String missingKey = "!" + text + "!";
+        return missingKey.equals(localized) ? text : localized;
     }
 }

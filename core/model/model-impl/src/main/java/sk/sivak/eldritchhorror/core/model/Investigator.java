@@ -3,8 +3,12 @@ package sk.sivak.eldritchhorror.core.model;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorInfo;
 import sk.sivak.eldritchhorror.core.constants.investigator.Stat;
 import sk.sivak.eldritchhorror.core.constants.location.LocationId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import static java8.features.util.MapUtils.getOrDefault;
@@ -25,6 +29,7 @@ public class Investigator implements InvestigatorWrite {
     private boolean passiveAbilityDisabled = false;
     private boolean lostInTimeAndSpace = false;
     private Map<Stat, Integer> statBonusMap = new HashMap<>();
+    private List<SkillId> skills = new ArrayList<>();
 
     @Override
     public boolean isPassiveAbilityDisabled() {
@@ -44,6 +49,9 @@ public class Investigator implements InvestigatorWrite {
     @Override
     public void setInfo(InvestigatorInfo info) {
         this.info = info;
+        if (skills.isEmpty() && info != null && info.getInvestigatorId() != null) {
+            skills.addAll(SkillId.startingSkills(info.getInvestigatorId()));
+        }
     }
 
     @Override
@@ -149,5 +157,32 @@ public class Investigator implements InvestigatorWrite {
     @Override
     public void setLostInTimeAndSpace(boolean lostInTimeAndSpace) {
         this.lostInTimeAndSpace = lostInTimeAndSpace;
+    }
+
+    @Override
+    public List<SkillId> getSkills() {
+        return Collections.unmodifiableList(skills);
+    }
+
+    @Override
+    public boolean hasSkill(SkillId skillId) {
+        return skillId != null && skills.contains(skillId);
+    }
+
+    @Override
+    public void learnSkill(SkillId skillId) {
+        if (skillId != null && !skills.contains(skillId)) {
+            skills.add(skillId);
+        }
+    }
+
+    @Override
+    public void setSkills(List<SkillId> skills) {
+        this.skills.clear();
+        if (skills != null) {
+            for (SkillId skillId : skills) {
+                learnSkill(skillId);
+            }
+        }
     }
 }

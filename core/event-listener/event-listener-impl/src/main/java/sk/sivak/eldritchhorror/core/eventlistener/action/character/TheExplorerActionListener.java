@@ -2,6 +2,7 @@ package sk.sivak.eldritchhorror.core.eventlistener.action.character;
 
 import sk.sivak.eldritchhorror.core.constants.action.ActionButtonData;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 import sk.sivak.eldritchhorror.core.constants.location.LocationInfo;
 import sk.sivak.eldritchhorror.core.constants.location.PathType;
 import sk.sivak.eldritchhorror.core.eventlistener.ServicePlatform;
@@ -14,9 +15,10 @@ import java.util.List;
 public class TheExplorerActionListener extends AbstractActionPhaseListener<TheExplorerActionListener.CharacterAction> {
     public TheExplorerActionListener() { name = "Explore"; }
     @Override protected String getAdditionalInfo() { return null; }
-    @Override protected String getGeneralDescription() { return getActiveInvestigator().getInfo().getActionText(); }
+    @Override protected String getGeneralDescription() { return SkillId.THE_EXPLORER_ACTION.getDescriptionKey(); }
     @Override protected CharacterAction createAction() { return new CharacterAction(); }
-    @Override protected boolean isVisible() { return getInvestigators().getActiveInvestigatorId() == InvestigatorId.THE_EXPLORER; }
+    @Override protected SkillId getSkillId() { return SkillId.THE_EXPLORER_ACTION; }
+    @Override protected boolean isVisible() { return hasActiveInvestigatorSkill(SkillId.THE_EXPLORER_ACTION); }
     @Override protected boolean isDisabled() {
         disabledReason = "There is no uncharted path nearby.";
         return connections().isEmpty();

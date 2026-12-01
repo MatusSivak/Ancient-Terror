@@ -68,7 +68,7 @@ public class TheMartialArtistInitListener extends AbstractInvestigatorInitListen
             if (eventData == null) {
                 return;
             }
-            if (ServicePlatform.get().getInvestigators().getActiveInvestigatorId() != InvestigatorId.THE_MARTIAL_ARTIST) {
+            if (!isActiveInvestigatorWithAbility()) {
                 return;
             }
             InvestigatorRead investigator = ServicePlatform.get().getInvestigators().getInvestigator(InvestigatorId.THE_MARTIAL_ARTIST);

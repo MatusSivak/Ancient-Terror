@@ -5,6 +5,7 @@ import org.apache.log4j.LogManager;
 import org.apache.log4j.Logger;
 import sk.sivak.eldritchhorror.core.constants.action.ActionButtonData;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 import sk.sivak.eldritchhorror.core.constants.investigator.Stat;
 import sk.sivak.eldritchhorror.core.constants.location.LocationId;
 import sk.sivak.eldritchhorror.core.constants.monster.MonsterInfo;
@@ -43,7 +44,7 @@ public class TheRedeemedCultistActionListener extends AbstractActionPhaseListene
 
     @Override
     protected String getGeneralDescription() {
-        return getActiveInvestigator().getInfo().getActionText();
+        return SkillId.THE_REDEEMED_CULTIST_ACTION.getDescriptionKey();
     }
 
     @Override
@@ -52,8 +53,9 @@ public class TheRedeemedCultistActionListener extends AbstractActionPhaseListene
     }
 
     @Override
-    protected boolean isVisible() {
-        return getInvestigators().getActiveInvestigatorId() == InvestigatorId.THE_REDEEMED_CULTIST;
+    protected SkillId getSkillId() { return SkillId.THE_REDEEMED_CULTIST_ACTION; }
+    @Override protected boolean isVisible() {
+        return hasActiveInvestigatorSkill(SkillId.THE_REDEEMED_CULTIST_ACTION);
     }
 
     @Override

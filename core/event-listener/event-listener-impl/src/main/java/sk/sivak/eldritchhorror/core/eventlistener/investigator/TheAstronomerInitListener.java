@@ -120,7 +120,7 @@ public class TheAstronomerInitListener extends AbstractInvestigatorInitListener 
                 if (ServicePlatform.get().getInvestigators().getInvestigator(InvestigatorId.THE_ASTRONOMER).isPassiveAbilityDisabled()) {
                     return;
                 }
-                if (ServicePlatform.get().getInvestigators().getActiveInvestigatorId() != InvestigatorId.THE_ASTRONOMER) {
+                if (!isActiveInvestigatorWithAbility()) {
                     return;
                 }
                 if (testData.hasReachedMinScoreToEndTest()) {
@@ -191,7 +191,7 @@ public class TheAstronomerInitListener extends AbstractInvestigatorInitListener 
                 if (ServicePlatform.get().getInvestigators().getInvestigator(InvestigatorId.THE_ASTRONOMER).isPassiveAbilityDisabled()) {
                     return;
                 }
-                if (ServicePlatform.get().getInvestigators().getActiveInvestigatorId() != InvestigatorId.THE_ASTRONOMER) {
+                if (!isActiveInvestigatorWithAbility()) {
                     return;
                 }
                 Integer cluesRequired = input.getTokenAmountMap().get(TokenType.CLUE);

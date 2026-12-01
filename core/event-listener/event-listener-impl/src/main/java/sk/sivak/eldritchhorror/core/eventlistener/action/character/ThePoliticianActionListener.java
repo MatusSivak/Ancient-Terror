@@ -4,6 +4,7 @@ import org.apache.log4j.LogManager;
 import org.apache.log4j.Logger;
 import sk.sivak.eldritchhorror.core.constants.action.ActionButtonData;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 import sk.sivak.eldritchhorror.core.eventlistener.ServicePlatform;
 import sk.sivak.eldritchhorror.core.eventlistener.action.AbstractActionPhaseAction;
 import sk.sivak.eldritchhorror.core.eventlistener.action.AbstractActionPhaseListener;
@@ -28,7 +29,7 @@ public class ThePoliticianActionListener extends AbstractActionPhaseListener<The
 
     @Override
     protected String getGeneralDescription() {
-        return getActiveInvestigator().getInfo().getActionText();
+        return SkillId.THE_POLITICIAN_ACTION.getDescriptionKey();
     }
 
     @Override
@@ -52,8 +53,9 @@ public class ThePoliticianActionListener extends AbstractActionPhaseListener<The
     }
 
     @Override
-    protected boolean isVisible() {
-        return getInvestigators().getActiveInvestigatorId() == InvestigatorId.THE_POLITICIAN;
+    protected SkillId getSkillId() { return SkillId.THE_POLITICIAN_ACTION; }
+    @Override protected boolean isVisible() {
+        return hasActiveInvestigatorSkill(SkillId.THE_POLITICIAN_ACTION);
     }
 
     @Override

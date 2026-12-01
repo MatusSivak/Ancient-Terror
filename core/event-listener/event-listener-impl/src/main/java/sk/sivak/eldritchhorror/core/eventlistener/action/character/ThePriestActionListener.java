@@ -2,6 +2,7 @@ package sk.sivak.eldritchhorror.core.eventlistener.action.character;
 
 import sk.sivak.eldritchhorror.core.constants.action.ActionButtonData;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 import sk.sivak.eldritchhorror.core.constants.condition.ConditionInfo;
 import sk.sivak.eldritchhorror.core.constants.condition.ConditionTrait;
 import sk.sivak.eldritchhorror.core.constants.question.Question;
@@ -16,9 +17,10 @@ import java.util.List;
 public class ThePriestActionListener extends AbstractActionPhaseListener<ThePriestActionListener.CharacterAction> {
     public ThePriestActionListener() { name = "Share Boon"; }
     @Override protected String getAdditionalInfo() { return null; }
-    @Override protected String getGeneralDescription() { return getActiveInvestigator().getInfo().getActionText(); }
+    @Override protected String getGeneralDescription() { return SkillId.THE_PRIEST_ACTION.getDescriptionKey(); }
     @Override protected CharacterAction createAction() { return new CharacterAction(); }
-    @Override protected boolean isVisible() { return getInvestigators().getActiveInvestigatorId() == InvestigatorId.THE_PRIEST; }
+    @Override protected SkillId getSkillId() { return SkillId.THE_PRIEST_ACTION; }
+    @Override protected boolean isVisible() { return hasActiveInvestigatorSkill(SkillId.THE_PRIEST_ACTION); }
     @Override protected boolean isDisabled() {
         disabledReason = "No Boon can be given to another investigator.";
         return transferableBoons().isEmpty();

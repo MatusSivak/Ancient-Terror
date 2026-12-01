@@ -1,8 +1,8 @@
 package sk.sivak.eldritchhorror.core.view.components.table;
 
-import sk.sivak.eldritchhorror.core.view.components.skill.SkillId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
+import sk.sivak.eldritchhorror.core.constants.skill.SkillTrait;
 import sk.sivak.eldritchhorror.core.view.components.skill.SkillInfo;
-import sk.sivak.eldritchhorror.core.view.components.skill.SkillTrait;
 import sk.sivak.eldritchhorror.core.view.initgame.InAppPurchaseManager;
 
 import java.util.Arrays;
