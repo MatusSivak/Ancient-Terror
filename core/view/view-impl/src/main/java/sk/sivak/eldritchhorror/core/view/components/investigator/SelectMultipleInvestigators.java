@@ -140,8 +140,8 @@ public class SelectMultipleInvestigators {
         Image divider = new Image(CustomAssetManager.getTextureRegionDrawable(CustomAssetManager.PURE_WHITE_BACKGROUND));
         divider.setColor(Color.valueOf("75633E"));
         detailsPanel.add(divider).growX().height(1f).padBottom(8f).row();
-        float chartSize = Math.min(panelWidth - 28f, 150f);
-        detailsPanel.add(labeledStatChart).size(chartSize).row();
+        float chartSize = Math.min(panelWidth - 16f, 186f);
+        detailsPanel.add(labeledStatChart).size(chartSize).padBottom(2f).row();
         Table description = new Table();
         description.top();
         description.add(skillButtonsTable).growX().minWidth(0).padBottom(14f).row();

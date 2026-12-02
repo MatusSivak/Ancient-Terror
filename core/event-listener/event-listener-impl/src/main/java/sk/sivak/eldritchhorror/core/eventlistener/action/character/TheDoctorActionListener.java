@@ -8,7 +8,6 @@ import sk.sivak.eldritchhorror.core.constants.displayasset.ShowCardRequest;
 import sk.sivak.eldritchhorror.core.constants.investigator.InvestigatorId;
 import sk.sivak.eldritchhorror.core.constants.investigator.Stat;
 import sk.sivak.eldritchhorror.core.constants.location.LocationId;
-import sk.sivak.eldritchhorror.core.constants.location.LocationInfo;
 import sk.sivak.eldritchhorror.core.constants.question.Question;
 import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 import sk.sivak.eldritchhorror.core.eventlistener.ServicePlatform;
@@ -53,7 +52,7 @@ public class TheDoctorActionListener extends AbstractActionPhaseListener<TheDoct
 
     @Override
     protected boolean isDisabled() {
-        disabledReason = "No investigator on your space or an adjacent space needs treatment.";
+        disabledReason = "No investigator on your space needs treatment.";
         return buildTreatmentOptions().isEmpty();
     }
 
@@ -88,16 +87,8 @@ public class TheDoctorActionListener extends AbstractActionPhaseListener<TheDoct
             return options;
         }
         LocationId locationId = active.getCurrentLocationId();
-        java.util.Set<LocationId> reachable = new java.util.HashSet<>();
-        reachable.add(locationId);
-        LocationInfo locationInfo = ServicePlatform.get().getLocationMap().getLocationInfo(locationId);
-        if (locationInfo != null && locationInfo.getConnections() != null) {
-            for (LocationInfo.Connection connection : locationInfo.getConnections()) {
-                reachable.add(connection.getLocationId());
-            }
-        }
         for (InvestigatorRead investigator : getInvestigators().getOnBoardInvestigators()) {
-            if (!reachable.contains(investigator.getCurrentLocationId())) {
+            if (investigator.getCurrentLocationId() != locationId) {
                 continue;
             }
             InvestigatorId id = investigator.getInfo().getInvestigatorId();

@@ -143,7 +143,6 @@ public class ActionListenerProviderImpl implements ActionListenerProvider {
             case THE_SPY:
                 return theSpyActionListener;
             case THE_ASTRONOMER:
-                theAstronomerActionListener.registerInitActionButtonListener();
                 return theAstronomerActionListener;
             case THE_SOLDIER:
                 return theSoldierActionListener;

@@ -98,7 +98,7 @@ public class TheBootleggerActionListener extends AbstractActionPhaseListener<The
 
             if (canActiveInvestigatorMove) {
                 if (findMovableInvestigators().size() == 1) {
-                    moveActiveInvestigator(true);
+                    moveActiveInvestigator();
                 } else {
                     startAskingQuestions();
                 }
@@ -108,29 +108,13 @@ public class TheBootleggerActionListener extends AbstractActionPhaseListener<The
 
         }
 
-        private void moveActiveInvestigator(boolean movedAlone) {
+        private void moveActiveInvestigator() {
             TravelData travelData = new TravelData(false);
             travelData.setConnectionRestrictions(findConnections());
 
             ServicePlatform.get().getService().hold();
             ServicePlatform.get().getBasicActionService().moveSpaces(travelData, 1);
-            if (movedAlone) {
-                Question<PathType> ticketQuestion = new Question<>();
-                ticketQuestion.setTitle("Gain 1 Train or Ship Ticket?");
-                ticketQuestion.setPortraitBeforeTitle(getInvestigators().getActiveInvestigatorId());
-                ticketQuestion.setOptions(java.util.Arrays.asList(
-                        new Question.Option<>("Train Ticket", PathType.TRAIN, 0x008000ff),
-                        new Question.Option<>("Ship Ticket", PathType.SHIP, 0x004080ff)
-                ));
-                ServicePlatform.get().getGameService().ask(ticketQuestion).subscribe(answer -> {
-                    ServicePlatform.get().getService().hold();
-                    ServicePlatform.get().getBasicActionService().gainTravelTicket(answer.getResponseData());
-                    ServicePlatform.get().getService().convertToNull();
-                    ServicePlatform.get().getService().release();
-                });
-            } else {
-                ServicePlatform.get().getService().convertToNull();
-            }
+            ServicePlatform.get().getService().convertToNull();
             ServicePlatform.get().getService().release();
         }
 
@@ -142,7 +126,7 @@ public class TheBootleggerActionListener extends AbstractActionPhaseListener<The
                 ServicePlatform.get().getService().hold();
                 ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(investigatorId);
                 ServicePlatform.get().getInvestigatorService().showActiveInvestigator(false);
-                moveActiveInvestigator(false);
+                moveActiveInvestigator();
                 ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(actorId);
                 ServicePlatform.get().getInvestigatorService().showActiveInvestigator(false);
                 ServicePlatform.get().getService().convertToNull();
@@ -174,7 +158,7 @@ public class TheBootleggerActionListener extends AbstractActionPhaseListener<The
                         } else if (takeAnotherInvestigator.getResponseData() && takeAnotherInvestigator.getAdditionalData() != null) {
                             moveWithAnotherInvestigator(takeAnotherInvestigator.getAdditionalData());
                         } else {
-                            moveActiveInvestigator(true);
+                            moveActiveInvestigator();
                         }
                     });
                 } else {

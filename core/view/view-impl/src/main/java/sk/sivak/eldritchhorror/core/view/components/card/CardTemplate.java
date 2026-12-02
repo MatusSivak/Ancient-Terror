@@ -248,10 +248,18 @@ public class CardTemplate extends WidgetGroup {
                 Math.round(descriptionTextColor.g * 255),
                 Math.round(descriptionTextColor.b * 255)
         );
-        Label descriptionLabel = createDescriptionLabel(description, hex);
-        descriptionLabel.setWidth(1050);
+        float descriptionWidth = 1050f;
+        float descriptionFontScale = 0.9f;
+        String balanced = BalancedTextWrapper.wrap(
+                description,
+                getBitmapFontNew(NEW_FONT_SOURCE_SERIF_4),
+                descriptionFontScale,
+                descriptionWidth,
+                hex);
+        Label descriptionLabel = createDescriptionLabel(balanced, hex);
+        descriptionLabel.setWidth(descriptionWidth);
         descriptionLabel.setHeight(400);
-        descriptionLabel.setFontScale(0.9f);
+        descriptionLabel.setFontScale(descriptionFontScale);
         descriptionLabel.setPosition(70,120);
         if (foreground != null) {
             addActorBefore(foreground, descriptionLabel);

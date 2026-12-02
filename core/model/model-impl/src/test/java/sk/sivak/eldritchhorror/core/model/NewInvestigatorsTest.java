@@ -42,7 +42,7 @@ public class NewInvestigatorsTest {
         for (InvestigatorId id : added) {
             InvestigatorRead investigator=restored.getInvestigator(id);
             assertEquals(id, investigator.getInfo().getInvestigatorId());
-            assertEquals(13, Arrays.stream(Stat.values()).mapToInt(investigator.getInfo()::getBaseStat).sum());
+            assertBalancedBudget(investigator.getInfo());
             assertFalse(investigator.getInfo().getBio().isEmpty());
         }
         assertTrue(restored.getInvestigator(InvestigatorId.THE_EXPLORER).isPassiveAbilityDisabled());
@@ -61,12 +61,34 @@ public class NewInvestigatorsTest {
         for (InvestigatorId id : addedSecondWave) {
             InvestigatorRead investigator=restored.getInvestigator(id);
             assertEquals(id, investigator.getInfo().getInvestigatorId());
-            assertEquals(13, Arrays.stream(Stat.values()).mapToInt(investigator.getInfo()::getBaseStat).sum());
+            assertBalancedBudget(investigator.getInfo());
             assertFalse(investigator.getInfo().getBio().isEmpty());
             assertFalse(investigator.getInfo().getActionText().isEmpty());
             assertFalse(investigator.getInfo().getAbilityText().isEmpty());
         }
         assertEquals(1, restored.getInvestigator(InvestigatorId.THE_DILETTANTE).getShipTickets());
+    }
+    @Test public void allInvestigatorsRespectTwoToOneBudgetAndFloors() {
+        List<InvestigatorInfo> all = InvestigatorsHelper.initAvailableInvestigators(true);
+        Set<String> uniqueStatProfiles = new HashSet<>();
+        for (InvestigatorInfo info : all) {
+            assertBalancedBudget(info);
+            String profile = Arrays.stream(Stat.values())
+                    .map(s -> String.valueOf(info.getBaseStat(s)))
+                    .reduce((a, b) -> a + "," + b)
+                    .orElse("");
+            assertTrue("Duplicate stat profile for " + info.getInvestigatorId() + ": " + profile, uniqueStatProfiles.add(profile));
+        }
+    }
+    private void assertBalancedBudget(InvestigatorInfo info) {
+        assertTrue(info.getInvestigatorId() + " maxHealth < 4", info.getMaxHealth() >= 4);
+        assertTrue(info.getInvestigatorId() + " maxSanity < 4", info.getMaxSanity() >= 4);
+        int statSum = Arrays.stream(Stat.values()).mapToInt(info::getBaseStat).sum();
+        assertEquals(info.getInvestigatorId() + " budget mismatch", 38, info.getMaxHealth() + info.getMaxSanity() + 2 * statSum);
+        for (Stat stat : Stat.values()) {
+            int val = info.getBaseStat(stat);
+            assertTrue(info.getInvestigatorId() + " stat out of range: " + stat + "=" + val, val >= 1 && val <= 5);
+        }
     }
     @Test public void transferPreservesTheCardAndRejectsDuplicates() {
         ConditionsDeck deck = new ConditionsDeck();

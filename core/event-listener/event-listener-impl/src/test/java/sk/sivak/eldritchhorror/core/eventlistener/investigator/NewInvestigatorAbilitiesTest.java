@@ -164,38 +164,38 @@ public class NewInvestigatorAbilitiesTest {
         assertTrue(assets.isEmpty()); assertTrue(clues.isEmpty());
     }
 
-    @Test public void ursulaDiscountIsSharedOptionalAndConsumedOnlyOnPayment() {
-        new TheExplorerInitListener().justRegisterListeners();
+    @Test public void explorerExpeditionMasterGrantsBonusDieAndClueOnExpeditionOnly() {
+        TheExplorerInitListener listener = new TheExplorerInitListener();
+        listener.justRegisterListeners();
+        sk.sivak.eldritchhorror.core.constants.test.TestFlavorType[] currentFlavor = {
+                sk.sivak.eldritchhorror.core.constants.test.TestFlavorType.EXPEDITION};
+        ServicePlatform.get().setTestFlavor(proxy(sk.sivak.eldritchhorror.core.model.TestFlavorRead.class,
+                (method, args) -> "getFlavorType".equals(method) ? currentFlavor[0] : null));
+
+        TestData expeditionTest = new TestData();
+        events.fireDirectEvent(DirectEvent.REGISTER_BONUS_DICE, expeditionTest);
+        assertEquals(1, expeditionTest.getAdditionalDicesCount());
+
+        currentFlavor[0] = sk.sivak.eldritchhorror.core.constants.test.TestFlavorType.RESEARCH;
+        TestData researchTest = new TestData();
+        events.fireDirectEvent(DirectEvent.REGISTER_BONUS_DICE, researchTest);
+        assertEquals(0, researchTest.getAdditionalDicesCount());
+
+        events.fireBeforeEvent(BeforeAfterEvent.END_OF_ENCOUNTER,
+                new sk.sivak.eldritchhorror.core.eventtype.data.encounter.ExpeditionEncounter(LocationId.THE_PYRAMIDS));
+        assertEquals(Collections.singleton(InvestigatorId.THE_EXPLORER), clues);
+
         investigators.changeActiveInvestigator(InvestigatorId.THE_PRIEST);
-        SpendData preview=spend(true);
-        assertEquals(Integer.valueOf(0),preview.getTokenAmountMap().get(TokenType.FOCUS));
-        assertEquals(0,questions); assertFalse(exhausted());
-        accept=false;
-        assertEquals(Integer.valueOf(1),spend(false).getTokenAmountMap().get(TokenType.FOCUS));
-        accept=true;
-        SpendData actual=spend(false);
-        assertEquals(Integer.valueOf(0),actual.getTokenAmountMap().get(TokenType.FOCUS));
-        assertFalse(exhausted());
-        actual.setPayAction(()->{}); actual.pay();
-        assertTrue(exhausted());
-        assertEquals(Integer.valueOf(1),spend(true).getTokenAmountMap().get(TokenType.FOCUS));
-        actual.revert();
-        assertFalse(exhausted());
-        actual.pay();
-        events.fireDirectEvent(DirectEvent.REENABLE_DISABLED_ABILITIES,null);
-        assertFalse(exhausted());
-    }
-    @Test public void ursulaDoesNotDiscountOtherSpacesOrWhileLostAndUnregisters() {
-        TheExplorerInitListener listener=new TheExplorerInitListener(); listener.justRegisterListeners();
-        investigators.changeActiveInvestigator(InvestigatorId.THE_PRIEST);
-        investigators.getActiveInvestigator().setCurrentLocationId(LocationId.ROME);
-        assertEquals(Integer.valueOf(1),spend(true).getTokenAmountMap().get(TokenType.FOCUS));
-        investigators.getActiveInvestigator().setCurrentLocationId(LocationId.LONDON);
-        investigators.getInvestigator(InvestigatorId.THE_EXPLORER).setLostInTimeAndSpace(true);
-        assertEquals(Integer.valueOf(1),spend(true).getTokenAmountMap().get(TokenType.FOCUS));
-        investigators.getInvestigator(InvestigatorId.THE_EXPLORER).setLostInTimeAndSpace(false);
+        currentFlavor[0] = sk.sivak.eldritchhorror.core.constants.test.TestFlavorType.EXPEDITION;
+        TestData priestExpeditionTest = new TestData();
+        events.fireDirectEvent(DirectEvent.REGISTER_BONUS_DICE, priestExpeditionTest);
+        assertEquals(0, priestExpeditionTest.getAdditionalDicesCount());
+
+        investigators.changeActiveInvestigator(InvestigatorId.THE_EXPLORER);
         listener.unregisterInvestigator();
-        assertEquals(Integer.valueOf(1),spend(true).getTokenAmountMap().get(TokenType.FOCUS));
+        TestData afterUnregister = new TestData();
+        events.fireDirectEvent(DirectEvent.REGISTER_BONUS_DICE, afterUnregister);
+        assertEquals(0, afterUnregister.getAdditionalDicesCount());
     }
     @Test public void carsonGrantsOneTicketForPreparingOnHisSpaceAndNeverRecurses() {
         new TheButlerInitListener().justRegisterListeners();
