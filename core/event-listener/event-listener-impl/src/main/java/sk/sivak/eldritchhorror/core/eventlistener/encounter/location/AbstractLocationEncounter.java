@@ -21,9 +21,14 @@ public abstract class AbstractLocationEncounter {
     }
 
     public void executeWhole() {
+        executeWhole(locationType.getLocationName());
+    }
+
+    public void executeWhole(String headerName) {
+        String title = (headerName != null && !headerName.isEmpty()) ? headerName : locationType.getLocationName();
         ServicePlatform.get().getService().hold();
         ServicePlatform.get().getEncounterService().showTypewriterPaper(true);
-        ServicePlatform.get().getEncounterService().typeHeader(locationType.getLocationName());
+        ServicePlatform.get().getEncounterService().typeHeader(title);
         ServicePlatform.get().getEncounterService().typeFlavor(locationEncounterTextBuilder.withFlavor().build());
         execute();
         ServicePlatform.get().getService().convertToNull();

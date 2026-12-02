@@ -47,6 +47,8 @@ public interface Service extends CommonService {
 
     void discardTopExpedition();
 
+    void relocateSpecialCity(LocationId fromCity);
+
     void enableCard(CardInfo cardInfo);
 
     void hideSelectEncounterTable();

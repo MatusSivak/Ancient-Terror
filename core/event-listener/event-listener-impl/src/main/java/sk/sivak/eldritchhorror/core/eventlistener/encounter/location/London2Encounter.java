@@ -39,7 +39,7 @@ public class London2Encounter extends AbstractLocationEncounter{
         ServicePlatform.get().getGameService().selectLocation(new SelectLocationData(null)).subscribe(locationId -> {
             ServicePlatform.get().getService().hold();
             ServicePlatform.get().getTokenService().spawnClueAt(locationId);
-            ServicePlatform.get().getService().showLocationBackground(LocationId.LONDON);
+            ServicePlatform.get().getService().showLocationBackground(ServicePlatform.get().getInvestigators().getActiveInvestigator().getCurrentLocationId());
             template.displayTestButton();
             ServicePlatform.get().getService().release();
         });

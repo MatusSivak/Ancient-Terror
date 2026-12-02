@@ -38,6 +38,12 @@ public interface GameController {
 
     boolean isInvestigatorDetained(InvestigatorId investigatorId);
 
+    java.util.Map<LocationId, sk.sivak.eldritchhorror.core.constants.location.CitySpecialty> getCitySpecialties();
+
+    void refreshCitySpecialties();
+
+    Completable animateSpecialCityRelocation(LocationId fromCity, LocationId toCity);
+
     /** Actions the investigator has left in the current action phase, or -1 outside of the action phase. */
     int getRemainingActionsInActionPhase(InvestigatorId investigatorId);
 

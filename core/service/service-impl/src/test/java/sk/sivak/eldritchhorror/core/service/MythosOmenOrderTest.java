@@ -111,7 +111,7 @@ public class MythosOmenOrderTest {
     }
 
     @Test public void greenCardCountsEachCurrentGateBeforeTheSurgeAndMovesAfterMystery() {
-        when(gates.getSpawnedGates(GateColor.GREEN)).thenReturn(Arrays.asList(LocationId.LONDON, LocationId.ROME));
+        when(gates.getSpawnedGates(GateColor.GREEN)).thenReturn(Arrays.asList(LocationId.PARIS, LocationId.MOSCOW));
         doAnswer(call -> { effects.add("surge " + omen.getOmenColor()); return null; })
                 .when(ServicePlatform.get().getGameService()).monsterSurge(1);
         runPhase(new GreenMythosCard());
@@ -133,7 +133,7 @@ public class MythosOmenOrderTest {
     }
 
     @Test public void unprintedAdvanceDuringCardTextUsesTheNewOmenImmediately() {
-        when(gates.getSpawnedGates(GateColor.BLUE)).thenReturn(Collections.singletonList(LocationId.ROME));
+        when(gates.getSpawnedGates(GateColor.BLUE)).thenReturn(Collections.singletonList(LocationId.PARIS));
         doAnswer(call -> {
             effects.add("text");
             mythos.advanceOmen();

@@ -78,10 +78,21 @@ public class BackgroundUtils {
             image.setOrigin(Align.center);
             scaleDownBackground(image);
         };
+        String path = resolveBackgroundPath("encounter/background/" + locationId.lastWordToCamelCase() + ".jpg", locationId);
         return showBackground(
-                "encounter/background/" + locationId.lastWordToCamelCase() + ".jpg",
+                path,
                 imageConsumer,
                 investigatorsAtLocation);
+    }
+
+    private String resolveBackgroundPath(String path, LocationId fallbackLocation) {
+        if (Gdx.files != null && path != null && path.startsWith("encounter/background/") && !Gdx.files.internal(path).exists()) {
+            if (fallbackLocation != null) {
+                return fallbackLocation.isCity() ? CustomAssetManager.ENCOUNTER_CITY : CustomAssetManager.ENCOUNTER_WILDERNESS;
+            }
+            return CustomAssetManager.ENCOUNTER_CITY;
+        }
+        return path;
     }
 
     private void scaleDownBackground(Image image) {
@@ -182,8 +193,9 @@ public class BackgroundUtils {
                 return;
             }
             String backgroundName = gameController.getPreviousBackgroundName() == null ? SPACE : gameController.getPreviousBackgroundName();
+            backgroundName = resolveBackgroundPath(backgroundName, null);
             if (currentBackgroundName.equals(backgroundName)) {
-                backgroundName = SPACE; // investigator1: LONDON -> investigator1: LONDON
+                backgroundName = SPACE; // investigator1: CITY -> investigator1: CITY
             }
             NewMusicBox.getInstance().backToPreviousTrack();
             MoveCameraToLocationHelper.setEnabled(true);

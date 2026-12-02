@@ -55,11 +55,11 @@ import java.util.function.BiFunction;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
-import static sk.sivak.eldritchhorror.core.constants.location.LocationId.SPACE_1;
-import static sk.sivak.eldritchhorror.core.constants.location.LocationId.SPACE_2;
-import static sk.sivak.eldritchhorror.core.constants.location.LocationId.SPACE_3;
-import static sk.sivak.eldritchhorror.core.constants.location.LocationId.SPACE_4;
-import static sk.sivak.eldritchhorror.core.constants.location.LocationId.SPACE_5;
+import static sk.sivak.eldritchhorror.core.constants.location.LocationId.NORTH_PACIFIC;
+import static sk.sivak.eldritchhorror.core.constants.location.LocationId.YUKON;
+import static sk.sivak.eldritchhorror.core.constants.location.LocationId.SAN_FRANCISCO;
+import static sk.sivak.eldritchhorror.core.constants.location.LocationId.NEW_YORK;
+import static sk.sivak.eldritchhorror.core.constants.location.LocationId.MEXICO_CITY;
 
 /** Monster reckonings dispatched through the real event queue; service calls are recorded. */
 public class MonsterListenersTest {
@@ -185,8 +185,8 @@ public class MonsterListenersTest {
     @Test
     public void ghastSkipsSpawnDisplayWhenNoInvestigatorIsOnItsSpace() {
         ghastFlavor(sk.sivak.eldritchhorror.core.constants.test.TestFlavorType.EMPTY);
-        investigator(InvestigatorId.THE_SAILOR, SPACE_2);
-        new GhastMonsterListener().register(monster(new sk.sivak.eldritchhorror.core.constants.monster.GhastMonster(), SPACE_1));
+        investigator(InvestigatorId.THE_SAILOR, YUKON);
+        new GhastMonsterListener().register(monster(new sk.sivak.eldritchhorror.core.constants.monster.GhastMonster(), NORTH_PACIFIC));
         drain();
         assertTrue(effects.isEmpty());
     }
@@ -194,15 +194,15 @@ public class MonsterListenersTest {
     @Test
     public void ghastChecksInvestigatorPresenceWhenSpawnResolves() {
         ghastFlavor(sk.sivak.eldritchhorror.core.constants.test.TestFlavorType.EMPTY);
-        new GhastMonsterListener().register(monster(new sk.sivak.eldritchhorror.core.constants.monster.GhastMonster(), SPACE_1));
-        investigator(InvestigatorId.THE_SAILOR, SPACE_1);
+        new GhastMonsterListener().register(monster(new sk.sivak.eldritchhorror.core.constants.monster.GhastMonster(), NORTH_PACIFIC));
+        investigator(InvestigatorId.THE_SAILOR, NORTH_PACIFIC);
         drain();
         assertTrue(effects.contains("highlightSpawnText"));
         assertTrue(effects.contains("changeActiveInvestigator:" + InvestigatorId.THE_SAILOR));
         assertTrue(effects.indexOf("highlightSpawnText") < effects.indexOf("combat"));
 
         effects.clear();
-        new GhastMonsterListener().register(monster(new sk.sivak.eldritchhorror.core.constants.monster.GhastMonster(), SPACE_1));
+        new GhastMonsterListener().register(monster(new sk.sivak.eldritchhorror.core.constants.monster.GhastMonster(), NORTH_PACIFIC));
         onBoard.clear();
         drain();
         assertTrue(effects.isEmpty());
@@ -211,8 +211,8 @@ public class MonsterListenersTest {
     @Test
     public void ghastStillAvoidsNestedCombat() {
         ghastFlavor(sk.sivak.eldritchhorror.core.constants.test.TestFlavorType.COMBAT);
-        investigator(InvestigatorId.THE_SAILOR, SPACE_1);
-        new GhastMonsterListener().register(monster(new sk.sivak.eldritchhorror.core.constants.monster.GhastMonster(), SPACE_1));
+        investigator(InvestigatorId.THE_SAILOR, NORTH_PACIFIC);
+        new GhastMonsterListener().register(monster(new sk.sivak.eldritchhorror.core.constants.monster.GhastMonster(), NORTH_PACIFIC));
         drain();
         assertTrue(effects.isEmpty());
     }
@@ -225,42 +225,42 @@ public class MonsterListenersTest {
     @Test
     public void huntingByakheeExplainsSpawnBeforeMovingAndDelaying() {
         InvestigatorId target = InvestigatorId.values()[0];
-        investigator(target, SPACE_2);
-        nearest = new FindNearestData(SPACE_2, 1, Arrays.asList(SPACE_1, SPACE_2));
-        HuntingByakheeMonster monster = monster(new HuntingByakheeMonster(), SPACE_1);
+        investigator(target, YUKON);
+        nearest = new FindNearestData(YUKON, 1, Arrays.asList(NORTH_PACIFIC, YUKON));
+        HuntingByakheeMonster monster = monster(new HuntingByakheeMonster(), NORTH_PACIFIC);
         new HuntingByakheeMonsterListener().register(monster);
         drain();
-        assertEquals(SPACE_2, monster.getCurrentLocation());
+        assertEquals(YUKON, monster.getCurrentLocation());
         assertTrue(effects.contains("becomeDelayed"));
         assertTrue(effects.contains("highlightSpawnText"));
-        assertTrue(effects.indexOf("highlightSpawnText") < effects.indexOf("moveMonster:" + SPACE_2));
-        assertTrue(effects.indexOf("moveMonster:" + SPACE_2) < effects.indexOf("becomeDelayed"));
+        assertTrue(effects.indexOf("highlightSpawnText") < effects.indexOf("moveMonster:" + YUKON));
+        assertTrue(effects.indexOf("moveMonster:" + YUKON) < effects.indexOf("becomeDelayed"));
     }
 
     @Test
     public void werewolfStepsTowardDistantInvestigatorWithoutDamage() {
-        new WerewolfMonsterListener().register(monster(new WerewolfMonster(), SPACE_1));
-        investigator(InvestigatorId.values()[0], SPACE_3);
-        nearest = new FindNearestData(SPACE_3, 2, Arrays.asList(SPACE_1, SPACE_2, SPACE_3));
+        new WerewolfMonsterListener().register(monster(new WerewolfMonster(), NORTH_PACIFIC));
+        investigator(InvestigatorId.values()[0], SAN_FRANCISCO);
+        nearest = new FindNearestData(SAN_FRANCISCO, 2, Arrays.asList(NORTH_PACIFIC, YUKON, SAN_FRANCISCO));
 
         fireReckoning();
 
         assertEquals(Arrays.asList("onTriggeredReckoning", "moveCameraToLocation", "highlightReckoningText",
-                "moveMonster:" + SPACE_2), effects);
+                "moveMonster:" + YUKON), effects);
     }
 
     @Test
     public void werewolfDamagesEveryInvestigatorOnTheSpaceItEnters() {
-        new WerewolfMonsterListener().register(monster(new WerewolfMonster(), SPACE_1));
+        new WerewolfMonsterListener().register(monster(new WerewolfMonster(), NORTH_PACIFIC));
         InvestigatorId first = InvestigatorId.values()[0];
         InvestigatorId second = InvestigatorId.values()[1];
-        investigator(first, SPACE_2);
-        investigator(second, SPACE_2);
-        nearest = new FindNearestData(SPACE_2, 1, Arrays.asList(SPACE_1, SPACE_2));
+        investigator(first, YUKON);
+        investigator(second, YUKON);
+        nearest = new FindNearestData(YUKON, 1, Arrays.asList(NORTH_PACIFIC, YUKON));
 
         fireReckoning();
 
-        assertTrue(effects.contains("moveMonster:" + SPACE_2));
+        assertTrue(effects.contains("moveMonster:" + YUKON));
         assertEquals(2, Collections.frequency(effects, "loseHealth:1"));
         assertTrue(effects.contains("changeActiveInvestigator:" + first));
         assertTrue(effects.contains("changeActiveInvestigator:" + second));
@@ -269,9 +269,9 @@ public class MonsterListenersTest {
     @Test
     public void werewolfReckoningNeedsChargeAndStopsAfterUnregister() {
         WerewolfMonsterListener listener = new WerewolfMonsterListener();
-        listener.register(monster(new WerewolfMonster(), SPACE_1));
-        investigator(InvestigatorId.values()[0], SPACE_2);
-        nearest = new FindNearestData(SPACE_2, 1, Arrays.asList(SPACE_1, SPACE_2));
+        listener.register(monster(new WerewolfMonster(), NORTH_PACIFIC));
+        investigator(InvestigatorId.values()[0], YUKON);
+        nearest = new FindNearestData(YUKON, 1, Arrays.asList(NORTH_PACIFIC, YUKON));
 
         events.fireDirectEvent(DirectEvent.RECKONING_MONSTER, ReckoningFireType.FIRE);
         drain();
@@ -284,29 +284,29 @@ public class MonsterListenersTest {
 
     @Test
     public void werewolfWithoutInvestigatorsDoesNothing() {
-        new WerewolfMonsterListener().register(monster(new WerewolfMonster(), SPACE_1));
+        new WerewolfMonsterListener().register(monster(new WerewolfMonster(), NORTH_PACIFIC));
         fireReckoning();
         assertTrue(effects.isEmpty());
     }
 
     @Test
     public void houndAttacksNearestInvestigator() {
-        new HoundOfTindalosMonsterListener().register(monster(new HoundOfTindalosMonster(), SPACE_1));
+        new HoundOfTindalosMonsterListener().register(monster(new HoundOfTindalosMonster(), NORTH_PACIFIC));
         InvestigatorId target = InvestigatorId.values()[0];
-        investigator(target, SPACE_3);
-        nearest = new FindNearestData(SPACE_3, 2, Arrays.asList(SPACE_1, SPACE_2, SPACE_3));
+        investigator(target, SAN_FRANCISCO);
+        nearest = new FindNearestData(SAN_FRANCISCO, 2, Arrays.asList(NORTH_PACIFIC, YUKON, SAN_FRANCISCO));
 
         fireReckoning();
 
         assertEquals(Arrays.asList("onTriggeredReckoning", "moveCameraToLocation", "highlightReckoningText",
-                "moveMonster:" + SPACE_3, "changeActiveInvestigator:" + target,
+                "moveMonster:" + SAN_FRANCISCO, "changeActiveInvestigator:" + target,
                 "showActiveInvestigator", "combat"), effects);
     }
 
     @Test
     public void houndIgnoresUnreachableInvestigators() {
-        new HoundOfTindalosMonsterListener().register(monster(new HoundOfTindalosMonster(), SPACE_1));
-        investigator(InvestigatorId.values()[0], SPACE_3);
+        new HoundOfTindalosMonsterListener().register(monster(new HoundOfTindalosMonster(), NORTH_PACIFIC));
+        investigator(InvestigatorId.values()[0], SAN_FRANCISCO);
         nearest = null;
         fireReckoning();
         assertTrue(effects.isEmpty());
@@ -314,11 +314,11 @@ public class MonsterListenersTest {
 
     @Test
     public void nightGauntMovesTwoSpacesAndToleratesUnreachableInvestigators() {
-        new NightGauntMonsterListener().register(monster(new NightGauntMonster(), SPACE_1));
-        investigator(InvestigatorId.values()[0], SPACE_4);
-        nearest = new FindNearestData(SPACE_4, 3, Arrays.asList(SPACE_1, SPACE_2, SPACE_3, SPACE_4));
+        new NightGauntMonsterListener().register(monster(new NightGauntMonster(), NORTH_PACIFIC));
+        investigator(InvestigatorId.values()[0], NEW_YORK);
+        nearest = new FindNearestData(NEW_YORK, 3, Arrays.asList(NORTH_PACIFIC, YUKON, SAN_FRANCISCO, NEW_YORK));
         fireReckoning();
-        assertTrue(effects.contains("moveMonster:" + SPACE_3));
+        assertTrue(effects.contains("moveMonster:" + SAN_FRANCISCO));
 
         effects.clear();
         nearest = null;
@@ -328,8 +328,8 @@ public class MonsterListenersTest {
 
     @Test
     public void miGoWithUnreachableClueDoesNothing() {
-        new MiGoMonsterListener().register(monster(new MiGoMonster(), SPACE_1));
-        clues.add(mock(ClueInfo.class, (name, a) -> SPACE_5));
+        new MiGoMonsterListener().register(monster(new MiGoMonster(), NORTH_PACIFIC));
+        clues.add(mock(ClueInfo.class, (name, a) -> MEXICO_CITY));
         nearest = null;
         fireReckoning();
         assertTrue(effects.isEmpty());
@@ -337,21 +337,21 @@ public class MonsterListenersTest {
 
     @Test
     public void miGoMovesToNearestClueAndDiscardsIt() {
-        new MiGoMonsterListener().register(monster(new MiGoMonster(), SPACE_1));
-        clues.add(mock(ClueInfo.class, (name, a) -> SPACE_5));
-        nearest = new FindNearestData(SPACE_5, 1, Arrays.asList(SPACE_1, SPACE_5));
+        new MiGoMonsterListener().register(monster(new MiGoMonster(), NORTH_PACIFIC));
+        clues.add(mock(ClueInfo.class, (name, a) -> MEXICO_CITY));
+        nearest = new FindNearestData(MEXICO_CITY, 1, Arrays.asList(NORTH_PACIFIC, MEXICO_CITY));
         fireReckoning();
-        assertTrue(effects.contains("moveMonster:" + SPACE_5));
-        assertTrue(effects.contains("discardClue:" + SPACE_5));
+        assertTrue(effects.contains("moveMonster:" + MEXICO_CITY));
+        assertTrue(effects.contains("discardClue:" + MEXICO_CITY));
     }
 
     @Test
     public void warlockCursesNearestInvestigatorOnLowRollAndToleratesUnreachable() {
-        new WarlockMonsterListener().register(monster(new WarlockMonster(), SPACE_1));
+        new WarlockMonsterListener().register(monster(new WarlockMonster(), NORTH_PACIFIC));
         InvestigatorId target = InvestigatorId.values()[0];
-        investigator(target, SPACE_2);
+        investigator(target, YUKON);
         dieRoll = 1;
-        nearest = new FindNearestData(SPACE_2, 1, Arrays.asList(SPACE_1, SPACE_2));
+        nearest = new FindNearestData(YUKON, 1, Arrays.asList(NORTH_PACIFIC, YUKON));
         fireReckoning();
         assertTrue(effects.contains("changeActiveInvestigator:" + target));
         assertTrue(effects.contains("gainCondition:CURSED"));
@@ -371,21 +371,21 @@ public class MonsterListenersTest {
 
     @Test public void youngCthonianSkipsEmptyAreaAndChecksTargetsAtResolution() {
         ServicePlatform.get().setLocationMap(mock(LocationMapRead.class, (name, a) ->
-                new sk.sivak.eldritchhorror.core.constants.location.Location(SPACE_1, null,
+                new sk.sivak.eldritchhorror.core.constants.location.Location(NORTH_PACIFIC, null,
                         new sk.sivak.eldritchhorror.core.constants.location.LocationInfo.Connection() {
-                            public LocationId getLocationId() { return SPACE_2; }
+                            public LocationId getLocationId() { return YUKON; }
                             public sk.sivak.eldritchhorror.core.constants.location.PathType getPathType() {
                                 return sk.sivak.eldritchhorror.core.constants.location.PathType.SHIP;
                             }
                         })));
-        AbstractMonsterInfo monster = monster(new sk.sivak.eldritchhorror.core.constants.monster.YoungCthonianMonster(), SPACE_1);
-        investigator(InvestigatorId.THE_SAILOR, SPACE_5);
+        AbstractMonsterInfo monster = monster(new sk.sivak.eldritchhorror.core.constants.monster.YoungCthonianMonster(), NORTH_PACIFIC);
+        investigator(InvestigatorId.THE_SAILOR, MEXICO_CITY);
         new YoungCthonianMonsterListener().register(monster);
         drain();
         assertTrue(effects.isEmpty());
 
         new YoungCthonianMonsterListener().register(monster);
-        investigator(InvestigatorId.THE_MUSICIAN, SPACE_2);
+        investigator(InvestigatorId.THE_MUSICIAN, YUKON);
         drain();
         assertEquals(1, Collections.frequency(effects, "highlightSpawnText"));
         assertEquals(1, Collections.frequency(effects, "loseHealth:1"));
@@ -411,8 +411,8 @@ public class MonsterListenersTest {
             setup();
             InvestigatorId target = InvestigatorId.THE_SAILOR;
             InvestigatorId[] active = {InvestigatorId.THE_MUSICIAN};
-            investigator(target, SPACE_2);
-            nearest = new FindNearestData(SPACE_2, 1, Arrays.asList(SPACE_1, SPACE_2));
+            investigator(target, YUKON);
+            nearest = new FindNearestData(YUKON, 1, Arrays.asList(NORTH_PACIFIC, YUKON));
             ServicePlatform platform = ServicePlatform.get();
             platform.setInvestigators(mock(InvestigatorsRead.class, (name, args) ->
                     name.equals("getOnBoardInvestigators") ? onBoard : active[0]));
@@ -438,7 +438,7 @@ public class MonsterListenersTest {
                 if (name.equals("showCard")) return Single.just(sk.sivak.eldritchhorror.core.constants.displayasset.ShowCardResponse.OK);
                 return null;
             }));
-            new ZoogMonsterListener().register(monster(new sk.sivak.eldritchhorror.core.constants.monster.ZoogMonster(), SPACE_1));
+            new ZoogMonsterListener().register(monster(new sk.sivak.eldritchhorror.core.constants.monster.ZoogMonster(), NORTH_PACIFIC));
             events.fireDirectEvent(DirectEvent.RECKONING_MONSTER, ReckoningFireType.CHARGE);
             events.fireDirectEvent(DirectEvent.RECKONING_MONSTER, ReckoningFireType.FIRE);
             assertEquals(InvestigatorId.THE_MUSICIAN, active[0]);

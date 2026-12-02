@@ -20,9 +20,9 @@ public final class YigMysteryDeck {
                 case CROWN_OF_THE_SERPENT: complexity = 1; card.setBaseClueCost(players); break;
                 case DESCENDANTS_OF_YIG: complexity = players + 2; pins = LocationId.getRandomLocations(1); break;
                 case THE_WINGED_SERPENT: complexity = players + 2; pins = Collections.singletonList(LocationId.TOKYO); break;
-                case KN_YAN_UNEARTHED: complexity = (players + 1) / 2; pins = Collections.singletonList(LocationId.SPACE_6); break;
+                case KN_YAN_UNEARTHED: complexity = (players + 1) / 2; pins = Collections.singletonList(LocationId.NEW_YORK); break;
                 case RISE_OF_THE_SERPENT_PEOPLE: complexity = (players + 1) / 2; pins = new ArrayList<>(LocationId.getRandomLocations(complexity)); break;
-                case SERPENTS_NEST: complexity = players + 3; pins = Collections.singletonList(LocationId.SPACE_7); break;
+                case SERPENTS_NEST: complexity = players + 3; pins = Collections.singletonList(LocationId.MEXICO_CITY); break;
                 default: break;
             }
             card.setMysteryComplexity(complexity);

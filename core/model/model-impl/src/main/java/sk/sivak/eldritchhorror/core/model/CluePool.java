@@ -40,7 +40,7 @@ public class CluePool implements CluePoolWrite {
 
         if (!GoogleServicesHolder.isTutorialPassed()) {
             cluePool.add(0, new Clue(LocationId.THE_PYRAMIDS));
-            cluePool.add(1, new Clue(LocationId.SPACE_7));
+            cluePool.add(1, new Clue(LocationId.MEXICO_CITY));
         }
     }
 

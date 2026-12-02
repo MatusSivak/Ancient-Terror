@@ -68,33 +68,16 @@ public class CollectCommonEncountersListener implements EventListener<AvailableE
     }
 
     private void addLocationEncounter() {
-        LocationEncounter.LocationEncounterType locationEncounterType;
         if (locationInfo.getLocationType() != LocationType.CITY) {
             return;
         }
-        if (locationInfo.getLocationId() == LocationId.SAN_FRANCISCO) {
-            locationEncounterType = LocationEncounter.LocationEncounterType.SAN_FRANCISCO;
-        } else if (locationInfo.getLocationId() == LocationId.BUENOS_AIRES) {
-            locationEncounterType = LocationEncounter.LocationEncounterType.BUENOS_AIRES;
-        } else if (locationInfo.getLocationId() == LocationId.ARKHAM) {
-            locationEncounterType = LocationEncounter.LocationEncounterType.ARKHAM;
-        } else if (locationInfo.getLocationId() == LocationId.LONDON) {
-            locationEncounterType = LocationEncounter.LocationEncounterType.LONDON;
-        } else if (locationInfo.getLocationId() == LocationId.ROME) {
-            locationEncounterType = LocationEncounter.LocationEncounterType.ROME;
-        } else if (locationInfo.getLocationId() == LocationId.ISTANBUL) {
-            locationEncounterType = LocationEncounter.LocationEncounterType.ISTANBUL;
-        } else if (locationInfo.getLocationId() == LocationId.SHANGHAI) {
-            locationEncounterType = LocationEncounter.LocationEncounterType.SHANGHAI;
-        } else if (locationInfo.getLocationId() == LocationId.TOKYO) {
-            locationEncounterType = LocationEncounter.LocationEncounterType.TOKYO;
-        } else if (locationInfo.getLocationId() == LocationId.SYDNEY) {
-            locationEncounterType = LocationEncounter.LocationEncounterType.SYDNEY;
-        } else {
-            return;
+        LocationId locationId = locationInfo.getLocationId();
+        sk.sivak.eldritchhorror.core.constants.location.CitySpecialty specialty =
+                ServicePlatform.get().getLocationMap().getCitySpecialty(locationId);
+        if (specialty == null) {
+            specialty = sk.sivak.eldritchhorror.core.constants.location.CitySpecialty.GAIN_ASSET;
         }
-
-        availableEncounters.addEncounter(new LocationEncounter(locationEncounterType));
+        availableEncounters.addEncounter(new LocationEncounter(locationId, specialty));
     }
 
     private void addOtherWorldEncounter() {

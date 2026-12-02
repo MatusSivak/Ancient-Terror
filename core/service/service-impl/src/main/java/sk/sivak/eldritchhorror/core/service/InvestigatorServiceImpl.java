@@ -77,6 +77,11 @@ public class InvestigatorServiceImpl extends AbstractCommonService implements In
     }
 
     @Override
+    public void learnNewSkill() {
+        execute(new ActionCommand<>(investigatorActionProvider.learnNewSkill(), "LEARN_NEW_SKILL"));
+    }
+
+    @Override
     public void loseImprovement(LoseImprovementData loseImprovement) {
         executeHookable(loseImprovement, investigatorActionProvider.loseImprovement());
     }

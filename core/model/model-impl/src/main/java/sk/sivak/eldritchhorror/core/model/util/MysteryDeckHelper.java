@@ -33,10 +33,10 @@ import static sk.sivak.eldritchhorror.core.constants.MysteryCardId.YogSothoth.TH
 import static sk.sivak.eldritchhorror.core.constants.MysteryCardId.YogSothoth.THE_STONE_CIRCLES;
 import static sk.sivak.eldritchhorror.core.constants.MysteryCardId.YogSothoth.VOID_BETWEEN_WORLDS;
 import static sk.sivak.eldritchhorror.core.constants.MysteryCardId.YogSothoth.WHERE_THE_OLD_ONES_BROKE_THROUGH;
-import static sk.sivak.eldritchhorror.core.constants.location.LocationId.SPACE_10;
-import static sk.sivak.eldritchhorror.core.constants.location.LocationId.SPACE_21;
-import static sk.sivak.eldritchhorror.core.constants.location.LocationId.SPACE_4;
+import static sk.sivak.eldritchhorror.core.constants.location.LocationId.GREENLAND;
+import static sk.sivak.eldritchhorror.core.constants.location.LocationId.THE_OUTBACK;
 import static sk.sivak.eldritchhorror.core.constants.location.LocationId.TUNGUSKA;
+import static sk.sivak.eldritchhorror.core.constants.location.LocationId.YUKON;
 
 /**
  * @author msivak
@@ -170,7 +170,7 @@ public class MysteryDeckHelper {
         mysteryCard.setFlavorText("mystery.cthulhu.queen.flavor");
         mysteryCard.setMysteryText("mystery.cthulhu.queen.text");
         mysteryCard.setMysteryComplexity(nrOfInvestigators + 2);
-        mysteryCard.setPinLocationsSupplier(() -> Collections.singletonList(LocationId.SPACE_8));
+        mysteryCard.setPinLocationsSupplier(() -> Collections.singletonList(LocationId.MID_ATLANTIC));
         return mysteryCard;
     }
 
@@ -183,7 +183,7 @@ public class MysteryDeckHelper {
         mysteryCard.setMysteryText("mystery.cthulhu.threateningSeas.text");
         // this will be replaced by listener,
         // it is here just that load function knows that it should override locations
-        mysteryCard.setPinLocationsSupplier(() -> Collections.singletonList(LocationId.SPACE_1));
+        mysteryCard.setPinLocationsSupplier(() -> Collections.singletonList(LocationId.NORTH_PACIFIC));
         return mysteryCard;
     }
 
@@ -196,7 +196,7 @@ public class MysteryDeckHelper {
         mysteryCard.setMysteryText("mystery.cthulhu.deepOnesAttack.text");
         // this will be replaced by listener,
         // it is here just that load function knows that it should override locations
-        mysteryCard.setPinLocationsSupplier(() -> Collections.singletonList(LocationId.SPACE_1));
+        mysteryCard.setPinLocationsSupplier(() -> Collections.singletonList(LocationId.NORTH_PACIFIC));
         return mysteryCard;
     }
 
@@ -217,7 +217,7 @@ public class MysteryDeckHelper {
         mysteryCard.setFlavorText("mystery.cthulhu.watchingStars.flavor");
         mysteryCard.setMysteryText("mystery.cthulhu.watchingStars.text");
         mysteryCard.setMysteryComplexity(nrOfInvestigators + 2);
-        mysteryCard.setPinLocationsSupplier(() -> Collections.singletonList(LocationId.SPACE_12));
+        mysteryCard.setPinLocationsSupplier(() -> Collections.singletonList(LocationId.WEDDELL_SEA));
         return mysteryCard;
     }
 
@@ -228,7 +228,7 @@ public class MysteryDeckHelper {
         mysteryCard.setFlavorText("mystery.cthulhu.rlyehRisen.flavor");
         mysteryCard.setMysteryText("mystery.cthulhu.rlyehRisen.text");
         mysteryCard.setMysteryComplexity(Math.round(nrOfInvestigators /2f));
-        mysteryCard.setPinLocationsSupplier(() -> Collections.singletonList(LocationId.SPACE_3));
+        mysteryCard.setPinLocationsSupplier(() -> Collections.singletonList(LocationId.SOUTH_PACIFIC));
         return mysteryCard;
     }
 
@@ -236,7 +236,7 @@ public class MysteryDeckHelper {
     private MysteryCardInfo buildRisenFromTheSeaMystery(Integer nrOfInvestigators) {
         MysteryCardInfoImpl mysteryCard = createCthulhuCard();
         mysteryCard.setMysteryCardId(Cthulhu.RISEN_FROM_THE_SEA);
-        mysteryCard.setPinLocationsSupplier(() -> Collections.singletonList(LocationId.SPACE_3));
+        mysteryCard.setPinLocationsSupplier(() -> Collections.singletonList(LocationId.SOUTH_PACIFIC));
         mysteryCard.setMysteryText("mystery.cthulhu.risenSea.text");
         mysteryCard.setMysteryComplexity(nrOfInvestigators + 3);
         mysteryCard.setFlavorText("mystery.cthulhu.risenSea.flavor");
@@ -270,7 +270,7 @@ public class MysteryDeckHelper {
 
         mysteryCard.setMysteryText("mystery.shub.blasphemy.text");
         mysteryCard.setMysteryComplexity(nrOfInvestigators + 2);
-        mysteryCard.setPinLocationsSupplier(() -> Collections.singletonList(LocationId.SPACE_19));
+        mysteryCard.setPinLocationsSupplier(() -> Collections.singletonList(LocationId.KAMCHATKA));
         return mysteryCard;
     }
 
@@ -281,7 +281,7 @@ public class MysteryDeckHelper {
         mysteryCard.setFlavorText("mystery.shub.hourLens.flavor");
         mysteryCard.setMysteryText("mystery.shub.hourLens.text");
         mysteryCard.setMysteryComplexity(Math.round(nrOfInvestigators / 2f));
-        mysteryCard.setPinLocationsSupplier(() -> Collections.singletonList(LocationId.LONDON));
+        mysteryCard.setPinLocationsSupplier(() -> Collections.singletonList(LocationId.PARIS));
         return mysteryCard;
     }
 
@@ -325,7 +325,7 @@ public class MysteryDeckHelper {
         mysteryCard.setMysteryText("mystery.shub.rituals.text");
         int complexity = Math.round(nrOfInvestigators / 2f);
         mysteryCard.setMysteryComplexity(complexity);
-        List<LocationId> pinLocations = Arrays.asList(SPACE_4, SPACE_10, SPACE_21, TUNGUSKA);
+        List<LocationId> pinLocations = Arrays.asList(YUKON, GREENLAND, THE_OUTBACK, TUNGUSKA);
         mysteryCard.setPinLocationsSupplier(() -> pinLocations);
         return mysteryCard;
     }
@@ -368,7 +368,7 @@ public class MysteryDeckHelper {
 
         mysteryCard.setMysteryText("mystery.yog.spawn.text");
         mysteryCard.setMysteryComplexity(nrOfInvestigators + 2);
-        mysteryCard.setPinLocationsSupplier(() -> Collections.singletonList(LocationId.ARKHAM));
+        mysteryCard.setPinLocationsSupplier(() -> Collections.singletonList(LocationId.NEW_YORK));
         return mysteryCard;
     }
 

@@ -13,6 +13,6 @@ public class LostKnowledgeRumorCard extends AbstractRumorCardInfo {
         setReckoningText("rumor.card.lostKnowledge.reckoning");
         setTimeRemaining(3);
         setStormSpawned(false);
-        setRumorLocation(LocationId.SPACE_21);
+        setRumorLocation(LocationId.THE_OUTBACK);
     }
 }

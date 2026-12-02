@@ -27,7 +27,7 @@ public class InvestigatorsAndStatRegressionTest {
                 investigators.getAvailableInvestigators().get(0)
         });
         InvestigatorWrite inv = investigators.getInvestigator(id);
-        inv.setCurrentLocationId(LocationId.LONDON);
+        inv.setCurrentLocationId(LocationId.PARIS);
         inv.setCurrentHealth(0);
         inv.setCurrentSanity(4);
         investigators.defeatInvestigator(id);

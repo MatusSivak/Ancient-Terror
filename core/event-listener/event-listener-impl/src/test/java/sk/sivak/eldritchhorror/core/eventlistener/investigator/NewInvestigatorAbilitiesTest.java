@@ -60,7 +60,7 @@ public class NewInvestigatorAbilitiesTest {
                 if(info.getInvestigatorId()==ids[i])selected[i]=info;
         investigators.initSelectedInvestigators(selected);
         investigators.changeActiveInvestigator(InvestigatorId.THE_EXPLORER);
-        for(InvestigatorWrite investigator:investigators.getOnBoardInvestigators()) investigator.setCurrentLocationId(LocationId.LONDON);
+        for(InvestigatorWrite investigator:investigators.getOnBoardInvestigators()) investigator.setCurrentLocationId(LocationId.PARIS);
         conditions=new ConditionsDeck(); conditions.createDeck();
         events=new EventQueueImpl();
         ServicePlatform.get().setInvestigators(investigators);
@@ -206,18 +206,18 @@ public class NewInvestigatorAbilitiesTest {
         assertEquals(1,tickets); assertEquals(1,questions);
         events.fireAfterEvent(BeforeAfterEvent.GAIN_TRAVEL_TICKET,null);
         assertEquals(1,tickets);
-        investigators.getActiveInvestigator().setCurrentLocationId(LocationId.ROME);
+        investigators.getActiveInvestigator().setCurrentLocationId(LocationId.MOSCOW);
         events.fireAfterEvent(BeforeAfterEvent.SELECT_TRAVEL_TICKET,PathType.SHIP);
         events.fireAfterEvent(BeforeAfterEvent.GAIN_TRAVEL_TICKET,null);
         assertEquals(1,tickets);
     }
     @Test public void mateoOnlyGainsBoonForHisOtherWorldClosureWhenHeHasNone() {
         new ThePriestInitListener().justRegisterListeners();
-        CloseGateData otherWorld=new CloseGateData(LocationId.ROME,null,true);
+        CloseGateData otherWorld=new CloseGateData(LocationId.MOSCOW,null,true);
         events.fireAfterEvent(BeforeAfterEvent.CLOSE_GATE,otherWorld);
         assertEquals(0,boons);
         investigators.changeActiveInvestigator(InvestigatorId.THE_PRIEST);
-        events.fireAfterEvent(BeforeAfterEvent.CLOSE_GATE,new CloseGateData(LocationId.ROME,null,false));
+        events.fireAfterEvent(BeforeAfterEvent.CLOSE_GATE,new CloseGateData(LocationId.MOSCOW,null,false));
         assertEquals(0,boons);
         events.fireAfterEvent(BeforeAfterEvent.CLOSE_GATE,otherWorld);
         assertEquals(1,boons);
@@ -230,7 +230,7 @@ public class NewInvestigatorAbilitiesTest {
         new ThePriestInitListener().justRegisterListeners();
         investigators.changeActiveInvestigator(InvestigatorId.THE_PRIEST);
         deferNotice=true;
-        events.fireAfterEvent(BeforeAfterEvent.CLOSE_GATE,new CloseGateData(LocationId.ROME,null,true));
+        events.fireAfterEvent(BeforeAfterEvent.CLOSE_GATE,new CloseGateData(LocationId.MOSCOW,null,true));
         assertEquals(0,boons);
         assertEquals(1,questions);
         assertEquals("investigator.thePriest.boonNotice",lastQuestion.getTitle());
@@ -241,7 +241,7 @@ public class NewInvestigatorAbilitiesTest {
     }
     @Test public void maryDiscardsOneMadnessPerSuccessAcrossTheBoard() {
         investigators.changeActiveInvestigator(InvestigatorId.THE_NUN);
-        investigators.getInvestigator(InvestigatorId.THE_PRIEST).setCurrentLocationId(LocationId.ROME);
+        investigators.getInvestigator(InvestigatorId.THE_PRIEST).setCurrentLocationId(LocationId.MOSCOW);
         conditions.gainCondition(ConditionId.AMNESIA,InvestigatorId.THE_NUN);
         conditions.gainCondition(ConditionId.PARANOIA,InvestigatorId.THE_PRIEST);
         conditions.gainCondition(ConditionId.HALLUCINATIONS,InvestigatorId.THE_PRIEST);
@@ -308,7 +308,7 @@ public class NewInvestigatorAbilitiesTest {
     }
     @Test public void mateoTransfersHisExistingBoonToAnotherSpace() {
         investigators.changeActiveInvestigator(InvestigatorId.THE_PRIEST);
-        investigators.getInvestigator(InvestigatorId.THE_EXPLORER).setCurrentLocationId(LocationId.ROME);
+        investigators.getInvestigator(InvestigatorId.THE_EXPLORER).setCurrentLocationId(LocationId.MOSCOW);
         ConditionInfo boon=conditions.gainCondition(ConditionId.BLESSED,InvestigatorId.THE_PRIEST);
         action(new ThePriestActionListener()).execute();
         assertEquals(1,transfers);
@@ -322,7 +322,7 @@ public class NewInvestigatorAbilitiesTest {
         assertEquals(1,freeActions);
         assertNotNull(movement);
         for(LocationInfo.Connection connection:movement.getConnectionRestrictions())assertEquals(PathType.WALK,connection.getPathType());
-        investigators.getActiveInvestigator().setCurrentLocationId(LocationId.LONDON);
+        investigators.getActiveInvestigator().setCurrentLocationId(LocationId.PARIS);
         assertTrue(action(new TheExplorerActionListener()).isDisabled());
     }
     @Test public void carsonCannotRepeatTradeThroughHisCharacterAction() {

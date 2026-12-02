@@ -87,14 +87,14 @@ public class YigRulesTest {
     @After public void tearDown(){ServicePlatform.nullifyInstance();}
 
     @Test public void serpentsNestMovesCultistsTogetherByOriginBeforeSpawningYig() {
-        for(LocationId origin:Arrays.asList(LocationId.ROME,LocationId.ROME,LocationId.TOKYO,LocationId.SPACE_7)) {
+        for(LocationId origin:Arrays.asList(LocationId.PARIS,LocationId.PARIS,LocationId.TOKYO,LocationId.MEXICO_CITY)) {
             CultistMonster cultist=new CultistMonster();cultist.setMonsterId(NonEpicMonsterId.CULTIST);
             cultist.setCurrentLocation(origin);monsters.add(cultist);
         }
         MonsterInfo unrelated=new ChildrenOfYigMonster();monsters.add(unrelated);
         List<List<MonsterInfo>> groups=new ArrayList<>();
         platform.setMonsterService(mock(MonsterService.class,(name,a) -> {
-            assertEquals("moveMonsters",name);assertEquals(LocationId.SPACE_7,a[1]);
+            assertEquals("moveMonsters",name);assertEquals(LocationId.MEXICO_CITY,a[1]);
             List<MonsterInfo> group=new ArrayList<>((List<MonsterInfo>)a[0]);groups.add(group);
             queue(() -> effects.add("move:"+group.size()));return null;
         }));
@@ -237,7 +237,7 @@ public class YigRulesTest {
         listener.register();
         drain();
         assertEquals(1, Collections.frequency(effects,"spawn"));
-        assertEquals(LocationId.SPACE_7, monsters.get(1).getCurrentLocation());
+        assertEquals(LocationId.MEXICO_CITY, monsters.get(1).getCurrentLocation());
         assertEquals(2, (int) existing.getToughness());
         listener.unregister();
         new YigInitListener().load();
@@ -288,7 +288,7 @@ public class YigRulesTest {
     }
 
     @Test public void crownCameraHintTracksOwnerTransferMovementAndExpeditionAfterLoading() {
-        LocationId[] expedition={LocationId.THE_AMAZON}, ownerLocation={LocationId.ROME};
+        LocationId[] expedition={LocationId.THE_AMAZON}, ownerLocation={LocationId.PARIS};
         InvestigatorId[] owner={null};
         boolean[] lost={false};
         InvestigatorRead investigator=mock(InvestigatorRead.class,(name,a)-> {
@@ -317,12 +317,12 @@ public class YigRulesTest {
         expedition[0]=LocationId.ANTARCTICA;
         assertEquals(Collections.singletonList(LocationId.ANTARCTICA),crown.getPinLocations());
         owner[0]=InvestigatorId.THE_SAILOR;
-        assertEquals(Collections.singletonList(LocationId.ROME),crown.getPinLocations());
-        ownerLocation[0]=LocationId.LONDON;
-        assertEquals(Collections.singletonList(LocationId.LONDON),crown.getPinLocations());
+        assertEquals(Collections.singletonList(LocationId.PARIS),crown.getPinLocations());
+        ownerLocation[0]=LocationId.MOSCOW;
+        assertEquals(Collections.singletonList(LocationId.MOSCOW),crown.getPinLocations());
         lost[0]=true;assertTrue(crown.getPinLocations().isEmpty());lost[0]=false;
         selected.clear();defeated.add(investigator);
-        assertEquals(Collections.singletonList(LocationId.LONDON),crown.getPinLocations());
+        assertEquals(Collections.singletonList(LocationId.MOSCOW),crown.getPinLocations());
         owner[0]=null;
         assertEquals(Collections.singletonList(LocationId.ANTARCTICA),crown.getPinLocations());
         expedition[0]=null;assertTrue(crown.getPinLocations().isEmpty());

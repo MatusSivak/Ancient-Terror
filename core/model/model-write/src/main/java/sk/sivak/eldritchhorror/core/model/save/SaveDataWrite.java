@@ -98,7 +98,7 @@ public interface SaveDataWrite extends SaveDataRead {
     }
 
     interface ModelSaveDataWrite extends ModelSaveDataRead{
-
+        void setCitySpecialties(Map<LocationId, sk.sivak.eldritchhorror.core.constants.location.CitySpecialty> citySpecialties);
     }
 
     interface MonsterCupSaveDataWrite extends MonsterCupSaveDataRead{

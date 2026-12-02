@@ -45,7 +45,7 @@ public class SecondWaveInvestigatorAbilitiesTest {
                 if (info.getInvestigatorId() == ids[i]) selected[i] = info;
         investigators.initSelectedInvestigators(selected);
         investigators.changeActiveInvestigator(InvestigatorId.THE_SALESMAN);
-        for (InvestigatorWrite investigator : investigators.getOnBoardInvestigators()) investigator.setCurrentLocationId(LocationId.LONDON);
+        for (InvestigatorWrite investigator : investigators.getOnBoardInvestigators()) investigator.setCurrentLocationId(LocationId.PARIS);
         conditions = new ConditionsDeck();
         conditions.createDeck();
         events = new EventQueueImpl();

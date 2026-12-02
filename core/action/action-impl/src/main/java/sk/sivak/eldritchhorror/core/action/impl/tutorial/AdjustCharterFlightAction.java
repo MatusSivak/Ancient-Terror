@@ -48,10 +48,7 @@ public class AdjustCharterFlightAction implements Action<Object, Object> {
         @Override
         public void onNotify(TravelData eventData) {
             eventData.setOptional(false);
-            LocationId currentLocation = ServicePlatform.get().getInvestigators()
-                    .getActiveInvestigator().getCurrentLocationId();
-            LocationId nextTarget = currentLocation == LocationId.SPACE_16
-                    ? LocationId.TUNGUSKA : LocationId.SPACE_16;
+            LocationId nextTarget = LocationId.TUNGUSKA;
             ServicePlatform.get().getService().hold();
             ServicePlatform.get().getTutorialService().displayLocationWindowOnMapStage(nextTarget, 104, 104);
             ServicePlatform.get().getService().convertTo(TravelData.class, () -> eventData);

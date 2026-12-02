@@ -11,7 +11,7 @@ public class GrowingMadnessRumorCard extends AbstractRumorCardInfo{
         setObjectiveText("rumor.card.growingMadness.objective");
         setFailureText("rumor.card.growingMadness.failure");
         setReckoningText("rumor.card.growingMadness.reckoning");
-        setRumorLocation(LocationId.SPACE_8);
+        setRumorLocation(LocationId.MID_ATLANTIC);
         setStormSpawned(true);
         setTimeRemaining(4);
         // setCluesRequired();

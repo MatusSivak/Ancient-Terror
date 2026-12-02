@@ -130,8 +130,8 @@ public class DefeatedNarrationTest {
                 case "gainCondition": rewards.add(((ConditionId) args[0]).name()); return null;
                 case "closeGate": rewards.add("gate"); return null;
                 case "find": return new CarbineRifleAsset();
-                case "getSpawnedGates": return gatesAvailable ? Collections.singletonList(new Gate(null, LocationId.ARKHAM)) : Collections.emptyList();
-                case "selectSingleGate": assertTrue("Empty gate selector", gatesAvailable); return Single.just(new Gate(null, LocationId.ARKHAM));
+                case "getSpawnedGates": return gatesAvailable ? Collections.singletonList(new Gate(null, LocationId.NEW_YORK)) : Collections.emptyList();
+                case "selectSingleGate": assertTrue("Empty gate selector", gatesAvailable); return Single.just(new Gate(null, LocationId.NEW_YORK));
                 default:
                     if (method.getReturnType() == void.class) return null;
                     throw new AssertionError(method);

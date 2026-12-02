@@ -68,7 +68,7 @@ public class GateStack implements GateStackWrite {
 
         if (!GoogleServicesHolder.isTutorialPassed()) {
             moveTutorialGateToTop(LocationId.SYDNEY, GateColor.RED);
-            moveTutorialGateToTop(LocationId.ISTANBUL, GateColor.BLUE);
+            moveTutorialGateToTop(LocationId.MOSCOW, GateColor.BLUE);
         }
     }
 
@@ -174,7 +174,9 @@ public class GateStack implements GateStackWrite {
     }
 
     private void addDiscardedGatesToGateList() {
-        gateList.addAll(discardedGates);
+        for (Gate discarded : discardedGates) {
+            gateList.add(new Gate(GateHelper.randomWeightedColor(), discarded.getLocationId()));
+        }
         discardedGates.clear();
         Collections.shuffle(gateList);
     }

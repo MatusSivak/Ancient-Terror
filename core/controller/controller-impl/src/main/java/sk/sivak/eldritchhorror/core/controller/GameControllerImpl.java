@@ -91,6 +91,26 @@ public class GameControllerImpl implements GameController {
     }
 
     @Override
+    public java.util.Map<LocationId, sk.sivak.eldritchhorror.core.constants.location.CitySpecialty> getCitySpecialties() {
+        return locationMap == null ? Collections.emptyMap() : locationMap.getCitySpecialties();
+    }
+
+    @Override
+    public void refreshCitySpecialties() {
+        if (view != null) {
+            view.refreshCitySpecialties();
+        }
+    }
+
+    @Override
+    public Completable animateSpecialCityRelocation(LocationId fromCity, LocationId toCity) {
+        if (view == null) {
+            return Completable.complete();
+        }
+        return view.animateSpecialCityRelocation(fromCity, toCity);
+    }
+
+    @Override
     public int getRemainingActionsInActionPhase(InvestigatorId investigatorId) {
         if (phase == null || phase.getPhaseType() != PhaseType.ACTION || investigatorId == null
                 || !investigators.getInvestigatorIdsInTurnOrder().contains(investigatorId)) {

@@ -163,6 +163,11 @@ public class ActionProviderImpl extends AbstractActionProvider implements Action
     }
 
     @Override
+    public Action<Object, Void> relocateSpecialCity(LocationId fromCity) {
+        return new sk.sivak.eldritchhorror.core.action.impl.encounter.RelocateSpecialCityAction(fromCity);
+    }
+
+    @Override
     public Action<Object, Void> destroyCurrentExpeditionLocation() {
         return new DestroyCurrentExpeditionLocationAction();
     }

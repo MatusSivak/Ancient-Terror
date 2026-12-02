@@ -246,10 +246,10 @@ public class DebtConditionBackFlavorTest {
                 }
                 case "getActiveInvestigatorId": return InvestigatorId.THE_SPY;
                 case "getActiveInvestigator": return stub(InvestigatorRead.class);
-                case "getCurrentLocationId": return LocationId.ARKHAM;
+                case "getCurrentLocationId": return LocationId.NEW_YORK;
                 case "findNearest": return new sk.sivak.eldritchhorror.core.constants.location.FindNearestData(
-                        LocationId.ARKHAM, 1, Collections.emptyList());
-                case "getLocationId": return LocationId.ARKHAM;
+                        LocationId.NEW_YORK, 1, Collections.emptyList());
+                case "getLocationId": return LocationId.NEW_YORK;
                 case "getAssets": {
                     List<AssetInfo> assets = new ArrayList<>();
                     assets.add(new AxeAsset());

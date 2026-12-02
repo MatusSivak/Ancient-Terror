@@ -27,13 +27,13 @@ public class RighteousRewardTest {
         ServicePlatform p = ServicePlatform.get();
         List<String> effects = new ArrayList<>();
         List<String[]> buttons = new ArrayList<>();
-        GateInfo gate = mock(GateInfo.class, (n, a) -> LocationId.ROME);
+        GateInfo gate = mock(GateInfo.class, (n, a) -> LocationId.PARIS);
         p.setGateStackRead(mock(GateStackRead.class, (n, a) -> hasGates
                 ? Collections.singletonList(gate) : Collections.emptyList()));
         p.setService(mock(Service.class, (n, a) -> { effects.add(n); return null; }));
         p.setDoomOmenService(mock(DoomOmenService.class, (n, a) -> { effects.add(n); return null; }));
         p.setInvestigators(mock(InvestigatorsRead.class, (n, a) -> n.equals("getActiveInvestigatorId")
-                ? InvestigatorId.THE_SAILOR : mock(InvestigatorRead.class, (nn, aa) -> LocationId.ROME)));
+                ? InvestigatorId.THE_SAILOR : mock(InvestigatorRead.class, (nn, aa) -> LocationId.PARIS)));
         p.setEncounterService(mock(EncounterService.class, (n, a) -> {
             effects.add(n);
             if (n.equals("displayButtons")) {

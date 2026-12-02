@@ -28,7 +28,9 @@ public class SaveGameAction implements Action<Object, Void> {
             saveData.setDoomTrack(ServicePlatform.get().getDoomTrack().save());
             saveData.setExpeditionDeck(ServicePlatform.get().getExpeditionDeck().save());
             saveData.setGateStack(ServicePlatform.get().getGateStack().save());
-            saveData.setModel(ServicePlatform.get().getModel().save());
+            sk.sivak.eldritchhorror.core.model.save.SaveDataWrite.ModelSaveDataWrite modelSave = ServicePlatform.get().getModel().save();
+            modelSave.setCitySpecialties(new java.util.HashMap<>(ServicePlatform.get().getLocationMap().getCitySpecialties()));
+            saveData.setModel(modelSave);
             saveData.setMonsterCup(ServicePlatform.get().getMonsterCup().save());
             saveData.setMysteryDeck(ServicePlatform.get().getMysteryDeck().save());
             saveData.setRumors(ServicePlatform.get().getRumors().save());

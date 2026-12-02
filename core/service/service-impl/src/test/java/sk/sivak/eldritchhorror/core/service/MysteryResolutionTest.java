@@ -123,7 +123,7 @@ public class MysteryResolutionTest {
         listeners.setGameService(gameService);
         new OmenOfDevastationListener(mystery).justRegisterListeners(0);
 
-        CloseGateData gate = new CloseGateData(LocationId.SHANGHAI, GateColor.RED, true);
+        CloseGateData gate = new CloseGateData(LocationId.HONG_KONG, GateColor.RED, true);
         List<CloseGateData> received = new ArrayList<>();
         service.hold();
         service.convertTo(CloseGateData.class, () -> gate);

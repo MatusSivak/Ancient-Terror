@@ -15,7 +15,7 @@ import sk.sivak.eldritchhorror.core.model.InvestigatorRead;
 
 import java.util.Collections;
 
-import static sk.sivak.eldritchhorror.core.constants.location.LocationId.SPACE_7;
+import static sk.sivak.eldritchhorror.core.constants.location.LocationId.MEXICO_CITY;
 import static sk.sivak.eldritchhorror.core.eventtype.data.test.TestData.JUST_ONE;
 
 public class BlueMythosCard2 implements MythosCardEventListener{
@@ -31,7 +31,7 @@ public class BlueMythosCard2 implements MythosCardEventListener{
         justLoad();
 
         ServicePlatform.get().getService().hold();
-        ServicePlatform.get().getDoomOmenService().spawnStorm(RUMOR_CARD_ID, SPACE_7);
+        ServicePlatform.get().getDoomOmenService().spawnStorm(RUMOR_CARD_ID, MEXICO_CITY);
 
         InitRumorCardData initRumorCardData = new InitRumorCardData();
         initRumorCardData.setRumorId(RUMOR_CARD_ID);

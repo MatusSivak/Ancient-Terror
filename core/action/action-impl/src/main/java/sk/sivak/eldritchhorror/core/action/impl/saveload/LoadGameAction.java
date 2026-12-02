@@ -39,6 +39,9 @@ public class LoadGameAction implements Action<Object, Object> {
 
             ServicePlatform.get().getEventListenerProvider().registerCollectCommonEncountersListener();
             ServicePlatform.get().getLocationMap().initLocations();
+            if (saveData.getModel() != null && saveData.getModel().getCitySpecialties() != null) {
+                ServicePlatform.get().getLocationMap().loadCitySpecialties(saveData.getModel().getCitySpecialties());
+            }
 
             ServicePlatform.get().getVortexes().load(saveData.getVortexes());
             ServicePlatform.get().getMythosDeck().load(saveData.getMythosDeck());

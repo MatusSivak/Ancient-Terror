@@ -33,13 +33,13 @@ public class ModelHardeningTest {
     public void cluePoolResetsMovedLocationOnDiscardAndLoseAndGuardsEmptyPool() {
         CluePool pool = new CluePool();
         pool.initCluePool();
-        ClueInfo spawned = pool.spawnClue(LocationId.ARKHAM);
+        ClueInfo spawned = pool.spawnClue(LocationId.NEW_YORK);
         assertNotNull(spawned);
         LocationId printed = spawned.getSpawnLocationId();
-        assertEquals(LocationId.ARKHAM, spawned.getCurrentLocationId());
+        assertEquals(LocationId.NEW_YORK, spawned.getCurrentLocationId());
 
-        pool.discardClue(LocationId.ARKHAM);
-        assertFalse(pool.isClueAt(LocationId.ARKHAM));
+        pool.discardClue(LocationId.NEW_YORK);
+        assertFalse(pool.isClueAt(LocationId.NEW_YORK));
 
         // Drain pool to verify printed location was restored on the returned clue.
         boolean foundRestored = false;
@@ -53,7 +53,7 @@ public class ModelHardeningTest {
 
         // Empty pool operations must not throw.
         assertNull(pool.spawnClue());
-        assertNull(pool.spawnClue(LocationId.LONDON));
+        assertNull(pool.spawnClue(LocationId.PARIS));
         pool.gainClueFromPool(InvestigatorId.THE_SPY);
         pool.loseClue(InvestigatorId.THE_SPY);
     }

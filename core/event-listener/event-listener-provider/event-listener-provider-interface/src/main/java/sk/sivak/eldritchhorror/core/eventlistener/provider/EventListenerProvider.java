@@ -64,6 +64,8 @@ public interface EventListenerProvider {
 
     void executeLocationEncounter(Integer page, LocationEncounter.LocationEncounterType locationEncounterType);
 
+    void executeLocationEncounter(Integer page, LocationEncounter.LocationEncounterType locationEncounterType, String headerName);
+
     void justRegisterMonsterListeners(MonsterInfo monsterInfo);
 
     void unregisterMonsterListeners(MonsterInfo monsterInfo);

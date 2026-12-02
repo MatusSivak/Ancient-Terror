@@ -8,9 +8,9 @@ import static org.junit.Assert.*;
 import static sk.sivak.eldritchhorror.core.constants.ViewProperties.MAP_WIDTH;
 
 public class MoveActorHelperTest {
-    @Test public void buenosAiresToHimalayasUsesSameDirectionAsNearestCameraCopy() {
+    @Test public void buenosAiresToTunguskaUsesSameDirectionAsNearestCameraCopy() {
         Vector2 origin = LocationPositionResolver.resolve(LocationId.BUENOS_AIRES);
-        Vector2 target = LocationPositionResolver.resolve(LocationId.THE_HIMALAYAS);
+        Vector2 target = LocationPositionResolver.resolve(LocationId.TUNGUSKA);
         Vector2 move = MoveActorHelper.shortestDisplacement(origin, target);
         assertTrue("Report crosses the old Euclidean threshold", origin.dst(target) > MAP_WIDTH / 2f);
         assertEquals(target.x - origin.x, move.x, 0.01f);

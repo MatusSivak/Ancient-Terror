@@ -15,7 +15,7 @@ public class TicketChoiceTest {
         for (boolean train : new boolean[]{false, true}) for (boolean ship : new boolean[]{false, true}) {
             if (!train && !ship) continue;
             GameControllerImpl controller = new GameControllerImpl();
-            InvestigatorRead investigator = mock(InvestigatorRead.class, (n, a) -> LocationId.ROME);
+            InvestigatorRead investigator = mock(InvestigatorRead.class, (n, a) -> LocationId.PARIS);
             controller.setInvestigators(mock(InvestigatorsRead.class, (n, a) -> investigator));
             LocationInfo location = mock(LocationInfo.class, (n, a) ->
                     (n.equals("getTrainConnections") ? train : ship) ? Collections.singletonList(null) : Collections.emptyList());

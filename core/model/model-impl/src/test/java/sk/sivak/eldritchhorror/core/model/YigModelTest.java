@@ -68,7 +68,7 @@ public class YigModelTest {
         MysteryCardInfo loaded=restored.drawNewMystery();
         assertEquals(KN_YAN_UNEARTHED,loaded.getMysteryCardId());
         assertEquals(Arrays.asList(8,2,5),loaded.getSpecialEncounterDeck());
-        assertEquals(Collections.singletonList(LocationId.SPACE_6),loaded.getPinLocations());
+        assertEquals(Collections.singletonList(LocationId.NEW_YORK),loaded.getPinLocations());
         assertEquals(1,save.getProgress());
     }
     @Test public void removedEldritchTokensStayRemovedAfterLoad() {

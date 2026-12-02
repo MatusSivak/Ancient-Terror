@@ -241,6 +241,10 @@ public interface GameView {
 
     void updateGatesTransparency(OmenColor omenColor);
 
+    void refreshCitySpecialties();
+
+    Completable animateSpecialCityRelocation(LocationId fromCity, LocationId toCity);
+
     Single<GateInfo> selectSingleGate(List<GateInfo> gates, String titleText, String hideText);
 
     Single<Stat> loseImprovement(Stat stat, int amount);

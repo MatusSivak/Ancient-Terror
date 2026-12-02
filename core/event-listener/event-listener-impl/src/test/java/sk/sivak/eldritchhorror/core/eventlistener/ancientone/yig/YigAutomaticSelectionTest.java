@@ -115,10 +115,10 @@ public class YigAutomaticSelectionTest {
             List<LocationId> nearest = YigEffects.nearest(current, YigEffects.EXPEDITIONS);
             if (nearest.size() > 1) ties[0]++;
             platform.setTokenService(mock(TokenService.class, (name, args) -> {
-                assertEquals("moveClue", name); assertEquals(LocationId.LONDON, args[0]);
+                assertEquals("moveClue", name); assertEquals(LocationId.PARIS, args[0]);
                 assertTrue(nearest.contains(args[1])); moves[0]++; return null;
             }));
-            YigEffects.moveClueToExpedition(LocationId.LONDON, current);
+            YigEffects.moveClueToExpedition(LocationId.PARIS, current);
         }
         assertTrue("Exercise a tied destination", ties[0] > 0);
         assertEquals(LocationId.values().length, moves[0]);

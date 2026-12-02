@@ -316,6 +316,40 @@ public class CityNarrationTest {
         play("Tokyo", "TOKYO", 7, "fail.flavor.2"); assertTrue(effects.isEmpty());
     }
 
+    @Test public void newSpecialtyEncountersEveryPagePassAndFailHasAnEnding() throws Exception {
+        for (int page = 1; page <= 16; page++) {
+            for (boolean success : new boolean[]{true, false}) {
+                passed = success;
+                playInstance(new LearnSkillEncounter(page), "LEARN_SKILL", page, success ? "pass.flavor" : "fail.flavor");
+                assertEquals(success, effects.contains("learnNewSkill"));
+
+                playInstance(new GainArtifactEncounter(page), "GAIN_ARTIFACT", page, success ? "pass.flavor" : "fail.flavor");
+                assertEquals(success, effects.contains("gainArtifact"));
+
+                playInstance(new GainAssetEncounter(page), "GAIN_ASSET", page, success ? "pass.flavor" : "fail.flavor");
+                assertEquals(success, effects.contains("gainAsset"));
+            }
+        }
+    }
+
+    private void playInstance(AbstractLocationEncounter encounter, String resource, int page, String... endings) throws Exception {
+        flavors.clear(); infos.clear(); effects.clear(); finishes = monsterDamage = 0; pendingDelay = false;
+        boolean initiallyDelayed = delayed;
+        Properties text = new Properties();
+        try (InputStreamReader reader = new InputStreamReader(getClass().getResourceAsStream("/encounter/" + resource + ".properties"), StandardCharsets.UTF_8)) {
+            text.load(reader);
+        }
+        encounter.executeWhole();
+        delayed = initiallyDelayed; pendingDelay = false;
+        List<String> expected = new ArrayList<>();
+        expected.add(text.getProperty(page + ".flavor"));
+        if (text.containsKey(page + ".flavor.2")) expected.add(text.getProperty(page + ".flavor.2"));
+        for (String ending : endings) expected.add(text.getProperty(page + "." + ending));
+        for (String line : expected) assertTrue(resource + page, line != null && !line.trim().isEmpty());
+        assertEquals(resource + page, expected, flavors);
+        assertEquals(resource + page, 1, finishes);
+    }
+
     private void play(String classCity, String resource, int page, String... endings) throws Exception {
         flavors.clear(); infos.clear(); effects.clear(); finishes = monsterDamage = 0; pendingDelay = false;
         boolean initiallyDelayed = delayed;
@@ -370,7 +404,7 @@ public class CityNarrationTest {
                 case "getHorror": case "getDamage": return 1;
                 case "getToughness": return toughness;
                 case "isEpic": return epic;
-                case "getCurrentLocation": return LocationId.LONDON;
+                case "getCurrentLocation": return LocationId.PARIS;
                 case "getCurrentLocationId": return LocationId.TOKYO;
                 case "getMonsters": return targets ? Collections.singletonList(stub(MonsterInfo.class)) : Collections.emptyList();
                 case "selectSingleMonster":
@@ -385,6 +419,7 @@ public class CityNarrationTest {
                 case "isAvailable": return weaponAvailable;
                 case "findFirst": return weaponAvailable ? new AxeAsset() : null;
                 case "gainAsset": assertNotNull("Unavailable asset reward", args[0]); effects.add("gainAsset"); return null;
+                case "gainArtifact": case "learnNewSkill": case "gainFocus": effects.add(method.getName()); return null;
                 case "getCondition": return stub(ConditionInfo.class);
                 case "selectSingleCard":
                     assertFalse("Empty card selector", ((SelectCardData) args[0]).getAvailableCards().isEmpty());
@@ -396,14 +431,14 @@ public class CityNarrationTest {
                 case "gainSanity": effects.add("gainSanity"); return null;
                 case "travelToLocation": effects.add("travelToLocation"); return null;
                 case "hasCondition": return hasCondition;
-                case "selectLocation": return Single.just(LocationId.LONDON);
+                case "selectLocation": return Single.just(LocationId.PARIS);
                 case "getLocationInfo": return stub(LocationInfo.class);
                 case "getLocationType": return LocationType.WILDERNESS;
-                case "getClueLocations": return targets ? Collections.singleton(LocationId.LONDON) : Collections.emptySet();
+                case "getClueLocations": return targets ? Collections.singleton(LocationId.PARIS) : Collections.emptySet();
                 case "getSpawnedGatesLocations":
-                    return targets ? Collections.singletonList(LocationId.LONDON) : Collections.emptyList();
+                    return targets ? Collections.singletonList(LocationId.PARIS) : Collections.emptyList();
                 case "getSpawnedClues": return targets ? new ArrayList<>(Collections.singletonList(stub(ClueInfo.class))) : new ArrayList<>();
-                case "getSpawnLocationId": return LocationId.ARKHAM;
+                case "getSpawnLocationId": return LocationId.NEW_YORK;
                 case "containsMonster": return targets;
                 case "getMonstersAtLocation": return Collections.singletonList(stub(MonsterInfo.class));
                 case "gainClueFromPool": case "spawnClueAt": case "gainTravelTicket":

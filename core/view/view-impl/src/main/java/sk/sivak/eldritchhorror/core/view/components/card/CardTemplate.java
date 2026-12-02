@@ -297,6 +297,8 @@ public class CardTemplate extends WidgetGroup {
             return buildCard(((ArtifactInfo) cardInfo));
         } else if (cardInfo instanceof SkillInfo) {
             return buildCard(((SkillInfo) cardInfo));
+        } else if (cardInfo != null && cardInfo.getId() instanceof SkillId) {
+            return buildCard(new SkillInfo((SkillId) cardInfo.getId()));
         } else if (cardInfo instanceof TokenCardInfo) {
             if (((TokenCardInfo) cardInfo).isShipTicket()) {
                 return buildShipTicketCard();

@@ -71,6 +71,8 @@ public interface InvestigatorActionProvider {
 
     HookableAction<Stat, Stat> improveSkill();
 
+    Action<Object, sk.sivak.eldritchhorror.core.constants.skill.SkillId> learnNewSkill();
+
     HookableAction<DelayedData, DelayedData> becomeDelayed();
 
     HookableAction<InvestigatorId, InvestigatorId> endDelayed();

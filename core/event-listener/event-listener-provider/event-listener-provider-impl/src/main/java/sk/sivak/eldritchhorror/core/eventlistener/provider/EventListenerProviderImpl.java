@@ -1044,10 +1044,24 @@ public class EventListenerProviderImpl implements EventListenerProvider {
 
     @Override
     public void executeLocationEncounter(Integer page, LocationEncounter.LocationEncounterType locationType) {
+        executeLocationEncounter(page, locationType, null);
+    }
+
+    @Override
+    public void executeLocationEncounter(Integer page, LocationEncounter.LocationEncounterType locationType, String headerName) {
         try {
-            String className = "sk.sivak.eldritchhorror.core.eventlistener.encounter.location." + locationType.getLocationName().replaceAll(" ","") + page + "Encounter";
-            AbstractLocationEncounter locationEncounter = (AbstractLocationEncounter) Class.forName(className).newInstance();
-            locationEncounter.executeWhole();
+            AbstractLocationEncounter locationEncounter;
+            if (locationType == LocationEncounter.LocationEncounterType.LEARN_SKILL) {
+                locationEncounter = new sk.sivak.eldritchhorror.core.eventlistener.encounter.location.LearnSkillEncounter(page);
+            } else if (locationType == LocationEncounter.LocationEncounterType.GAIN_ARTIFACT) {
+                locationEncounter = new sk.sivak.eldritchhorror.core.eventlistener.encounter.location.GainArtifactEncounter(page);
+            } else if (locationType == LocationEncounter.LocationEncounterType.GAIN_ASSET) {
+                locationEncounter = new sk.sivak.eldritchhorror.core.eventlistener.encounter.location.GainAssetEncounter(page);
+            } else {
+                String className = "sk.sivak.eldritchhorror.core.eventlistener.encounter.location." + locationType.getLocationName().replaceAll(" ","") + page + "Encounter";
+                locationEncounter = (AbstractLocationEncounter) Class.forName(className).newInstance();
+            }
+            locationEncounter.executeWhole(headerName);
         } catch (InstantiationException | IllegalAccessException | ClassNotFoundException e) {
             throw new IllegalArgumentException(e);
         }

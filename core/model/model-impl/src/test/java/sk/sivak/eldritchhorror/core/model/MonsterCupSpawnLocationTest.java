@@ -47,7 +47,7 @@ public class MonsterCupSpawnLocationTest {
         };
 
         for (int i = 0; i < ids.length; i++) {
-            MonsterInfo spawned = cup.spawnMonster(ids[i], LocationId.LONDON, false);
+            MonsterInfo spawned = cup.spawnMonster(ids[i], LocationId.PARIS, false);
             assertNotNull("Expected monster " + ids[i], spawned);
             assertEquals(expected[i], spawned.getCurrentLocation());
             assertTrue(cup.containsMonster(expected[i], ids[i]));
@@ -56,9 +56,9 @@ public class MonsterCupSpawnLocationTest {
 
     @Test
     public void overrideSpawnLocationKeepsRequestedLocation() {
-        MonsterInfo spawned = cup.spawnMonster(NonEpicMonsterId.COLOUR_OUT_OF_SPACE, LocationId.LONDON, true);
+        MonsterInfo spawned = cup.spawnMonster(NonEpicMonsterId.COLOUR_OUT_OF_SPACE, LocationId.PARIS, true);
         assertNotNull(spawned);
-        assertEquals(LocationId.LONDON, spawned.getCurrentLocation());
-        assertTrue(cup.containsMonster(LocationId.LONDON, NonEpicMonsterId.COLOUR_OUT_OF_SPACE));
+        assertEquals(LocationId.PARIS, spawned.getCurrentLocation());
+        assertTrue(cup.containsMonster(LocationId.PARIS, NonEpicMonsterId.COLOUR_OUT_OF_SPACE));
     }
 }

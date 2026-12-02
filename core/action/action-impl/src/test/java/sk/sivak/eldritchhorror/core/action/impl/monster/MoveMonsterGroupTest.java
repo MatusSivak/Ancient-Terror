@@ -21,41 +21,41 @@ public class MoveMonsterGroupTest {
             cleanup();
             List<MonsterInfo> monsters=new ArrayList<>();
             for(int i=0;i<count;i++) {
-                CultistMonster monster=new CultistMonster();monster.setCurrentLocation(LocationId.ROME);monsters.add(monster);
+                CultistMonster monster=new CultistMonster();monster.setCurrentLocation(LocationId.PARIS);monsters.add(monster);
             }
             PublishSubject<Void> camera=PublishSubject.create(), animation=PublishSubject.create();
             List<String> effects=new ArrayList<>();
             ServicePlatform platform=ServicePlatform.get();
             platform.setGameController(proxy(GameController.class,(name,a)-> {
-                assertEquals("moveCameraToLocation",name);assertEquals(LocationId.ROME,a[0]);
+                assertEquals("moveCameraToLocation",name);assertEquals(LocationId.PARIS,a[0]);
                 return camera.toCompletable().doOnSubscribe(subscription -> effects.add("camera"));
             }));
             platform.setMonsterController(proxy(MonsterController.class,(name,a)-> {
                 assertEquals(count==1?"moveMonster":"moveMonsters",name);
-                assertEquals(count==1?monsters.get(0):monsters,a[0]);assertEquals(LocationId.SPACE_7,a[1]);
+                assertEquals(count==1?monsters.get(0):monsters,a[0]);assertEquals(LocationId.MEXICO_CITY,a[1]);
                 return animation.toCompletable().doOnSubscribe(subscription -> effects.add("animate"));
             }));
             platform.setMonsterCup(proxy(MonsterCupWrite.class,(name,a)-> {
                 assertEquals("updateMonsterLocation",name);
                 ((AbstractMonsterInfo)a[0]).setCurrentLocation((LocationId)a[1]);effects.add("update");return null;
             }));
-            MoveMonsterData data=new MoveMonsterData(monsters,LocationId.SPACE_7);
+            MoveMonsterData data=new MoveMonsterData(monsters,LocationId.MEXICO_CITY);
             MoveMonsterAction action=new MoveMonsterAction();action.setInput(data);
             action.execute().subscribe(result -> { assertSame(data,result);effects.add("done"); });
             assertEquals(Collections.singletonList("camera"),effects);
             camera.onCompleted();assertEquals(Arrays.asList("camera","animate"),effects);
-            for(MonsterInfo monster:monsters)assertEquals(LocationId.ROME,monster.getCurrentLocation());
+            for(MonsterInfo monster:monsters)assertEquals(LocationId.PARIS,monster.getCurrentLocation());
             animation.onCompleted();
             assertEquals(count,Collections.frequency(effects,"update"));
             assertEquals(1,Collections.frequency(effects,"done"));
-            for(MonsterInfo monster:monsters)assertEquals(LocationId.SPACE_7,monster.getCurrentLocation());
+            for(MonsterInfo monster:monsters)assertEquals(LocationId.MEXICO_CITY,monster.getCurrentLocation());
         }
     }
 
     @Test(expected=IllegalArgumentException.class) public void groupRejectsMixedOrigins() {
         CultistMonster a=new CultistMonster(), b=new CultistMonster();
-        a.setCurrentLocation(LocationId.ROME);b.setCurrentLocation(LocationId.TOKYO);
-        new MoveMonsterData(Arrays.asList(a,b),LocationId.SPACE_7);
+        a.setCurrentLocation(LocationId.PARIS);b.setCurrentLocation(LocationId.TOKYO);
+        new MoveMonsterData(Arrays.asList(a,b),LocationId.MEXICO_CITY);
     }
 
     private <T>T proxy(Class<T> type,BiFunction<String,Object[],Object> action) {

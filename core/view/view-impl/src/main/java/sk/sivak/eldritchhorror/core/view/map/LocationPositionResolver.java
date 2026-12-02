@@ -7,6 +7,8 @@ import static sk.sivak.eldritchhorror.core.constants.ViewProperties.MAP_HEIGHT;
 import static sk.sivak.eldritchhorror.core.constants.ViewProperties.MAP_WIDTH;
 
 /**
+ * Resolves world-space coordinates (2955×1774 LibGDX bottom-left origin) for all 30 locations.
+ *
  * @author msivak
  */
 public class LocationPositionResolver {
@@ -30,78 +32,71 @@ public class LocationPositionResolver {
 
     private static Vector2 resolveInternal(LocationId locationId) {
         switch (locationId) {
-            case SPACE_1:
-                return new Vector2(130, 453);
-            case SPACE_2:
-                return new Vector2(94, 844);
-            case SPACE_3:
-                return new Vector2(241, 1325);
-            case SPACE_4:
-                return new Vector2(420, 392);
-            case SPACE_5:
-                return new Vector2(620, 486);
-            case SPACE_6:
-                return new Vector2(593, 745);
-            case SPACE_7:
-                return new Vector2(757, 959);
-            case SPACE_8:
-                return new Vector2(962, 814);
-            case SPACE_9:
-                return new Vector2(1050, 353);
-            case SPACE_10:
-                return new Vector2(1328, 905);
-            case SPACE_11:
-                return new Vector2(1320, 1240);
-            case SPACE_12:
-                return new Vector2(1387, 1496);
-            case SPACE_13:
-                return new Vector2(1777, 184);
-            case SPACE_14:
-                return new Vector2(1633, 394);
-            case SPACE_15:
-                return new Vector2(1587, 1322);
-            case SPACE_16:
-                return new Vector2(1973, 403);
-            case SPACE_17:
-                return new Vector2(2045, 890);
-            case SPACE_18:
-                return new Vector2(2105, 1334);
-            case SPACE_19:
-                return new Vector2(2830, 369);
-            case SPACE_20:
-                return new Vector2(2345, 1036);
-            case SPACE_21:
-                return new Vector2(2431, 1223);
+            // 12 Cities
             case SAN_FRANCISCO:
-                return new Vector2(380, 669);
+                return new Vector2(385, 635);
+            case NEW_YORK:
+                return new Vector2(815, 610);
+            case MEXICO_CITY:
+                return new Vector2(625, 835);
             case BUENOS_AIRES:
-                return new Vector2(815, 1436);
-            case ARKHAM:
-                return new Vector2(842, 635);
-            case LONDON:
-                return new Vector2(1281, 480);
-            case ROME:
-                return new Vector2(1407, 715);
-            case ISTANBUL:
-                return new Vector2(1759, 528);
-            case SHANGHAI:
-                return new Vector2(2393, 737);
+                return new Vector2(915, 1370);
+            case PARIS:
+                return new Vector2(1425, 525);
+            case MOSCOW:
+                return new Vector2(1775, 420);
+            case DAKAR:
+                return new Vector2(1340, 855);
+            case CAPE_TOWN:
+                return new Vector2(1600, 1295);
+            case BOMBAY:
+                return new Vector2(2035, 845);
+            case HONG_KONG:
+                return new Vector2(2410, 755);
             case TOKYO:
-                return new Vector2(2689, 642);
+                return new Vector2(2625, 635);
             case SYDNEY:
-                return new Vector2(2637, 1343);
+                return new Vector2(2620, 1320);
+
+            // 9 Wilderness spaces
             case THE_AMAZON:
-                return new Vector2(915, 1111);
-            case THE_HEART_OF_AFRICA:
-                return new Vector2(1628, 1005);
+                return new Vector2(890, 1085);
             case THE_PYRAMIDS:
-                return new Vector2(1680, 755);
-            case ANTARCTICA:
-                return new Vector2(1995, 1595);
+                return new Vector2(1675, 740);
+            case THE_HEART_OF_AFRICA:
+                return new Vector2(1615, 1015);
             case THE_HIMALAYAS:
-                return new Vector2(2137, 702);
+                return new Vector2(2165, 665);
             case TUNGUSKA:
-                return new Vector2(2253, 403);
+                return new Vector2(2240, 405);
+            case YUKON:
+                return new Vector2(215, 385);
+            case GREENLAND:
+                return new Vector2(1095, 305);
+            case KAMCHATKA:
+                return new Vector2(2760, 380);
+            case THE_OUTBACK:
+                return new Vector2(2390, 1225);
+
+            // 9 Sea spaces
+            case ANTARCTICA:
+                return new Vector2(1995, 1585);
+            case ARCTIC_SEA:
+                return new Vector2(1685, 185);
+            case NORTH_PACIFIC:
+                return new Vector2(125, 760);
+            case SOUTH_PACIFIC:
+                return new Vector2(295, 1290);
+            case MID_ATLANTIC:
+                return new Vector2(1065, 765);
+            case SOUTH_ATLANTIC:
+                return new Vector2(1270, 1265);
+            case WEDDELL_SEA:
+                return new Vector2(1390, 1520);
+            case INDIAN_OCEAN:
+                return new Vector2(1995, 1270);
+            case SOUTH_CHINA_SEA:
+                return new Vector2(2295, 995);
         }
         throw new IllegalArgumentException("Invalid space: " + locationId);
     }

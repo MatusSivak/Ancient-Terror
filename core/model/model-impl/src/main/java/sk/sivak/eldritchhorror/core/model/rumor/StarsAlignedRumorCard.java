@@ -10,7 +10,7 @@ public class StarsAlignedRumorCard extends AbstractRumorCardInfo{
         setFlavorText("rumor.card.starsAligned.flavor");
         setObjectiveText("rumor.card.starsAligned.objective");
         setReckoningText("rumor.card.starsAligned.reckoning");
-        setRumorLocation(LocationId.SPACE_7);
+        setRumorLocation(LocationId.MEXICO_CITY);
         setStormSpawned(true);
         // Clues = Investigators / 2
     }

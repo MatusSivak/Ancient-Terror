@@ -61,18 +61,18 @@ public class MonsterCupPremiumTest {
         MonsterCupSaveData saveData = new MonsterCupSaveData();
         MonsterCupSaveData.MonsterSaveData monster = new MonsterCupSaveData.MonsterSaveData();
         monster.setMonsterId(NonEpicMonsterId.ZOOG);
-        monster.setCurrentLocationId(LocationId.ARKHAM);
+        monster.setCurrentLocationId(LocationId.NEW_YORK);
         monster.setCurrentHealth(1);
         LinkedList<MonsterCupSaveDataRead.MonsterSaveDataRead> monsters = new LinkedList<>(Collections.singletonList(monster));
         saveData.setMonsters(monsters);
 
         cup.load(saveData);
-        List<MonsterInfo> onBoard = cup.getMonstersAtLocation(LocationId.ARKHAM);
+        List<MonsterInfo> onBoard = cup.getMonstersAtLocation(LocationId.NEW_YORK);
         assertEquals(1, onBoard.size());
         assertEquals(NonEpicMonsterId.ZOOG, onBoard.get(0).getMonsterId());
 
         cup.defeatMonster(onBoard.get(0));
-        assertTrue(cup.getMonstersAtLocation(LocationId.ARKHAM).isEmpty());
+        assertTrue(cup.getMonstersAtLocation(LocationId.NEW_YORK).isEmpty());
         assertEquals(cupSize, cup.getMonstersInCup().size());
     }
 }

@@ -24,7 +24,7 @@ public class GreenMythosCard10Test {
         ServicePlatform.nullifyInstance();
         ServicePlatform platform = ServicePlatform.get();
         GateInfo gate = mock(GateInfo.class, (name, args) ->
-                name.equals("getLocationId") ? LocationId.ARKHAM : selectedColor);
+                name.equals("getLocationId") ? LocationId.NEW_YORK : selectedColor);
         gates = Collections.singletonList(gate);
         platform.setGateStackRead(mock(GateStackRead.class, (name, args) -> gates));
         OmenInfo omen = mock(OmenInfo.class, (name, args) -> OmenColor.RED);
@@ -36,7 +36,7 @@ public class GreenMythosCard10Test {
         }));
         platform.setService(mock(Service.class, (name, args) -> {
             effects.add(name);
-            if (name.equals("discardGate")) assertEquals(LocationId.ARKHAM, args[0]);
+            if (name.equals("discardGate")) assertEquals(LocationId.NEW_YORK, args[0]);
             return null;
         }));
         platform.setDoomOmenService(mock(DoomOmenService.class, (name, args) -> { effects.add(name); return null; }));

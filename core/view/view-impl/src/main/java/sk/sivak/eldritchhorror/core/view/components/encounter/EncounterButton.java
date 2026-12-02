@@ -25,6 +25,7 @@ import sk.sivak.eldritchhorror.core.view.bigactors.BigActorsManager;
 import sk.sivak.eldritchhorror.core.view.components.action.ActionButton;
 import sk.sivak.eldritchhorror.core.view.components.sheet.DisplayHide;
 import sk.sivak.eldritchhorror.core.view.components.sheet.monster.ToughnessBar;
+import sk.sivak.eldritchhorror.core.view.utils.MarkupText;
 import sk.sivak.eldritchhorror.core.view.utils.UiText;
 import sk.sivak.eldritchhorror.core.view.utils.UiSounds;
 
@@ -144,8 +145,10 @@ public class EncounterButton extends Table {
         if (encounterButtonData instanceof CombatEncounterButtonData) {
             addToughnessBar(lines, (CombatEncounterButtonData) encounterButtonData);
         } else if (encounterButtonData.getSecondLine() != null) {
-            Label detail = createLabel(resolveLocalizedText(encounterButtonData.getSecondLine()), DETAIL_COLOR);
+            String detailText = MarkupText.replaceColoredGlyphKeywords(resolveLocalizedText(encounterButtonData.getSecondLine()));
+            Label detail = createLabel(detailText, DETAIL_COLOR);
             detail.setStyle(new Label.LabelStyle(getBitmapFontNew(NEW_FONT_SOURCE_SERIF_4, 18), DETAIL_COLOR));
+            detail.getStyle().font.getData().markupEnabled = true;
             lines.add(detail).left().width(LABEL_WIDTH).padTop(3).row();
         }
     }

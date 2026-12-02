@@ -81,11 +81,11 @@ public final class YigMysteryListener extends AbstractMysteryListener {
                 if(id==SERPENTS_NEST) {
                     Map<LocationId,List<MonsterInfo>> groups=new LinkedHashMap<>();
                     for(MonsterInfo m:p().getMonsterCup().getMonsters()) {
-                        if(m.getMonsterId()!=NonEpicMonsterId.CULTIST || m.getCurrentLocation()==LocationId.SPACE_7)continue;
+                        if(m.getMonsterId()!=NonEpicMonsterId.CULTIST || m.getCurrentLocation()==LocationId.MEXICO_CITY)continue;
                         if(!groups.containsKey(m.getCurrentLocation()))groups.put(m.getCurrentLocation(),new ArrayList<>());
                         groups.get(m.getCurrentLocation()).add(m);
                     }
-                    for(List<MonsterInfo> group:groups.values())p().getMonsterService().moveMonsters(group,LocationId.SPACE_7);
+                    for(List<MonsterInfo> group:groups.values())p().getMonsterService().moveMonsters(group,LocationId.MEXICO_CITY);
                 }
                 spawn(epic(),mysteryCardInfo.getPinLocations().get(0));
             }

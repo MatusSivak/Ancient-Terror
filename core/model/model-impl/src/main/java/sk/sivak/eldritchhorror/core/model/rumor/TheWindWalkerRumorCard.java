@@ -13,7 +13,7 @@ public class TheWindWalkerRumorCard extends AbstractRumorCardInfo{
         setReckoningText("rumor.card.windWalker.reckoning");
         setTimeRemaining(4);
         setStormSpawned(false);
-        setRumorLocation(LocationId.SPACE_4);
+        setRumorLocation(LocationId.YUKON);
 
     }
 }

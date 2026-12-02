@@ -2,47 +2,47 @@ package sk.sivak.eldritchhorror.core.model.util;
 
 import sk.sivak.eldritchhorror.core.constants.gate.Gate;
 import sk.sivak.eldritchhorror.core.constants.gate.GateColor;
+import sk.sivak.eldritchhorror.core.constants.location.LocationId;
 
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-import java.util.Stack;
+import java.util.Random;
 
 import static sk.sivak.eldritchhorror.core.constants.gate.GateColor.*;
-import static sk.sivak.eldritchhorror.core.constants.location.LocationId.*;
 
 /**
+ * Builds the global Gate stack across all 30 world-map spaces with weighted random colors
+ * (Red 40%, Green 40%, Blue 20% — Blue spawns half as often as Red or Green because it triggers twice on the Omen track).
+ *
  * @author msivak
  */
 public class GateHelper {
 
+    private static final Random DEFAULT_RANDOM = new Random();
+
+    public static GateColor randomWeightedColor() {
+        return randomWeightedColor(DEFAULT_RANDOM);
+    }
+
+    public static GateColor randomWeightedColor(Random random) {
+        int roll = random.nextInt(5);
+        if (roll < 2) {
+            return RED;
+        }
+        if (roll < 4) {
+            return GREEN;
+        }
+        return BLUE;
+    }
+
     public void initGateStack(List<Gate> gateList) {
-        Stack<GateColor> gateColors = new Stack<>();
-        gateColors.addAll(Arrays.asList(RED, RED, RED, RED, BLUE, BLUE, BLUE, GREEN, GREEN));
-        Collections.shuffle(gateColors);
+        initGateStack(gateList, DEFAULT_RANDOM);
+    }
 
-        /*
-        gateList.add(new Gate(RED, ARKHAM));
-        gateList.add(new Gate(RED, SYDNEY));
-        gateList.add(new Gate(GREEN, SAN_FRANCISCO));
-        gateList.add(new Gate(BLUE, TOKYO));
-        gateList.add(new Gate(RED, ROME));
-        gateList.add(new Gate(BLUE, LONDON));
-        gateList.add(new Gate(BLUE, BUENOS_AIRES));
-        gateList.add(new Gate(GREEN, ISTANBUL));
-        gateList.add(new Gate(RED, SHANGHAI));
-        */
-
-        gateList.add(new Gate(gateColors.pop(), ARKHAM));
-        gateList.add(new Gate(gateColors.pop(), SYDNEY));
-        gateList.add(new Gate(gateColors.pop(), SAN_FRANCISCO));
-        gateList.add(new Gate(gateColors.pop(), TOKYO));
-        gateList.add(new Gate(gateColors.pop(), ROME));
-        gateList.add(new Gate(gateColors.pop(), LONDON));
-        gateList.add(new Gate(gateColors.pop(), BUENOS_AIRES));
-        gateList.add(new Gate(gateColors.pop(), ISTANBUL));
-        gateList.add(new Gate(gateColors.pop(), SHANGHAI));
-
-        Collections.shuffle(gateList);
+    public void initGateStack(List<Gate> gateList, Random random) {
+        for (LocationId locationId : LocationId.values()) {
+            gateList.add(new Gate(randomWeightedColor(random), locationId));
+        }
+        Collections.shuffle(gateList, random);
     }
 }

@@ -144,7 +144,7 @@ public class TutorialServiceImpl extends AbstractCommonService implements Tutori
         displayChalkboard("tutorial.actionPhase.secondActionTravel", CENTER_X + 270, CENTER_Y, true);
         displayChalkboard("tutorial.actionPhase.travelIstanbul", CENTER_X + 270, CENTER_Y, true);
         hideChalkboard();
-        displayLocationWindowOnMapStage(LocationId.ISTANBUL, 104, 104);
+        displayLocationWindowOnMapStage(LocationId.MOSCOW, 104, 104);
         enableOnlyThisAction(ActionButtonData.ActionButtonId.TRAVEL);
         gameService.justPerformAction();
         displayWindowOnMapStage(-MAP_WIDTH, 0, MAP_WIDTH * 3, MAP_HEIGHT, false);
@@ -215,7 +215,7 @@ public class TutorialServiceImpl extends AbstractCommonService implements Tutori
         notifyPhaseStarted("Action Phase (3)");
         displayChalkboard("tutorial.actionPhase3.finishMystery", CENTER_X + 270, CENTER_Y, true);
         hideChalkboard();
-        displayLocationWindowOnMapStage(LocationId.ISTANBUL, 104, 104);
+        displayLocationWindowOnMapStage(LocationId.MOSCOW, 104, 104);
         enableOnlyThisAction(ActionButtonData.ActionButtonId.TRAVEL);
         resetPerformedActions();
         gameService.justPerformAction();

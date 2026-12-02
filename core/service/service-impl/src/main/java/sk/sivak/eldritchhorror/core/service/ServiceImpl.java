@@ -52,6 +52,11 @@ public class ServiceImpl extends AbstractCommonService implements Service {
     }
 
     @Override
+    public void relocateSpecialCity(LocationId fromCity) {
+        execute(new ActionCommand<>(actionProvider.relocateSpecialCity(fromCity), "RELOCATE_SPECIAL_CITY"));
+    }
+
+    @Override
     public void destroyCurrentExpeditionLocation() {
         execute(new ActionCommand<>(actionProvider.destroyCurrentExpeditionLocation(), "DESTROY_CURRENT_EXPEDITION_LOCATION"));
     }

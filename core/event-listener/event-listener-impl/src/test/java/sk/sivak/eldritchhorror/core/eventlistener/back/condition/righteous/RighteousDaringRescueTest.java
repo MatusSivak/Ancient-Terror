@@ -20,10 +20,10 @@ public class RighteousDaringRescueTest {
     @Test public void selectedMonsterLosesFiveHealth() {
         ServicePlatform.nullifyInstance();
         ServicePlatform p = ServicePlatform.get();
-        MonsterInfo monster = mock(MonsterInfo.class, (n, a) -> LocationId.ROME);
+        MonsterInfo monster = mock(MonsterInfo.class, (n, a) -> LocationId.PARIS);
         List<Object[]> damage = new ArrayList<>();
         p.setService(mock(Service.class, (n, a) -> null));
-        p.setInvestigators(mock(InvestigatorsRead.class, (n, a) -> mock(InvestigatorRead.class, (nn, aa) -> LocationId.ROME)));
+        p.setInvestigators(mock(InvestigatorsRead.class, (n, a) -> mock(InvestigatorRead.class, (nn, aa) -> LocationId.PARIS)));
         p.setMonsterCup(mock(MonsterCupRead.class, (n, a) -> Collections.singletonList(monster)));
         p.setMonsterService(mock(MonsterService.class, (n, a) -> {
             if (n.equals("selectSingleMonster")) return Single.just(monster);

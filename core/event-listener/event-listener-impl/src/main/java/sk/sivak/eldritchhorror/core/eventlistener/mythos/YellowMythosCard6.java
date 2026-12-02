@@ -44,7 +44,7 @@ public class YellowMythosCard6 implements MythosCardEventListener{
         ServicePlatform.get().getBasicActionService().travelToLocation(new LocationInfo.Connection() {
             @Override
             public LocationId getLocationId() {
-                return LocationId.SPACE_8;
+                return LocationId.MID_ATLANTIC;
             }
 
             @Override

@@ -145,6 +145,11 @@ public class InvestigatorActionProviderImpl extends AbstractActionProvider imple
     }
 
     @Override
+    public Action<Object, sk.sivak.eldritchhorror.core.constants.skill.SkillId> learnNewSkill() {
+        return new LearnNewSkillAction();
+    }
+
+    @Override
     public HookableAction<DelayedData, DelayedData> becomeDelayed() {
         return new BecomeDelayedAction();
     }

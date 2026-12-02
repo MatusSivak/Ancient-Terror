@@ -12,15 +12,15 @@ import static org.junit.Assert.*;
 import static sk.sivak.eldritchhorror.core.constants.ViewProperties.MAP_WIDTH;
 
 public class GainClueFromSpaceHelperTest {
-    @Test public void space19UsesVisibleLeftCopyWhenResearchCameraWraps() {
-        Vector2 location = LocationPositionResolver.resolve(LocationId.SPACE_19);
+    @Test public void farRightSpaceUsesVisibleLeftCopyWhenResearchCameraWraps() {
+        Vector2 location = LocationPositionResolver.resolve(LocationId.KAMCHATKA);
         List<Actor> copies = copies(location);
         Vector3 camera = new Vector3((location.x + 310) % MAP_WIDTH, location.y + 150, 0);
         assertSame(copies.get(0), GainClueFromSpaceHelper.nearestClueCopy(copies, camera));
     }
 
     @Test public void centeredCameraUsesCanonicalCopyAndRightEdgeUsesRightCopy() {
-        Vector2 location = LocationPositionResolver.resolve(LocationId.SPACE_1);
+        Vector2 location = LocationPositionResolver.resolve(LocationId.NORTH_PACIFIC);
         List<Actor> copies = copies(location);
         assertSame(copies.get(1), GainClueFromSpaceHelper.nearestClueCopy(copies,
                 new Vector3(location.x, location.y, 0)));
@@ -29,7 +29,7 @@ public class GainClueFromSpaceHelperTest {
     }
 
     @Test public void selectionUsesStageCoordinatesAndDoesNotChangeTheTokens() {
-        Vector2 location = LocationPositionResolver.resolve(LocationId.SPACE_19);
+        Vector2 location = LocationPositionResolver.resolve(LocationId.KAMCHATKA);
         List<Actor> copies = copies(location);
         Group layer = new Group(); layer.setPosition(-MAP_WIDTH, 25);
         for (Actor actor : copies) layer.addActor(actor);

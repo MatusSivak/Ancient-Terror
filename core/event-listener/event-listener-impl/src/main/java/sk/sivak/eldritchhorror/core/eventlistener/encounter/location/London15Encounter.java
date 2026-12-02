@@ -34,9 +34,10 @@ public class London15Encounter extends AbstractLocationEncounter{
         List<? extends ClueInfo> spawnedClues = ServicePlatform.get().getCluePool().getSpawnedClues();
         Collections.shuffle(spawnedClues);
 
+        LocationId currentCity = ServicePlatform.get().getInvestigators().getActiveInvestigator().getCurrentLocationId();
         ServicePlatform.get().getService().hold();
         for (int i=0; i< Math.min(spawnedClues.size(), 2); i++) {
-            ServicePlatform.get().getTokenService().moveClue(spawnedClues.get(i).getSpawnLocationId(), LocationId.LONDON);
+            ServicePlatform.get().getTokenService().moveClue(spawnedClues.get(i).getSpawnLocationId(), currentCity);
         }
         ServicePlatform.get().getService().release();
     }

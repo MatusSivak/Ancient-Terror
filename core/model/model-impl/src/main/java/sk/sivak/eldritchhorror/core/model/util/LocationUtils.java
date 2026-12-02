@@ -54,7 +54,7 @@ public class LocationUtils {
     public static void main(String[] args) {
         LocationMap locationMap = new LocationMap();
         locationMap.initLocations();
-        FindNearestData nearest = findNearest(locationMap, LocationId.SPACE_13, locationInfo -> locationInfo.getLocationId() == LocationId.ANTARCTICA);
+        FindNearestData nearest = findNearest(locationMap, LocationId.ARCTIC_SEA, locationInfo -> locationInfo.getLocationId() == LocationId.ANTARCTICA);
         System.out.println(nearest);
     }
 }

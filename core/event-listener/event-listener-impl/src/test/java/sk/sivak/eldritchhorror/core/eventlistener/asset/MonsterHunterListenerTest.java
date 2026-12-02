@@ -26,7 +26,7 @@ public class MonsterHunterListenerTest {
         EventQueueImpl events = new EventQueueImpl();
         platform.setEventQueue(events);
         InvestigatorRead owner = mock(InvestigatorRead.class, (name, args) -> {
-            if (name.equals("getCurrentLocationId")) return LocationId.ROME;
+            if (name.equals("getCurrentLocationId")) return LocationId.PARIS;
             if (name.equals("isLostInTimeAndSpace")) return false;
             throw new AssertionError(name);
         });
@@ -35,7 +35,7 @@ public class MonsterHunterListenerTest {
         List<MonsterInfo> monsters = Arrays.asList(new ZombieMonster(), new CultistMonster());
         platform.setMonsterCup(mock(MonsterCupRead.class, (name, args) -> {
             assertEquals("getMonstersAtLocation", name);
-            assertEquals(LocationId.ROME, args[0]);
+            assertEquals(LocationId.PARIS, args[0]);
             return monsters;
         }));
         PublishSubject<MonsterInfo> selection = PublishSubject.create();

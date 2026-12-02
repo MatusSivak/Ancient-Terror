@@ -568,11 +568,11 @@ public class YigEncounterPresentationTest {
     }
 
     @Test public void conditionalModifiersStillMatchWiki() {
-        assertModifier(6, LocationType.CITY, false, false, 2, LocationId.LONDON, "LORE:-4");
-        assertModifier(1, LocationType.WILDERNESS, false, false, 0, LocationId.LONDON, "STRENGTH:-1");
+        assertModifier(6, LocationType.CITY, false, false, 2, LocationId.PARIS, "LORE:-4");
+        assertModifier(1, LocationType.WILDERNESS, false, false, 0, LocationId.PARIS, "STRENGTH:-1");
         assertModifier(4, LocationType.WILDERNESS, true, false, 0, LocationId.THE_AMAZON, "STRENGTH:-2");
         assertModifier(13, LocationType.WILDERNESS, true, false, 0, LocationId.THE_AMAZON, "WILL:-2");
-        assertModifier(24, LocationType.SEA, false, true, 0, LocationId.LONDON, "STRENGTH:-3");
+        assertModifier(24, LocationType.SEA, false, true, 0, LocationId.PARIS, "STRENGTH:-3");
     }
 
     private void assertModifier(int page, LocationType type, boolean poisoned, boolean awake,
@@ -613,7 +613,7 @@ public class YigEncounterPresentationTest {
                 LocationType.WILDERNESS,LocationType.WILDERNESS,LocationType.SEA};
         for (int i = 0; i < pages.length; i++) {
             YigEncounterPresentationTest fixture = new YigEncounterPresentationTest(); fixture.setup();
-            fixture.start(pages[i], types[i], LocationId.LONDON); fixture.beginTest();
+            fixture.start(pages[i], types[i], LocationId.PARIS); fixture.beginTest();
             List<String> before = new ArrayList<>(fixture.effects);
             fixture.finishTest(false);
             assertEquals(2, fixture.flavors.size());

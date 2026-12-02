@@ -190,6 +190,7 @@ public class GameViewImpl implements Screen, GameView {
         initHudButtonsAndNoiseEffect();
         initOmenAndDoomTrack();
 
+        compositeMap.setController(controller);
         compositeMap.init();
 
         travelActionView = new TravelActionView(compositeMap, controller);
@@ -1185,6 +1186,16 @@ public class GameViewImpl implements Screen, GameView {
     @Override
     public void pause() {
         TutorialNarrationPlayer.pause();
+    }
+
+    @Override
+    public void refreshCitySpecialties() {
+        compositeMap.refreshCityInfoLabels();
+    }
+
+    @Override
+    public Completable animateSpecialCityRelocation(LocationId fromCity, LocationId toCity) {
+        return compositeMap.animateSpecialCityRelocation(fromCity, toCity);
     }
 
     @Override

@@ -210,10 +210,10 @@ public class UpdatedInvestigatorSkillsTest {
     @Test
     public void bootleggerMovingAloneDoesNotGrantTicket() {
         investigators.changeActiveInvestigator(InvestigatorId.THE_BOOTLEGGER);
-        investigators.getInvestigator(InvestigatorId.THE_BOOTLEGGER).setCurrentLocationId(LocationId.LONDON);
-        investigators.getInvestigator(InvestigatorId.THE_ACTRESS).setCurrentLocationId(LocationId.ROME);
-        investigators.getInvestigator(InvestigatorId.THE_ASTRONOMER).setCurrentLocationId(LocationId.ROME);
-        investigators.getInvestigator(InvestigatorId.THE_BUTLER).setCurrentLocationId(LocationId.ROME);
+        investigators.getInvestigator(InvestigatorId.THE_BOOTLEGGER).setCurrentLocationId(LocationId.PARIS);
+        investigators.getInvestigator(InvestigatorId.THE_ACTRESS).setCurrentLocationId(LocationId.MOSCOW);
+        investigators.getInvestigator(InvestigatorId.THE_ASTRONOMER).setCurrentLocationId(LocationId.MOSCOW);
+        investigators.getInvestigator(InvestigatorId.THE_BUTLER).setCurrentLocationId(LocationId.MOSCOW);
 
         ActionPhaseAction action = action(new TheBootleggerActionListener());
         assertFalse(action.isDisabled());
@@ -226,14 +226,14 @@ public class UpdatedInvestigatorSkillsTest {
     @Test
     public void butlerSwiftHandoffOnlyWorksOnCurrentSpace() {
         investigators.changeActiveInvestigator(InvestigatorId.THE_BUTLER);
-        investigators.getInvestigator(InvestigatorId.THE_BUTLER).setCurrentLocationId(LocationId.LONDON);
-        investigators.getInvestigator(InvestigatorId.THE_ACTRESS).setCurrentLocationId(LocationId.SPACE_14);
-        investigators.getInvestigator(InvestigatorId.THE_ASTRONOMER).setCurrentLocationId(LocationId.ROME);
-        investigators.getInvestigator(InvestigatorId.THE_BOOTLEGGER).setCurrentLocationId(LocationId.ROME);
+        investigators.getInvestigator(InvestigatorId.THE_BUTLER).setCurrentLocationId(LocationId.PARIS);
+        investigators.getInvestigator(InvestigatorId.THE_ACTRESS).setCurrentLocationId(LocationId.GREENLAND);
+        investigators.getInvestigator(InvestigatorId.THE_ASTRONOMER).setCurrentLocationId(LocationId.MOSCOW);
+        investigators.getInvestigator(InvestigatorId.THE_BOOTLEGGER).setCurrentLocationId(LocationId.MOSCOW);
 
         assertTrue(action(new TheButlerActionListener()).isDisabled());
 
-        investigators.getInvestigator(InvestigatorId.THE_ACTRESS).setCurrentLocationId(LocationId.LONDON);
+        investigators.getInvestigator(InvestigatorId.THE_ACTRESS).setCurrentLocationId(LocationId.PARIS);
         ActionPhaseAction action = action(new TheButlerActionListener());
         assertFalse(action.isDisabled());
         action.execute();

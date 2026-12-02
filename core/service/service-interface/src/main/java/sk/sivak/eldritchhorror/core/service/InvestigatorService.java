@@ -29,6 +29,9 @@ public interface InvestigatorService extends CommonService {
     /** Improve the specified skill, or let the player choose when skill is null. */
     void improveSkill(Stat skill);
 
+    /** Offer up to 3 unowned Skill cards and grant the chosen one to the active investigator. */
+    void learnNewSkill();
+
     void loseImprovement(LoseImprovementData loseImprovementData);
 
     void becomeDelayed(DelayedData delayedData);

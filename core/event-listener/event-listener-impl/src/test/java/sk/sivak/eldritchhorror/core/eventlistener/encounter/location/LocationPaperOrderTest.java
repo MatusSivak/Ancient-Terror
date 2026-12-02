@@ -133,7 +133,7 @@ public class LocationPaperOrderTest {
                                     return Single.fromCallable(() -> {
                                         events.add("selectLocation");
                                         assertFalse("Typewriter paper must be hidden during selectLocation", paperVisible[0]);
-                                        return LocationId.LONDON;
+                                        return LocationId.PARIS;
                                     });
                                 }
                             };
@@ -143,6 +143,14 @@ public class LocationPaperOrderTest {
                     }
                     throw new AssertionError(method.getName());
                 }));
+        sk.sivak.eldritchhorror.core.model.InvestigatorRead inv = (sk.sivak.eldritchhorror.core.model.InvestigatorRead) Proxy.newProxyInstance(
+                sk.sivak.eldritchhorror.core.model.InvestigatorRead.class.getClassLoader(),
+                new Class<?>[]{sk.sivak.eldritchhorror.core.model.InvestigatorRead.class},
+                (proxy, method, args) -> LocationId.SAN_FRANCISCO);
+        p.setInvestigators((sk.sivak.eldritchhorror.core.model.InvestigatorsRead) Proxy.newProxyInstance(
+                sk.sivak.eldritchhorror.core.model.InvestigatorsRead.class.getClassLoader(),
+                new Class<?>[]{sk.sivak.eldritchhorror.core.model.InvestigatorsRead.class},
+                (proxy, method, args) -> inv));
         p.setBasicActionService((BasicActionService) Proxy.newProxyInstance(BasicActionService.class.getClassLoader(),
                 new Class<?>[]{BasicActionService.class}, (proxy, method, args) -> {
                     if (method.getName().equals("travelToLocation")) {

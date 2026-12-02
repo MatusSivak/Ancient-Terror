@@ -30,7 +30,7 @@ public class BlueMythosCard4 implements MythosCardEventListener{
         ServicePlatform.get().getEventQueue().addBeforeEventListener(beforeDefeatMonsterListener, DEFEAT_MONSTER);
 
         SpawnMonsterData spawnMonsterData = new SpawnMonsterData();
-        spawnMonsterData.setLocationId(LocationId.SPACE_21);
+        spawnMonsterData.setLocationId(LocationId.THE_OUTBACK);
         spawnMonsterData.setMonsterId(EpicMonsterId.TICK_TOCK_MEN);
         ServicePlatform.get().getService().hold();
         ServicePlatform.get().getGameService().spawnMonster(spawnMonsterData);

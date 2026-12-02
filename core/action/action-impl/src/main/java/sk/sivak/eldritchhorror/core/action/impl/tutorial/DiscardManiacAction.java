@@ -12,7 +12,7 @@ public class DiscardManiacAction implements Action<Object, Object> {
     @Override
     public Single<Object> execute() {
         return Single.create(onSub -> {
-            List<MonsterInfo> monstersAtLocation = ServicePlatform.get().getMonsterCup().getMonstersAtLocation(LocationId.ISTANBUL);
+            List<MonsterInfo> monstersAtLocation = ServicePlatform.get().getMonsterCup().getMonstersAtLocation(LocationId.MOSCOW);
             ServicePlatform.get().getMonsterService().discardMonster(monstersAtLocation.get(0));
             onSub.onSuccess(null);
         });

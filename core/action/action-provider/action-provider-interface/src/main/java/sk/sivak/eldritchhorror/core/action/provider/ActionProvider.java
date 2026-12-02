@@ -50,6 +50,8 @@ public interface ActionProvider {
 
     Action<Object, Void> discardTopExpedition();
 
+    Action<Object, Void> relocateSpecialCity(LocationId fromCity);
+
     Action<Object, Void> destroyCurrentExpeditionLocation();
 
     Action<Object, Void> hideSelectEncounterTable();

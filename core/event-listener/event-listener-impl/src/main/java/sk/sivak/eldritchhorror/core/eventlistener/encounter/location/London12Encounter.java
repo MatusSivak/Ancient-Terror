@@ -27,10 +27,6 @@ public class London12Encounter extends AbstractLocationEncounter{
                     ServicePlatform.get().getTokenService().spawnClues(1).subscribe();
                     ServicePlatform.get().getService().release();
                 },
-                null)
-                /*
-                .withJustAfterAmbushAction(
-                        () -> ServicePlatform.get().getService().showLocationBackground(LocationId.LONDON)
-                )*/.withOutcomeFlavors().execute();
+                null).withOutcomeFlavors().execute();
     }
 }

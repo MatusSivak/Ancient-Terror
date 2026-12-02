@@ -28,7 +28,7 @@ public class SanFrancisco10Encounter extends AbstractLocationEncounter{
         ServicePlatform.get().getService().hideBackground();
         ServicePlatform.get().getGameService().selectLocation(new SelectLocationData(null)).subscribe(location -> {
             ServicePlatform.get().getService().hold();
-            ServicePlatform.get().getService().showLocationBackground(LocationId.SAN_FRANCISCO);
+            ServicePlatform.get().getService().showLocationBackground(ServicePlatform.get().getInvestigators().getActiveInvestigator().getCurrentLocationId());
             ServicePlatform.get().getEncounterService().showTypewriterPaper(false);
             finishAfterFlavor(getTextBuilder().withPass().withFlavor().build(), () -> {
                 ServicePlatform.get().getService().hold();

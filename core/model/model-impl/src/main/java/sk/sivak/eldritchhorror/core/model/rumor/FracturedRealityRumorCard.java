@@ -11,7 +11,7 @@ public class FracturedRealityRumorCard extends AbstractRumorCardInfo{
         setObjectiveText("rumor.card.fracturedReality.objective");
         setFailureText("rumor.card.fracturedReality.failure");
         setTimeRemaining(4);
-        setRumorLocation(LocationId.SPACE_2);
+        setRumorLocation(LocationId.NORTH_PACIFIC);
         setStormSpawned(true);
         setReckoningText("rumor.card.fracturedReality.reckoning");
 

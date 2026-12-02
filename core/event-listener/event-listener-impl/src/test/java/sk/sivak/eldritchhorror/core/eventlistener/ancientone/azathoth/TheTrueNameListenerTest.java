@@ -60,7 +60,7 @@ public class TheTrueNameListenerTest {
 
     @Test
     public void spendingCluesMovesThatTokenToTheCard() {
-        List<LocationId> pins = new LinkedList<>(Arrays.asList(LocationId.TOKYO, LocationId.ROME));
+        List<LocationId> pins = new LinkedList<>(Arrays.asList(LocationId.TOKYO, LocationId.PARIS));
         MysteryCardInfo card = mock(MysteryCardInfo.class, (name, a) -> {
             if (name.equals("getMysteryComplexity")) return 2;
             if (name.equals("getPinLocations")) return pins;
@@ -72,7 +72,7 @@ public class TheTrueNameListenerTest {
         events.fireDirectEvent(DirectEvent.ENCOUNTER_ACTIVE_MYSTERY, new MysteryEncounter(card.getName()));
 
         assertEquals(1, listener.getProgress());
-        assertEquals(Arrays.asList(LocationId.ROME), pins);
+        assertEquals(Arrays.asList(LocationId.PARIS), pins);
         assertEquals(Arrays.asList("pay", "advanceCurrentMysteryCard:[1]", "clearRedPin:[" + LocationId.TOKYO + "]"), effects);
         listener.unregister();
     }

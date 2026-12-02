@@ -16,14 +16,7 @@ import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 
-import static sk.sivak.eldritchhorror.core.constants.location.LocationId.SAN_FRANCISCO;
-import static sk.sivak.eldritchhorror.core.constants.location.LocationId.SPACE_16;
-import static sk.sivak.eldritchhorror.core.constants.location.LocationId.SPACE_19;
-import static sk.sivak.eldritchhorror.core.constants.location.LocationId.SPACE_21;
-import static sk.sivak.eldritchhorror.core.constants.location.LocationId.SPACE_3;
-import static sk.sivak.eldritchhorror.core.constants.location.LocationId.SPACE_5;
-import static sk.sivak.eldritchhorror.core.constants.location.LocationId.SPACE_6;
-import static sk.sivak.eldritchhorror.core.constants.location.LocationId.THE_PYRAMIDS;
+import static sk.sivak.eldritchhorror.core.constants.location.LocationId.*;
 
 /**
  * @author msivak
@@ -106,7 +99,7 @@ public class InvestigatorsHelper {
         info.setInvestigatorName("Edmund Vale");
         info.setMaxHealth(4);
         info.setMaxSanity(6);
-        info.setLocationId(LocationId.LONDON);
+        info.setLocationId(LocationId.MOSCOW);
         info.setStats(2, 4, 4, 1, 3);
         info.setActionText("investigator.special.the_butler.action");
         info.setAbilityText("investigator.special.the_butler.ability");
@@ -120,7 +113,7 @@ public class InvestigatorsHelper {
         info.setInvestigatorName("Father Tomas Vela");
         info.setMaxHealth(6);
         info.setMaxSanity(8);
-        info.setLocationId(LocationId.ROME);
+        info.setLocationId(LocationId.BUENOS_AIRES);
         info.setStats(3, 2, 2, 1, 4);
         info.setActionText("investigator.special.the_priest.action");
         info.setAbilityText("investigator.special.the_priest.ability");
@@ -134,7 +127,7 @@ public class InvestigatorsHelper {
         info.setInvestigatorName("Sister Beatrice");
         info.setMaxHealth(4);
         info.setMaxSanity(6);
-        info.setLocationId(LocationId.SPACE_15);
+        info.setLocationId(LocationId.CAPE_TOWN);
         info.setStats(3, 2, 3, 1, 5);
         info.setActionText("investigator.special.the_nun.action");
         info.setAbilityText("investigator.special.the_nun.ability");
@@ -148,7 +141,7 @@ public class InvestigatorsHelper {
         info.setInvestigatorName("Ada Renshaw");
         info.setMaxHealth(6);
         info.setMaxSanity(4);
-        info.setLocationId(LocationId.THE_HEART_OF_AFRICA);
+        info.setLocationId(LocationId.THE_HIMALAYAS);
         info.setStats(2, 2, 5, 3, 2);
         info.setActionText("investigator.special.the_explorer.action");
         info.setAbilityText("investigator.special.the_explorer.ability");
@@ -162,7 +155,7 @@ public class InvestigatorsHelper {
         info.setInvestigatorName("Felix Mercer");
         info.setMaxHealth(5);
         info.setMaxSanity(5);
-        info.setLocationId(LocationId.SPACE_1);
+        info.setLocationId(LocationId.SAN_FRANCISCO);
         info.setStats(2, 4, 4, 2, 2);
         info.setActionText("investigator.special.the_reporter.action");
         info.setAbilityText("investigator.special.the_reporter.ability");
@@ -176,7 +169,7 @@ public class InvestigatorsHelper {
         info.setInvestigatorName("Professor Gideon Bell");
         info.setMaxHealth(4);
         info.setMaxSanity(4);
-        info.setLocationId(LocationId.ARKHAM);
+        info.setLocationId(LocationId.THE_PYRAMIDS);
         info.setStats(5, 3, 3, 1, 3);
         info.setActionText("investigator.special.the_professor.action");
         info.setAbilityText("investigator.special.the_professor.ability");
@@ -190,7 +183,7 @@ public class InvestigatorsHelper {
         info.setInvestigatorName("Vivienne Harcourt");
         info.setMaxHealth(6);
         info.setMaxSanity(6);
-        info.setLocationId(LocationId.SPACE_8);
+        info.setLocationId(LocationId.MID_ATLANTIC);
         info.setStats(2, 4, 2, 2, 3);
         info.setActionText("investigator.special.the_dilettante.action");
         info.setAbilityText("investigator.special.the_dilettante.ability");
@@ -204,7 +197,7 @@ public class InvestigatorsHelper {
         info.setInvestigatorName("Arthur Fenwick");
         info.setMaxHealth(5);
         info.setMaxSanity(7);
-        info.setLocationId(LocationId.LONDON);
+        info.setLocationId(LocationId.DAKAR);
         info.setStats(1, 4, 3, 2, 3);
         info.setActionText("investigator.special.the_salesman.action");
         info.setAbilityText("investigator.special.the_salesman.ability");
@@ -218,7 +211,7 @@ public class InvestigatorsHelper {
         info.setInvestigatorName("Dr. Clara Vance");
         info.setMaxHealth(5);
         info.setMaxSanity(5);
-        info.setLocationId(LocationId.BUENOS_AIRES);
+        info.setLocationId(LocationId.ARCTIC_SEA);
         info.setStats(4, 2, 3, 2, 3);
         info.setActionText("investigator.special.the_doctor.action");
         info.setAbilityText("investigator.special.the_doctor.ability");
@@ -232,7 +225,7 @@ public class InvestigatorsHelper {
         info.setInvestigatorName("Jack Halvorsen");
         info.setMaxHealth(6);
         info.setMaxSanity(6);
-        info.setLocationId(LocationId.SYDNEY);
+        info.setLocationId(LocationId.SOUTH_PACIFIC);
         info.setStats(1, 2, 4, 3, 3);
         info.setActionText("investigator.special.the_aviator.action");
         info.setAbilityText("investigator.special.the_aviator.ability");
@@ -246,7 +239,7 @@ public class InvestigatorsHelper {
         investigatorInfo.setInvestigatorName("Rafael Serrano");
         investigatorInfo.setMaxHealth(7);
         investigatorInfo.setMaxSanity(5);
-        investigatorInfo.setLocationId(LocationId.BUENOS_AIRES);
+        investigatorInfo.setLocationId(LocationId.THE_AMAZON);
         investigatorInfo.setStats(2, 2, 4, 3, 2);
         investigatorInfo.setActionText("investigator.special.the_expedition_leader.action");
         investigatorInfo.setAbilityText("investigator.special.the_expedition_leader.ability");
@@ -260,7 +253,7 @@ public class InvestigatorsHelper {
         investigatorInfo.setInvestigatorName("Isaiah Reed");
         investigatorInfo.setMaxHealth(5);
         investigatorInfo.setMaxSanity(7);
-        investigatorInfo.setLocationId(SPACE_6);
+        investigatorInfo.setLocationId(LocationId.NEW_YORK);
         investigatorInfo.setStats(2, 3, 2, 2, 4);
         investigatorInfo.setActionText("investigator.special.the_musician.action");
         investigatorInfo.setAbilityText("investigator.special.the_musician.ability");
@@ -274,7 +267,7 @@ public class InvestigatorsHelper {
         investigatorInfo.setInvestigatorName("Lin Meizhen");
         investigatorInfo.setMaxHealth(6);
         investigatorInfo.setMaxSanity(4);
-        investigatorInfo.setLocationId(LocationId.SHANGHAI);
+        investigatorInfo.setLocationId(LocationId.HONG_KONG);
         investigatorInfo.setStats(2, 1, 3, 5, 3);
         investigatorInfo.setActionText("investigator.special.the_martial_artist.action");
         investigatorInfo.setAbilityText("investigator.special.the_martial_artist.ability");
@@ -288,7 +281,7 @@ public class InvestigatorsHelper {
         investigatorInfo.setInvestigatorName("Owen Kessler");
         investigatorInfo.setMaxHealth(7);
         investigatorInfo.setMaxSanity(7);
-        investigatorInfo.setLocationId(LocationId.SPACE_1);
+        investigatorInfo.setLocationId(LocationId.SAN_FRANCISCO);
         investigatorInfo.setStats(1, 2, 3, 3, 3);
         investigatorInfo.setActionText("investigator.special.the_rookie_cop.action");
         investigatorInfo.setAbilityText("investigator.special.the_rookie_cop.ability");
@@ -302,7 +295,7 @@ public class InvestigatorsHelper {
         investigatorInfo.setInvestigatorName("Declan Rook");
         investigatorInfo.setMaxHealth(7);
         investigatorInfo.setMaxSanity(5);
-        investigatorInfo.setLocationId(LocationId.SPACE_5);
+        investigatorInfo.setLocationId(LocationId.MEXICO_CITY);
         investigatorInfo.setStats(1, 3, 3, 3, 3);
         investigatorInfo.setActionText("investigator.special.the_bootlegger.action");
         investigatorInfo.setAbilityText("investigator.special.the_bootlegger.ability");
@@ -316,7 +309,7 @@ public class InvestigatorsHelper {
         investigatorInfo.setInvestigatorName("Walter Briggs");
         investigatorInfo.setMaxHealth(8);
         investigatorInfo.setMaxSanity(4);
-        investigatorInfo.setLocationId(LocationId.ARKHAM);
+        investigatorInfo.setLocationId(LocationId.TOKYO);
         investigatorInfo.setStats(2, 1, 3, 4, 3);
         investigatorInfo.setActionText("investigator.special.the_handyman.action");
         investigatorInfo.setAbilityText("investigator.special.the_handyman.ability");
@@ -330,7 +323,7 @@ public class InvestigatorsHelper {
         investigatorInfo.setInvestigatorName("Celia Voss");
         investigatorInfo.setMaxHealth(4);
         investigatorInfo.setMaxSanity(4);
-        investigatorInfo.setLocationId(LocationId.SYDNEY);
+        investigatorInfo.setLocationId(LocationId.MOSCOW);
         investigatorInfo.setStats(4, 3, 3, 1, 4);
         investigatorInfo.setActionText("investigator.special.the_violinist.action");
         investigatorInfo.setAbilityText("investigator.special.the_violinist.ability");
@@ -344,7 +337,7 @@ public class InvestigatorsHelper {
         investigatorInfo.setInvestigatorName("Mabel Hensley");
         investigatorInfo.setMaxHealth(7);
         investigatorInfo.setMaxSanity(5);
-        investigatorInfo.setLocationId(LocationId.LONDON);
+        investigatorInfo.setLocationId(LocationId.SYDNEY);
         investigatorInfo.setStats(4, 2, 2, 2, 3);
         investigatorInfo.setActionText("investigator.special.the_waitress.action");
         investigatorInfo.setAbilityText("investigator.special.the_waitress.ability");
@@ -358,7 +351,7 @@ public class InvestigatorsHelper {
         investigatorInfo.setInvestigatorName("Estelle Ward");
         investigatorInfo.setMaxHealth(6);
         investigatorInfo.setMaxSanity(4);
-        investigatorInfo.setLocationId(LocationId.SPACE_7);
+        investigatorInfo.setLocationId(LocationId.CAPE_TOWN);
         investigatorInfo.setStats(4, 3, 2, 4, 1);
         investigatorInfo.setActionText("investigator.special.the_redeemed_cultist.action");
         investigatorInfo.setAbilityText("investigator.special.the_redeemed_cultist.ability");
@@ -372,7 +365,7 @@ public class InvestigatorsHelper {
         investigatorInfo.setInvestigatorName("Rosalind Keene");
         investigatorInfo.setMaxHealth(5);
         investigatorInfo.setMaxSanity(5);
-        investigatorInfo.setLocationId(LocationId.TOKYO);
+        investigatorInfo.setLocationId(LocationId.PARIS);
         investigatorInfo.setStats(3, 5, 2, 1, 3);
         investigatorInfo.setActionText("investigator.special.the_actress.action");
         investigatorInfo.setAbilityText("investigator.special.the_actress.ability");
@@ -386,7 +379,7 @@ public class InvestigatorsHelper {
         investigatorInfo.setInvestigatorName("Nneka Okorie");
         investigatorInfo.setMaxHealth(4);
         investigatorInfo.setMaxSanity(8);
-        investigatorInfo.setLocationId(LocationId.SPACE_15);
+        investigatorInfo.setLocationId(LocationId.THE_HEART_OF_AFRICA);
         investigatorInfo.setStats(4, 2, 2, 1, 4);
         investigatorInfo.setActionText("investigator.special.the_shaman.action");
         investigatorInfo.setAbilityText("investigator.special.the_shaman.ability");
@@ -400,7 +393,7 @@ public class InvestigatorsHelper {
         investigatorInfo.setInvestigatorName("Vera Ashford");
         investigatorInfo.setMaxHealth(4);
         investigatorInfo.setMaxSanity(4);
-        investigatorInfo.setLocationId(SPACE_16);
+        investigatorInfo.setLocationId(LocationId.PARIS);
         investigatorInfo.setStats(2, 4, 5, 2, 2);
         investigatorInfo.setActionText("investigator.special.the_spy.action");
         investigatorInfo.setAbilityText("investigator.special.the_spy.ability");
@@ -414,7 +407,7 @@ public class InvestigatorsHelper {
         investigatorInfo.setInvestigatorName("Elias Venn");
         investigatorInfo.setMaxHealth(5);
         investigatorInfo.setMaxSanity(9);
-        investigatorInfo.setLocationId(LocationId.ARKHAM);
+        investigatorInfo.setLocationId(LocationId.GREENLAND);
         investigatorInfo.setStats(4, 1, 3, 1, 3);
         investigatorInfo.setActionText("investigator.special.the_astronomer.action");
         investigatorInfo.setAbilityText("investigator.special.the_astronomer.ability");
@@ -428,7 +421,7 @@ public class InvestigatorsHelper {
         investigatorInfo.setInvestigatorName("Odette Baptiste");
         investigatorInfo.setMaxHealth(4);
         investigatorInfo.setMaxSanity(6);
-        investigatorInfo.setLocationId(LocationId.SPACE_20);
+        investigatorInfo.setLocationId(LocationId.BUENOS_AIRES);
         investigatorInfo.setStats(4, 4, 2, 1, 3);
         investigatorInfo.setActionText("investigator.special.the_entertainer.action");
         investigatorInfo.setAbilityText("investigator.special.the_entertainer.ability");
@@ -442,7 +435,7 @@ public class InvestigatorsHelper {
         investigatorInfo.setInvestigatorName("Victor Hale");
         investigatorInfo.setMaxHealth(10);
         investigatorInfo.setMaxSanity(4);
-        investigatorInfo.setLocationId(LocationId.SPACE_14);
+        investigatorInfo.setLocationId(LocationId.TUNGUSKA);
         investigatorInfo.setStats(1, 1, 3, 4, 3);
         investigatorInfo.setActionText("investigator.special.the_soldier.action");
         investigatorInfo.setAbilityText("investigator.special.the_soldier.ability");
@@ -456,7 +449,7 @@ public class InvestigatorsHelper {
         investigatorInfo.setInvestigatorName("Jonas Beckett");
         investigatorInfo.setMaxHealth(8);
         investigatorInfo.setMaxSanity(6);
-        investigatorInfo.setLocationId(LocationId.SYDNEY);
+        investigatorInfo.setLocationId(LocationId.INDIAN_OCEAN);
         investigatorInfo.setStats(1, 2, 3, 4, 2);
         investigatorInfo.setActionText("investigator.special.the_sailor.action");
         investigatorInfo.setAbilityText("investigator.special.the_sailor.ability");
@@ -468,7 +461,7 @@ public class InvestigatorsHelper {
         InvestigatorInfoImpl investigatorInfo = new InvestigatorInfoImpl();
         investigatorInfo.setInvestigatorId(InvestigatorId.THE_POLITICIAN);
         investigatorInfo.setInvestigatorName("Alderman Roland Price");
-        investigatorInfo.setLocationId(LocationId.SAN_FRANCISCO);
+        investigatorInfo.setLocationId(LocationId.NEW_YORK);
         investigatorInfo.setMaxHealth(4);
         investigatorInfo.setMaxSanity(6);
         investigatorInfo.setStats(2, 5, 2, 2, 3);
@@ -482,7 +475,7 @@ public class InvestigatorsHelper {
         InvestigatorInfoImpl investigatorInfo = new InvestigatorInfoImpl();
         investigatorInfo.setInvestigatorId(InvestigatorId.THE_PSYCHIC);
         investigatorInfo.setInvestigatorName("Lenora Wren");
-        investigatorInfo.setLocationId(LocationId.SPACE_5);
+        investigatorInfo.setLocationId(LocationId.BOMBAY);
         investigatorInfo.setMaxHealth(4);
         investigatorInfo.setMaxSanity(6);
         investigatorInfo.setStats(5, 2, 3, 1, 3);
@@ -496,7 +489,7 @@ public class InvestigatorsHelper {
         InvestigatorInfoImpl investigatorInfo = new InvestigatorInfoImpl();
         investigatorInfo.setInvestigatorId(InvestigatorId.THE_EX_CONVICT);
         investigatorInfo.setInvestigatorName("Ned \"Latch\" Doran");
-        investigatorInfo.setLocationId(LocationId.BUENOS_AIRES);
+        investigatorInfo.setLocationId(LocationId.SYDNEY);
         investigatorInfo.setMaxHealth(9);
         investigatorInfo.setMaxSanity(5);
         investigatorInfo.setStats(1, 2, 2, 4, 3);
@@ -511,7 +504,7 @@ public class InvestigatorsHelper {
         investigatorInfo.setInvestigatorId(InvestigatorId.THE_BOUNTY_HUNTER);
         investigatorInfo.setInvestigatorName("Caleb Stroud");
         investigatorInfo.setMaxHealth(6);
-        investigatorInfo.setLocationId(LocationId.SPACE_7);
+        investigatorInfo.setLocationId(LocationId.THE_OUTBACK);
         investigatorInfo.setMaxSanity(4);
         investigatorInfo.setStats(1, 2, 4, 4, 3);
         investigatorInfo.setActionText("investigator.special.the_bounty_hunter.action");

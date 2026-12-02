@@ -10,8 +10,8 @@ public class ChangeCluePoolAction implements Action<Object, Object> {
     @Override
     public Single<Object> execute() {
         return Single.create(onSub -> {
-            ServicePlatform.get().getCluePool().addOnTop(LocationId.SHANGHAI);
-            ServicePlatform.get().getCluePool().addOnTop(LocationId.SPACE_3);
+            ServicePlatform.get().getCluePool().addOnTop(LocationId.HONG_KONG);
+            ServicePlatform.get().getCluePool().addOnTop(LocationId.SOUTH_PACIFIC);
             onSub.onSuccess(null);
         });
     }
