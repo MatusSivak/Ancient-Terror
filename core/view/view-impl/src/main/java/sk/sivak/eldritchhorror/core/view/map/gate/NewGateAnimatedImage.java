@@ -38,6 +38,8 @@ public class NewGateAnimatedImage extends Group {
     /** Only placed map gates emit sound; gate icons and selection previews stay silent. */
     public void setPulseSoundEnabled(boolean enabled) { pulseSoundEnabled = enabled; }
 
+    public boolean isMatchingOmen() { return active; }
+
     /** A separate halo leaves the idle vortex animation and the gate's map layer intact. */
     private void setOmenPulse(boolean enabled) {
         if (enabled == (omenPulse != null)) return;

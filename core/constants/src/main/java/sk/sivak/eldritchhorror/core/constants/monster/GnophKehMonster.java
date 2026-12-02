@@ -12,6 +12,7 @@ public class GnophKehMonster extends AbstractMonsterInfo {
                 0, 1, -2, 2, 3);
         setReckoning(true);
         setReckoningText("Each investigator here loses 1 Health.");
-        setSpawnText("Move to the Himalayas.");
+        setSpawnLocation(sk.sivak.eldritchhorror.core.constants.location.LocationId.THE_HIMALAYAS);
+        setSpawnText("Spawns in the Himalayas.");
     }
 }

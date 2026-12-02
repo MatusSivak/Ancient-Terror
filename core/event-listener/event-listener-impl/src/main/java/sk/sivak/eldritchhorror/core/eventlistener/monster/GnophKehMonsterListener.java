@@ -18,10 +18,6 @@ public class GnophKehMonsterListener extends AbstractMonsterListener {
     @Override
     public void register(MonsterInfo monsterInfo) {
         super.register(monsterInfo);
-        ServicePlatform.get().getService().hold();
-        ServicePlatform.get().getMonsterService().moveMonster(monsterInfo, LocationId.THE_HIMALAYAS);
-        ServicePlatform.get().getService().release();
-
         reckoningListener = new ReckoningListener();
         ServicePlatform.get().getEventQueue().addDirectEventListener(reckoningListener, RECKONING_MONSTER);
     }

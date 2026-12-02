@@ -76,9 +76,10 @@ public final class MapImpactComet extends Actor implements MapLightSource {
         Random random = new Random(wrapped * 31L + (int) targetY);
         float side = random.nextBoolean() ? 1f : -1f;
         OrthographicCamera camera = MapStage.getCamera();
-        float visibleTop = camera.position.y + camera.viewportHeight * camera.zoom / 2f;
-        // Enter just above the visible area so the whole descent is on screen.
-        float drop = Math.max(260f, visibleTop - targetY + HEAD_SIZE * .5f);
+        float visibleTop = Math.max(camera.position.y + camera.viewportHeight * camera.zoom / 2f,
+                sk.sivak.eldritchhorror.core.constants.ViewProperties.MAP_HEIGHT);
+        // Enter just above the visible area / top of the map so the whole descent is on screen.
+        float drop = Math.max(320f, visibleTop - targetY + HEAD_SIZE * .5f);
         sx = targetX - side * drop * .6f;
         sy = targetY + drop;
         travelAngle = MathUtils.atan2(ty - sy, tx - sx) * MathUtils.radiansToDegrees;

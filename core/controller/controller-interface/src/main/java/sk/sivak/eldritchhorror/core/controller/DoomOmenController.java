@@ -7,6 +7,8 @@ import sk.sivak.eldritchhorror.core.constants.omen.OmenColor;
 import sk.sivak.eldritchhorror.core.constants.omen.OmenId;
 import sk.sivak.eldritchhorror.core.constants.omen.OmenInfo;
 
+import java.util.List;
+
 /**
  * @author msivak
  */
@@ -29,4 +31,10 @@ public interface DoomOmenController {
     void justAddTokensToOmenTrack(OmenId omenId, int tokensCount);
 
     void launchDoomGateFireballs(LocationId gateLocation);
+
+    Completable tourGatesForDoom(List<LocationId> gates);
+
+    void highlightMatchingGatesOnNextDoom();
+
+    void prepareDoomDarkening();
 }

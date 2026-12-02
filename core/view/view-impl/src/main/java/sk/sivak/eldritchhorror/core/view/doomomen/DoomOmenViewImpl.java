@@ -18,8 +18,12 @@ import sk.sivak.eldritchhorror.core.view.components.track.DoomTrackWidget;
 import sk.sivak.eldritchhorror.core.view.components.track.OmenTrack;
 import sk.sivak.eldritchhorror.core.view.game.HudButtons;
 import sk.sivak.eldritchhorror.core.view.game.InfoStage;
+import sk.sivak.eldritchhorror.core.view.game.MapStage;
+import sk.sivak.eldritchhorror.core.view.map.MapUtils;
 import sk.sivak.eldritchhorror.core.view.map.helper.DoomMeteorService;
 import sk.sivak.eldritchhorror.core.view.utils.FastForwardAction;
+
+import java.util.List;
 
 import static sk.sivak.eldritchhorror.core.constants.tracker.AnalyticsCategory.DOOM_CHANGED;
 import static sk.sivak.eldritchhorror.core.constants.tracker.AnalyticsCategory.HUD_BUTTON;
@@ -30,9 +34,22 @@ import static sk.sivak.eldritchhorror.core.view.utils.UiText.get;
 public class DoomOmenViewImpl implements DoomOmenView {
 
     private DoomOmenController controller;
+    private boolean highlightMatchingGatesNext;
 
     public void setController(DoomOmenController controller) {
         this.controller = controller;
+    }
+
+    @Override
+    public void highlightMatchingGatesOnNextDoom() {
+        this.highlightMatchingGatesNext = true;
+    }
+
+    @Override
+    public void prepareDoomDarkening() {
+        boolean highlightGates = highlightMatchingGatesNext;
+        highlightMatchingGatesNext = false;
+        MapStage.focusMatchingGates(true, highlightGates, true);
     }
 
     @Override
@@ -50,11 +67,32 @@ public class DoomOmenViewImpl implements DoomOmenView {
         }
         return Completable.create(onSub -> {
             InfoStage.displayTextDontHide(text);
-            int remainingDoom = Math.max(0, HudButtons.getDoomTrack().getCurrentDoom() + negativeAmount);
-            DoomMeteorService.playMeteorStrike(steps, remainingDoom)
-                    .andThen(advanceOrRetreatDoom(text, negativeAmount))
-                    .subscribe(onSub::onCompleted, onSub::onError);
+            boolean highlightGates = highlightMatchingGatesNext;
+            highlightMatchingGatesNext = false;
+            MapStage.focusMatchingGates(true, highlightGates);
+            if (MapStage.getCamera().zoom < MapUtils.maxZoom(MapStage.getCamera()) - 0.05f) {
+                MapUtils.showWholeWorld().subscribe();
+            }
+            DoomTrackWidget doomTrackWidget = HudButtons.getDoomTrack();
+            int remainingDoom = Math.max(0, doomTrackWidget.getCurrentDoom() + negativeAmount);
+            GoogleServicesHolder.getAnalyticsTracker().trackNonInteraction(DOOM_CHANGED, "" + remainingDoom);
+            DoomMeteorService.playMeteorStrike(steps, remainingDoom, () -> advanceOneDoomStepInPlace(doomTrackWidget))
+                    .subscribe(() -> {
+                        MapStage.focusMatchingGates(false);
+                        InfoStage.hideLabel(text);
+                        onSub.onCompleted();
+                    }, error -> {
+                        MapStage.focusMatchingGates(false);
+                        InfoStage.hideLabel(text);
+                        onSub.onError(error);
+                    });
         });
+    }
+
+    /** Advances the HUD doomsday clock by 1 step (hands + gong) in sync with each meteor impact. */
+    private void advanceOneDoomStepInPlace(DoomTrackWidget doomTrackWidget) {
+        doomTrackWidget.addOnCompletedListener(null);
+        doomTrackWidget.changeDoom(Math.max(0, doomTrackWidget.getCurrentDoom() - 1));
     }
 
     private Completable advanceOrRetreatDoom(String text, int amount) {
@@ -194,6 +232,10 @@ public class DoomOmenViewImpl implements DoomOmenView {
     @Override
     public void launchDoomGateFireballs(LocationId gateLocation) {
         DoomMeteorService.launchOmenGateFireballs(gateLocation);
+    }
 
+    @Override
+    public Completable tourGatesForDoom(List<LocationId> gates) {
+        return MapUtils.tourLocations(gates);
     }
 }

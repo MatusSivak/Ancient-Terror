@@ -10,6 +10,7 @@ public class ElderThingMonster extends AbstractMonsterInfo {
     public ElderThingMonster() {
         super("Elder Thing",
                 0, 3, -1, 2, 3);
-        setSpawnText("Move to Antarctica.");
+        setSpawnLocation(sk.sivak.eldritchhorror.core.constants.location.LocationId.ANTARCTICA);
+        setSpawnText("Spawns in Antarctica.");
     }
 }

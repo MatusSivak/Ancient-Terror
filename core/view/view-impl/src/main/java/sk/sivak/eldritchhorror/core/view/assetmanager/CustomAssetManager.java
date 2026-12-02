@@ -397,7 +397,7 @@ public class CustomAssetManager extends AssetManager {
         }
         for (String path : new String[]{TRAVEL_DEPART_SOUND, TRAVEL_ARRIVE_SOUND, INVESTIGATOR_HIGHLIGHT_SOUND,
                 TOKEN_GAIN_SOUND, TOKEN_LOSS_SOUND, TOKEN_LEAVE_SOUND, TOKEN_LAND_SOUND,
-                FIREBALL_LAUNCH_SOUND, FIREBALL_LAUNCH_SHOTGUN_SOUND, FIREBALL_LAUNCH_GUNSHOT2_SOUND, FIREBALL_LAUNCH_MONSTER_SOUND, FIREBALL_IMPACT_SOUND, FIREBALL_HIT_INVESTIGATOR_SOUND, MONSTER_TOKEN_HIT_SOUND,
+                FIREBALL_LAUNCH_SOUND, FIREBALL_LAUNCH_SHOTGUN_SOUND, FIREBALL_LAUNCH_GUNSHOT2_SOUND, FIREBALL_LAUNCH_MONSTER_SOUND, FIREBALL_IMPACT_SOUND, FIREBALL_HIT_INVESTIGATOR_SOUND, METEOR_FLY_SOUND, MONSTER_TOKEN_HIT_SOUND,
                 MONSTER_ATTACK_DAMAGE_SOUND, MONSTER_ATTACK_SANITY_SOUND,
                 MONSTER_HEALTH_LEAVE_SOUND, MONSTER_HEALTH_TEAR_SOUND,
                 TRACK_ZOOM_IN_SOUND, TRACK_ZOOM_OUT_SOUND}) {
@@ -469,6 +469,7 @@ public class CustomAssetManager extends AssetManager {
 
     private void initCustomAssetManager() {
         load(DETAINED_BARS, Texture.class);
+        load(CRATER, Texture.class);
         load("ancient_one/button_azathoth.jpg", Texture.class);
         load("ancient_one/button_cthulhu.jpg", Texture.class);
         load("ancient_one/button_shub_niggurath.jpg", Texture.class);
@@ -621,6 +622,7 @@ public class CustomAssetManager extends AssetManager {
     public final static String BLANK_MAP = "map/blank_map.png";
     public final static String ASTEROID = "map/asteroid.png";
     public final static String DETAINED_BARS = "map/detained-bars.png";
+    public final static String CRATER = "map/crater.png";
     public final static String MAP = "map/new_map.jpg";
     public final static String RED_PIN = "map/redpin.png";
     public final static String STORM = "map/storm.png";
@@ -652,6 +654,8 @@ public class CustomAssetManager extends AssetManager {
     public final static String MONSTER_ATTACK_DAMAGE_SOUND = "sounds/monster_attack_damage.ogg";
     public final static String MONSTER_ATTACK_SANITY_SOUND = "sounds/monster_attack_sanity.ogg";
     public final static String FIREBALL_IMPACT_SOUND = "sounds/fireball_impact.ogg";
+    // "JM_FX_Fireball_01" by Julien Matthey (OpenGameArt / Freesound 105016), CC0.
+    public final static String METEOR_FLY_SOUND = "sounds/meteor_fly.ogg";
     public final static String FIREBALL_HIT_INVESTIGATOR_SOUND = "sounds/fireball_hit_investigator.ogg";
     public final static String MONSTER_TOKEN_HIT_SOUND = "sounds/monster_token_hit.ogg";
     public final static String MONSTER_HEALTH_LEAVE_SOUND = "sounds/monster_health_leave.ogg";

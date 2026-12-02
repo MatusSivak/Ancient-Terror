@@ -4,11 +4,13 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.graphics.glutils.ShaderProgram;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import sk.sivak.eldritchhorror.core.view.game.MapStage;
 import sk.sivak.eldritchhorror.core.view.map.gate.NewGateAnimatedImage;
 import sk.sivak.eldritchhorror.core.view.map.investigator.InvestigatorImage;
@@ -44,11 +46,20 @@ public class SingleMap extends Image {
     private static ShaderProgram gateShader;
     private static boolean shaderFailed;
     private final Vector2 center = new Vector2();
-    private final Texture texture;
+    private Texture texture;
 
     public SingleMap(Texture texture) {
         super(texture);
         this.texture = texture;
+    }
+
+    public Texture getMapTexture() {
+        return texture;
+    }
+
+    public void setMapTexture(Texture texture) {
+        this.texture = texture;
+        setDrawable(new TextureRegionDrawable(new TextureRegion(texture)));
     }
 
     @Override

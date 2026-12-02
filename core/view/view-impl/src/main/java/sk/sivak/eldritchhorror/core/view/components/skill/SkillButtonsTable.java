@@ -16,6 +16,7 @@ import sk.sivak.eldritchhorror.core.constants.skill.SkillId;
 import sk.sivak.eldritchhorror.core.constants.skill.SkillTrait;
 import sk.sivak.eldritchhorror.core.view.components.card.CardTemplate;
 import sk.sivak.eldritchhorror.core.view.utils.SelectionPanelStyle;
+import sk.sivak.eldritchhorror.core.view.utils.MarkupText;
 import sk.sivak.eldritchhorror.core.view.utils.UiSounds;
 
 import java.util.Collections;
@@ -30,7 +31,8 @@ import static sk.sivak.eldritchhorror.core.view.utils.UiText.get;
 
 /**
  * Displays an investigator's owned skills as clickable banner buttons showing the skill's
- * title, trait, and subtle cropped card artwork. Clicking any button opens the full zoomed Skill card.
+ * title and trait, or just its rules in the investigator sheet, over cropped card artwork.
+ * Clicking any button opens the full zoomed Skill card.
  */
 public class SkillButtonsTable extends Table {
 
@@ -50,6 +52,7 @@ public class SkillButtonsTable extends Table {
     private final float nameFontSize;
     private final float traitFontSize;
     private final boolean assignTutorialNames;
+    private final boolean showDescriptions;
     private final java.util.List<SkillButton> buttons = new java.util.ArrayList<>();
 
     public SkillButtonsTable(int columns, float buttonHeight, float nameFontSize, float traitFontSize, boolean assignTutorialNames) {
@@ -57,12 +60,18 @@ public class SkillButtonsTable extends Table {
     }
 
     public SkillButtonsTable(int columns, float buttonWidth, float buttonHeight, float nameFontSize, float traitFontSize, boolean assignTutorialNames) {
+        this(columns, buttonWidth, buttonHeight, nameFontSize, traitFontSize, assignTutorialNames, false);
+    }
+
+    public SkillButtonsTable(int columns, float buttonWidth, float buttonHeight, float nameFontSize, float traitFontSize,
+                             boolean assignTutorialNames, boolean showDescriptions) {
         this.columns = Math.max(1, columns);
         this.buttonWidth = buttonWidth;
         this.buttonHeight = buttonHeight;
         this.nameFontSize = nameFontSize;
         this.traitFontSize = traitFontSize;
         this.assignTutorialNames = assignTutorialNames;
+        this.showDescriptions = showDescriptions;
         top().left();
     }
 
@@ -98,7 +107,7 @@ public class SkillButtonsTable extends Table {
             if (buttonWidth > 0f) {
                 add(button)
                         .width(buttonWidth)
-                        .height(buttonHeight)
+                        .minHeight(buttonHeight)
                         .padRight(lastInRow ? 0f : 8f)
                         .padBottom(lastRow ? 0f : 8f);
             } else {
@@ -180,19 +189,23 @@ public class SkillButtonsTable extends Table {
             Table textColumn = new Table();
             textColumn.left();
 
-            Label nameLabel = new Label(info.getName(), new Label.LabelStyle(
+            Label nameLabel = new Label(ownerTable.showDescriptions
+                    ? MarkupText.markupWithKeywords(info.getDescription(), "F7ECD4") : info.getName(), new Label.LabelStyle(
                     getBitmapFontNew(NEW_FONT_SOURCE_SERIF_4, 40), NAME_INK));
+            nameLabel.getStyle().font.getData().markupEnabled = true;
             nameLabel.setFontScale(nameFontSize / 40f);
             nameLabel.setWrap(true);
             nameLabel.setAlignment(Align.left);
             textColumn.add(nameLabel).growX().minWidth(0).left().row();
 
-            Label traitLabel = new Label(get(skillId.getTrait().getLocalizationKey()).toUpperCase(), new Label.LabelStyle(
-                    getBitmapFontNew(NEW_FONT_SOURCE_SERIF_4, 40),
-                    action ? ACTION_TRAIT_COLOR : ABILITY_TRAIT_COLOR));
-            traitLabel.setFontScale(traitFontSize / 40f);
-            traitLabel.setAlignment(Align.left);
-            textColumn.add(traitLabel).left().padTop(2f);
+            if (!ownerTable.showDescriptions) {
+                Label traitLabel = new Label(get(skillId.getTrait().getLocalizationKey()).toUpperCase(), new Label.LabelStyle(
+                        getBitmapFontNew(NEW_FONT_SOURCE_SERIF_4, 40),
+                        action ? ACTION_TRAIT_COLOR : ABILITY_TRAIT_COLOR));
+                traitLabel.setFontScale(traitFontSize / 40f);
+                traitLabel.setAlignment(Align.left);
+                textColumn.add(traitLabel).left().padTop(2f);
+            }
 
             add(textColumn).growX().minWidth(0).left();
 

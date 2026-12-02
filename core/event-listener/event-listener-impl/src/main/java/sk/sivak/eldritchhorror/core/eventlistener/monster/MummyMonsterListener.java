@@ -9,9 +9,6 @@ public class MummyMonsterListener extends AbstractMonsterListener {
     @Override
     public void register(MonsterInfo monsterInfo) {
         super.register(monsterInfo);
-        ServicePlatform.get().getService().hold();
-        ServicePlatform.get().getMonsterService().moveMonster(monsterInfo, LocationId.THE_PYRAMIDS);
-        ServicePlatform.get().getService().release();
     }
 
     @Override

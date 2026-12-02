@@ -15,6 +15,7 @@ import sk.sivak.eldritchhorror.core.constants.asset.AssetId;
 import sk.sivak.eldritchhorror.core.constants.investigator.*;
 import sk.sivak.eldritchhorror.core.constants.question.*;
 import sk.sivak.eldritchhorror.core.controller.GameController;
+import sk.sivak.eldritchhorror.core.eventlistener.investigator.TheActressInitListener;
 import sk.sivak.eldritchhorror.core.eventlistener.investigator.TheExplorerInitListener;
 import sk.sivak.eldritchhorror.core.eventqueue.EventQueueImpl;
 import sk.sivak.eldritchhorror.core.eventtype.BeforeAfterEvent;
@@ -127,6 +128,39 @@ public class SkillImprovementResolutionTest {
         service.addEventCommand(in -> { events.fireAfterEvent(BeforeAfterEvent.SHOW_PHASE, null); });
         tick();
         listener.unregisterInvestigator(); listener.justRegisterListeners();
+        service.addEventCommand(in -> { events.fireAfterEvent(BeforeAfterEvent.SHOW_PHASE, null); });
+        tick();
+        verify(controller, times(1)).ask(any());
+        verify(controller, times(1)).improveSkill(isNull());
+    }
+
+    @Test public void actressStartsWithOneSkillImprovedOnceAndRestoresPreviousInvestigator() {
+        doNothing().when(service).gainAssetFromDeck(InvestigatorId.THE_ACTRESS, AssetId.FINE_CLOTHES);
+        doNothing().when(service).registerNewInvestigatorAction(InvestigatorId.THE_ACTRESS);
+        PublishSubject<Answer<Object, Object>> acknowledgement = PublishSubject.create();
+        PublishSubject<Stat> selection = PublishSubject.create();
+        when(controller.ask(any())).thenAnswer(c -> {
+            Question<?> question = c.getArgument(0);
+            assertEquals("The Actress starts with one skill improved.", question.getTitle());
+            assertEquals(InvestigatorId.THE_ACTRESS, active);
+            return acknowledgement.toSingle();
+        });
+        when(controller.improveSkill(isNull())).thenAnswer(c -> {
+            assertEquals(InvestigatorId.THE_ACTRESS, active);
+            return selection.toSingle();
+        });
+        TheActressInitListener listener = new TheActressInitListener();
+        listener.onNotify(InvestigatorId.THE_ACTRESS);
+        tick();
+        service.convertToNull();
+        service.addEventCommand(in -> { events.fireAfterEvent(BeforeAfterEvent.SHOW_PHASE, null); });
+        tick();
+        acknowledgement.onNext(new Answer<>()); acknowledgement.onCompleted();
+        tick();
+        selection.onNext(Stat.INFLUENCE); selection.onCompleted();
+        tick();
+        verify(investigator).improveStat(Stat.INFLUENCE);
+        assertEquals(InvestigatorId.THE_SAILOR, active);
         service.addEventCommand(in -> { events.fireAfterEvent(BeforeAfterEvent.SHOW_PHASE, null); });
         tick();
         verify(controller, times(1)).ask(any());

@@ -29,4 +29,17 @@ gradle.projectsEvaluated {
         mainClass.set('OctoberReportsPreview')
         workingDir = new File(gradle.rootProject.projectDir, 'assets')
     }
+    desktop.tasks.register('demoDoomGates', JavaExec) {
+        dependsOn desktop.tasks.named('mapEffectsPreviewClasses')
+        classpath = desktop.sourceSets.mapEffectsPreview.runtimeClasspath
+        mainClass.set('DoomGatesDemo')
+        workingDir = new File(gradle.rootProject.projectDir, 'assets')
+    }
+    desktop.tasks.register('verifyDoomGatesDemo', JavaExec) {
+        dependsOn desktop.tasks.named('mapEffectsPreviewClasses')
+        classpath = desktop.sourceSets.mapEffectsPreview.runtimeClasspath
+        mainClass.set('DoomGatesDemo')
+        args '--capture'
+        workingDir = new File(gradle.rootProject.projectDir, 'assets')
+    }
 }

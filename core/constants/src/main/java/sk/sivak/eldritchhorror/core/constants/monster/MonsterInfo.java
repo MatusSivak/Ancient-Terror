@@ -16,6 +16,10 @@ public interface MonsterInfo {
 
     LocationId getCurrentLocation();
 
+    default LocationId getSpawnLocation() {
+        return null;
+    }
+
     String getName();
 
     Integer getToughness();

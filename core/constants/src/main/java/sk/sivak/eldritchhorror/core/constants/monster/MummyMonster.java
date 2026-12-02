@@ -10,6 +10,7 @@ public class MummyMonster extends AbstractMonsterInfo {
     public MummyMonster() {
         super("Mummy",
                 0, 2, -2, 2, 3);
-        setSpawnText("Move to the Pyramids.");
+        setSpawnLocation(sk.sivak.eldritchhorror.core.constants.location.LocationId.THE_PYRAMIDS);
+        setSpawnText("Spawns in the Pyramids.");
     }
 }

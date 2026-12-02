@@ -161,7 +161,7 @@ public class MonsterListenersTest {
     }
 
     @Test
-    public void fixedSpawnDestinationsMoveWithoutOpeningTheMonsterSheet() {
+    public void fixedSpawnMonstersDeclareSpawnLocationAndDoNotMoveAfterSpawning() {
         AbstractMonsterListener[] listeners = {new CthonianMonsterListener(), new ElderThingMonsterListener(),
                 new MummyMonsterListener(), new ColourOutOfSpaceMonsterListener(), new GnophKehMonsterListener(),
                 new SerpentPeopleMonsterListener(), new GiantPenguinMonsterListener(), new HonoredDeadMonsterListener()};
@@ -173,10 +173,12 @@ public class MonsterListenersTest {
                 LocationId.ANTARCTICA, LocationId.THE_PYRAMIDS};
         for (int i = 0; i < listeners.length; i++) {
             effects.clear();
-            listeners[i].register(monster(monsters[i], SPACE_1));
+            assertEquals(targets[i], monsters[i].getSpawnLocation());
+            assertTrue(monsters[i].getSpawnText(), monsters[i].getSpawnText().startsWith("Spawns in "));
+            listeners[i].register(monster(monsters[i], targets[i]));
             drain();
             assertEquals(targets[i], monsters[i].getCurrentLocation());
-            assertEquals(Collections.singletonList("moveMonster:" + targets[i]), effects);
+            assertTrue(effects.isEmpty());
         }
     }
 

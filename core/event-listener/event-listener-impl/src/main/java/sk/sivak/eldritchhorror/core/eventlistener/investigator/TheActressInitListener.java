@@ -61,24 +61,25 @@ public class TheActressInitListener extends AbstractInvestigatorInitListener {
 
         @Override
         public void onNotify(Void eventData) {
+            getEventQueue().unregisterListener(this);
             ServicePlatform.get().getService().addEventCommand(in -> {
                 InvestigatorId activeInvestigatorId = ServicePlatform.get().getInvestigators().getActiveInvestigatorId();
                 ServicePlatform.get().getService().hold();
                 ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(InvestigatorId.THE_ACTRESS);
-                ServicePlatform.get().getInvestigatorService().showActiveInvestigator(true);
+                ServicePlatform.get().getInvestigatorService().showActiveInvestigator(false);
                 Question<Object> question = new Question<>();
                 question.setTitle("The Actress starts with one skill improved.");
                 question.setPortraitBeforeTitle(InvestigatorId.THE_ACTRESS);
                 question.setOptions(Question.Option.okOption);
                 ServicePlatform.get().getGameService().ask(question).subscribe(answer -> {
                     ServicePlatform.get().getService().hold();
-                    ServicePlatform.get().getService().convertTo(Stat.class, () -> null);
                     ServicePlatform.get().getInvestigatorService().improveSkill(null);
-                    getEventQueue().unregisterListener(this);
-                    ServicePlatform.get().getService().convertTo(Void.class, () -> null);
+                    ServicePlatform.get().getService().convertToNull();
                     ServicePlatform.get().getService().release();
                 });
                 ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(activeInvestigatorId);
+                ServicePlatform.get().getInvestigatorService().showActiveInvestigator(false);
+                ServicePlatform.get().getService().convertToNull();
                 ServicePlatform.get().getService().release();
             });
         }

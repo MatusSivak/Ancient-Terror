@@ -4,7 +4,8 @@ import rx.Completable;
 import rx.Single;
 import sk.sivak.eldritchhorror.core.constants.location.LocationId;
 import sk.sivak.eldritchhorror.core.constants.omen.OmenId;
-import sk.sivak.eldritchhorror.core.constants.omen.OmenInfo;
+
+import java.util.List;
 
 /**
  * @author msivak
@@ -26,4 +27,10 @@ public interface DoomOmenView {
     void justAddTokensToOmenTrack(OmenId omenId, int tokensCount);
 
     void launchDoomGateFireballs(LocationId gateLocation);
+
+    Completable tourGatesForDoom(List<LocationId> gates);
+
+    void highlightMatchingGatesOnNextDoom();
+
+    void prepareDoomDarkening();
 }

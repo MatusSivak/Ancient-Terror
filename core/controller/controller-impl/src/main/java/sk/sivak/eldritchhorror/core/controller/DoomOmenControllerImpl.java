@@ -9,6 +9,8 @@ import sk.sivak.eldritchhorror.core.constants.omen.OmenInfo;
 import sk.sivak.eldritchhorror.core.view.DoomOmenView;
 import sk.sivak.eldritchhorror.core.view.GameView;
 
+import java.util.List;
+
 /**
  * @author msivak
  */
@@ -72,5 +74,20 @@ public class DoomOmenControllerImpl implements DoomOmenController {
     @Override
     public void launchDoomGateFireballs(LocationId gateLocation) {
         doomOmenView.launchDoomGateFireballs(gateLocation);
+    }
+
+    @Override
+    public Completable tourGatesForDoom(List<LocationId> gates) {
+        return doomOmenView.tourGatesForDoom(gates);
+    }
+
+    @Override
+    public void highlightMatchingGatesOnNextDoom() {
+        doomOmenView.highlightMatchingGatesOnNextDoom();
+    }
+
+    @Override
+    public void prepareDoomDarkening() {
+        doomOmenView.prepareDoomDarkening();
     }
 }

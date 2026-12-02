@@ -80,6 +80,7 @@ public class MythosOmenOrderTest {
         p.setDoomOmenController(mock(DoomOmenController.class));
         when(p.getDoomOmenController().advanceDoom(anyInt(), anyInt())).thenReturn(Completable.complete());
         when(p.getDoomOmenController().advanceOmen(any())).thenReturn(Completable.complete());
+        when(p.getDoomOmenController().tourGatesForDoom(anyList())).thenReturn(Completable.complete());
         p.setGameController(mock(GameController.class));
         when(p.getGameController().showWholeWorld()).thenReturn(Completable.complete());
         when(p.getGameController().showWorldBackground()).thenReturn(Completable.complete());
@@ -115,8 +116,6 @@ public class MythosOmenOrderTest {
                 .when(ServicePlatform.get().getGameService()).monsterSurge(1);
         runPhase(new GreenMythosCard());
         verify(ServicePlatform.get().getEncounterService()).typeInfo("Doom advances for each Green Gate.");
-        verify(ServicePlatform.get().getDoomOmenController()).launchDoomGateFireballs(LocationId.LONDON);
-        verify(ServicePlatform.get().getDoomOmenController()).launchDoomGateFireballs(LocationId.ROME);
         assertEquals(Arrays.asList("doom GREEN", "doom GREEN", "surge GREEN", "text", "mystery", "move", "end"), effects);
         verify(gates, never()).getSpawnedGates(GateColor.BLUE);
     }

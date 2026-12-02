@@ -39,18 +39,20 @@ public abstract class AbstractActionPhaseListener<T extends AbstractActionPhaseA
             return;
         }
         SkillId skillId = getSkillId();
+        boolean investigatorAction = getActionButtonId() == ActionButtonData.ActionButtonId.INVESTIGATOR;
         if (skillId != null) {
             action.setName(skillId.getNameKey());
             action.setGeneralDescription(skillId.getDescriptionKey());
             action.setActionButtonId(getActionButtonId());
-            action.setTexturePath(skillId.getPicturePath());
+            action.setTexturePath(investigatorAction
+                    ? "investigator/" + getInvestigators().getActiveInvestigatorId().name() + ".png"
+                    : skillId.getPicturePath());
             action.setScaleDownPercentage(1.0f);
             action.setNeedsMask(true);
         } else {
             action.setName(getName());
             action.setGeneralDescription(getGeneralDescription());
             action.setActionButtonId(getActionButtonId());
-            boolean investigatorAction = getActionButtonId() == ActionButtonData.ActionButtonId.INVESTIGATOR;
             action.setTexturePath(investigatorAction
                     ? "investigator/" + getInvestigators().getActiveInvestigatorId().name() + ".png"
                     : getTexturePath());

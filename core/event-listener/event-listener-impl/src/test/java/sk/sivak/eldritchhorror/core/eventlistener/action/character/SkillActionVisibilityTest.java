@@ -29,9 +29,10 @@ public class SkillActionVisibilityTest {
     public void investigatorWhoLearnsAnotherActionSkillSeesThatAction() {
         Investigators investigators = new Investigators();
         investigators.initAvailableInvestigators(true);
-        investigators.initWithPlayers(1);
+        investigators.initWithPlayers(2);
         investigators.initSelectedInvestigators(new InvestigatorInfo[]{
-                find(investigators.getAvailableInvestigators(), InvestigatorId.THE_SOLDIER)
+                find(investigators.getAvailableInvestigators(), InvestigatorId.THE_SOLDIER),
+                find(investigators.getAvailableInvestigators(), InvestigatorId.THE_SPY)
         });
         investigators.initActiveInvestigator();
 
@@ -60,8 +61,15 @@ public class SkillActionVisibilityTest {
                 SkillId.THE_SPY_ACTION.getDescriptionKey(),
                 afterLearning.getActionPhaseActions().get(0).getGeneralDescription());
         assertEquals(
-                SkillId.THE_SPY_ACTION.getPicturePath(),
+                "investigator/THE_SOLDIER.png",
                 afterLearning.getActionPhaseActions().get(0).getActionButtonData().getTexturePath());
         assertEquals(true, afterLearning.getActionPhaseActions().get(0).getActionButtonData().needsMask());
+
+        investigators.changeActiveInvestigator(InvestigatorId.THE_SPY);
+        CollectAvailableActionsData afterSwitching = new CollectAvailableActionsData();
+        spyActionListener.onNotify(afterSwitching);
+        assertEquals(1, afterSwitching.getActionPhaseActions().size());
+        assertEquals("investigator/THE_SPY.png",
+                afterSwitching.getActionPhaseActions().get(0).getActionButtonData().getTexturePath());
     }
 }

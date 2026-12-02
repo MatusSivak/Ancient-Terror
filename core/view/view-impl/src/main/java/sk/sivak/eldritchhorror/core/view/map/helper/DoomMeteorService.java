@@ -28,6 +28,7 @@ import static sk.sivak.eldritchhorror.core.constants.ViewProperties.MAP_HEIGHT;
 import static sk.sivak.eldritchhorror.core.constants.ViewProperties.MAP_WIDTH;
 import static sk.sivak.eldritchhorror.core.constants.ViewProperties.NORMAL_ACTION_DURATION;
 import static sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager.FIREBALL_IMPACT_SOUND;
+import static sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager.METEOR_FLY_SOUND;
 
 /**
  * Orchestrates atmospheric doom meteor impacts on random non-location spots on the world map,
@@ -35,13 +36,13 @@ import static sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager.
  */
 public final class DoomMeteorService {
 
-    private static final int MAX_METEORS_PER_ADVANCE = 4;
     private static final float EDGE_MARGIN_Y = 220f;
-    private static final float MIN_LOCATION_CLEARANCE = 155f;
-    private static final float MIN_CRATER_CLEARANCE = 140f;
-    private static final float CLUSTER_RADIUS = 380f;
-    private static final float STAGGER_SECONDS = .24f;
-    private static final float POST_IMPACT_HOLD = .48f;
+    private static final float EDGE_MARGIN_X = 200f;
+    private static final float MIN_LOCATION_CLEARANCE = 165f;
+    private static final float MIN_CRATER_CLEARANCE = 250f;
+    private static final float INITIAL_DELAY_SECONDS = .5f;
+    private static final float STAGGER_SECONDS = 1.15f;
+    private static final float POST_IMPACT_HOLD = .5f;
 
     private static final Color HIGH_DOOM_TINT = new Color(1f, .44f, .14f, 1f);
     private static final Color MIDNIGHT_TINT = new Color(.95f, .16f, .08f, 1f);
@@ -52,19 +53,29 @@ public final class DoomMeteorService {
     }
 
     /**
-     * Strikes random unoccupied spots on Earth with one or more staggered meteors, leaving
-     * persistent glowing craters without moving the camera, then completes once the impact registers.
+     * Strikes random unoccupied spots across Earth with one meteor per doom advanced, permanently
+     * baking each crater PNG into the world map texture. Invokes {@code onEachImpact} on the exact
+     * frame each meteor hits Earth so the Doomsday clock tick and gong stay locked to each impact.
      */
     public static Completable playMeteorStrike(int steps, int remainingDoom) {
-        int meteorCount = Math.max(1, Math.min(steps, MAX_METEORS_PER_ADVANCE));
+        return playMeteorStrike(steps, remainingDoom, null);
+    }
+
+    public static Completable playMeteorStrike(int steps, int remainingDoom, Runnable onEachImpact) {
+        if (steps <= 0) {
+            return Completable.complete();
+        }
         return Completable.create(onSub -> {
             if (Gdx.app == null) {
+                if (onEachImpact != null) {
+                    for (int i = 0; i < steps; i++) onEachImpact.run();
+                }
                 onSub.onCompleted();
                 return;
             }
             Gdx.app.postRunnable(() -> {
-                List<Vector2> targets = pickTargets(meteorCount);
-                launchShower(targets, remainingDoom, onSub::onCompleted);
+                List<Vector2> targets = pickTargets(steps);
+                launchShower(targets, remainingDoom, onEachImpact, onSub::onCompleted);
             });
         });
     }
@@ -149,6 +160,7 @@ public final class DoomMeteorService {
     public static void retreatCraters(int count) {
         if (count <= 0 || Gdx.app == null) return;
         Gdx.app.postRunnable(() -> {
+            MapCraterSurface.removeLatest(count);
             Group craterLayer = MapStage.getCraterLayer();
             Set<Integer> ids = new HashSet<>();
             for (Actor actor : craterLayer.getChildren()) {
@@ -168,12 +180,13 @@ public final class DoomMeteorService {
         });
     }
 
-    private static void launchShower(List<Vector2> targets, int remainingDoom, Runnable onDone) {
+    private static void launchShower(List<Vector2> targets, int remainingDoom, Runnable onEachImpact, Runnable onDone) {
         float severity = 1f - MathUtils.clamp(remainingDoom / 12f, 0f, 1f);
-        float craterSize = MathUtils.lerp(112f, 168f, severity);
+        float craterSize = MathUtils.lerp(270f, 350f, severity);
         float shakeAmplitude = MathUtils.lerp(8.5f, 14.5f, severity);
         Color tint = new Color(HIGH_DOOM_TINT).lerp(MIDNIGHT_TINT, severity);
         float flight = MapImpactComet.flightTime();
+        float initialDelay = INITIAL_DELAY_SECONDS * NORMAL_ACTION_DURATION;
         float stagger = STAGGER_SECONDS * NORMAL_ACTION_DURATION;
 
         Actor driver = new Actor();
@@ -182,31 +195,37 @@ public final class DoomMeteorService {
 
         for (int i = 0; i < targets.size(); i++) {
             final Vector2 target = targets.get(i);
-            final float delay = i * stagger;
+            final float delay = initialDelay + i * stagger;
             final float size = craterSize * MathUtils.random(.92f, 1.08f);
+            final boolean last = (i == targets.size() - 1);
             driver.addAction(new FastForwardAction<>(Actions.sequence(
                     Actions.delay(delay),
-                    Actions.run(() -> spawnWrappedComet(target, tint)),
+                    Actions.run(() -> spawnSingleComet(target, tint)),
                     Actions.delay(flight),
-                    Actions.run(() -> onMeteorImpact(target, size, shakeAmplitude))
+                    Actions.run(() -> {
+                        onMeteorImpact(target, size, shakeAmplitude);
+                        if (onEachImpact != null) {
+                            onEachImpact.run();
+                        }
+                    }),
+                    Actions.delay(last ? POST_IMPACT_HOLD * NORMAL_ACTION_DURATION : 0f),
+                    Actions.run(() -> {
+                        if (last) {
+                            driver.remove();
+                            onDone.run();
+                        }
+                    })
             )));
         }
-
-        float totalDuration = (targets.size() - 1) * stagger + flight + POST_IMPACT_HOLD * NORMAL_ACTION_DURATION;
-        driver.addAction(new FastForwardAction<>(Actions.sequence(
-                Actions.delay(totalDuration),
-                Actions.run(() -> {
-                    driver.remove();
-                    onDone.run();
-                })
-        )));
     }
 
-    private static void spawnWrappedComet(Vector2 target, Color tint) {
+    private static void spawnSingleComet(Vector2 target, Color tint) {
+        if (!FastForwardAction.isOn()) {
+            SoundPlayer.play(CustomAssetManager.getLoadedSound(METEOR_FLY_SOUND), .78f, MathUtils.random(.92f, 1.08f), 0f, false);
+        }
         Group sky = MapStage.getSkyEffectLayer();
-        sky.addActor(new MapImpactComet(target.x - MAP_WIDTH, target.y, tint));
-        sky.addActor(new MapImpactComet(target.x, target.y, tint));
-        sky.addActor(new MapImpactComet(target.x + MAP_WIDTH, target.y, tint));
+        float x = nearestWrappedX(target.x, MapStage.getCamera().position.x);
+        sky.addActor(new MapImpactComet(x, target.y, tint));
     }
 
     private static void onMeteorImpact(Vector2 target, float craterSize, float shakeAmplitude) {
@@ -214,20 +233,12 @@ public final class DoomMeteorService {
         if (!FastForwardAction.isOn()) {
             SoundPlayer.play(CustomAssetManager.getLoadedSound(FIREBALL_IMPACT_SOUND), .9f, MathUtils.random(.88f, 1.02f), 0f);
         }
-        // Pulse all existing craters so the whole planet feels like it's fracturing.
-        Group craterLayer = MapStage.getCraterLayer();
-        for (Actor actor : craterLayer.getChildren()) {
-            if (actor instanceof MapDoomCrater) {
-                ((MapDoomCrater) actor).pulse();
-            }
-        }
         int id = NEXT_CRATER_ID.getAndIncrement();
-        craterLayer.addActor(new MapDoomCrater(id, target.x - MAP_WIDTH, target.y, craterSize));
-        craterLayer.addActor(new MapDoomCrater(id, target.x, target.y, craterSize));
-        craterLayer.addActor(new MapDoomCrater(id, target.x + MAP_WIDTH, target.y, craterSize));
+        float rotation = MathUtils.random(0f, 360f);
+        MapCraterSurface.stampCrater(id, target.x, target.y, craterSize, rotation);
     }
 
-    /** Picks {@code count} random non-location spots on the map, clustering multi-meteor showers near the first spot. */
+    /** Picks {@code count} random non-location spots spread across Earth, avoiding existing craters. */
     private static List<Vector2> pickTargets(int count) {
         List<Vector2> locations = new ArrayList<>();
         for (LocationId id : LocationId.values()) {
@@ -236,39 +247,19 @@ public final class DoomMeteorService {
         List<Vector2> existingCraters = collectExistingCraterCenters();
         List<Vector2> chosen = new ArrayList<>(count);
 
-        Vector2 primary = pickSingleTarget(null, locations, existingCraters, chosen);
-        chosen.add(primary);
-        for (int i = 1; i < count; i++) {
-            chosen.add(pickSingleTarget(primary, locations, existingCraters, chosen));
+        for (int i = 0; i < count; i++) {
+            chosen.add(pickSingleTarget(locations, existingCraters, chosen));
         }
         return chosen;
     }
 
-    private static Vector2 pickSingleTarget(Vector2 anchor, List<Vector2> locations,
+    private static Vector2 pickSingleTarget(List<Vector2> locations,
                                             List<Vector2> existingCraters, List<Vector2> chosen) {
-        OrthographicCamera camera = MapStage.getCamera();
-        float halfW = camera.viewportWidth * camera.zoom * .42f;
-        float halfH = camera.viewportHeight * camera.zoom * .42f;
         Vector2 best = null;
         float bestScore = -1f;
         for (int attempt = 0; attempt < 90; attempt++) {
-            float x;
-            float y;
-            if (anchor == null) {
-                if (attempt < 45) {
-                    // Prefer a random non-location spot within the current camera view so the impact is visible without moving the camera.
-                    x = wrapX(camera.position.x + MathUtils.random(-halfW, halfW));
-                    y = MathUtils.clamp(camera.position.y + MathUtils.random(-halfH, halfH), EDGE_MARGIN_Y, MAP_HEIGHT - EDGE_MARGIN_Y);
-                } else {
-                    x = MathUtils.random(0f, MAP_WIDTH);
-                    y = MathUtils.random(EDGE_MARGIN_Y, MAP_HEIGHT - EDGE_MARGIN_Y);
-                }
-            } else {
-                float angle = MathUtils.random(0f, 360f);
-                float dist = MathUtils.random(MIN_CRATER_CLEARANCE, CLUSTER_RADIUS);
-                x = wrapX(anchor.x + MathUtils.cosDeg(angle) * dist);
-                y = MathUtils.clamp(anchor.y + MathUtils.sinDeg(angle) * dist, EDGE_MARGIN_Y, MAP_HEIGHT - EDGE_MARGIN_Y);
-            }
+            float x = MathUtils.random(EDGE_MARGIN_X, MAP_WIDTH - EDGE_MARGIN_X);
+            float y = MathUtils.random(EDGE_MARGIN_Y, MAP_HEIGHT - EDGE_MARGIN_Y);
 
             float minLocDist = minWrappedDistance(x, y, locations);
             float minCraterDist = Math.min(
@@ -288,7 +279,7 @@ public final class DoomMeteorService {
     }
 
     private static List<Vector2> collectExistingCraterCenters() {
-        List<Vector2> centers = new ArrayList<>();
+        List<Vector2> centers = new ArrayList<>(MapCraterSurface.getStampedCenters());
         Vector2 tmp = new Vector2();
         for (Actor actor : MapStage.getCraterLayer().getChildren()) {
             if (!(actor instanceof MapDoomCrater)) continue;

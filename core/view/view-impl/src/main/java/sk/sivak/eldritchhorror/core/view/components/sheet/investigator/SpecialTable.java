@@ -15,7 +15,7 @@ public class SpecialTable extends VisTable {
         pad(0);
         top().center();
 
-        skillButtonsTable = new SkillButtonsTable(3, BUTTON_WIDTH, BUTTON_HEIGHT, 20f, 12f, true);
+        skillButtonsTable = new SkillButtonsTable(3, BUTTON_WIDTH, BUTTON_HEIGHT, 16f, 12f, true, true);
         add(skillButtonsTable).center();
     }
 

@@ -24,6 +24,7 @@ public abstract class AbstractMonsterInfo implements MonsterInfo {
     private Stat horrorTestType = Stat.WILL;
     private Stat damageTestType = Stat.STRENGTH;
     private LocationId currentLocation;
+    private LocationId spawnLocation;
     private MonsterId monsterId;
     private String reckoningText;
     private String specialText;
@@ -184,6 +185,15 @@ public abstract class AbstractMonsterInfo implements MonsterInfo {
 
     public void setCurrentLocation(LocationId currentLocation) {
         this.currentLocation = currentLocation;
+    }
+
+    @Override
+    public LocationId getSpawnLocation() {
+        return spawnLocation;
+    }
+
+    public void setSpawnLocation(LocationId spawnLocation) {
+        this.spawnLocation = spawnLocation;
     }
 
     @Override

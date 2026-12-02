@@ -67,14 +67,17 @@ public class MonsterCup implements MonsterCupWrite {
             return null;
         }
         AbstractMonsterInfo monster = monsterCup.remove(0);
+        LocationId spawnLocation = (!overrideSpawnLocation && monster.getSpawnLocation() != null)
+                ? monster.getSpawnLocation()
+                : locationId;
 
         monster.setAlive(true);
-        computeIfAbsent(locationMonstersMap, locationId, k -> new LinkedList<>());
-        locationMonstersMap.get(locationId).add(monster);
-        monster.setCurrentLocation(locationId);
+        computeIfAbsent(locationMonstersMap, spawnLocation, k -> new LinkedList<>());
+        locationMonstersMap.get(spawnLocation).add(monster);
+        monster.setCurrentLocation(spawnLocation);
         monster.setCurrentHealth(monster.getToughness());
 
-        logger.info("Monster '" + monster.getName() + "' spawned at '" + locationId + "'");
+        logger.info("Monster '" + monster.getName() + "' spawned at '" + spawnLocation + "'");
         return monster;
     }
 
@@ -101,13 +104,17 @@ public class MonsterCup implements MonsterCupWrite {
             throw new IllegalArgumentException("Monster '" + monsterId + "' not found in any cup.");
         }
 
+        LocationId spawnLocation = (!overrideSpawnLocation && foundMonster.getSpawnLocation() != null)
+                ? foundMonster.getSpawnLocation()
+                : locationId;
+
         foundMonster.setAlive(true);
-        computeIfAbsent(locationMonstersMap, locationId, k -> new LinkedList<>());
-        locationMonstersMap.get(locationId).add(foundMonster);
-        foundMonster.setCurrentLocation(locationId);
+        computeIfAbsent(locationMonstersMap, spawnLocation, k -> new LinkedList<>());
+        locationMonstersMap.get(spawnLocation).add(foundMonster);
+        foundMonster.setCurrentLocation(spawnLocation);
         foundMonster.setCurrentHealth(foundMonster.getToughness());
 
-        logger.info("Monster '" + foundMonster.getName() + "' spawned at '" + locationId + "'");
+        logger.info("Monster '" + foundMonster.getName() + "' spawned at '" + spawnLocation + "'");
         return foundMonster;
     }
 

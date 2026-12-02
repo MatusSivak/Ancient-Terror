@@ -31,9 +31,4 @@ public class GiantPenguinMonsterListener extends AbstractComposedMonsterListener
         onHealthLostInCombat(lost -> ServicePlatform.get().getGameService().gainCondition(ConditionTrait.INJURY));
     }
 
-    @Override
-    protected void onSpawn() {
-        spawnMovement(false, () -> moveMonster(monsterInfo, LocationId.ANTARCTICA));
-    }
-
 }

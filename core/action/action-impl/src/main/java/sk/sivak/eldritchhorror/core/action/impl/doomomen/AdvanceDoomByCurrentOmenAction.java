@@ -6,10 +6,8 @@ import sk.sivak.eldritchhorror.core.action.ServicePlatform;
 import sk.sivak.eldritchhorror.core.constants.location.LocationId;
 import sk.sivak.eldritchhorror.core.constants.omen.OmenColor;
 import sk.sivak.eldritchhorror.core.constants.omen.OmenInfo;
-import sk.sivak.eldritchhorror.core.constants.question.Question;
 import sk.sivak.eldritchhorror.core.eventtype.BeforeAfterEvent;
 
-import java.util.Collections;
 import java.util.List;
 
 public class AdvanceDoomByCurrentOmenAction extends AbstractHookableAction<OmenInfo, Void> {
@@ -23,22 +21,17 @@ public class AdvanceDoomByCurrentOmenAction extends AbstractHookableAction<OmenI
         OmenColor omenColor = input.getOmenColor();
         List<LocationId> gatesRepresentingCurrentOmen = ServicePlatform.get().getGateStack()
                 .getSpawnedGates(omenColor.toGateColor());
-        ServicePlatform.get().getService().hold();
-        for (LocationId gate : gatesRepresentingCurrentOmen) {
-            ServicePlatform.get().getService().addEventCommand(in -> {
-                ServicePlatform.get().getDoomOmenController().launchDoomGateFireballs(gate);
-            });
-            ServicePlatform.get().getService().moveCameraToLocation(gate);
-            Question<Object> question = new Question<>();
-            question.setOptions(Collections.singletonList(new Question.Option<>("OK", Boolean.TRUE)));
-            question.setTitle(omenColor.getPrettyString() + " Gate matches Omen. Doom advances!");
-            ServicePlatform.get().getGameService().ask(question).subscribe(x -> {
-                ServicePlatform.get().getDoomOmenService().advanceDoom();
-            });
+        if (gatesRepresentingCurrentOmen.isEmpty()) {
+            ss.onSuccess(null);
+            return;
         }
+        ServicePlatform.get().getService().hold();
+        ServicePlatform.get().getService().addEventCommand(in -> {
+            ServicePlatform.get().getDoomOmenController().highlightMatchingGatesOnNextDoom();
+        });
+        ServicePlatform.get().getDoomOmenService().advanceDoom(gatesRepresentingCurrentOmen.size());
         ServicePlatform.get().getService().convertTo(Void.class, () -> null);
         ServicePlatform.get().getService().release();
         ss.onSuccess(null);
-
     }
 }

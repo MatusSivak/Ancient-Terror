@@ -56,15 +56,15 @@ public final class MapDoomCrater extends Actor implements MapLightSource {
     private float pulseRemaining;
     private boolean coolingOut;
 
-    public MapDoomCrater(int craterId, float centerX, float centerY, float size) {
+    public MapDoomCrater(int craterId, float centerX, float centerY, float size, float rotation) {
         this.craterId = craterId;
         this.cx = centerX;
         this.cy = centerY;
         this.baseSize = size;
+        this.rotation = rotation;
 
         int wrapped = (int) (((centerX % MAP_WIDTH) + MAP_WIDTH) % MAP_WIDTH);
         Random random = new Random(wrapped * 41L + (int) centerY * 29L + craterId * 13L);
-        this.rotation = random.nextFloat() * 360f;
 
         for (int i = 0; i < CRACKS; i++) {
             crackAngle[i] = i * 360f / CRACKS + (random.nextFloat() - .5f) * 32f;
@@ -151,12 +151,7 @@ public final class MapDoomCrater extends Actor implements MapLightSource {
 
         float h = heat();
 
-        // 1. Charred crater basin and rocky rim.
-        batch.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
-        batch.setColor(1f, 1f, 1f, .92f * alpha);
-        draw(batch, EffectTextures.crater(), cx, cy, baseSize, baseSize, rotation);
-
-        // 2. Molten core and radiating glowing fissures.
+        // 1. Molten core and radiating glowing fissures over the crater baked into the map texture.
         batch.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE);
         tmp.set(EMBER).lerp(MOLTEN, h);
         batch.setColor(tmp.r, tmp.g, tmp.b, (.32f + .58f * h) * alpha);

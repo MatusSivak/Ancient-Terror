@@ -7,6 +7,8 @@ import sk.sivak.eldritchhorror.core.constants.location.LocationId;
 import sk.sivak.eldritchhorror.core.view.game.MapStage;
 import sk.sivak.eldritchhorror.core.view.map.helper.MoveCameraToLocationHelper;
 
+import java.util.List;
+
 import static sk.sivak.eldritchhorror.core.constants.ViewProperties.*;
 
 /**
@@ -67,6 +69,12 @@ public class MapUtils {
     public static Completable moveCameraToLocation(LocationId locationId) {
         return Completable.create(onSub -> {
             MoveCameraToLocationHelper.moveCameraToPosition(LocationPositionResolver.resolve(locationId), onSub);
+        });
+    }
+
+    public static Completable tourLocations(List<LocationId> locations) {
+        return Completable.create(onSub -> {
+            MoveCameraToLocationHelper.tourLocations(locations, onSub);
         });
     }
 

@@ -44,7 +44,7 @@ public class AwakenedYigDoomTest {
             if(n.equals("load"))return null;
             throw new AssertionError(n);
         });
-        platform.setModel(mock(ModelWrite.class,(n,a)->ancient));
+        platform.setModel(mock(ModelWrite.class,(n,a)->"getAncientOne".equals(n) ? ancient : null));
         platform.setDoomTrack(mock(DoomTrackWrite.class,(n,a)-> {
             switch(n) {
                 case "getCurrentDoom":return doom;

@@ -9,6 +9,7 @@ import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.graphics.glutils.FrameBuffer;
+import com.badlogic.gdx.math.Interpolation;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.scenes.scene2d.Action;
 import com.badlogic.gdx.scenes.scene2d.Actor;
@@ -25,6 +26,8 @@ import java8.features.util.MapUtils;
 import sk.sivak.eldritchhorror.core.view.assetmanager.CustomAssetManager;
 import sk.sivak.eldritchhorror.core.view.map.MapScrollListener;
 import sk.sivak.eldritchhorror.core.view.map.MapZoomListener;
+import sk.sivak.eldritchhorror.core.view.map.gate.NewGateAnimatedImage;
+import sk.sivak.eldritchhorror.core.view.map.helper.MapCraterSurface;
 import sk.sivak.eldritchhorror.core.view.utils.FastForwardAction;
 import sk.sivak.eldritchhorror.core.view.utils.ViewportLayout;
 
@@ -66,6 +69,9 @@ public class MapStage {
     /** Persistent doom meteor craters drawn directly on the map below all tokens. */
     private final Group craterLayer = new Group();
     private final Group spawnEffectLayer = new Group();
+    /** Temporary dim veil during doom advancement so matching gates pop out above the darkened world. */
+    private final Group doomDarkenLayer = new Group();
+    private final Group highlightedGateLayer = new Group();
     /** Comets and impact flashes above every token; see {@link #getSkyEffectLayer()}. */
     private final Group skyEffectLayer = new Group();
     private Group epicMonsterLayer;
@@ -282,6 +288,10 @@ public class MapStage {
         stage.addActor(locationHighlightLayer);
         stage.addActor(lostInTimeAndSpaceLayer);
         stage.addActor(mapShadowLayer);
+        doomDarkenLayer.setTouchable(Touchable.disabled);
+        stage.addActor(doomDarkenLayer);
+        highlightedGateLayer.setTouchable(Touchable.disabled);
+        stage.addActor(highlightedGateLayer);
         skyEffectLayer.setTouchable(Touchable.disabled);
         stage.addActor(skyEffectLayer);
         stage.addActor(touchBlockerLayer);
@@ -354,6 +364,83 @@ public class MapStage {
                 Actions.alpha(0f, 1),
                 Actions.run(curtain::remove)
         )));
+    }
+
+    /**
+     * Darkens the world map and tokens during doom advancement. When {@code highlightMatchingGates}
+     * is true (open-gate doom), gates matching the current omen are lifted above the dark veil so
+     * they pop out.
+     */
+    public static void focusMatchingGates(boolean focus) {
+        focusMatchingGates(focus, true);
+    }
+
+    public static void focusMatchingGates(boolean focus, boolean highlightMatchingGates) {
+        focusMatchingGates(focus, highlightMatchingGates, false);
+    }
+
+    /**
+     * Darkens the world map and tokens during doom advancement. When {@code immediate} is true,
+     * the dark veil and gate pop-out start at full strength immediately (used right before
+     * {@code showWorldBackground()} so the world reveals already darkened without flashing bright).
+     */
+    public static void focusMatchingGates(boolean focus, boolean highlightMatchingGates, boolean immediate) {
+        if (Gdx.app == null) return;
+        MapStage ms = get();
+        if (focus) {
+            if (ms.doomDarkenLayer.getChildren().size > 0 && !immediate) {
+                // Already prepared (e.g. before showWorldBackground()); keep it seamlessly in place.
+                return;
+            }
+            ms.doomDarkenLayer.clear();
+            Image veil = new Image(CustomAssetManager.getTexture(CustomAssetManager.PURE_WHITE_BACKGROUND));
+            veil.setTouchable(Touchable.disabled);
+            veil.setBounds(-MAP_WIDTH * 1.5f, -MAP_HEIGHT, MAP_WIDTH * 4f, MAP_HEIGHT * 3f);
+            veil.setColor(0f, 0f, 0f, immediate ? 0.62f : 0f);
+            ms.doomDarkenLayer.addActor(veil);
+            if (!immediate) {
+                veil.addAction(new FastForwardAction<>(Actions.alpha(0.62f, 0.35f, Interpolation.sineOut)));
+            }
+
+            if (highlightMatchingGates) {
+                List<Actor> matching = new LinkedList<>();
+                for (Actor actor : ms.gateLayer.getChildren()) {
+                    if (actor instanceof NewGateAnimatedImage && ((NewGateAnimatedImage) actor).isMatchingOmen()) {
+                        matching.add(actor);
+                    }
+                }
+                for (Actor actor : matching) {
+                    ms.highlightedGateLayer.addActor(actor);
+                    if (immediate) {
+                        actor.setScale(1.16f);
+                    } else {
+                        actor.addAction(new FastForwardAction<>(Actions.scaleTo(1.16f, 1.16f, 0.35f, Interpolation.sineOut)));
+                    }
+                }
+            }
+        } else {
+            for (Actor veil : ms.doomDarkenLayer.getChildren()) {
+                veil.clearActions();
+                veil.addAction(new FastForwardAction<>(Actions.sequence(
+                        Actions.alpha(0f, 0.45f, Interpolation.sineIn),
+                        Actions.removeActor()
+                )));
+            }
+            List<Actor> highlighted = new LinkedList<>();
+            for (Actor actor : ms.highlightedGateLayer.getChildren()) {
+                highlighted.add(actor);
+            }
+            for (Actor actor : highlighted) {
+                actor.addAction(new FastForwardAction<>(Actions.sequence(
+                        Actions.scaleTo(1f, 1f, 0.40f, Interpolation.sineIn),
+                        Actions.run(() -> {
+                            if (actor.getParent() == ms.highlightedGateLayer) {
+                                ms.gateLayer.addActor(actor);
+                            }
+                        })
+                )));
+            }
+        }
     }
 
     static class MapDragListener extends DragListener {
@@ -469,6 +556,8 @@ public class MapStage {
         );
         get().mapLayer.addAction(actionSupplier.get());
         get().craterLayer.addAction(Actions.alpha(visibility ? 1f : 0f, 1f));
+        get().doomDarkenLayer.addAction(Actions.alpha(visibility ? 1f : 0f, 1f));
+        get().highlightedGateLayer.addAction(Actions.alpha(visibility ? 1f : 0f, 1f));
         get().spawnEffectLayer.addAction(Actions.alpha(visibility ? 1f : 0f, 1f));
         get().skyEffectLayer.addAction(Actions.alpha(visibility ? 1f : 0f, 1f));
         get().expeditionLayer.addAction(actionSupplier.get());
@@ -572,6 +661,7 @@ public class MapStage {
 
     private void dispose() {
         clearIdActorMap();
+        MapCraterSurface.dispose();
         stage.clear();
         curtainStage.clear();
         if (frameBuffer != null) {
@@ -611,6 +701,9 @@ public class MapStage {
 
     public static void clearIdActorMap() {
         get().craterLayer.clear();
+        MapCraterSurface.reset();
+        get().doomDarkenLayer.clear();
+        get().highlightedGateLayer.clear();
         get().spawnEffectLayer.clear();
         get().skyEffectLayer.clear();
         for (List<Actor> actors : get().idActorMap.values()) {

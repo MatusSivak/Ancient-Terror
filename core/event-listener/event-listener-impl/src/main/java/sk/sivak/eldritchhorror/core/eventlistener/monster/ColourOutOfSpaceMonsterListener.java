@@ -19,10 +19,6 @@ public class ColourOutOfSpaceMonsterListener extends AbstractMonsterListener {
     @Override
     public void register(MonsterInfo monsterInfo) {
         super.register(monsterInfo);
-        ServicePlatform.get().getService().hold();
-        ServicePlatform.get().getMonsterService().moveMonster(monsterInfo, LocationId.TUNGUSKA);
-        ServicePlatform.get().getService().release();
-
         afterHorrorCheckListener = new AfterHorrorCheckListener();
         ServicePlatform.get().getEventQueue().addAfterEventListener(afterHorrorCheckListener, BeforeAfterEvent.AFTER_HORROR_CHECK);
     }
