@@ -77,7 +77,7 @@ public class TheRookieCopInitListener extends AbstractInvestigatorInitListener {
                 ServicePlatform.get().getInvestigatorService().changeActiveInvestigator(InvestigatorId.THE_ROOKIE_COP);
                 ServicePlatform.get().getInvestigatorService().showActiveInvestigator(true);
                 Question<Object> question = new Question<>();
-                question.setTitle("The Rookie Cop starts with improved Will.");
+                question.setTitle("The Patrolman starts with improved Will.");
                 question.setPortraitBeforeTitle(InvestigatorId.THE_ROOKIE_COP);
                 question.setOptions(Question.Option.okOption);
                 ServicePlatform.get().getGameService().ask(question).subscribe(answer -> {
